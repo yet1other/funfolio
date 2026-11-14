@@ -4,22 +4,46 @@ import UIKit
 
 /// A Decompose `ChildStack` as a SwiftUI `NavigationStack`. The stack's own `Child` items are the path: they are Kotlin
 /// objects and therefore already `Hashable`. A system pop (back button or swipe) calls `onBack` with the new top index;
-/// Kotlin decides what happens. iOS 16.0 falls back to a `UINavigationController`.
+/// Kotlin decides what happens. If Kotlin keeps its stack (a session consumed Back), the popped screen is pushed again,
+/// so the native stack never shows a screen Kotlin did not navigate to. iOS 16.0 falls back to a `UINavigationController`.
 struct StackView<T: AnyObject, Content: View>: View {
-    @StateValue var stackValue: ChildStack<AnyObject, T>
+    @StateValue private var stackValue: ChildStack<AnyObject, T>
 
-    var onBack: (_ toIndex: Int32) -> Void
+    /// The path NavigationStack shows. It follows Kotlin, except for the moment between a system pop and Kotlin's answer.
+    @State private var path: [ChildCreated<AnyObject, T>]
 
-    @ViewBuilder var childContent: (T) -> Content
+    private let onBack: (_ toIndex: Int32) -> Void
+
+    private let childContent: (T) -> Content
+
+    init(
+        _ value: Value<ChildStack<AnyObject, T>>,
+        onBack: @escaping (_ toIndex: Int32) -> Void,
+        @ViewBuilder childContent: @escaping (T) -> Content
+    ) {
+        _stackValue = StateValue(value)
+        _path = State(initialValue: Array(value.value.items.dropFirst()))
+        self.onBack = onBack
+        self.childContent = childContent
+    }
 
     private var stack: [ChildCreated<AnyObject, T>] { stackValue.items }
+
+    private var kotlinPath: [ChildCreated<AnyObject, T>] { Array(stack.dropFirst()) }
 
     var body: some View {
         if #available(iOS 16.1, *) {
             NavigationStack(
                 path: Binding(
-                    get: { Array(stack.dropFirst()) },
-                    set: { updatedPath in onBack(Int32(updatedPath.count)) }
+                    get: { path },
+                    set: { updatedPath in
+                        path = updatedPath
+                        onBack(Int32(updatedPath.count))
+                        // Kotlin navigates synchronously; if its stack did not follow, restore the screen it kept.
+                        if kotlinPath != updatedPath {
+                            DispatchQueue.main.async { path = kotlinPath }
+                        }
+                    }
                 )
             ) {
                 if let first = stack.first?.instance {
@@ -29,9 +53,11 @@ struct StackView<T: AnyObject, Content: View>: View {
                         }
                 }
             }
+            .onChange(of: kotlinPath) { path = $0 }
         } else {
             StackInteropView(
                 components: stack.map { $0.instance },
+                liveComponentCount: { stack.count },
                 onBack: onBack,
                 childContent: childContent
             )
@@ -41,6 +67,8 @@ struct StackView<T: AnyObject, Content: View>: View {
 
 private struct StackInteropView<T: AnyObject, Content: View>: UIViewControllerRepresentable {
     var components: [T]
+    /// Kotlin's current stack size, read after `onBack` (before SwiftUI re-renders this view).
+    var liveComponentCount: () -> Int
     var onBack: (_ toIndex: Int32) -> Void
     var childContent: (T) -> Content
 
@@ -98,11 +126,14 @@ private struct StackInteropView<T: AnyObject, Content: View>: UIViewControllerRe
 
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
-            guard let components = coordinator?.preservedComponents,
-                  let index = components.firstIndex(where: { $0 === component })
+            guard let coordinator,
+                  let index = coordinator.preservedComponents.firstIndex(where: { $0 === component })
             else { return }
-            if index < components.count - 1 {
-                onBack?(Int32(index))
+            guard index < coordinator.preservedComponents.count - 1 else { return }
+            onBack?(Int32(index))
+            // Kotlin kept the screens above this one (a session consumed Back): push them again.
+            if coordinator.parent.liveComponentCount() > index + 1 {
+                navigationController?.setViewControllers(coordinator.viewControllers, animated: true)
             }
         }
     }

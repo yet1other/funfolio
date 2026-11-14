@@ -24,8 +24,9 @@ struct RootView: View {
 
     var body: some View {
         StackView(
-            stackValue: StateValue(root.stack),
-            // Root has one level above Catalog; only a real pop is a Back, which the session may still consume.
+            root.stack,
+            // Root has one level above Catalog; only a real pop is a Back, which the session may still consume
+            // (StackView then pushes the running MiniApp again).
             onBack: { toIndex in
                 if toIndex < Int32(stack.items.count - 1) { root.onBackClicked() }
             }

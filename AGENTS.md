@@ -364,7 +364,9 @@ enforces the prefix. Tests use
 `dev.icerock.moko:resources-test` mocks instead of hand-built resources.
 Kotlin owns all Root, Settings and
 Review navigation; Swift mirrors the Root stack and slot and forwards system
-pops and sheet dismissals back to the components.
+pops and sheet dismissals back to the components. A system pop is only a Back
+request: when the session consumes it and Kotlin keeps its stack, `StackView`
+pushes the running MiniApp again.
 
 ## Source Placement and Architecture
 
