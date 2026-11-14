@@ -93,7 +93,7 @@ BlockBlast/
 | `:core:pattern` | Exact, bounded and audio-independent temporal event patterns | no project dependency declared |
 | `:core:uikit` | Shared Compose theme, design-system components and the reusable Material 3 adaptive game scaffold with a fold-aware rebalanced 50/50 two-pane policy | Compose convention, including Material 3 Adaptive |
 | `:feature:settings` | Settings components, stores and the confirmation/progress/result state holder for game-data reset | `:core:domain`, `:core:common`, `:miniapp:api` |
-| `:feature:catalog` | Registry-backed MiniApp catalog with adaptive host-owned Material 3 list cards and direct Play actions | `:miniapp:compose`, `:core:uikit`, Decompose, moko-resources and Haze |
+| `:feature:catalog` | Registry-backed MiniApp catalog with adaptive host-owned Material 3 list cards and direct Play actions | `:miniapp:compose`, `:core:uikit`, Decompose and moko-resources |
 | `:feature:review` | Reusable app-review policy, prompt persistence, analytics and component | `:core:domain`, `:core:common`, multiplatform-settings |
 | `:feature:root` | Decompose Catalog/running-MiniApp navigation and sheet ownership. Its runtime coordinator owns session creation, visibility, stale callbacks, session-bound audio opening/closure, reset/launch serialization and teardown-before-clear ordering. | core modules, `:feature:catalog`, `:feature:review`, `:feature:settings`, `:miniapp:api`, `:miniapp:audio`, `:miniapp:compose` |
 | `:game:blockblast` | Block Blast rules, models, persistence, bundled-audio filename mapping, Metro child graph, MiniApp plugin/session, components, tests and Compose UI | `funfolio.miniapp` convention; MiniApp/core contracts, ConfettiKit and MVIKotlin; no raw Settings, platform-audio or native-ad dependency |
@@ -329,9 +329,11 @@ and verification live in
 `docs/superpowers/plans/2026-08-23-miniapp-procedural-audio.md`. These are
 maintainer references, not authorization for contributors to modify the engine.
 
-The catalog uses a centered `Funfolio` app bar and an adaptive grid: one column
+The catalog mirrors the native iOS design: a large leading `Funfolio` title
+(Material 3 `LargeTopAppBar` collapsing on scroll over an opaque background, no
+blur) and an adaptive grid: one column
 below 840 dp and two columns at or above it, capped at 1200 dp. Each host-owned
-clickable card contains one Material 3 `ListItem` and launches the MiniApp as a
+flat clickable card (22 dp corners, no elevation) contains one Material 3 `ListItem` and launches the MiniApp as a
 single action; it contains no nested Play button or trailing affordance. The
 manifest exposes no cover art or per-game catalog colors. Details dialogs,
 context menus, Share actions and deep links are not part of the catalog UI.

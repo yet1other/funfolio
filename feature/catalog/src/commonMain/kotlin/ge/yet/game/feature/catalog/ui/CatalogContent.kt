@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -24,16 +24,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import dev.chrisbanes.haze.HazeInput
-import dev.chrisbanes.haze.blur.hazeBlur
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import ge.yet.game.feature.catalog.CatalogComponent
 import ge.yet.game.feature.catalog.PreviewCatalogComponent
 import ge.yet.game.feature.catalog.generated.resources.MR
@@ -72,26 +69,31 @@ private fun CatalogScreen(
     onPlay: (MiniAppId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val hazeState = rememberHazeState()
+    // Mirrors the native iOS catalog: a large leading "Funfolio" title that
+    // collapses into the bar while the grid scrolls, over an opaque page
+    // background (no blur, so nothing smears under the bar while scrolling).
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val barColor = MaterialTheme.colorScheme.background
 
     Scaffold(
-        modifier = modifier.testTag("catalog_content"),
+        modifier = modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            .testTag("catalog_content"),
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            CenterAlignedTopAppBar(
+            LargeTopAppBar(
                 title = {
                     Text(
                         text = "Funfolio",
                         modifier = Modifier.testTag("catalog_title"),
                     )
                 },
-                modifier = Modifier
-                    .hazeBlur(input = HazeInput.Sources(hazeState))
-                    .testTag("catalog_top_bar"),
+                modifier = Modifier.testTag("catalog_top_bar"),
+                scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent,
+                    containerColor = barColor,
+                    scrolledContainerColor = barColor,
                 ),
             )
         },
@@ -100,12 +102,9 @@ private fun CatalogScreen(
             manifests = manifests,
             scaffoldPadding = scaffoldPadding,
             onPlay = onPlay,
-            modifier = Modifier
-                .fillMaxSize()
-                .hazeSource(hazeState),
+            modifier = Modifier.fillMaxSize(),
         )
     }
-
 }
 
 @Composable

@@ -65,7 +65,7 @@ accessibility and future detail surfaces, but are not repeated in the launcher.
 - **Multiplatform Settings** 1.3.0 — cross-platform persistence
 - **Firebase GitLive** 3.0.0-alpha02 — Analytics and Crashlytics
 - **Google Mobile Ads** 25.4.0 + **User Messaging Platform** 4.0.0
-- **Haze** 1.7.3, **ConfettiKit** 0.9.0, and **AboutLibraries** 15.2.0
+- **ConfettiKit** 0.9.0 and **AboutLibraries** 15.2.0
 - **Turbine** 1.2.1, **Robolectric** 4.17, and **Compose UI testing**
 - **Baseline Profiles** — Android startup performance
 - **Store screenshot editor** — Next.js 15.0.3, Playwright 1.62.1, and `html-to-image`, built from [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots)

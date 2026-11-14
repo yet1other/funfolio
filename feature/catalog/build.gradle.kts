@@ -21,8 +21,6 @@ kotlin {
             implementation(projects.core.uikit)
             implementation(libs.bundles.decompose)
             implementation(libs.decompose.compose)
-            implementation(libs.haze)
-            implementation(libs.haze.blur)
             api(libs.moko.resources)
             implementation(libs.moko.resources.compose)
         }
