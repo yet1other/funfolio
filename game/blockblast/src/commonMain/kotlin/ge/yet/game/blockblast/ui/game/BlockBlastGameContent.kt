@@ -35,6 +35,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.geometry.Rect
 import ge.yet.game.blockblast.ui.overlay.GestureTutorial
 import ge.yet.game.blockblast.domain.model.Grid
+import ge.yet.game.blockblast.domain.model.Position
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.blockblast.component.game.GameComponent
@@ -43,6 +44,7 @@ import ge.yet.game.blockblast.ui.game.effects.FeedbackPopupOverlay
 import ge.yet.game.blockblast.ui.game.effects.FeedbackPopupState
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreOverlay
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreState
+import ge.yet.game.blockblast.ui.game.effects.PopupPlacer
 import ge.yet.game.blockblast.ui.game.effects.glitchEffect
 import ge.yet.game.blockblast.ui.game.effects.comboFlash
 import ge.yet.game.blockblast.ui.game.effects.comboZoom
@@ -88,6 +90,7 @@ internal fun BlockBlastGameContent(
     val comboPunch = rememberComboPunchState()
     val floatingScore = remember { FloatingScoreState() }
     val feedbackPopups = remember { FeedbackPopupState() }
+    val popupPlacer = remember { PopupPlacer() }
     val haptic = LocalHapticFeedback.current
     val vibrationEnabled = LocalVibrationEnabled.current
     val scope = rememberCoroutineScope()
@@ -125,6 +128,24 @@ internal fun BlockBlastGameContent(
         if (userEngaged && !tutorialSeen) tutorialDismissing = true
     }
 
+    // Viewport-local centre of a set of grid cells (or the grid centre when the
+    // set is empty), used to raise bonus popups from where the move happened.
+    fun cellsCenterInViewport(cells: List<Position>): Offset {
+        val step = cellSizePx + gapPx
+        val originInWindow = if (cells.isNotEmpty() && cellSizePx > 0f) {
+            Offset(
+                x = gridOriginInWindowX + cells.map { it.x }.average().toFloat() * step + cellSizePx / 2f,
+                y = gridOriginInWindowY + cells.map { it.y }.average().toFloat() * step + cellSizePx / 2f,
+            )
+        } else {
+            Offset(
+                x = gridOriginInWindowX + (Grid.SIZE * cellSizePx + (Grid.SIZE - 1) * gapPx) / 2f,
+                y = gridOriginInWindowY + (Grid.SIZE * cellSizePx + (Grid.SIZE - 1) * gapPx) / 2f,
+            )
+        }
+        return windowToViewport(originInWindow, viewportOriginInWindow)
+    }
+
     var prevComboLevel by remember { mutableStateOf(model.comboLevel) }
     LaunchedEffect(model.comboLevel, reducedMotion) {
         if (model.comboLevel > prevComboLevel && model.comboLevel > 0) {
@@ -141,7 +162,11 @@ internal fun BlockBlastGameContent(
                 haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.LongPress)
             }
             if (model.comboLevel >= 2) {
-                feedbackPopups.add(type = null, comboLevel = model.comboLevel)
+                feedbackPopups.add(
+                    type = null,
+                    comboLevel = model.comboLevel,
+                    anchorInViewport = cellsCenterInViewport(model.lastClearedCells.cells),
+                )
                 // Localize the flash on the centroid of the cells that were
                 // just cleared, so the radial bloom appears to emanate from
                 // the actual point of impact instead of washing the screen.
@@ -173,25 +198,20 @@ internal fun BlockBlastGameContent(
 
     LaunchedEffect(model.lastFeedback) {
         if (model.lastFeedback.type != null) {
-            feedbackPopups.add(type = model.lastFeedback.type, comboLevel = null)
+            feedbackPopups.add(
+                type = model.lastFeedback.type,
+                comboLevel = null,
+                anchorInViewport = cellsCenterInViewport(model.lastClearedCells.cells),
+            )
         }
     }
 
     LaunchedEffect(model.lastPointsAwarded) {
         val points = model.lastPointsAwarded.points
         if (points > 0) {
-            val gridCenterInWindow = Offset(
-                x = gridOriginInWindowX +
-                    (Grid.SIZE * cellSizePx + (Grid.SIZE - 1) * gapPx) / 2f,
-                y = gridOriginInWindowY +
-                    (Grid.SIZE * cellSizePx + (Grid.SIZE - 1) * gapPx) / 2f,
-            )
             floatingScore.add(
                 points = points,
-                originInViewport = windowToViewport(
-                    gridCenterInWindow,
-                    viewportOriginInWindow,
-                ),
+                anchorInViewport = cellsCenterInViewport(model.lastPointsAwarded.placedCells),
             )
         }
     }
@@ -415,17 +435,27 @@ internal fun BlockBlastGameContent(
         }
 
         // ── Floating score & feedback overlays ──────────────────────────
-        FloatingScoreOverlay(
-            state = floatingScore,
-            reducedMotion = reducedMotion,
-            modifier = Modifier.fillMaxSize()
-        )
+        // Popups rise from where the move happened (praise and combo from the
+        // cleared lines, "+points" from the placed piece). One shared placer
+        // nudges any popup that would overlap another one still on screen.
+        val popupBounds = if (gridBoundsInWindow != Rect.Zero) {
+            windowToViewport(gridBoundsInWindow, viewportOriginInWindow)
+        } else {
+            Rect.Zero
+        }
         FeedbackPopupOverlay(
             state = feedbackPopups,
+            placer = popupPlacer,
+            boundsInViewport = popupBounds,
             reducedMotion = reducedMotion,
-            modifier = Modifier
-                .fillMaxWidth()
-                .offset(y = 200.dp)
+            modifier = Modifier.fillMaxSize(),
+        )
+        FloatingScoreOverlay(
+            state = floatingScore,
+            placer = popupPlacer,
+            boundsInViewport = popupBounds,
+            reducedMotion = reducedMotion,
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }

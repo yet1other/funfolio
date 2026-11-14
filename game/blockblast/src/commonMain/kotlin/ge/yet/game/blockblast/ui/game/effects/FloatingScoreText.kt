@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,11 +13,11 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -28,14 +27,8 @@ internal class FloatingScoreState {
     val popups: List<ScorePopup>
         field = mutableStateListOf<ScorePopup>()
 
-    fun add(points: Long, originInViewport: Offset) {
-        popups.add(
-            ScorePopup(
-                id = nextId++,
-                points = points,
-                originInViewport = originInViewport,
-            ),
-        )
+    fun add(points: Long, anchorInViewport: Offset) {
+        popups.add(ScorePopup(id = nextId++, points = points, anchorInViewport = anchorInViewport))
     }
 
     fun remove(popup: ScorePopup) {
@@ -46,23 +39,40 @@ internal class FloatingScoreState {
 internal data class ScorePopup(
     val id: Long,
     val points: Long,
-    val originInViewport: Offset,
-)
+    val anchorInViewport: Offset,
+) {
+    val placementKey: String get() = "score_$id"
+}
 
 @Composable
 internal fun FloatingScoreOverlay(
     state: FloatingScoreState,
+    placer: PopupPlacer,
+    boundsInViewport: Rect,
     reducedMotion: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier) {
+    PlacedPopupLayout(
+        placer = placer,
+        boundsInViewport = boundsInViewport,
+        anchorOf = { key ->
+            state.popups.firstOrNull { it.placementKey == key }
+                ?.let { it.anchorInViewport to PopupBias.Center }
+        },
+        modifier = modifier,
+    ) {
         for (popup in state.popups) {
             key(popup.id) {
-                FloatingScoreItem(
-                    popup = popup,
-                    reducedMotion = reducedMotion,
-                    onFinished = { state.remove(popup) }
-                )
+                Box(Modifier.layoutId(popup.placementKey)) {
+                    FloatingScoreItem(
+                        popup = popup,
+                        reducedMotion = reducedMotion,
+                        onFinished = {
+                            placer.release(popup.placementKey)
+                            state.remove(popup)
+                        },
+                    )
+                }
             }
         }
     }
@@ -109,14 +119,7 @@ private fun FloatingScoreItem(
         }
     }
 
-    Box(
-        modifier = Modifier.offset {
-            IntOffset(
-                x = popup.originInViewport.x.roundToInt(),
-                y = popup.originInViewport.y.roundToInt()
-            )
-        }
-    ) {
+    Box {
         Text(
             text = "+${popup.points}",
             style = MaterialTheme.typography.titleLarge,

@@ -79,4 +79,5 @@ private fun GameState.deepCopy(): GameState = copy(
         )
     },
     lastClearedCells = lastClearedCells.copy(cells = lastClearedCells.cells.toList()),
+    lastPointsAwarded = lastPointsAwarded.copy(placedCells = lastPointsAwarded.placedCells.toList()),
 )

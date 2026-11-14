@@ -21,7 +21,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -48,12 +51,13 @@ internal class FeedbackPopupState {
     val popups: List<FeedbackItem>
         field = mutableStateListOf<FeedbackItem>()
 
-    fun add(type: FeedbackType?, comboLevel: Int?) {
+    fun add(type: FeedbackType?, comboLevel: Int?, anchorInViewport: Offset) {
         popups.add(
             FeedbackItem(
                 id = nextId++,
                 type = type,
                 comboLevel = comboLevel,
+                anchorInViewport = anchorInViewport,
                 timestamp = Clock.System.now().toEpochMilliseconds(),
             ),
         )
@@ -68,23 +72,44 @@ internal data class FeedbackItem(
     val id: Long,
     val type: FeedbackType?,
     val comboLevel: Int?,
+    val anchorInViewport: Offset,
     val timestamp: Long,
-)
+) {
+    val placementKey: String get() = "feedback_$id"
+
+    /** Combo shouts sit above the cleared lines, praise on them. */
+    val bias: PopupBias get() = if (comboLevel != null) PopupBias.Above else PopupBias.Center
+}
 
 @Composable
 internal fun FeedbackPopupOverlay(
     state: FeedbackPopupState,
+    placer: PopupPlacer,
+    boundsInViewport: Rect,
     reducedMotion: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+    PlacedPopupLayout(
+        placer = placer,
+        boundsInViewport = boundsInViewport,
+        anchorOf = { key ->
+            state.popups.firstOrNull { it.placementKey == key }
+                ?.let { it.anchorInViewport to it.bias }
+        },
+        modifier = modifier,
+    ) {
         for (item in state.popups) {
             key(item.id) {
-                FeedbackPopupItem(
-                    item = item,
-                    reducedMotion = reducedMotion,
-                    onFinished = { state.remove(item) },
-                )
+                Box(Modifier.layoutId(item.placementKey)) {
+                    FeedbackPopupItem(
+                        item = item,
+                        reducedMotion = reducedMotion,
+                        onFinished = {
+                            placer.release(item.placementKey)
+                            state.remove(item)
+                        },
+                    )
+                }
             }
         }
     }

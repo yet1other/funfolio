@@ -198,7 +198,7 @@ internal class GameSessionReducer @Inject constructor(
                 FeedbackEvent(it, state.lastFeedback.nonce + 1)
             } ?: state.lastFeedback,
             lastPointsAwarded = if (totalPoints > 0) {
-                PointsEvent(totalPoints, state.lastPointsAwarded.nonce + 1)
+                PointsEvent(totalPoints, state.lastPointsAwarded.nonce + 1, absoluteCells)
             } else state.lastPointsAwarded,
             nextPieceId = generated.lastId,
             nextRandomSeed = nextSeed,

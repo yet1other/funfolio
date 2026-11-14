@@ -9,8 +9,13 @@ internal data class ClearEvent(val cells: List<Position> = emptyList(), val nonc
 @Serializable
 internal data class FeedbackEvent(val type: FeedbackType? = null, val nonce: Int = 0)
 
+/** [placedCells] locate the move on the grid so the "+points" popup can rise from it. */
 @Serializable
-internal data class PointsEvent(val points: Long = 0, val nonce: Int = 0)
+internal data class PointsEvent(
+    val points: Long = 0,
+    val nonce: Int = 0,
+    val placedCells: List<Position> = emptyList(),
+)
 
 @Serializable
 internal data class GameState(
