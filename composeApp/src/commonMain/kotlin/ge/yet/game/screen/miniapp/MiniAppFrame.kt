@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -24,6 +26,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import funfolio.composeapp.generated.resources.MR
@@ -41,7 +44,9 @@ fun MiniAppFrame(
     onBack: () -> Unit,
     onSettings: () -> Unit,
     frameMode: MiniAppFrameMode = MiniAppFrameMode.Standard,
+    navigationControls: Boolean = true,
     contentWindowInsets: WindowInsets = WindowInsets.safeDrawing,
+    topBarWindowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     modifier: Modifier = Modifier,
     background: (@Composable (Modifier) -> Unit)? = null,
     topBar: @Composable () -> Unit = {},
@@ -70,21 +75,31 @@ fun MiniAppFrame(
                     CenterAlignedTopAppBar(
                         title = topBar,
                         navigationIcon = {
-                            IconCircleButton(
-                                icon = ArrowBack,
-                                contentDescription = stringResource(MR.strings.cd_back),
-                                onClick = onBack,
-                                modifier = Modifier.testTag("miniapp_back_control"),
-                            )
+                            if (navigationControls) {
+                                IconCircleButton(
+                                    icon = ArrowBack,
+                                    contentDescription = stringResource(MR.strings.cd_back),
+                                    onClick = onBack,
+                                    modifier = Modifier.testTag("miniapp_back_control"),
+                                )
+                            } else {
+                                // Keeps the centered session content clear of the native Back button.
+                                Spacer(Modifier.size(NativeControlReserve))
+                            }
                         },
                         actions = {
-                            IconCircleButton(
-                                icon = Settings,
-                                contentDescription = stringResource(MR.strings.cd_settings),
-                                onClick = onSettings,
-                                modifier = Modifier.testTag("miniapp_settings_control"),
-                            )
+                            if (navigationControls) {
+                                IconCircleButton(
+                                    icon = Settings,
+                                    contentDescription = stringResource(MR.strings.cd_settings),
+                                    onClick = onSettings,
+                                    modifier = Modifier.testTag("miniapp_settings_control"),
+                                )
+                            } else {
+                                Spacer(Modifier.size(NativeControlReserve))
+                            }
                         },
+                        windowInsets = topBarWindowInsets,
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = Color.Transparent,
                         ),
@@ -120,3 +135,6 @@ fun MiniAppFrame(
         }
     }
 }
+
+// Native bar items: a 44-48 pt button inset 16-20 pt from the edge (iOS 26 glass is the wider one).
+private val NativeControlReserve = 64.dp

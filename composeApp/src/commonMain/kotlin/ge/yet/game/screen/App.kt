@@ -13,12 +13,29 @@ import ge.yet.game.monetization.core.MonetizationEntitlement
 import ge.yet.game.screen.root.RootContent
 import ge.yet.game.uikit.theme.FunfolioTheme
 
+/** The entitlement every host shell applies until purchases exist. */
+internal val AppMonetizationEntitlement = MonetizationEntitlement.FREE
+
 @Composable
 fun App(rootComponent: RootComponent) {
+    FunfolioAppShell(rootComponent) {
+        RootContent(component = rootComponent)
+    }
+}
+
+/**
+ * Monetization and theme shell shared by every Compose host: the full Android
+ * app and each iOS MiniApp view controller.
+ */
+@Composable
+internal fun FunfolioAppShell(
+    rootComponent: RootComponent,
+    content: @Composable () -> Unit,
+) {
     val adsEnabled by rootComponent.adsEnabled.collectAsState()
     val monetizationState = rememberAdMobState(
         preferenceEnabled = adsEnabled,
-        entitlement = MonetizationEntitlement.FREE,
+        entitlement = AppMonetizationEntitlement,
     )
     val adMobConfiguration = remember {
         AdMobConfiguration(
@@ -35,8 +52,6 @@ fun App(rootComponent: RootComponent) {
         state = monetizationState,
         configuration = adMobConfiguration,
     ) {
-        FunfolioTheme(darkTheme = darkTheme) {
-            RootContent(component = rootComponent)
-        }
+        FunfolioTheme(darkTheme = darkTheme, content = content)
     }
 }

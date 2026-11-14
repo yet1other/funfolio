@@ -1,6 +1,12 @@
 package ge.yet.game.screen.root
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -52,6 +58,8 @@ internal fun RootChildContent(
     modifier: Modifier = Modifier,
     bottomBar: (@Composable () -> Unit)? = null,
     isActive: Boolean = true,
+    navigationControls: Boolean = true,
+    frameInsets: WindowInsets? = null,
 ) {
     when (child) {
         is RootComponent.Child.Catalog -> {
@@ -92,6 +100,10 @@ internal fun RootChildContent(
                     onBack = onBack,
                     onSettings = onSettings,
                     frameMode = frameMode,
+                    navigationControls = navigationControls,
+                    contentWindowInsets = frameInsets ?: WindowInsets.safeDrawing,
+                    topBarWindowInsets = frameInsets?.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+                        ?: TopAppBarDefaults.windowInsets,
                     modifier = modifier,
                     background = session?.let { currentSession ->
                         { backgroundModifier -> currentSession.Background(backgroundModifier) }

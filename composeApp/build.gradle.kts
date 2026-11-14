@@ -44,7 +44,11 @@ kotlin {
             isStatic = true
             export(libs.bundles.decompose)
             export(projects.feature.root)
+            export(projects.feature.catalog)
+            export(projects.feature.settings)
+            export(projects.feature.review)
             export(projects.core.common)
+            export(libs.moko.resources)
         }
     }
     applyDefaultHierarchyTemplate()
@@ -66,9 +70,9 @@ kotlin {
             implementation(projects.miniapp.bundle)
 
             api(projects.feature.root)
-            implementation(projects.feature.catalog)
-            implementation(projects.feature.settings)
-            implementation(projects.feature.review)
+            api(projects.feature.catalog)
+            api(projects.feature.settings)
+            api(projects.feature.review)
 
 
             implementation(libs.compose.runtime)

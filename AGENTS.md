@@ -39,7 +39,7 @@ replace missing reference evidence with invented mechanics or level counts.
 ```text
 BlockBlast/
 ├── androidApp/                 Android application, manifest, Firebase and ads
-├── iosApp/                     SwiftUI host, iOS ATT, foldable orientation and native SDK packaging
+├── iosApp/                     SwiftUI host with native Catalog/Review, iOS ATT, foldable orientation and native SDK packaging
 ├── composeApp/                 Shared app UI, app-owned resources and composition
 ├── core/
 │   ├── common/                 Reusable shared app utilities and infrastructure
@@ -84,8 +84,8 @@ BlockBlast/
 | Module | Responsibility | Important dependencies |
 |---|---|---|
 | `:androidApp` | Android app entry point, packaging, Android SDK integration and Decompose Root retention across configuration changes | `:composeApp` |
-| `iosApp` | Native SwiftUI host, copies moko-resources bundles in the `Copy moko-resources` build phase (`ENABLE_USER_SCRIPT_SANDBOXING = NO`), iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging | Imports the `ComposeApp` framework |
-| `:composeApp` | Shared application UI, app-owned resources, the common MiniApp frame and app composition | core, catalog/root/settings/review, monetization, the production MiniApp bundle and `:miniapp:compose` contracts |
+| `iosApp` | Native SwiftUI host (minimum iOS 16). `AppDelegate` builds the iOS graph and `RootComponent`; `UI/screens/root/RootView` maps `RootComponent.stack` with the Decompose `StackView` (`Decompose/`: `ObservableValue`, `StateValue`, `StackView`; stack `Child` items are the `NavigationStack` path), renders Catalog in SwiftUI (`UI/screens/catalog`), hosts each running MiniApp in its own Compose view controller (`UI/screens/miniapp`), draws the MiniApp frame's Back and Settings as native toolbar items with SF Symbols (the system places them, e.g. in the side column on iPhone Duo; hidden for `ContentOnly`; Back stays Kotlin's decision, the system interactive edge-swipe pop is re-enabled under the hidden system back button, and the top and bottom screen edges defer system gestures while a game is shown; the Compose frame removes the bar's share of the safe area, so its `TopBarContent` row sits between those items instead of below the bar), presents Root's Compose sheets (Settings and Review, `RootSheet`) in a transparent full-screen overlay while `sheetSlot` holds a child, copies moko-resources bundles in the `Copy moko-resources` build phase (`ENABLE_USER_SCRIPT_SANDBOXING = NO`), owns the status-bar style, iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging. Liquid Glass applies on iOS 26+, standard iOS styling earlier. | Imports the `ComposeApp` framework |
+| `:composeApp` | Shared application UI, app-owned resources, the common MiniApp frame and app composition. On Android it renders the whole app in Compose; on iOS SwiftUI reads the exported Decompose components directly and calls top-level Compose entry points in `iosMain`: `MiniAppViewController` (one `MiniAppFrame` per running session with `navigationControls = false`, so only `TopBarContent` stays in Compose), `MiniAppContentOnly`, `RootSheetViewController` (Root's Compose sheets) and `IosRootBindings` (`DarkTheme`, `StartAdsConsent`). It applies moko-resources and exports `dev.icerock.moko:resources` so Swift reads `MR.strings.shared.<key>.localized` (`:composeApp`'s MR is `MR`; the exported `:feature:catalog` MR is `MR_`). | core, catalog/root/settings/review, monetization, the production MiniApp bundle and `:miniapp:compose` contracts |
 | `:core:domain` | Reusable platform-neutral domain contracts and app-level models | no project dependency declared |
 | `:core:common` | Shared reusable utilities and common infrastructure | no project dependency declared |
 | `:core:data` | App settings, reusable audio playback and repository implementations | `:core:domain`, `:core:common` |
@@ -335,20 +335,26 @@ clickable card contains one Material 3 `ListItem` and launches the MiniApp as a
 single action; it contains no nested Play button or trailing affordance. The
 manifest exposes no cover art or per-game catalog colors. Details dialogs,
 context menus, Share actions and deep links are not part of the catalog UI.
-The `Funfolio` title is a literal, not a translated string.
+On iOS the same rules apply to the native SwiftUI catalog (large `Funfolio`
+title, one card per MiniApp as a single Play button, no trailing affordance);
+SwiftUI reads manifest titles and icons directly from their moko resources
+(`title.localized`, `icon.toUIImage()`). The `Funfolio` title is a literal, not a
+translated string.
+
+Settings stays in Compose on both platforms (`SettingsContent` inside `ClaudeBottomSheet`). On iOS it is
+presented over the whole app rather than inside a MiniApp controller, so it
+survives Root navigating to Catalog during a game-data reset.
 
 All modules use **moko-resources**, not Compose Resources:
 `src/commonMain/moko-resources/base/strings.xml` (English) and
 `<locale>/strings.xml`, `plurals.xml` with `<plural>`, `images/*.svg` and
 `files/`. Compose code uses `dev.icerock.moko.resources.compose.stringResource`,
 `pluralStringResource` and `painterResource` with `MR.strings|plurals|images.<key>`
-(accessors are imported per key, as generated by moko 0.27). A module that runs
-iOS tests against other modules' resources must apply the moko plugin itself so
-their bundles are packaged (as `:miniapp:integration-test` does). Manifest icons
-are SVG (`images/<project>_miniapp_icon.svg`); moko converts them to Android vector
-drawables and to vector assets in the iOS bundle. On iOS moko does **not** fall
-back to `base` for a key missing from a translated locale — the raw key is
-shown — so every translated locale must contain every base key. moko keys become Android
+(accessors are imported per key, as generated by moko 0.27). A module that runs iOS tests against other modules' resources must apply the moko plugin itself so their bundles are packaged (as `:miniapp:integration-test` does). Manifest icons are
+SVG (`images/<project>_miniapp_icon.svg`); moko converts them to Android vector drawables
+and to vector assets in the iOS bundle. On iOS moko does **not** fall back to
+`base` for a key missing from a translated locale — the raw key is shown — so
+every translated locale must contain every base key. moko keys become Android
 resource names, which Android merges app-wide, so every MiniApp key (strings,
 plurals, images, files) starts with its project name and an underscore
 (`blockblast_score`, `twentyfortyeight_miniapp_icon`); otherwise the last module
@@ -356,6 +362,9 @@ wins and, for example, every catalog card shows Block Blast. The
 `validateMiniAppResources` task (part of `verifyMiniApp`, `check` and `allTests`)
 enforces the prefix. Tests use
 `dev.icerock.moko:resources-test` mocks instead of hand-built resources.
+Kotlin owns all Root, Settings and
+Review navigation; Swift mirrors the Root stack and slot and forwards system
+pops and sheet dismissals back to the components.
 
 ## Source Placement and Architecture
 
@@ -373,6 +382,10 @@ enforces the prefix. Tests use
 - Do not bypass the consent gate when changing advertising. Android requests
   require UMP permission; iOS runs ATT first and then UMP. Mobile Ads
   initialization and ad loading must remain behind the combined gate.
+  On iOS the gate is app-scoped (`IosAdsConsent` over `AdsConsentGate`) and is
+  started by `IosRootBindings.StartAdsConsent(root)` when the first window appears,
+  because Compose exists only while a MiniApp runs; Android keeps the
+  composition-scoped UMP flow that needs the hosting Activity.
 
 ## Code Discovery
 
@@ -502,6 +515,10 @@ the narrowest relevant task first, then broaden verification as appropriate.
 
 # Verify the Compose framework for the iOS simulator
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+
+# Verify the native iOS host bridges (Root theme and ads-consent start)
+./gradlew :composeApp:iosSimulatorArm64Test
+./gradlew :monetization:ads:allTests
 ```
 
 For changes to the advertising adapter, also compile its iOS target and verify

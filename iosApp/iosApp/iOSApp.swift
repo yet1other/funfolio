@@ -9,9 +9,8 @@ struct iOSApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ComposeView(
+            RootHostView(
                 root: appDelegate.root,
-                backDispatcher: appDelegate.backDispatcher,
                 onFirstVisible: { presenter in
                     appDelegate.configureAdsPrivacyFlow(from: presenter)
                 }
@@ -44,6 +43,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
                 IosTrackingAuthorizationBridge.shared.markCompleted()
             }
         }
+        IosRootBindingsKt.StartAdsConsent(root: root)
     }
 
     lazy var root: RootComponent = {
