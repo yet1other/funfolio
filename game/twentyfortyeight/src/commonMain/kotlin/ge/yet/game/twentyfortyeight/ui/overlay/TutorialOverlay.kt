@@ -17,6 +17,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.DrawStyle
+import androidx.compose.ui.graphics.drawscope.Fill
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
@@ -68,7 +71,11 @@ internal fun TutorialOverlay(
     if (mode == TutorialMotionMode.Hidden) return
 
     val accent = MaterialTheme.colorScheme.primary
-    val hand = MaterialTheme.colorScheme.onSurface
+    // The pointer is a light hand with a dark outline and drop shadow on a
+    // dimming scrim, so it reads the same on the light and the dark theme
+    // (an onSurface hand turned into a near-black blob on the light board).
+    val hand = Color.White
+    val handOutline = Color.Black.copy(alpha = 0.55f)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -92,7 +99,7 @@ internal fun TutorialOverlay(
             val handWidth = minOf(size.width * 0.22f, 78.dp.toPx())
             val handHeight = handWidth * 1.28f
 
-            drawRect(Color.Black.copy(alpha = 0.12f))
+            drawRect(Color.Black.copy(alpha = 0.32f))
             drawSwipeGuide(start = start, end = end, color = accent)
             drawCircle(
                 color = accent.copy(alpha = 0.18f),
@@ -104,6 +111,7 @@ internal fun TutorialOverlay(
                 width = handWidth,
                 height = handHeight,
                 color = hand,
+                outline = handOutline,
             )
         }
     }
@@ -145,6 +153,7 @@ private fun DrawScope.drawSwipeHand(
     width: Float,
     height: Float,
     color: Color,
+    outline: Color,
 ) {
     val left = tip.x - width * 0.31f
     val top = tip.y - height * 0.05f
@@ -154,6 +163,15 @@ private fun DrawScope.drawSwipeHand(
         width = width,
         height = height,
         color = Color.Black.copy(alpha = 0.24f),
+    )
+    drawHandShapes(
+        left = left,
+        top = top,
+        width = width,
+        height = height,
+        color = outline,
+        // Drawn under the fill, so only the outer half shows as a 2 dp outline.
+        style = Stroke(width = 4.dp.toPx()),
     )
     drawHandShapes(
         left = left,
@@ -170,18 +188,21 @@ private fun DrawScope.drawHandShapes(
     width: Float,
     height: Float,
     color: Color,
+    style: DrawStyle = Fill,
 ) {
     drawRoundRect(
         color = color,
         topLeft = Offset(left + width * 0.14f, top + height * 0.39f),
         size = Size(width * 0.76f, height * 0.57f),
         cornerRadius = CornerRadius(width * 0.2f, width * 0.2f),
+        style = style,
     )
     drawRoundRect(
         color = color,
         topLeft = Offset(left + width * 0.31f, top),
         size = Size(width * 0.23f, height * 0.53f),
         cornerRadius = CornerRadius(width * 0.115f, width * 0.115f),
+        style = style,
     )
     rotate(
         degrees = -25f,
@@ -192,6 +213,7 @@ private fun DrawScope.drawHandShapes(
             topLeft = Offset(left + width * 0.01f, top + height * 0.53f),
             size = Size(width * 0.43f, width * 0.23f),
             cornerRadius = CornerRadius(width * 0.115f, width * 0.115f),
+            style = style,
         )
     }
 }
