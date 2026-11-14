@@ -6,7 +6,7 @@ from pathlib import Path
 class IosReleaseFastfileTest(unittest.TestCase):
     def test_marketing_version_reads_config_from_repository_root(self):
         fastfile = Path("fastlane/Fastfile").read_text(encoding="utf-8")
-        self.assertIn('File.expand_path("../iosApp/Configuration/Config.xcconfig", __dir__)', fastfile)
+        self.assertIn('File.expand_path("../app/iosApp/Configuration/Config.xcconfig", __dir__)', fastfile)
 
     def test_release_lane_builds_signed_ipa_and_uploads_only_to_testflight(self):
         fastfile = Path("fastlane/Fastfile").read_text(encoding="utf-8")
@@ -27,7 +27,7 @@ class IosReleaseFastfileTest(unittest.TestCase):
             'targets: ["iosApp"]',
             'profile_name: profile_name',
             "build_app(",
-            'project: "iosApp/iosApp.xcodeproj"',
+            'project: "app/iosApp/iosApp.xcodeproj"',
             'scheme: "iosApp"',
             'configuration: "Release"',
             'export_method: "app-store"',
@@ -72,7 +72,7 @@ class IosReleaseWorkflowTest(unittest.TestCase):
 
     def test_release_version_sources_are_210_with_build_16(self):
         gradle_properties = Path("gradle.properties").read_text(encoding="utf-8")
-        config = Path("iosApp/Configuration/Config.xcconfig").read_text(encoding="utf-8")
+        config = Path("app/iosApp/Configuration/Config.xcconfig").read_text(encoding="utf-8")
         self.assertIn("appVersionName=2.1.0", gradle_properties)
         self.assertIn("appVersionCode=16", gradle_properties)
         self.assertIn("CURRENT_PROJECT_VERSION=16", config)
@@ -102,7 +102,7 @@ class IosReleaseWorkflowTest(unittest.TestCase):
             "security import",
             "security set-key-partition-list",
             "Provisioning Profiles",
-            "iosApp/iosApp/GoogleService-Info.plist",
+            "app/iosApp/iosApp/GoogleService-Info.plist",
             "bundle exec fastlane ios release",
             "build/ios/Funfolio.ipa",
             "build/ios/Funfolio.app.dSYM.zip",

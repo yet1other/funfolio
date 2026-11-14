@@ -38,8 +38,9 @@ replace missing reference evidence with invented mechanics or level counts.
 
 ```text
 BlockBlast/
-├── androidApp/                 Android application, manifest, Firebase and ads
-├── iosApp/                     SwiftUI host with native Catalog/Review, iOS ATT, foldable orientation and native SDK packaging
+├── app/
+│   ├── androidApp/             Android application (`:androidApp`), manifest, Firebase and ads
+│   └── iosApp/                 SwiftUI host with native Catalog/Review, iOS ATT, foldable orientation and native SDK packaging
 ├── composeApp/                 Shared app UI, app-owned resources and composition
 ├── core/
 │   ├── common/                 Reusable shared app utilities and infrastructure
@@ -84,7 +85,7 @@ BlockBlast/
 | Module | Responsibility | Important dependencies |
 |---|---|---|
 | `:androidApp` | Android app entry point, packaging, Android SDK integration and Decompose Root retention across configuration changes | `:composeApp` |
-| `iosApp` | Native SwiftUI host (minimum iOS 16). `AppDelegate` builds the iOS graph and `RootComponent`; `UI/screens/root/RootView` maps `RootComponent.stack` with the Decompose `StackView` (`Decompose/`: `ObservableValue`, `StateValue`, `StackView`; stack `Child` items are the `NavigationStack` path), renders Catalog in SwiftUI (`UI/screens/catalog`), hosts each running MiniApp in its own Compose view controller (`UI/screens/miniapp`), draws the MiniApp frame's Back and Settings as native toolbar items with SF Symbols (the system places them, e.g. in the side column on iPhone Duo; hidden for `ContentOnly`; Back stays Kotlin's decision, the system interactive edge-swipe pop is re-enabled under the hidden system back button, and the top and bottom screen edges defer system gestures while a game is shown; the Compose frame removes the bar's share of the safe area, so its `TopBarContent` row sits between those items instead of below the bar), presents Root's Compose sheets (Settings and Review, `RootSheet`) in a transparent full-screen overlay while `sheetSlot` holds a child, copies moko-resources bundles in the `Copy moko-resources` build phase (`ENABLE_USER_SCRIPT_SANDBOXING = NO`), owns the status-bar style, iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging. Liquid Glass applies on iOS 26+, standard iOS styling earlier. | Imports the `ComposeApp` framework |
+| `app/iosApp` | Native SwiftUI host (minimum iOS 16). `AppDelegate` builds the iOS graph and `RootComponent`; `UI/screens/root/RootView` maps `RootComponent.stack` with the Decompose `StackView` (`Decompose/`: `ObservableValue`, `StateValue`, `StackView`; stack `Child` items are the `NavigationStack` path), renders Catalog in SwiftUI (`UI/screens/catalog`), hosts each running MiniApp in its own Compose view controller (`UI/screens/miniapp`), draws the MiniApp frame's Back and Settings as native toolbar items with SF Symbols (the system places them, e.g. in the side column on iPhone Duo; hidden for `ContentOnly`; Back stays Kotlin's decision, the system interactive edge-swipe pop is re-enabled under the hidden system back button, and the top and bottom screen edges defer system gestures while a game is shown; the Compose frame removes the bar's share of the safe area, so its `TopBarContent` row sits between those items instead of below the bar), presents Root's Compose sheets (Settings and Review, `RootSheet`) in a transparent full-screen overlay while `sheetSlot` holds a child, copies moko-resources bundles in the `Copy moko-resources` build phase (`ENABLE_USER_SCRIPT_SANDBOXING = NO`), owns the status-bar style, iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging. Liquid Glass applies on iOS 26+, standard iOS styling earlier. | Imports the `ComposeApp` framework |
 | `:composeApp` | Shared application UI, app-owned resources, the common MiniApp frame and app composition. On Android it renders the whole app in Compose; on iOS SwiftUI reads the exported Decompose components directly and calls top-level Compose entry points in `iosMain`: `MiniAppViewController` (one `MiniAppFrame` per running session with `navigationControls = false`, so only `TopBarContent` stays in Compose), `MiniAppContentOnly`, `RootSheetViewController` (Root's Compose sheets) and `IosRootBindings` (`DarkTheme`, `StartAdsConsent`). It applies moko-resources and exports `dev.icerock.moko:resources` so Swift reads `MR.strings.shared.<key>.localized` (`:composeApp`'s MR is `MR`; the exported `:feature:catalog` MR is `MR_`). | core, catalog/root/settings/review, monetization, the production MiniApp bundle and `:miniapp:compose` contracts |
 | `:core:domain` | Reusable platform-neutral domain contracts and app-level models | no project dependency declared |
 | `:core:common` | Shared reusable utilities and common infrastructure | no project dependency declared |
@@ -374,9 +375,9 @@ pushes the running MiniApp again.
 
 - Put portable Kotlin in `commonMain`; keep tests in the matching `commonTest`
   source set unless a platform API is under test.
-- Put Android-specific Kotlin and SDK calls in `androidMain` or `androidApp`.
+- Put Android-specific Kotlin and SDK calls in `androidMain` or `app/androidApp`.
 - Put iOS-specific Kotlin in `iosMain` and native Swift/SwiftUI lifecycle code
-  in `iosApp/iosApp`.
+  in `app/iosApp/iosApp`.
 - Keep UI rendering in Compose or SwiftUI views. Business rules, persistence,
   service lookup, routing decisions and domain mutation belong outside views.
 - Preserve the existing Decompose, MVIKotlin and Metro patterns. Their presence
@@ -530,7 +531,7 @@ the generated SwiftPM linkage package:
 
 ```bash
 ./gradlew :monetization:ads:compileKotlinIosSimulatorArm64
-XCODEPROJ_PATH="$PWD/iosApp/iosApp.xcodeproj" \
+XCODEPROJ_PATH="$PWD/app/iosApp/iosApp.xcodeproj" \
   ./gradlew :composeApp:integrateLinkagePackage -i
 ```
 

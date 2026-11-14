@@ -4,8 +4,8 @@ package com.app.common.config
  * Single source of truth for store-listing identifiers, AdMob unit IDs, and
  * related release-time constants. Swap these values (along with the
  * `com.google.android.gms.ads.APPLICATION_ID` meta-data in
- * `androidApp/src/main/AndroidManifest.xml` and `GADApplicationIdentifier`
- * in `iosApp/iosApp/Info.plist`) before publishing.
+ * `app/androidApp/src/main/AndroidManifest.xml` and `GADApplicationIdentifier`
+ * in `app/iosApp/iosApp/Info.plist`) before publishing.
  *
  * Keeping everything here avoids hunting through multiple files when
  * updating production IDs.

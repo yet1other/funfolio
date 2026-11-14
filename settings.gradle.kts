@@ -54,6 +54,7 @@ dependencyResolutionManagement {
 
 include(":composeApp")
 include(":androidApp")
+project(":androidApp").projectDir = file("app/androidApp")
 
 
 include(":core")

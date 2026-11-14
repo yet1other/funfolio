@@ -10,7 +10,7 @@ def version_code
 end
 
 def ios_marketing_version
-  config_path = File.expand_path("../iosApp/Configuration/Config.xcconfig", __dir__)
+  config_path = File.expand_path("../app/iosApp/Configuration/Config.xcconfig", __dir__)
   config = File.read(config_path)
   match = config.match(/^\s*MARKETING_VERSION\s*=\s*([^\s]+)\s*$/)
   match ? match[1] : UI.user_error!("MARKETING_VERSION is missing from Config.xcconfig")
@@ -199,7 +199,7 @@ platform :ios do
     # Sign only the application target. Swift Package targets do not support
     # provisioning profiles and must keep their default package settings.
     update_code_signing_settings(
-      path: "iosApp/iosApp.xcodeproj",
+      path: "app/iosApp/iosApp.xcodeproj",
       targets: ["iosApp"],
       build_configurations: ["Release"],
       use_automatic_signing: false,
@@ -210,7 +210,7 @@ platform :ios do
     )
 
     build_app(
-      project: "iosApp/iosApp.xcodeproj",
+      project: "app/iosApp/iosApp.xcodeproj",
       scheme: "iosApp",
       configuration: "Release",
       clean: true,

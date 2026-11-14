@@ -74,8 +74,9 @@ accessibility and future detail surfaces, but are not repeated in the launcher.
 
 ```
 BlockBlast/
-├── androidApp/      # Android entry point (Activity, manifest, ads, Firebase)
-├── iosApp/          # iOS entry point (SwiftUI host)
+├── app/
+│   ├── androidApp/  # Android entry point (Activity, manifest, ads, Firebase)
+│   └── iosApp/      # iOS entry point (SwiftUI host)
 ├── composeApp/      # Shared host UI, MiniApp frame and platform composition
 ├── core/
 │   ├── common/      # Shared utilities
@@ -117,8 +118,8 @@ BlockBlast/
 
 This repo does **not** ship Firebase config files. Create your own Firebase project and drop in:
 
-- `androidApp/google-services.json`
-- `iosApp/iosApp/GoogleService-Info.plist`
+- `app/androidApp/google-services.json`
+- `app/iosApp/iosApp/GoogleService-Info.plist`
 
 ### Build and Run
 
@@ -131,7 +132,7 @@ This repo does **not** ship Firebase config files. Create your own Firebase proj
 
 #### iOS
 
-Open `iosApp/iosApp.xcodeproj` in Xcode and run.
+Open `app/iosApp/iosApp.xcodeproj` in Xcode and run.
 
 ## Development
 

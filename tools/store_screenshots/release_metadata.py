@@ -63,7 +63,7 @@ def bump_versions(root: Path, version_name: str, version_code: str) -> None:
     text = re.sub(r"(?m)^appVersionCode=.*$", f"appVersionCode={version_code}", text)
     properties.write_text(text, encoding="utf-8")
 
-    config = root / "iosApp/Configuration/Config.xcconfig"
+    config = root / "app/iosApp/Configuration/Config.xcconfig"
     text = config.read_text(encoding="utf-8")
     text = re.sub(r"(?m)^MARKETING_VERSION=.*$", f"MARKETING_VERSION={version_name}", text)
     text = re.sub(r"(?m)^CURRENT_PROJECT_VERSION=.*$", f"CURRENT_PROJECT_VERSION={version_code}", text)
