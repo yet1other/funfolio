@@ -51,4 +51,5 @@
     <string name="retry">Yenidən cəhd et</string>
     <string name="done">Hazırdır</string>
     <string name="cancel">Ləğv et</string>
+    <string name="catalog_empty_title">Hələ tətbiq yoxdur</string>
 </resources>

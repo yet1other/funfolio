@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import ge.yet.game.feature.catalog.ui.CatalogContent
+import ge.yet.game.screen.catalog.CatalogContent
 import ge.yet.game.feature.root.RootComponent
 import ge.yet.game.monetization.ads.rememberBannerContent
 import ge.yet.game.miniapp.compose.MiniAppFrameMode

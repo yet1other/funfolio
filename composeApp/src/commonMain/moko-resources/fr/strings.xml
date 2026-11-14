@@ -51,4 +51,5 @@
     <string name="retry">Réessayer</string>
     <string name="done">Terminé</string>
     <string name="cancel">Annuler</string>
+    <string name="catalog_empty_title">Aucune application pour l'instant</string>
 </resources>

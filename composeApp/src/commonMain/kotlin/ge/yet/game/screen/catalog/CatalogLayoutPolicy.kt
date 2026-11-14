@@ -1,4 +1,4 @@
-package ge.yet.game.feature.catalog.ui
+package ge.yet.game.screen.catalog
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp

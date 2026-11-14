@@ -94,6 +94,7 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.bundles.testing)
             implementation(libs.compose.ui.test)
+            implementation(libs.moko.resources.test)
 
             implementation(libs.multiplatform.settings.test)
         }
@@ -132,6 +133,7 @@ tasks.withType<Test>().configureEach {
             // this common suite executes on the iOS simulator in allTests.
             excludeTestsMatching("ge.yet.game.screen.root.RootContentTest")
             excludeTestsMatching("ge.yet.game.screen.settings.SettingsContentTest")
+            excludeTestsMatching("ge.yet.game.screen.catalog.CatalogContentTest")
         }
     }
 }

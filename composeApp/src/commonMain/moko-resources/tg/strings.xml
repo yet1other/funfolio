@@ -51,4 +51,5 @@
     <string name="retry">Такрор кардан</string>
     <string name="done">Тайёр</string>
     <string name="cancel">Бекор кардан</string>
+    <string name="catalog_empty_title">Ҳоло барномаҳо нестанд</string>
 </resources>

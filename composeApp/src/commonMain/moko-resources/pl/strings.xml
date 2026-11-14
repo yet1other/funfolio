@@ -51,4 +51,5 @@
     <string name="retry">Ponów</string>
     <string name="done">Gotowe</string>
     <string name="cancel">Anuluj</string>
+    <string name="catalog_empty_title">Brak aplikacji</string>
 </resources>

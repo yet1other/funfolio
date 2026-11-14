@@ -51,4 +51,5 @@
     <string name="retry">Qayta urinish</string>
     <string name="done">Tayyor</string>
     <string name="cancel">Bekor qilish</string>
+    <string name="catalog_empty_title">Hozircha ilovalar yo'q</string>
 </resources>

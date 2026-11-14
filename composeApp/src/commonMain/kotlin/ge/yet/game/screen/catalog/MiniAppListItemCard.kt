@@ -1,4 +1,4 @@
-package ge.yet.game.feature.catalog.ui
+package ge.yet.game.screen.catalog
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.heightIn

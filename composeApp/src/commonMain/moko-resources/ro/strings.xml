@@ -51,4 +51,5 @@
     <string name="retry">Reîncearcă</string>
     <string name="done">Gata</string>
     <string name="cancel">Anulează</string>
+    <string name="catalog_empty_title">Nicio aplicație încă</string>
 </resources>

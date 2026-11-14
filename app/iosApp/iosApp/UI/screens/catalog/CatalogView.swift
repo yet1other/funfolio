@@ -19,8 +19,7 @@ struct CatalogView: View {
         GeometryReader { geometry in
             ScrollView {
                 if manifests.isEmpty {
-                    // `MR_` is :feature:catalog's MR; `MR` is :composeApp's.
-                    Text(verbatim: MR_.strings.shared.catalog_empty_title.localized)
+                    Text(verbatim: MR.strings.shared.catalog_empty_title.localized)
                         .font(.headline)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, minHeight: geometry.size.height * 0.6)

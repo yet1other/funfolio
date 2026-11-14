@@ -51,4 +51,5 @@
     <string name="retry">إعادة المحاولة</string>
     <string name="done">تم</string>
     <string name="cancel">إلغاء</string>
+    <string name="catalog_empty_title">لا توجد تطبيقات بعد</string>
 </resources>

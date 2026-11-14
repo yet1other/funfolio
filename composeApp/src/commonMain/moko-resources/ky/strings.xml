@@ -51,4 +51,5 @@
     <string name="retry">Кайталоо</string>
     <string name="done">Даяр</string>
     <string name="cancel">Жокко чыгаруу</string>
+    <string name="catalog_empty_title">Азырынча колдонмолор жок</string>
 </resources>

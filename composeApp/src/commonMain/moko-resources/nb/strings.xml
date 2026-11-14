@@ -51,4 +51,5 @@
     <string name="retry">Prøv igjen</string>
     <string name="done">Ferdig</string>
     <string name="cancel">Avbryt</string>
+    <string name="catalog_empty_title">Ingen apper ennå</string>
 </resources>

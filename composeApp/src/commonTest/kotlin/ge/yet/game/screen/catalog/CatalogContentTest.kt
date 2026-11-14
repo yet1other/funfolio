@@ -1,4 +1,4 @@
-package ge.yet.game.feature.catalog.ui
+package ge.yet.game.screen.catalog
 
 import dev.icerock.moko.resources.test.createStringResourceMock
 import androidx.compose.foundation.layout.Box
@@ -16,10 +16,9 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.value.MutableValue
 import ge.yet.game.feature.catalog.CatalogComponent
-import ge.yet.game.feature.catalog.generated.resources.MR
-import ge.yet.game.feature.catalog.generated.resources.catalog_empty_title
-import ge.yet.game.feature.catalog.generated.resources.catalog_empty_title
-import ge.yet.game.feature.catalog.generated.resources.catalog_placeholder
+import funfolio.composeapp.generated.resources.MR
+import funfolio.composeapp.generated.resources.catalog_empty_title
+import funfolio.composeapp.generated.resources.catalog_placeholder
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppManifest

@@ -51,4 +51,5 @@
     <string name="retry">Повторити</string>
     <string name="done">Готово</string>
     <string name="cancel">Скасувати</string>
+    <string name="catalog_empty_title">Поки немає додатків</string>
 </resources>

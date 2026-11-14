@@ -51,4 +51,5 @@
     <string name="retry">Қайталау</string>
     <string name="done">Дайын</string>
     <string name="cancel">Бас тарту</string>
+    <string name="catalog_empty_title">Әзірше қолданбалар жоқ</string>
 </resources>

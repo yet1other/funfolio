@@ -51,4 +51,5 @@
     <string name="retry">Δοκιμάστε ξανά</string>
     <string name="done">Τέλος</string>
     <string name="cancel">Ακύρωση</string>
+    <string name="catalog_empty_title">Δεν υπάρχουν εφαρμογές ακόμα</string>
 </resources>

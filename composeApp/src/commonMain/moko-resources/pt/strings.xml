@@ -51,4 +51,5 @@
     <string name="retry">Repetir</string>
     <string name="done">Concluído</string>
     <string name="cancel">Cancelar</string>
+    <string name="catalog_empty_title">Nenhum aplicativo ainda</string>
 </resources>
