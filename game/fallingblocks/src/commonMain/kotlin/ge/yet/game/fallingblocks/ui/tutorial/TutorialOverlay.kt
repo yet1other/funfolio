@@ -33,11 +33,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ge.yet.game.fallingblocks.generated.resources.MR
-import ge.yet.game.fallingblocks.generated.resources.tutorial_hard_drop
-import ge.yet.game.fallingblocks.generated.resources.tutorial_move
-import ge.yet.game.fallingblocks.generated.resources.tutorial_progress
-import ge.yet.game.fallingblocks.generated.resources.tutorial_soft_drop
-import ge.yet.game.fallingblocks.generated.resources.tutorial_tap
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_tutorial_hard_drop
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_tutorial_move
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_tutorial_progress
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_tutorial_soft_drop
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_tutorial_tap
 import dev.icerock.moko.resources.compose.stringResource
 import kotlin.math.PI
 import kotlin.math.cos
@@ -52,13 +52,13 @@ internal fun TutorialOverlay(
     modifier: Modifier = Modifier,
 ) {
     val instruction = when (progress.step) {
-        TutorialStep.ROTATE -> stringResource(MR.strings.tutorial_tap)
-        TutorialStep.MOVE -> stringResource(MR.strings.tutorial_move)
-        TutorialStep.SOFT_DROP -> stringResource(MR.strings.tutorial_soft_drop)
-        TutorialStep.HARD_DROP -> stringResource(MR.strings.tutorial_hard_drop)
+        TutorialStep.ROTATE -> stringResource(MR.strings.fallingblocks_tutorial_tap)
+        TutorialStep.MOVE -> stringResource(MR.strings.fallingblocks_tutorial_move)
+        TutorialStep.SOFT_DROP -> stringResource(MR.strings.fallingblocks_tutorial_soft_drop)
+        TutorialStep.HARD_DROP -> stringResource(MR.strings.fallingblocks_tutorial_hard_drop)
     }
     val stepNumber = progress.step.ordinal + 1
-    val progressDescription = stringResource(MR.strings.tutorial_progress, stepNumber)
+    val progressDescription = stringResource(MR.strings.fallingblocks_tutorial_progress, stepNumber)
     val animatedProgress = if (reducedMotion) {
         0.55f
     } else {

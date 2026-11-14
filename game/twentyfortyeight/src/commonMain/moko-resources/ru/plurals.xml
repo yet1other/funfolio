@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plural name="games_count">
+    <plural name="twentyfortyeight_games_count">
         <item quantity="one">%1$d игра</item>
         <item quantity="other">%1$d игр</item>
     </plural>
-    <plural name="moves_count">
+    <plural name="twentyfortyeight_moves_count">
         <item quantity="one">%1$d переезд</item>
         <item quantity="other">%1$d ходов</item>
     </plural>
-    <plural name="merges_count">
+    <plural name="twentyfortyeight_merges_count">
         <item quantity="one">%1$d объединение</item>
         <item quantity="other">%1$d слияний</item>
     </plural>
-    <plural name="undo_uses_count">
+    <plural name="twentyfortyeight_undo_uses_count">
         <item quantity="one">%1$d Отменить использование</item>
         <item quantity="other">%1$d Отменить использование</item>
     </plural>

@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Placera block, rensa linjer och slå ditt rekord.</string>
-    <string name="score">Poäng</string>
-    <string name="best">Bästa</string>
-    <string name="game_over">Spelet är slut</string>
-    <string name="game_over_subtitle">Inga drag kvar på brädet</string>
-    <string name="new_best">Nytt rekord</string>
-    <string name="revive">Fortsätt</string>
-    <string name="restart">Nytt spel</string>
-    <string name="new_game">Nytt spel</string>
-    <string name="exit_to_home">Avsluta</string>
-    <string name="cd_settings">Inställningar</string>
-    <string name="cd_back">Bakåt</string>
-    <string name="cd_close">Stäng</string>
-    <string name="cd_advertisement">Annons</string>
-    <string name="feedback_amazing">Fantastiskt!</string>
-    <string name="feedback_good">Bra</string>
-    <string name="feedback_great">Jättebra!</string>
-    <string name="feedback_excellent">Utmärkt!</string>
-    <string name="feedback_unbelievable">Otroligt!</string>
-    <string name="feedback_combo">Kombo</string>
-    <string name="tutorial_grid_title">Placera på brädet</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Placera block, rensa linjer och slå ditt rekord.</string>
+    <string name="blockblast_score">Poäng</string>
+    <string name="blockblast_best">Bästa</string>
+    <string name="blockblast_game_over">Spelet är slut</string>
+    <string name="blockblast_game_over_subtitle">Inga drag kvar på brädet</string>
+    <string name="blockblast_new_best">Nytt rekord</string>
+    <string name="blockblast_revive">Fortsätt</string>
+    <string name="blockblast_restart">Nytt spel</string>
+    <string name="blockblast_new_game">Nytt spel</string>
+    <string name="blockblast_exit_to_home">Avsluta</string>
+    <string name="blockblast_cd_settings">Inställningar</string>
+    <string name="blockblast_cd_back">Bakåt</string>
+    <string name="blockblast_cd_close">Stäng</string>
+    <string name="blockblast_cd_advertisement">Annons</string>
+    <string name="blockblast_feedback_amazing">Fantastiskt!</string>
+    <string name="blockblast_feedback_good">Bra</string>
+    <string name="blockblast_feedback_great">Jättebra!</string>
+    <string name="blockblast_feedback_excellent">Utmärkt!</string>
+    <string name="blockblast_feedback_unbelievable">Otroligt!</string>
+    <string name="blockblast_feedback_combo">Kombo</string>
+    <string name="blockblast_tutorial_grid_title">Placera på brädet</string>
 </resources>

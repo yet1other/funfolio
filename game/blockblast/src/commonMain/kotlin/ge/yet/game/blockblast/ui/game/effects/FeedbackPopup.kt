@@ -31,12 +31,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ge.yet.game.blockblast.generated.resources.MR
-import ge.yet.game.blockblast.generated.resources.feedback_amazing
-import ge.yet.game.blockblast.generated.resources.feedback_combo
-import ge.yet.game.blockblast.generated.resources.feedback_excellent
-import ge.yet.game.blockblast.generated.resources.feedback_good
-import ge.yet.game.blockblast.generated.resources.feedback_great
-import ge.yet.game.blockblast.generated.resources.feedback_unbelievable
+import ge.yet.game.blockblast.generated.resources.blockblast_feedback_amazing
+import ge.yet.game.blockblast.generated.resources.blockblast_feedback_combo
+import ge.yet.game.blockblast.generated.resources.blockblast_feedback_excellent
+import ge.yet.game.blockblast.generated.resources.blockblast_feedback_good
+import ge.yet.game.blockblast.generated.resources.blockblast_feedback_great
+import ge.yet.game.blockblast.generated.resources.blockblast_feedback_unbelievable
 import ge.yet.game.blockblast.domain.model.FeedbackType
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
@@ -149,7 +149,7 @@ private fun FeedbackPopupItem(
 
 @Composable
 private fun ComboText(level: Int) {
-    val comboStr = stringResource(MR.strings.feedback_combo)
+    val comboStr = stringResource(MR.strings.blockblast_feedback_combo)
     val text = buildAnnotatedString {
         withStyle(SpanStyle(color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)) {
             append("$comboStr ")
@@ -171,11 +171,11 @@ private fun ComboText(level: Int) {
 @Composable
 private fun FeedbackText(type: FeedbackType) {
     val text = when (type) {
-        FeedbackType.AMAZING -> stringResource(MR.strings.feedback_amazing)
-        FeedbackType.GOOD -> stringResource(MR.strings.feedback_good)
-        FeedbackType.GREAT -> stringResource(MR.strings.feedback_great)
-        FeedbackType.EXCELLENT -> stringResource(MR.strings.feedback_excellent)
-        FeedbackType.UNBELIEVABLE -> stringResource(MR.strings.feedback_unbelievable)
+        FeedbackType.AMAZING -> stringResource(MR.strings.blockblast_feedback_amazing)
+        FeedbackType.GOOD -> stringResource(MR.strings.blockblast_feedback_good)
+        FeedbackType.GREAT -> stringResource(MR.strings.blockblast_feedback_great)
+        FeedbackType.EXCELLENT -> stringResource(MR.strings.blockblast_feedback_excellent)
+        FeedbackType.UNBELIEVABLE -> stringResource(MR.strings.blockblast_feedback_unbelievable)
     }
 
     val brush = if (type == FeedbackType.UNBELIEVABLE || type == FeedbackType.EXCELLENT) {

@@ -53,26 +53,26 @@ import ge.yet.game.fruitmerge.domain.model.FruitLevel
 import ge.yet.game.fruitmerge.domain.model.RunPhase
 import ge.yet.game.fruitmerge.domain.model.TargetingMode
 import ge.yet.game.fruitmerge.generated.resources.MR
-import ge.yet.game.fruitmerge.generated.resources.ad_disclosure
-import ge.yet.game.fruitmerge.generated.resources.apple
-import ge.yet.game.fruitmerge.generated.resources.blueberry
-import ge.yet.game.fruitmerge.generated.resources.board_description
-import ge.yet.game.fruitmerge.generated.resources.cancel
-import ge.yet.game.fruitmerge.generated.resources.clear_with_ad
-import ge.yet.game.fruitmerge.generated.resources.clear_with_count
-import ge.yet.game.fruitmerge.generated.resources.raspberry
-import ge.yet.game.fruitmerge.generated.resources.danger_line
-import ge.yet.game.fruitmerge.generated.resources.loading_game
-import ge.yet.game.fruitmerge.generated.resources.mandarin
-import ge.yet.game.fruitmerge.generated.resources.watermelon
-import ge.yet.game.fruitmerge.generated.resources.next_fruit
-import ge.yet.game.fruitmerge.generated.resources.peach
-import ge.yet.game.fruitmerge.generated.resources.pear
-import ge.yet.game.fruitmerge.generated.resources.pineapple
-import ge.yet.game.fruitmerge.generated.resources.lime
-import ge.yet.game.fruitmerge.generated.resources.shake_with_ad
-import ge.yet.game.fruitmerge.generated.resources.shake_with_count
-import ge.yet.game.fruitmerge.generated.resources.strawberry
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_ad_disclosure
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_apple
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_blueberry
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_board_description
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_cancel
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_clear_with_ad
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_clear_with_count
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_raspberry
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_danger_line
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_loading_game
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_mandarin
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_watermelon
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_next_fruit
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_peach
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_pear
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_pineapple
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_lime
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_shake_with_ad
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_shake_with_count
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_strawberry
 import ge.yet.game.fruitmerge.component.game.FruitMergeComponent
 import ge.yet.game.fruitmerge.component.game.PaidActionToken
 import ge.yet.game.uikit.adaptive.AdaptiveGameLayoutPolicy
@@ -197,8 +197,8 @@ internal fun FruitMergeScreen(
             return@Box
         }
 
-        val boardDescription = stringResource(MR.strings.board_description, game.score, game.bodies.size)
-        val dangerDescription = stringResource(MR.strings.danger_line)
+        val boardDescription = stringResource(MR.strings.fruitmerge_board_description, game.score, game.bodies.size)
+        val dangerDescription = stringResource(MR.strings.fruitmerge_danger_line)
         AdaptiveGameScaffold(
             modifier = Modifier.fillMaxSize(),
             supportingPaneModifier = Modifier.semantics { testTag = FruitMergeTestTags.Support },
@@ -343,7 +343,7 @@ private fun NextFruitCard(
     onFruitAnchorChanged: (FruitAnchor) -> Unit,
 ) {
     val palette = rememberFruitMergePalette()
-    val label = stringResource(MR.strings.next_fruit)
+    val label = stringResource(MR.strings.fruitmerge_next_fruit)
     val fruit = stringResource(fruitNameResource(level))
     val accentColor = palette.coral
     Surface(
@@ -472,7 +472,7 @@ private fun FruitTransferOverlay(
 
 @Composable
 private fun LoadingContent() {
-    val description = stringResource(MR.strings.loading_game)
+    val description = stringResource(MR.strings.fruitmerge_loading_game)
     CircularProgressIndicator(modifier = Modifier.semantics { contentDescription = description })
 }
 
@@ -490,16 +490,16 @@ private fun ActionHud(
     modifier: Modifier = Modifier,
 ) {
     val clearLabel = if (freeClears > 0) {
-        stringResource(MR.strings.clear_with_count, freeClears)
+        stringResource(MR.strings.fruitmerge_clear_with_count, freeClears)
     } else {
-        stringResource(MR.strings.clear_with_ad)
+        stringResource(MR.strings.fruitmerge_clear_with_ad)
     }
     val shakeLabel = if (freeShakes > 0) {
-        stringResource(MR.strings.shake_with_count, freeShakes)
+        stringResource(MR.strings.fruitmerge_shake_with_count, freeShakes)
     } else {
-        stringResource(MR.strings.shake_with_ad)
+        stringResource(MR.strings.fruitmerge_shake_with_ad)
     }
-    val advertisement = stringResource(MR.strings.ad_disclosure)
+    val advertisement = stringResource(MR.strings.fruitmerge_ad_disclosure)
 
     Row(
         modifier = modifier,
@@ -509,7 +509,7 @@ private fun ActionHud(
         MarketToolButton(
             badge = if (freeClears > 0) freeClears.toString() else "AD",
             icon = BombFilled,
-            contentDescription = if (isTargeting) stringResource(MR.strings.cancel) else {
+            contentDescription = if (isTargeting) stringResource(MR.strings.fruitmerge_cancel) else {
                 if (freeClears == 0) "$clearLabel, $advertisement" else clearLabel
             },
             enabled = isTargeting || hasBodies,
@@ -581,16 +581,16 @@ private fun FruitEvolutionStrip(
 }
 
 internal fun fruitNameResource(level: FruitLevel): StringResource = when (level) {
-    FruitLevel.BLUEBERRY -> MR.strings.blueberry
-    FruitLevel.RASPBERRY -> MR.strings.raspberry
-    FruitLevel.STRAWBERRY -> MR.strings.strawberry
-    FruitLevel.LIME -> MR.strings.lime
-    FruitLevel.MANDARIN -> MR.strings.mandarin
-    FruitLevel.APPLE -> MR.strings.apple
-    FruitLevel.PEAR -> MR.strings.pear
-    FruitLevel.PEACH -> MR.strings.peach
-    FruitLevel.PINEAPPLE -> MR.strings.pineapple
-    FruitLevel.WATERMELON -> MR.strings.watermelon
+    FruitLevel.BLUEBERRY -> MR.strings.fruitmerge_blueberry
+    FruitLevel.RASPBERRY -> MR.strings.fruitmerge_raspberry
+    FruitLevel.STRAWBERRY -> MR.strings.fruitmerge_strawberry
+    FruitLevel.LIME -> MR.strings.fruitmerge_lime
+    FruitLevel.MANDARIN -> MR.strings.fruitmerge_mandarin
+    FruitLevel.APPLE -> MR.strings.fruitmerge_apple
+    FruitLevel.PEAR -> MR.strings.fruitmerge_pear
+    FruitLevel.PEACH -> MR.strings.fruitmerge_peach
+    FruitLevel.PINEAPPLE -> MR.strings.fruitmerge_pineapple
+    FruitLevel.WATERMELON -> MR.strings.fruitmerge_watermelon
 }
 
 private fun Modifier.fruitMergeDropInput(

@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Bloklary ýerleşdiriň, setirleri arassalaň we rekordyňyzy täzeläň.</string>
-    <string name="score">Bal</string>
-    <string name="best">Rekord</string>
-    <string name="game_over">Oýun gutardy</string>
-    <string name="game_over_subtitle">Tagtada göçüm galmady</string>
-    <string name="new_best">Täze rekord</string>
-    <string name="revive">Dowam et</string>
-    <string name="restart">Täze oýun</string>
-    <string name="new_game">Täze oýun</string>
-    <string name="exit_to_home">Çykyş</string>
-    <string name="cd_settings">Sazlamalar</string>
-    <string name="cd_back">Yza</string>
-    <string name="cd_close">Ýap</string>
-    <string name="cd_advertisement">Mahabat</string>
-    <string name="feedback_amazing">Täsindur!</string>
-    <string name="feedback_good">Ýagşy</string>
-    <string name="feedback_great">Berekella!</string>
-    <string name="feedback_excellent">Ajaýyp!</string>
-    <string name="feedback_unbelievable">Ynanawsyz!</string>
-    <string name="feedback_combo">Kombo</string>
-    <string name="tutorial_grid_title">Tagta ýerleşdiriň</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Bloklary ýerleşdiriň, setirleri arassalaň we rekordyňyzy täzeläň.</string>
+    <string name="blockblast_score">Bal</string>
+    <string name="blockblast_best">Rekord</string>
+    <string name="blockblast_game_over">Oýun gutardy</string>
+    <string name="blockblast_game_over_subtitle">Tagtada göçüm galmady</string>
+    <string name="blockblast_new_best">Täze rekord</string>
+    <string name="blockblast_revive">Dowam et</string>
+    <string name="blockblast_restart">Täze oýun</string>
+    <string name="blockblast_new_game">Täze oýun</string>
+    <string name="blockblast_exit_to_home">Çykyş</string>
+    <string name="blockblast_cd_settings">Sazlamalar</string>
+    <string name="blockblast_cd_back">Yza</string>
+    <string name="blockblast_cd_close">Ýap</string>
+    <string name="blockblast_cd_advertisement">Mahabat</string>
+    <string name="blockblast_feedback_amazing">Täsindur!</string>
+    <string name="blockblast_feedback_good">Ýagşy</string>
+    <string name="blockblast_feedback_great">Berekella!</string>
+    <string name="blockblast_feedback_excellent">Ajaýyp!</string>
+    <string name="blockblast_feedback_unbelievable">Ynanawsyz!</string>
+    <string name="blockblast_feedback_combo">Kombo</string>
+    <string name="blockblast_tutorial_grid_title">Tagta ýerleşdiriň</string>
 </resources>

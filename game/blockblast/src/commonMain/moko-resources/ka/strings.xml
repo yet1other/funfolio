@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">განათავსე ბლოკები, გაასუფთავე ხაზები და გააუმჯობესე საუკეთესო ქულა.</string>
-    <string name="score">ქულა</string>
-    <string name="best">საუკეთესო</string>
-    <string name="game_over">თამაში დასრულდა</string>
-    <string name="game_over_subtitle">დაფაზე სვლები აღარ დარჩა</string>
-    <string name="new_best">ახალი რეკორდი</string>
-    <string name="revive">გაგრძელება</string>
-    <string name="restart">ახალი თამაში</string>
-    <string name="new_game">ახალი თამაში</string>
-    <string name="exit_to_home">გასვლა</string>
-    <string name="cd_settings">პარამეტრები</string>
-    <string name="cd_back">უკან</string>
-    <string name="cd_close">დახურვა</string>
-    <string name="cd_advertisement">რეკლამა</string>
-    <string name="feedback_amazing">გასაოცარია!</string>
-    <string name="feedback_good">კარგი</string>
-    <string name="feedback_great">ძალიან კარგი!</string>
-    <string name="feedback_excellent">შესანიშნავი!</string>
-    <string name="feedback_unbelievable">დაუჯერებელია!</string>
-    <string name="feedback_combo">კომბო</string>
-    <string name="tutorial_grid_title">განათავსე დაფაზე</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">განათავსე ბლოკები, გაასუფთავე ხაზები და გააუმჯობესე საუკეთესო ქულა.</string>
+    <string name="blockblast_score">ქულა</string>
+    <string name="blockblast_best">საუკეთესო</string>
+    <string name="blockblast_game_over">თამაში დასრულდა</string>
+    <string name="blockblast_game_over_subtitle">დაფაზე სვლები აღარ დარჩა</string>
+    <string name="blockblast_new_best">ახალი რეკორდი</string>
+    <string name="blockblast_revive">გაგრძელება</string>
+    <string name="blockblast_restart">ახალი თამაში</string>
+    <string name="blockblast_new_game">ახალი თამაში</string>
+    <string name="blockblast_exit_to_home">გასვლა</string>
+    <string name="blockblast_cd_settings">პარამეტრები</string>
+    <string name="blockblast_cd_back">უკან</string>
+    <string name="blockblast_cd_close">დახურვა</string>
+    <string name="blockblast_cd_advertisement">რეკლამა</string>
+    <string name="blockblast_feedback_amazing">გასაოცარია!</string>
+    <string name="blockblast_feedback_good">კარგი</string>
+    <string name="blockblast_feedback_great">ძალიან კარგი!</string>
+    <string name="blockblast_feedback_excellent">შესანიშნავი!</string>
+    <string name="blockblast_feedback_unbelievable">დაუჯერებელია!</string>
+    <string name="blockblast_feedback_combo">კომბო</string>
+    <string name="blockblast_tutorial_grid_title">განათავსე დაფაზე</string>
 </resources>

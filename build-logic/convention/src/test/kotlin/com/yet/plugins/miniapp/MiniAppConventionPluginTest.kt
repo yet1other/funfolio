@@ -73,7 +73,7 @@ class MiniAppConventionPluginTest {
         val first = project.run(":game:blockblast:probeConvention")
         project.run(":game:blockblast:validateMiniAppDependencies", "--configuration-cache", "--configuration-cache-problems=fail")
         val second = project.run(":game:blockblast:validateMiniAppDependencies", "--configuration-cache", "--configuration-cache-problems=fail")
-        assertContains(first.output, "PROBE=[true, true, true, true, true, true, true, true, true, true, ge.yet.game.blockblast.generated.resources, [:miniapp:metro], [:miniapp:audio-presets], true, true, true, true, [:miniapp:testkit], true, true, [allTests, compileAndroidMain, compileKotlinIosSimulatorArm64, validateMiniAppDependencies]]")
+        assertContains(first.output, "PROBE=[true, true, true, true, true, true, true, true, true, true, ge.yet.game.blockblast.generated.resources, [:miniapp:metro], [:miniapp:audio-presets], true, true, true, true, [:miniapp:testkit], true, true, [allTests, compileAndroidMain, compileKotlinIosSimulatorArm64, validateMiniAppDependencies, validateMiniAppResources]]")
         assertContains(second.output, "Reusing configuration cache")
     }
 }

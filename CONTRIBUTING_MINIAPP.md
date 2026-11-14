@@ -121,7 +121,10 @@ Use:
 - `AdaptiveGameScaffold` where the game fits its layout model;
 - moko-resources for user-visible text, plurals and the SVG catalog icon
   (`src/commonMain/moko-resources`); every translated locale must contain every
-  `base` key because iOS does not fall back to `base`.
+  `base` key because iOS does not fall back to `base`. Start every resource key
+  with the project name and an underscore (`snake_score`, `snake_miniapp_icon.svg`):
+  Android merges resource names app-wide, and `validateMiniAppResources` rejects
+  unprefixed keys.
 
 Do not depend on feature modules, application modules, another game/sample,
 native ad adapters, platform audio APIs or raw Multiplatform Settings. Do not

@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Placér blokke, ryd linjer, og slå din bedste score.</string>
-    <string name="score">Point</string>
-    <string name="best">Bedste</string>
-    <string name="game_over">Spillet er slut</string>
-    <string name="game_over_subtitle">Ingen træk tilbage på brættet</string>
-    <string name="new_best">Ny rekord</string>
-    <string name="revive">Fortsæt</string>
-    <string name="restart">Nyt spil</string>
-    <string name="new_game">Nyt spil</string>
-    <string name="exit_to_home">Afslut</string>
-    <string name="cd_settings">Indstillinger</string>
-    <string name="cd_back">Tilbage</string>
-    <string name="cd_close">Luk</string>
-    <string name="cd_advertisement">Annonce</string>
-    <string name="feedback_amazing">Fantastisk!</string>
-    <string name="feedback_good">Godt</string>
-    <string name="feedback_great">Fantastisk!</string>
-    <string name="feedback_excellent">Fremragende!</string>
-    <string name="feedback_unbelievable">Utroligt!</string>
-    <string name="feedback_combo">Combo</string>
-    <string name="tutorial_grid_title">Placer på brættet</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Placér blokke, ryd linjer, og slå din bedste score.</string>
+    <string name="blockblast_score">Point</string>
+    <string name="blockblast_best">Bedste</string>
+    <string name="blockblast_game_over">Spillet er slut</string>
+    <string name="blockblast_game_over_subtitle">Ingen træk tilbage på brættet</string>
+    <string name="blockblast_new_best">Ny rekord</string>
+    <string name="blockblast_revive">Fortsæt</string>
+    <string name="blockblast_restart">Nyt spil</string>
+    <string name="blockblast_new_game">Nyt spil</string>
+    <string name="blockblast_exit_to_home">Afslut</string>
+    <string name="blockblast_cd_settings">Indstillinger</string>
+    <string name="blockblast_cd_back">Tilbage</string>
+    <string name="blockblast_cd_close">Luk</string>
+    <string name="blockblast_cd_advertisement">Annonce</string>
+    <string name="blockblast_feedback_amazing">Fantastisk!</string>
+    <string name="blockblast_feedback_good">Godt</string>
+    <string name="blockblast_feedback_great">Fantastisk!</string>
+    <string name="blockblast_feedback_excellent">Fremragende!</string>
+    <string name="blockblast_feedback_unbelievable">Utroligt!</string>
+    <string name="blockblast_feedback_combo">Combo</string>
+    <string name="blockblast_tutorial_grid_title">Placer på brættet</string>
 </resources>

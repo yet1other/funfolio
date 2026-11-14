@@ -25,14 +25,14 @@ import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.blockblast.component.result.GameResultComponent
 import ge.yet.game.blockblast.generated.resources.MR
-import ge.yet.game.blockblast.generated.resources.best
-import ge.yet.game.blockblast.generated.resources.cd_advertisement
-import ge.yet.game.blockblast.generated.resources.game_over
-import ge.yet.game.blockblast.generated.resources.game_over_subtitle
-import ge.yet.game.blockblast.generated.resources.new_best
-import ge.yet.game.blockblast.generated.resources.new_game
-import ge.yet.game.blockblast.generated.resources.revive
-import ge.yet.game.blockblast.generated.resources.score
+import ge.yet.game.blockblast.generated.resources.blockblast_best
+import ge.yet.game.blockblast.generated.resources.blockblast_cd_advertisement
+import ge.yet.game.blockblast.generated.resources.blockblast_game_over
+import ge.yet.game.blockblast.generated.resources.blockblast_game_over_subtitle
+import ge.yet.game.blockblast.generated.resources.blockblast_new_best
+import ge.yet.game.blockblast.generated.resources.blockblast_new_game
+import ge.yet.game.blockblast.generated.resources.blockblast_revive
+import ge.yet.game.blockblast.generated.resources.blockblast_score
 import ge.yet.game.blockblast.ui.game.GameGrid
 import ge.yet.game.uikit.motion.rememberReducedMotion
 import ge.yet.game.miniapp.compose.MiniAppAdGate
@@ -195,7 +195,7 @@ private fun ResultTitle(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = stringResource(MR.strings.game_over),
+            text = stringResource(MR.strings.blockblast_game_over),
             style = when {
                 layoutPolicy.isUltraCompact -> MaterialTheme.typography.headlineSmall
                 layoutPolicy.isCompact -> MaterialTheme.typography.headlineMedium
@@ -206,7 +206,7 @@ private fun ResultTitle(
         )
         Spacer(Modifier.height(layoutPolicy.titleSpacingDp.dp))
         Text(
-            text = stringResource(MR.strings.game_over_subtitle),
+            text = stringResource(MR.strings.blockblast_game_over_subtitle),
             style = if (layoutPolicy.isUltraCompact) {
                 MaterialTheme.typography.bodySmall
             } else {
@@ -250,13 +250,13 @@ private fun ResultActions(
 ) {
     ResultCard(
         model = model,
-        scoreLabel = stringResource(MR.strings.score),
-        bestLabel = stringResource(MR.strings.best),
-        newBestLabel = stringResource(MR.strings.new_best),
-        continueLabel = stringResource(MR.strings.revive),
-        newGameLabel = stringResource(MR.strings.new_game),
+        scoreLabel = stringResource(MR.strings.blockblast_score),
+        bestLabel = stringResource(MR.strings.blockblast_best),
+        newBestLabel = stringResource(MR.strings.blockblast_new_best),
+        continueLabel = stringResource(MR.strings.blockblast_revive),
+        newGameLabel = stringResource(MR.strings.blockblast_new_game),
         advertisementLabel = if (willShowAd) {
-            stringResource(MR.strings.cd_advertisement)
+            stringResource(MR.strings.blockblast_cd_advertisement)
         } else {
             null
         },

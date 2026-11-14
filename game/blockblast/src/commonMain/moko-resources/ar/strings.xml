@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">رتّب المكعبات، امسح الصفوف، وتجاوز أفضل نتيجة لك.</string>
-    <string name="score">النتيجة</string>
-    <string name="best">الأفضل</string>
-    <string name="game_over">انتهت اللعبة</string>
-    <string name="game_over_subtitle">لا توجد حركات متبقية على اللوحة</string>
-    <string name="new_best">نتيجة قياسية جديدة</string>
-    <string name="revive">استمرار</string>
-    <string name="restart">لعبة جديدة</string>
-    <string name="new_game">لعبة جديدة</string>
-    <string name="exit_to_home">خروج</string>
-    <string name="cd_settings">الإعدادات</string>
-    <string name="cd_back">رجوع</string>
-    <string name="cd_close">إغلاق</string>
-    <string name="cd_advertisement">إعلان</string>
-    <string name="feedback_amazing">مذهل!</string>
-    <string name="feedback_good">جيد</string>
-    <string name="feedback_great">رائع!</string>
-    <string name="feedback_excellent">ممتاز!</string>
-    <string name="feedback_unbelievable">لا يصدق!</string>
-    <string name="feedback_combo">كومبو</string>
-    <string name="tutorial_grid_title">ضعها على اللوحة</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">رتّب المكعبات، امسح الصفوف، وتجاوز أفضل نتيجة لك.</string>
+    <string name="blockblast_score">النتيجة</string>
+    <string name="blockblast_best">الأفضل</string>
+    <string name="blockblast_game_over">انتهت اللعبة</string>
+    <string name="blockblast_game_over_subtitle">لا توجد حركات متبقية على اللوحة</string>
+    <string name="blockblast_new_best">نتيجة قياسية جديدة</string>
+    <string name="blockblast_revive">استمرار</string>
+    <string name="blockblast_restart">لعبة جديدة</string>
+    <string name="blockblast_new_game">لعبة جديدة</string>
+    <string name="blockblast_exit_to_home">خروج</string>
+    <string name="blockblast_cd_settings">الإعدادات</string>
+    <string name="blockblast_cd_back">رجوع</string>
+    <string name="blockblast_cd_close">إغلاق</string>
+    <string name="blockblast_cd_advertisement">إعلان</string>
+    <string name="blockblast_feedback_amazing">مذهل!</string>
+    <string name="blockblast_feedback_good">جيد</string>
+    <string name="blockblast_feedback_great">رائع!</string>
+    <string name="blockblast_feedback_excellent">ممتاز!</string>
+    <string name="blockblast_feedback_unbelievable">لا يصدق!</string>
+    <string name="blockblast_feedback_combo">كومبو</string>
+    <string name="blockblast_tutorial_grid_title">ضعها على اللوحة</string>
 </resources>

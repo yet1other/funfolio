@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import ge.yet.game.twentyfortyeight.component.playing.PlayingComponent
 import ge.yet.game.twentyfortyeight.domain.model.Direction
 import ge.yet.game.twentyfortyeight.generated.resources.MR
-import ge.yet.game.twentyfortyeight.generated.resources.loading_game
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_loading_game
 import ge.yet.game.twentyfortyeight.component.playing.store.UiErrorCode
 import ge.yet.game.twentyfortyeight.ui.board.BoardModel
 import ge.yet.game.twentyfortyeight.ui.board.TwentyFortyEightBoard
@@ -128,7 +128,7 @@ private fun BoardOrLoading(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = stringResource(MR.strings.loading_game),
+                text = stringResource(MR.strings.twentyfortyeight_loading_game),
                 style = MaterialTheme.typography.bodyLarge,
             )
         }

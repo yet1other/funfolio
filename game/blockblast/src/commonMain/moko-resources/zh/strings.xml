@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">放置方块、消除行列，刷新你的最高分。</string>
-    <string name="score">分数</string>
-    <string name="best">最高</string>
-    <string name="game_over">游戏结束</string>
-    <string name="game_over_subtitle">棋盘上没有可移动的方块了</string>
-    <string name="new_best">新纪录</string>
-    <string name="revive">继续</string>
-    <string name="restart">新游戏</string>
-    <string name="new_game">新游戏</string>
-    <string name="exit_to_home">退出</string>
-    <string name="cd_settings">设置</string>
-    <string name="cd_back">返回</string>
-    <string name="cd_close">关闭</string>
-    <string name="cd_advertisement">广告</string>
-    <string name="feedback_amazing">太神奇了！</string>
-    <string name="feedback_good">好</string>
-    <string name="feedback_great">太棒了！</string>
-    <string name="feedback_excellent">卓越！</string>
-    <string name="feedback_unbelievable">难以置信！</string>
-    <string name="feedback_combo">连击</string>
-    <string name="tutorial_grid_title">放置在棋盘上</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">放置方块、消除行列，刷新你的最高分。</string>
+    <string name="blockblast_score">分数</string>
+    <string name="blockblast_best">最高</string>
+    <string name="blockblast_game_over">游戏结束</string>
+    <string name="blockblast_game_over_subtitle">棋盘上没有可移动的方块了</string>
+    <string name="blockblast_new_best">新纪录</string>
+    <string name="blockblast_revive">继续</string>
+    <string name="blockblast_restart">新游戏</string>
+    <string name="blockblast_new_game">新游戏</string>
+    <string name="blockblast_exit_to_home">退出</string>
+    <string name="blockblast_cd_settings">设置</string>
+    <string name="blockblast_cd_back">返回</string>
+    <string name="blockblast_cd_close">关闭</string>
+    <string name="blockblast_cd_advertisement">广告</string>
+    <string name="blockblast_feedback_amazing">太神奇了！</string>
+    <string name="blockblast_feedback_good">好</string>
+    <string name="blockblast_feedback_great">太棒了！</string>
+    <string name="blockblast_feedback_excellent">卓越！</string>
+    <string name="blockblast_feedback_unbelievable">难以置信！</string>
+    <string name="blockblast_feedback_combo">连击</string>
+    <string name="blockblast_tutorial_grid_title">放置在棋盘上</string>
 </resources>

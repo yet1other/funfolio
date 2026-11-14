@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Coloca bloques, completa líneas y supera tu mejor puntuación.</string>
-    <string name="score">Puntuación</string>
-    <string name="best">Mejor</string>
-    <string name="game_over">Fin del juego</string>
-    <string name="game_over_subtitle">No hay más movimientos en el tablero</string>
-    <string name="new_best">Nueva mejor puntuación</string>
-    <string name="revive">Continuar</string>
-    <string name="restart">Nuevo juego</string>
-    <string name="new_game">Nuevo juego</string>
-    <string name="exit_to_home">Salir</string>
-    <string name="cd_settings">Ajustes</string>
-    <string name="cd_back">Atrás</string>
-    <string name="cd_close">Cerrar</string>
-    <string name="cd_advertisement">Anuncio</string>
-    <string name="feedback_amazing">¡Asombroso!</string>
-    <string name="feedback_good">¡Bien!</string>
-    <string name="feedback_great">¡Genial!</string>
-    <string name="feedback_excellent">¡Excelente!</string>
-    <string name="feedback_unbelievable">¡Increíble!</string>
-    <string name="feedback_combo">Combo</string>
-    <string name="tutorial_grid_title">Colócala en el tablero</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Coloca bloques, completa líneas y supera tu mejor puntuación.</string>
+    <string name="blockblast_score">Puntuación</string>
+    <string name="blockblast_best">Mejor</string>
+    <string name="blockblast_game_over">Fin del juego</string>
+    <string name="blockblast_game_over_subtitle">No hay más movimientos en el tablero</string>
+    <string name="blockblast_new_best">Nueva mejor puntuación</string>
+    <string name="blockblast_revive">Continuar</string>
+    <string name="blockblast_restart">Nuevo juego</string>
+    <string name="blockblast_new_game">Nuevo juego</string>
+    <string name="blockblast_exit_to_home">Salir</string>
+    <string name="blockblast_cd_settings">Ajustes</string>
+    <string name="blockblast_cd_back">Atrás</string>
+    <string name="blockblast_cd_close">Cerrar</string>
+    <string name="blockblast_cd_advertisement">Anuncio</string>
+    <string name="blockblast_feedback_amazing">¡Asombroso!</string>
+    <string name="blockblast_feedback_good">¡Bien!</string>
+    <string name="blockblast_feedback_great">¡Genial!</string>
+    <string name="blockblast_feedback_excellent">¡Excelente!</string>
+    <string name="blockblast_feedback_unbelievable">¡Increíble!</string>
+    <string name="blockblast_feedback_combo">Combo</string>
+    <string name="blockblast_tutorial_grid_title">Colócala en el tablero</string>
 </resources>

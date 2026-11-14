@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Helyezz el blokkokat, törölj sorokat, és döntsd meg a rekordodat.</string>
-    <string name="score">Pontszám</string>
-    <string name="best">Legjobb</string>
-    <string name="game_over">Játék vége</string>
-    <string name="game_over_subtitle">Nincs több lépés a táblán</string>
-    <string name="new_best">Új rekord</string>
-    <string name="revive">Folytatás</string>
-    <string name="restart">Új játék</string>
-    <string name="new_game">Új játék</string>
-    <string name="exit_to_home">Kilépés</string>
-    <string name="cd_settings">Beállítások</string>
-    <string name="cd_back">Vissza</string>
-    <string name="cd_close">Bezárás</string>
-    <string name="cd_advertisement">Hirdetés</string>
-    <string name="feedback_amazing">Elképesztő!</string>
-    <string name="feedback_good">Jó</string>
-    <string name="feedback_great">Nagyszerű!</string>
-    <string name="feedback_excellent">Kiváló!</string>
-    <string name="feedback_unbelievable">Hihetetlen!</string>
-    <string name="feedback_combo">Kombó</string>
-    <string name="tutorial_grid_title">Helyezd a táblára</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Helyezz el blokkokat, törölj sorokat, és döntsd meg a rekordodat.</string>
+    <string name="blockblast_score">Pontszám</string>
+    <string name="blockblast_best">Legjobb</string>
+    <string name="blockblast_game_over">Játék vége</string>
+    <string name="blockblast_game_over_subtitle">Nincs több lépés a táblán</string>
+    <string name="blockblast_new_best">Új rekord</string>
+    <string name="blockblast_revive">Folytatás</string>
+    <string name="blockblast_restart">Új játék</string>
+    <string name="blockblast_new_game">Új játék</string>
+    <string name="blockblast_exit_to_home">Kilépés</string>
+    <string name="blockblast_cd_settings">Beállítások</string>
+    <string name="blockblast_cd_back">Vissza</string>
+    <string name="blockblast_cd_close">Bezárás</string>
+    <string name="blockblast_cd_advertisement">Hirdetés</string>
+    <string name="blockblast_feedback_amazing">Elképesztő!</string>
+    <string name="blockblast_feedback_good">Jó</string>
+    <string name="blockblast_feedback_great">Nagyszerű!</string>
+    <string name="blockblast_feedback_excellent">Kiváló!</string>
+    <string name="blockblast_feedback_unbelievable">Hihetetlen!</string>
+    <string name="blockblast_feedback_combo">Kombó</string>
+    <string name="blockblast_tutorial_grid_title">Helyezd a táblára</string>
 </resources>

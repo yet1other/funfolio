@@ -37,7 +37,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import ge.yet.game.fruitmerge.domain.model.FruitLevel
 import ge.yet.game.fruitmerge.generated.resources.MR
-import ge.yet.game.fruitmerge.generated.resources.tutorial_skip
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_tutorial_skip
 import ge.yet.game.fruitmerge.component.game.TutorialStep
 import kotlinx.coroutines.delay
 import dev.icerock.moko.resources.compose.stringResource
@@ -131,7 +131,7 @@ private fun TutorialLayer(
         }
     }
 
-    val skipDescription = stringResource(MR.strings.tutorial_skip)
+    val skipDescription = stringResource(MR.strings.fruitmerge_tutorial_skip)
     Box(modifier = modifier) {
         Canvas(Modifier.fillMaxSize()) {
             drawTutorialCard(step, boardBounds, previewX, progress.value, palette)

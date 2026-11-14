@@ -12,9 +12,9 @@ import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.miniapp.compose.MiniAppSessionContext
 import ge.yet.game.miniapp.metro.RetainedMiniAppSession
 import ge.yet.game.fallingblocks.generated.resources.MR
-import ge.yet.game.fallingblocks.generated.resources.miniapp_description
-import ge.yet.game.fallingblocks.generated.resources.miniapp_icon
-import ge.yet.game.fallingblocks.generated.resources.miniapp_title
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_miniapp_description
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_miniapp_icon
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_miniapp_title
 
 @Inject
 @ContributesIntoSet(AppScope::class)
@@ -22,8 +22,8 @@ class FallingblocksPlugin(
     private val graphFactory: FallingblocksSessionGraph.Factory,
 ) : MiniAppPlugin {
     override val manifest = MiniAppManifest(
-        id = MiniAppId("game.fallingblocks"), title = MR.strings.miniapp_title, description = MR.strings.miniapp_description,
-        icon = MR.images.miniapp_icon, category = MiniAppCategoryId("game"), sortPriority = 0,
+        id = MiniAppId("game.fallingblocks"), title = MR.strings.fallingblocks_miniapp_title, description = MR.strings.fallingblocks_miniapp_description,
+        icon = MR.images.fallingblocks_miniapp_icon, category = MiniAppCategoryId("game"), sortPriority = 0,
     )
     override fun createSession(context: MiniAppSessionContext): MiniAppSession {
         val graph = graphFactory.createGameFallingblocksSessionGraph(context)

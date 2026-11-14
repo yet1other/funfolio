@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">ブロックを配置し、ラインを消して、ベストスコアを更新しよう。</string>
-    <string name="score">スコア</string>
-    <string name="best">ベスト</string>
-    <string name="game_over">ゲームオーバー</string>
-    <string name="game_over_subtitle">ボードに空きがありません</string>
-    <string name="new_best">新記録</string>
-    <string name="revive">つづける</string>
-    <string name="restart">はじめから</string>
-    <string name="new_game">はじめから</string>
-    <string name="exit_to_home">終了</string>
-    <string name="cd_settings">設定</string>
-    <string name="cd_back">戻る</string>
-    <string name="cd_close">閉じる</string>
-    <string name="cd_advertisement">広告</string>
-    <string name="feedback_amazing">Amazing!</string>
-    <string name="feedback_good">Good</string>
-    <string name="feedback_great">Great!</string>
-    <string name="feedback_excellent">Excellent!</string>
-    <string name="feedback_unbelievable">Unbelievable!</string>
-    <string name="feedback_combo">コンボ</string>
-    <string name="tutorial_grid_title">ボードに置こう</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">ブロックを配置し、ラインを消して、ベストスコアを更新しよう。</string>
+    <string name="blockblast_score">スコア</string>
+    <string name="blockblast_best">ベスト</string>
+    <string name="blockblast_game_over">ゲームオーバー</string>
+    <string name="blockblast_game_over_subtitle">ボードに空きがありません</string>
+    <string name="blockblast_new_best">新記録</string>
+    <string name="blockblast_revive">つづける</string>
+    <string name="blockblast_restart">はじめから</string>
+    <string name="blockblast_new_game">はじめから</string>
+    <string name="blockblast_exit_to_home">終了</string>
+    <string name="blockblast_cd_settings">設定</string>
+    <string name="blockblast_cd_back">戻る</string>
+    <string name="blockblast_cd_close">閉じる</string>
+    <string name="blockblast_cd_advertisement">広告</string>
+    <string name="blockblast_feedback_amazing">Amazing!</string>
+    <string name="blockblast_feedback_good">Good</string>
+    <string name="blockblast_feedback_great">Great!</string>
+    <string name="blockblast_feedback_excellent">Excellent!</string>
+    <string name="blockblast_feedback_unbelievable">Unbelievable!</string>
+    <string name="blockblast_feedback_combo">コンボ</string>
+    <string name="blockblast_tutorial_grid_title">ボードに置こう</string>
 </resources>

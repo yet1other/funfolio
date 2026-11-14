@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Блокҳоро ҷойгир кунед, хатҳоро тоза кунед ва рекорди худро нав кунед.</string>
-    <string name="score">Хол</string>
-    <string name="best">Рекорд</string>
-    <string name="game_over">Бозӣ анҷом ёфт</string>
-    <string name="game_over_subtitle">Дар тахта қадам намондааст</string>
-    <string name="new_best">Рекорди нав</string>
-    <string name="revive">Давом додан</string>
-    <string name="restart">Бозии нав</string>
-    <string name="new_game">Бозии нав</string>
-    <string name="exit_to_home">Баромад</string>
-    <string name="cd_settings">Танзимот</string>
-    <string name="cd_back">Қафо</string>
-    <string name="cd_close">Пӯшидан</string>
-    <string name="cd_advertisement">Таблиғ</string>
-    <string name="feedback_amazing">Аҷиб!</string>
-    <string name="feedback_good">Хуб</string>
-    <string name="feedback_great">Офарин!</string>
-    <string name="feedback_excellent">Беҳтарин!</string>
-    <string name="feedback_unbelievable">Боваринашаванда!</string>
-    <string name="feedback_combo">Комбо</string>
-    <string name="tutorial_grid_title">Дар тахта ҷойгир кунед</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Блокҳоро ҷойгир кунед, хатҳоро тоза кунед ва рекорди худро нав кунед.</string>
+    <string name="blockblast_score">Хол</string>
+    <string name="blockblast_best">Рекорд</string>
+    <string name="blockblast_game_over">Бозӣ анҷом ёфт</string>
+    <string name="blockblast_game_over_subtitle">Дар тахта қадам намондааст</string>
+    <string name="blockblast_new_best">Рекорди нав</string>
+    <string name="blockblast_revive">Давом додан</string>
+    <string name="blockblast_restart">Бозии нав</string>
+    <string name="blockblast_new_game">Бозии нав</string>
+    <string name="blockblast_exit_to_home">Баромад</string>
+    <string name="blockblast_cd_settings">Танзимот</string>
+    <string name="blockblast_cd_back">Қафо</string>
+    <string name="blockblast_cd_close">Пӯшидан</string>
+    <string name="blockblast_cd_advertisement">Таблиғ</string>
+    <string name="blockblast_feedback_amazing">Аҷиб!</string>
+    <string name="blockblast_feedback_good">Хуб</string>
+    <string name="blockblast_feedback_great">Офарин!</string>
+    <string name="blockblast_feedback_excellent">Беҳтарин!</string>
+    <string name="blockblast_feedback_unbelievable">Боваринашаванда!</string>
+    <string name="blockblast_feedback_combo">Комбо</string>
+    <string name="blockblast_tutorial_grid_title">Дар тахта ҷойгир кунед</string>
 </resources>

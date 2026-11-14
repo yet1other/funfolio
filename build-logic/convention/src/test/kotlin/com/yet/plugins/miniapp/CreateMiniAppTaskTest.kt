@@ -19,7 +19,7 @@ class CreateMiniAppTaskTest {
         MiniAppScaffoldRenderer("game.snake", "Snake & <Friends> \"'", ":game:snake").writeTo(target)
         assertEquals(
             setOf(
-                "AGENTS.md", "build.gradle.kts", "src/commonMain/moko-resources/images/miniapp_icon.svg",
+                "AGENTS.md", "build.gradle.kts", "src/commonMain/moko-resources/images/snake_miniapp_icon.svg",
                 "src/commonMain/moko-resources/base/strings.xml", "src/commonMain/kotlin/ge/yet/game/snake/component/root/RootComponent.kt",
                 "src/commonMain/kotlin/ge/yet/game/snake/ui/screen/root/RootContent.kt", "src/commonMain/kotlin/ge/yet/game/snake/SnakePlugin.kt",
                 "src/commonMain/kotlin/ge/yet/game/snake/SnakeSession.kt", "src/commonMain/kotlin/ge/yet/game/snake/SnakeSessionGraph.kt",
@@ -34,9 +34,9 @@ class CreateMiniAppTaskTest {
         )
         assertEquals("plugins { id(\"funfolio.miniapp\") }\n", target.resolve("build.gradle.kts").readText())
         val plugin = target.resolve("src/commonMain/kotlin/ge/yet/game/snake/SnakePlugin.kt").readText()
-        assertEquals(true, plugin.contains("import ge.yet.game.snake.generated.resources.miniapp_title"))
-        assertEquals(true, plugin.contains("import ge.yet.game.snake.generated.resources.miniapp_description"))
-        assertEquals(true, plugin.contains("import ge.yet.game.snake.generated.resources.miniapp_icon"))
+        assertEquals(true, plugin.contains("import ge.yet.game.snake.generated.resources.snake_miniapp_title"))
+        assertEquals(true, plugin.contains("import ge.yet.game.snake.generated.resources.snake_miniapp_description"))
+        assertEquals(true, plugin.contains("import ge.yet.game.snake.generated.resources.snake_miniapp_icon"))
         assertEquals(false, plugin.contains("cover ="))
         assertContains(plugin, "RetainedMiniAppSession(graph, graph.session)")
         assertContains(plugin, "graphFactory.createGameSnakeSessionGraph(")

@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Placez des blocs, effacez des lignes et battez votre record.</string>
-    <string name="score">Score</string>
-    <string name="best">Meilleur</string>
-    <string name="game_over">Jeu terminé</string>
-    <string name="game_over_subtitle">Plus de coups possibles sur le plateau</string>
-    <string name="new_best">Nouveau record</string>
-    <string name="revive">Continuer</string>
-    <string name="restart">Nouveau jeu</string>
-    <string name="new_game">Nouveau jeu</string>
-    <string name="exit_to_home">Quitter</string>
-    <string name="cd_settings">Paramètres</string>
-    <string name="cd_back">Retour</string>
-    <string name="cd_close">Fermer</string>
-    <string name="cd_advertisement">Publicité</string>
-    <string name="feedback_amazing">Magnifique !</string>
-    <string name="feedback_good">Bien !</string>
-    <string name="feedback_great">Génial !</string>
-    <string name="feedback_excellent">Excellent !</string>
-    <string name="feedback_unbelievable">Incroyable !</string>
-    <string name="feedback_combo">Combo</string>
-    <string name="tutorial_grid_title">Dépose-la sur la grille</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Placez des blocs, effacez des lignes et battez votre record.</string>
+    <string name="blockblast_score">Score</string>
+    <string name="blockblast_best">Meilleur</string>
+    <string name="blockblast_game_over">Jeu terminé</string>
+    <string name="blockblast_game_over_subtitle">Plus de coups possibles sur le plateau</string>
+    <string name="blockblast_new_best">Nouveau record</string>
+    <string name="blockblast_revive">Continuer</string>
+    <string name="blockblast_restart">Nouveau jeu</string>
+    <string name="blockblast_new_game">Nouveau jeu</string>
+    <string name="blockblast_exit_to_home">Quitter</string>
+    <string name="blockblast_cd_settings">Paramètres</string>
+    <string name="blockblast_cd_back">Retour</string>
+    <string name="blockblast_cd_close">Fermer</string>
+    <string name="blockblast_cd_advertisement">Publicité</string>
+    <string name="blockblast_feedback_amazing">Magnifique !</string>
+    <string name="blockblast_feedback_good">Bien !</string>
+    <string name="blockblast_feedback_great">Génial !</string>
+    <string name="blockblast_feedback_excellent">Excellent !</string>
+    <string name="blockblast_feedback_unbelievable">Incroyable !</string>
+    <string name="blockblast_feedback_combo">Combo</string>
+    <string name="blockblast_tutorial_grid_title">Dépose-la sur la grille</string>
 </resources>

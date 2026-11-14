@@ -26,7 +26,7 @@ import ge.yet.game.fallingblocks.domain.model.Cell
 import ge.yet.game.fallingblocks.domain.model.Rotation
 import ge.yet.game.fallingblocks.domain.model.Tetromino
 import ge.yet.game.fallingblocks.generated.resources.MR
-import ge.yet.game.fallingblocks.generated.resources.next_label
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_next_label
 import ge.yet.game.fallingblocks.ui.board.colors
 import ge.yet.game.fallingblocks.ui.screen.game.FallingBlocksTestTags
 import ge.yet.game.uikit.components.modifier.ringShadow
@@ -65,7 +65,7 @@ internal fun NextPiecePreview(
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = stringResource(MR.strings.next_label),
+            text = stringResource(MR.strings.fallingblocks_next_label),
             style = MaterialTheme.typography.labelSmall.copy(
                 letterSpacing = 1.5.sp,
                 fontWeight = FontWeight.Medium,

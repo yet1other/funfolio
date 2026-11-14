@@ -35,8 +35,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ge.yet.game.fruitmerge.generated.resources.MR
-import ge.yet.game.fruitmerge.generated.resources.best_score
-import ge.yet.game.fruitmerge.generated.resources.score
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_best_score
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_score
 import ge.yet.game.uikit.components.score.ScoreCardState
 import ge.yet.game.uikit.components.score.compactScore
 import ge.yet.game.uikit.components.score.scoreCardState
@@ -120,8 +120,8 @@ internal fun MarketPriceTag(
 ) {
     val palette = rememberFruitMergePalette()
     val state = scoreCardState(bestScore, bestImprovedInRun)
-    val scoreLabel = stringResource(MR.strings.score)
-    val bestLabel = stringResource(MR.strings.best_score)
+    val scoreLabel = stringResource(MR.strings.fruitmerge_score)
+    val bestLabel = stringResource(MR.strings.fruitmerge_best_score)
     Surface(
         modifier = modifier.widthIn(min = 164.dp, max = 224.dp),
         shape = MaterialTheme.shapes.medium,

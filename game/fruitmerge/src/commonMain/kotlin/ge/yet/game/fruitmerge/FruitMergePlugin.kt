@@ -5,9 +5,9 @@ import dev.zacsweers.metro.ContributesIntoSet
 import dev.zacsweers.metro.Inject
 import ge.yet.game.fruitmerge.di.FruitMergeSessionGraph
 import ge.yet.game.fruitmerge.generated.resources.MR
-import ge.yet.game.fruitmerge.generated.resources.miniapp_description
-import ge.yet.game.fruitmerge.generated.resources.miniapp_icon
-import ge.yet.game.fruitmerge.generated.resources.miniapp_title
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_miniapp_description
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_miniapp_icon
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_miniapp_title
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppManifest
@@ -23,9 +23,9 @@ class FruitMergePlugin(
 ) : MiniAppPlugin {
     override val manifest = MiniAppManifest(
         id = MiniAppId("game.fruitmerge"),
-        title = MR.strings.miniapp_title,
-        description = MR.strings.miniapp_description,
-        icon = MR.images.miniapp_icon,
+        title = MR.strings.fruitmerge_miniapp_title,
+        description = MR.strings.fruitmerge_miniapp_description,
+        icon = MR.images.fruitmerge_miniapp_icon,
         category = MiniAppCategoryId("game"),
         sortPriority = 0,
     )

@@ -12,9 +12,9 @@ import ge.yet.game.miniapp.compose.MiniAppSessionContext
 import ge.yet.game.miniapp.metro.RetainedMiniAppSession
 import ge.yet.game.twentyfortyeight.di.TwentyFortyEightSessionGraph
 import ge.yet.game.twentyfortyeight.generated.resources.MR
-import ge.yet.game.twentyfortyeight.generated.resources.miniapp_description
-import ge.yet.game.twentyfortyeight.generated.resources.miniapp_icon
-import ge.yet.game.twentyfortyeight.generated.resources.miniapp_title
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_miniapp_description
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_miniapp_icon
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_miniapp_title
 
 @Inject
 @ContributesIntoSet(AppScope::class)
@@ -23,9 +23,9 @@ class TwentyFortyEightPlugin(
 ) : MiniAppPlugin {
     override val manifest = MiniAppManifest(
         id = MiniAppId("game.twentyfortyeight"),
-        title = MR.strings.miniapp_title,
-        description = MR.strings.miniapp_description,
-        icon = MR.images.miniapp_icon,
+        title = MR.strings.twentyfortyeight_miniapp_title,
+        description = MR.strings.twentyfortyeight_miniapp_description,
+        icon = MR.images.twentyfortyeight_miniapp_icon,
         category = MiniAppCategoryId("game"),
         sortPriority = 100,
     )

@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">ब्लॉक लगाएँ, लाइनें साफ़ करें और अपना सर्वश्रेष्ठ स्कोर तोड़ें।</string>
-    <string name="score">स्कोर</string>
-    <string name="best">सर्वश्रेष्ठ</string>
-    <string name="game_over">खेल खत्म</string>
-    <string name="game_over_subtitle">बोर्ड पर कोई चाल नहीं बची है</string>
-    <string name="new_best">नया रिकॉर्ड</string>
-    <string name="revive">जारी रखें</string>
-    <string name="restart">नया खेल</string>
-    <string name="new_game">नया खेल</string>
-    <string name="exit_to_home">बाहर निकलें</string>
-    <string name="cd_settings">सेटिंग</string>
-    <string name="cd_back">पीछे</string>
-    <string name="cd_close">बंद करें</string>
-    <string name="cd_advertisement">विज्ञापन</string>
-    <string name="feedback_amazing">अद्भुत!</string>
-    <string name="feedback_good">अच्छा</string>
-    <string name="feedback_great">बहुत बढ़िया!</string>
-    <string name="feedback_excellent">उत्कृष्ट!</string>
-    <string name="feedback_unbelievable">अविश्वसनीय!</string>
-    <string name="feedback_combo">कॉम्बो</string>
-    <string name="tutorial_grid_title">इसे बोर्ड पर रखें</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">ब्लॉक लगाएँ, लाइनें साफ़ करें और अपना सर्वश्रेष्ठ स्कोर तोड़ें।</string>
+    <string name="blockblast_score">स्कोर</string>
+    <string name="blockblast_best">सर्वश्रेष्ठ</string>
+    <string name="blockblast_game_over">खेल खत्म</string>
+    <string name="blockblast_game_over_subtitle">बोर्ड पर कोई चाल नहीं बची है</string>
+    <string name="blockblast_new_best">नया रिकॉर्ड</string>
+    <string name="blockblast_revive">जारी रखें</string>
+    <string name="blockblast_restart">नया खेल</string>
+    <string name="blockblast_new_game">नया खेल</string>
+    <string name="blockblast_exit_to_home">बाहर निकलें</string>
+    <string name="blockblast_cd_settings">सेटिंग</string>
+    <string name="blockblast_cd_back">पीछे</string>
+    <string name="blockblast_cd_close">बंद करें</string>
+    <string name="blockblast_cd_advertisement">विज्ञापन</string>
+    <string name="blockblast_feedback_amazing">अद्भुत!</string>
+    <string name="blockblast_feedback_good">अच्छा</string>
+    <string name="blockblast_feedback_great">बहुत बढ़िया!</string>
+    <string name="blockblast_feedback_excellent">उत्कृष्ट!</string>
+    <string name="blockblast_feedback_unbelievable">अविश्वसनीय!</string>
+    <string name="blockblast_feedback_combo">कॉम्बो</string>
+    <string name="blockblast_tutorial_grid_title">इसे बोर्ड पर रखें</string>
 </resources>

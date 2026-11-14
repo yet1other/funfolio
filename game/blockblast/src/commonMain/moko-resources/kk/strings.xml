@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Блоктарды орналастырып, сызықтарды тазалаңыз және рекордыңызды жаңартыңыз.</string>
-    <string name="score">Ұпай</string>
-    <string name="best">Рекорд</string>
-    <string name="game_over">Ойын аяқталды</string>
-    <string name="game_over_subtitle">Тақтада қозғалыс қалмады</string>
-    <string name="new_best">Жаңа рекорд</string>
-    <string name="revive">Жалғастыру</string>
-    <string name="restart">Жаңа ойын</string>
-    <string name="new_game">Жаңа ойын</string>
-    <string name="exit_to_home">Шығу</string>
-    <string name="cd_settings">Параметрлер</string>
-    <string name="cd_back">Артқа</string>
-    <string name="cd_close">Жабу</string>
-    <string name="cd_advertisement">Жарнама</string>
-    <string name="feedback_amazing">Ғажап!</string>
-    <string name="feedback_good">Жақсы</string>
-    <string name="feedback_great">Тамаша!</string>
-    <string name="feedback_excellent">Керемет!</string>
-    <string name="feedback_unbelievable">Сенгісіз!</string>
-    <string name="feedback_combo">Комбо</string>
-    <string name="tutorial_grid_title">Тақтаға орналастырыңыз</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Блоктарды орналастырып, сызықтарды тазалаңыз және рекордыңызды жаңартыңыз.</string>
+    <string name="blockblast_score">Ұпай</string>
+    <string name="blockblast_best">Рекорд</string>
+    <string name="blockblast_game_over">Ойын аяқталды</string>
+    <string name="blockblast_game_over_subtitle">Тақтада қозғалыс қалмады</string>
+    <string name="blockblast_new_best">Жаңа рекорд</string>
+    <string name="blockblast_revive">Жалғастыру</string>
+    <string name="blockblast_restart">Жаңа ойын</string>
+    <string name="blockblast_new_game">Жаңа ойын</string>
+    <string name="blockblast_exit_to_home">Шығу</string>
+    <string name="blockblast_cd_settings">Параметрлер</string>
+    <string name="blockblast_cd_back">Артқа</string>
+    <string name="blockblast_cd_close">Жабу</string>
+    <string name="blockblast_cd_advertisement">Жарнама</string>
+    <string name="blockblast_feedback_amazing">Ғажап!</string>
+    <string name="blockblast_feedback_good">Жақсы</string>
+    <string name="blockblast_feedback_great">Тамаша!</string>
+    <string name="blockblast_feedback_excellent">Керемет!</string>
+    <string name="blockblast_feedback_unbelievable">Сенгісіз!</string>
+    <string name="blockblast_feedback_combo">Комбо</string>
+    <string name="blockblast_tutorial_grid_title">Тақтаға орналастырыңыз</string>
 </resources>

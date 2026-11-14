@@ -11,9 +11,9 @@ import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.miniapp.compose.MiniAppSessionContext
 import ge.yet.game.miniapp.metro.RetainedMiniAppSession
 import ge.yet.miniapp.samples.counter.generated.resources.MR
-import ge.yet.miniapp.samples.counter.generated.resources.miniapp_description
-import ge.yet.miniapp.samples.counter.generated.resources.miniapp_icon
-import ge.yet.miniapp.samples.counter.generated.resources.miniapp_title
+import ge.yet.miniapp.samples.counter.generated.resources.counter_miniapp_description
+import ge.yet.miniapp.samples.counter.generated.resources.counter_miniapp_icon
+import ge.yet.miniapp.samples.counter.generated.resources.counter_miniapp_title
 
 @Inject
 @ContributesIntoSet(AppScope::class)
@@ -22,9 +22,9 @@ class CounterPlugin(
 ) : MiniAppPlugin {
     override val manifest = MiniAppManifest(
         id = MiniAppId("sample.counter"),
-        title = MR.strings.miniapp_title,
-        description = MR.strings.miniapp_description,
-        icon = MR.images.miniapp_icon,
+        title = MR.strings.counter_miniapp_title,
+        description = MR.strings.counter_miniapp_description,
+        icon = MR.images.counter_miniapp_icon,
         category = MiniAppCategoryId("sample"),
         sortPriority = 0,
     )

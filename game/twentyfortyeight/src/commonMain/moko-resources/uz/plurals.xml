@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plural name="games_count">
+    <plural name="twentyfortyeight_games_count">
         <item quantity="one">%1$d oʻyin</item>
         <item quantity="other">%1$d ta oʻyin</item>
     </plural>
-    <plural name="moves_count">
+    <plural name="twentyfortyeight_moves_count">
         <item quantity="one">%1$d ta harakat</item>
         <item quantity="other">%1$d harakat</item>
     </plural>
-    <plural name="merges_count">
+    <plural name="twentyfortyeight_merges_count">
         <item quantity="one">%1$d ta birlashma</item>
         <item quantity="other">%1$d ta birlashtiriladi</item>
     </plural>
-    <plural name="undo_uses_count">
+    <plural name="twentyfortyeight_undo_uses_count">
         <item quantity="one">%1$d Foydalanishni bekor qilish</item>
         <item quantity="other">%1$d foydalanishni bekor qilish</item>
     </plural>

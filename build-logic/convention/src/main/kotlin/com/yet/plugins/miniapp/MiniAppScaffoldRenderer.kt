@@ -11,6 +11,7 @@ internal class MiniAppScaffoldRenderer(
     private val segments = id.split('.').also { require(it.all(Regex("^[a-z][a-z0-9]*$")::matches)) }
     private val packageName = "ge.yet.${segments.joinToString(".")}"
     private val resourcePackage = MiniAppResourcePackage.from(projectPath)
+    private val key = MiniAppResourcePackage.keyPrefix(projectPath)
     private val classPrefix = segments.last().replaceFirstChar(Char::uppercaseChar)
     private val docsPath = if (projectPath.startsWith(":game:")) "../../docs" else "../../../docs"
     private val graphFactoryMethod = "create" +
@@ -35,6 +36,7 @@ internal class MiniAppScaffoldRenderer(
             [the MiniApp contributor guide]($docsPath/CONTRIBUTING_MINIAPP.md).
 
             Use `MiniAppId("$id").storageKey(localName)` for every new persistent key. Never copy another plugin's key prefix.
+            Start every moko resource key (strings, plurals, images, files) with `$key`: Android merges resource names app-wide.
             This project is discovered on the next Gradle invocation, but is not shipped until a maintainer adds it to the production allowlist.
             Verify it with `./gradlew :${projectPath.removePrefix(":").replace(':', ':')}:verifyMiniApp`.
             The session-owned Decompose component lives in `component/root/RootComponent.kt` (`RootComponent` + `DefaultRootComponent`); session UI lives in `ui/screen/root/RootContent.kt`.
@@ -42,11 +44,11 @@ internal class MiniAppScaffoldRenderer(
         """.trimIndent() + "\n")
         write(root, "src/commonMain/moko-resources/base/strings.xml", """
             <resources>
-                <string name="miniapp_title">${xml(displayName)}</string>
-                <string name="miniapp_description">${xml(displayName)} mini-app</string>
+                <string name="${key}miniapp_title">${xml(displayName)}</string>
+                <string name="${key}miniapp_description">${xml(displayName)} mini-app</string>
             </resources>
         """.trimIndent() + "\n")
-        write(root, "src/commonMain/moko-resources/images/miniapp_icon.svg", """
+        write(root, "src/commonMain/moko-resources/images/${key}miniapp_icon.svg", """
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3,3h18v18h-18z" fill="#6750A4"/></svg>
         """.trimIndent() + "\n")
         write(
@@ -345,9 +347,9 @@ internal class MiniAppScaffoldRenderer(
         import ge.yet.game.miniapp.compose.MiniAppSessionContext
         import ge.yet.game.miniapp.metro.RetainedMiniAppSession
         import $resourcePackage.MR
-        import $resourcePackage.miniapp_description
-        import $resourcePackage.miniapp_icon
-        import $resourcePackage.miniapp_title
+        import $resourcePackage.${key}miniapp_description
+        import $resourcePackage.${key}miniapp_icon
+        import $resourcePackage.${key}miniapp_title
 
         @Inject
         @ContributesIntoSet(AppScope::class)
@@ -355,8 +357,8 @@ internal class MiniAppScaffoldRenderer(
             private val graphFactory: ${classPrefix}SessionGraph.Factory,
         ) : MiniAppPlugin {
             override val manifest = MiniAppManifest(
-                id = MiniAppId("$id"), title = MR.strings.miniapp_title, description = MR.strings.miniapp_description,
-                icon = MR.images.miniapp_icon, category = MiniAppCategoryId("${segments.first()}"), sortPriority = 0,
+                id = MiniAppId("$id"), title = MR.strings.${key}miniapp_title, description = MR.strings.${key}miniapp_description,
+                icon = MR.images.${key}miniapp_icon, category = MiniAppCategoryId("${segments.first()}"), sortPriority = 0,
             )
             override fun createSession(context: MiniAppSessionContext): MiniAppSession {
                 val graph = graphFactory.$graphFactoryMethod(context)

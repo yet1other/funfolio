@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Xếp khối, xóa hàng và phá kỷ lục của bạn.</string>
-    <string name="score">Điểm</string>
-    <string name="best">Cao nhất</string>
-    <string name="game_over">Trò chơi kết thúc</string>
-    <string name="game_over_subtitle">Không còn nước đi nào trên bàn</string>
-    <string name="new_best">Kỷ lục mới</string>
-    <string name="revive">Tiếp tục</string>
-    <string name="restart">Trò chơi mới</string>
-    <string name="new_game">Trò chơi mới</string>
-    <string name="exit_to_home">Thoát</string>
-    <string name="cd_settings">Cài đặt</string>
-    <string name="cd_back">Quay lại</string>
-    <string name="cd_close">Đóng</string>
-    <string name="cd_advertisement">Quảng cáo</string>
-    <string name="feedback_amazing">Đáng kinh ngạc!</string>
-    <string name="feedback_good">Tốt</string>
-    <string name="feedback_great">Tuyệt vời!</string>
-    <string name="feedback_excellent">Xuất sắc!</string>
-    <string name="feedback_unbelievable">Không thể tin được!</string>
-    <string name="feedback_combo">Combo</string>
-    <string name="tutorial_grid_title">Thả vào bảng</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Xếp khối, xóa hàng và phá kỷ lục của bạn.</string>
+    <string name="blockblast_score">Điểm</string>
+    <string name="blockblast_best">Cao nhất</string>
+    <string name="blockblast_game_over">Trò chơi kết thúc</string>
+    <string name="blockblast_game_over_subtitle">Không còn nước đi nào trên bàn</string>
+    <string name="blockblast_new_best">Kỷ lục mới</string>
+    <string name="blockblast_revive">Tiếp tục</string>
+    <string name="blockblast_restart">Trò chơi mới</string>
+    <string name="blockblast_new_game">Trò chơi mới</string>
+    <string name="blockblast_exit_to_home">Thoát</string>
+    <string name="blockblast_cd_settings">Cài đặt</string>
+    <string name="blockblast_cd_back">Quay lại</string>
+    <string name="blockblast_cd_close">Đóng</string>
+    <string name="blockblast_cd_advertisement">Quảng cáo</string>
+    <string name="blockblast_feedback_amazing">Đáng kinh ngạc!</string>
+    <string name="blockblast_feedback_good">Tốt</string>
+    <string name="blockblast_feedback_great">Tuyệt vời!</string>
+    <string name="blockblast_feedback_excellent">Xuất sắc!</string>
+    <string name="blockblast_feedback_unbelievable">Không thể tin được!</string>
+    <string name="blockblast_feedback_combo">Combo</string>
+    <string name="blockblast_tutorial_grid_title">Thả vào bảng</string>
 </resources>

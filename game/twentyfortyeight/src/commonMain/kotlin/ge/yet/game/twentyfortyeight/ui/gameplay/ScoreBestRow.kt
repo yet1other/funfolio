@@ -37,8 +37,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.app.common.utils.formatScore
 import ge.yet.game.twentyfortyeight.generated.resources.MR
-import ge.yet.game.twentyfortyeight.generated.resources.best_description
-import ge.yet.game.twentyfortyeight.generated.resources.score_description
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_best_description
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_score_description
 import ge.yet.game.twentyfortyeight.ui.motion.MotionPolicy
 import ge.yet.game.twentyfortyeight.ui.motion.rememberMotionPolicy
 import ge.yet.game.uikit.components.icon.Crown
@@ -56,11 +56,11 @@ internal fun ScoreBestRow(
     val state = scoreCardState(bestScore, bestImprovedInRun)
     val scoreText = score.formatScore()
     val bestText = bestScore.formatScore()
-    val scoreDescription = stringResource(MR.strings.score_description, scoreText)
+    val scoreDescription = stringResource(MR.strings.twentyfortyeight_score_description, scoreText)
     val description = if (state == ScoreCardState.ScoreOnly) {
         scoreDescription
     } else {
-        "$scoreDescription. ${stringResource(MR.strings.best_description, bestText)}"
+        "$scoreDescription. ${stringResource(MR.strings.twentyfortyeight_best_description, bestText)}"
     }
     val policy = rememberMotionPolicy()
     Box(

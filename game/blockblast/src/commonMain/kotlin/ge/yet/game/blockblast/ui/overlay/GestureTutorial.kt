@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import androidx.compose.ui.util.lerp
 import ge.yet.game.blockblast.generated.resources.MR
-import ge.yet.game.blockblast.generated.resources.tutorial_grid_title
+import ge.yet.game.blockblast.generated.resources.blockblast_tutorial_grid_title
 import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.domain.model.Polyomino
 import ge.yet.game.blockblast.ui.game.BlockPiece
@@ -184,7 +184,7 @@ internal fun GestureTutorial(
                 .padding(horizontal = 20.dp, vertical = 10.dp),
         ) {
             Text(
-                text = stringResource(MR.strings.tutorial_grid_title),
+                text = stringResource(MR.strings.blockblast_tutorial_grid_title),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )

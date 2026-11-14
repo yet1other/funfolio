@@ -6,8 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.blockblast.generated.resources.MR
-import ge.yet.game.blockblast.generated.resources.best
-import ge.yet.game.blockblast.generated.resources.score
+import ge.yet.game.blockblast.generated.resources.blockblast_best
+import ge.yet.game.blockblast.generated.resources.blockblast_score
 import ge.yet.game.blockblast.component.root.RootComponent
 import ge.yet.game.blockblast.ui.game.ScoreHeader
 import dev.icerock.moko.resources.compose.stringResource
@@ -21,8 +21,8 @@ internal fun RootTopBarContent(component: RootComponent) {
     ScoreHeader(
         score = model.game.score,
         bestScore = model.game.bestScore,
-        scoreLabel = stringResource(MR.strings.score),
-        bestLabel = stringResource(MR.strings.best),
+        scoreLabel = stringResource(MR.strings.blockblast_score),
+        bestLabel = stringResource(MR.strings.blockblast_best),
         modifier = Modifier.testTag("blockblast_score_header"),
     )
 }

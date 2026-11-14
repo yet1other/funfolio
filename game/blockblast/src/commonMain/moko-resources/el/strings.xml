@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Τοποθέτησε τουβλάκια, καθάρισε γραμμές και ξεπέρασε το ρεκόρ σου.</string>
-    <string name="score">Βαθμολογία</string>
-    <string name="best">Καλύτερο</string>
-    <string name="game_over">Τέλος παιχνιδιού</string>
-    <string name="game_over_subtitle">Δεν έμειναν κινήσεις στο ταμπλό</string>
-    <string name="new_best">Νέο ρεκόρ</string>
-    <string name="revive">Συνέχεια</string>
-    <string name="restart">Νέο παιχνίδι</string>
-    <string name="new_game">Νέο παιχνίδι</string>
-    <string name="exit_to_home">Έξοδος</string>
-    <string name="cd_settings">Ρυθμίσεις</string>
-    <string name="cd_back">Πίσω</string>
-    <string name="cd_close">Κλείσιμο</string>
-    <string name="cd_advertisement">Διαφήμιση</string>
-    <string name="feedback_amazing">Καταπληκτικά!</string>
-    <string name="feedback_good">Καλά</string>
-    <string name="feedback_great">Υπέροχα!</string>
-    <string name="feedback_excellent">Εξαιρετικά!</string>
-    <string name="feedback_unbelievable">Απίστευτο!</string>
-    <string name="feedback_combo">Combo</string>
-    <string name="tutorial_grid_title">Τοποθέτησέ το στο ταμπλό</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Τοποθέτησε τουβλάκια, καθάρισε γραμμές και ξεπέρασε το ρεκόρ σου.</string>
+    <string name="blockblast_score">Βαθμολογία</string>
+    <string name="blockblast_best">Καλύτερο</string>
+    <string name="blockblast_game_over">Τέλος παιχνιδιού</string>
+    <string name="blockblast_game_over_subtitle">Δεν έμειναν κινήσεις στο ταμπλό</string>
+    <string name="blockblast_new_best">Νέο ρεκόρ</string>
+    <string name="blockblast_revive">Συνέχεια</string>
+    <string name="blockblast_restart">Νέο παιχνίδι</string>
+    <string name="blockblast_new_game">Νέο παιχνίδι</string>
+    <string name="blockblast_exit_to_home">Έξοδος</string>
+    <string name="blockblast_cd_settings">Ρυθμίσεις</string>
+    <string name="blockblast_cd_back">Πίσω</string>
+    <string name="blockblast_cd_close">Κλείσιμο</string>
+    <string name="blockblast_cd_advertisement">Διαφήμιση</string>
+    <string name="blockblast_feedback_amazing">Καταπληκτικά!</string>
+    <string name="blockblast_feedback_good">Καλά</string>
+    <string name="blockblast_feedback_great">Υπέροχα!</string>
+    <string name="blockblast_feedback_excellent">Εξαιρετικά!</string>
+    <string name="blockblast_feedback_unbelievable">Απίστευτο!</string>
+    <string name="blockblast_feedback_combo">Combo</string>
+    <string name="blockblast_tutorial_grid_title">Τοποθέτησέ το στο ταμπλό</string>
 </resources>

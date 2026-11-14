@@ -6,9 +6,9 @@ import dev.zacsweers.metro.Inject
 import ge.yet.game.blockblast.data.repository.BLOCK_BLAST_ID
 import ge.yet.game.blockblast.di.BlockBlastSessionGraph
 import ge.yet.game.blockblast.generated.resources.MR
-import ge.yet.game.blockblast.generated.resources.miniapp_description
-import ge.yet.game.blockblast.generated.resources.miniapp_icon
-import ge.yet.game.blockblast.generated.resources.miniapp_title
+import ge.yet.game.blockblast.generated.resources.blockblast_miniapp_description
+import ge.yet.game.blockblast.generated.resources.blockblast_miniapp_icon
+import ge.yet.game.blockblast.generated.resources.blockblast_miniapp_title
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.compose.MiniAppManifest
 import ge.yet.game.miniapp.compose.MiniAppPlugin
@@ -23,9 +23,9 @@ class BlockBlastPlugin(
 ) : MiniAppPlugin {
     override val manifest = MiniAppManifest(
         id = BLOCK_BLAST_ID,
-        title = MR.strings.miniapp_title,
-        description = MR.strings.miniapp_description,
-        icon = MR.images.miniapp_icon,
+        title = MR.strings.blockblast_miniapp_title,
+        description = MR.strings.blockblast_miniapp_description,
+        icon = MR.images.blockblast_miniapp_icon,
         category = MiniAppCategoryId("game"),
         sortPriority = 0,
     )

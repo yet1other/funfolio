@@ -23,9 +23,9 @@ import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.createGraph
 import ge.yet.game.fruitmerge.di.FruitMergeSessionGraph
 import ge.yet.game.fruitmerge.generated.resources.MR
-import ge.yet.game.fruitmerge.generated.resources.miniapp_description
-import ge.yet.game.fruitmerge.generated.resources.miniapp_icon
-import ge.yet.game.fruitmerge.generated.resources.miniapp_title
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_miniapp_description
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_miniapp_icon
+import ge.yet.game.fruitmerge.generated.resources.fruitmerge_miniapp_title
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppAdGate
@@ -75,7 +75,7 @@ class FruitMergePluginContractTest {
         )
 
         assertEquals(MiniAppId("game.fruitmerge"), plugin.manifest.id)
-        assertEquals(MR.strings.miniapp_title, plugin.manifest.title)
+        assertEquals(MR.strings.fruitmerge_miniapp_title, plugin.manifest.title)
         assertEquals(0, graphCreations)
     }
 
@@ -86,9 +86,9 @@ class FruitMergePluginContractTest {
         )
 
         assertEquals(MiniAppId("game.fruitmerge"), plugin.manifest.id)
-        assertEquals(MR.strings.miniapp_title, plugin.manifest.title)
-        assertEquals(MR.strings.miniapp_description, plugin.manifest.description)
-        assertEquals(MR.images.miniapp_icon, plugin.manifest.icon)
+        assertEquals(MR.strings.fruitmerge_miniapp_title, plugin.manifest.title)
+        assertEquals(MR.strings.fruitmerge_miniapp_description, plugin.manifest.description)
+        assertEquals(MR.images.fruitmerge_miniapp_icon, plugin.manifest.icon)
         assertEquals(MiniAppCategoryId("game"), plugin.manifest.category)
         assertEquals(0, plugin.manifest.sortPriority)
     }

@@ -36,10 +36,16 @@ class MiniAppConventionPlugin : Plugin<Project> {
             sourceRootPath.set(layout.projectDirectory.asFile.absolutePath)
             miniAppProjectPath.set(projectPath)
         }
+        val validateResources = tasks.register("validateMiniAppResources", ValidateMiniAppResourcesTask::class.java) {
+            resourceFiles.from(fileTree("src") { include("*/moko-resources/**") })
+            sourceRootPath.set(layout.projectDirectory.asFile.absolutePath)
+            keyPrefix.set(MiniAppResourcePackage.keyPrefix(projectPath))
+        }
         tasks.register("verifyMiniApp") {
             group = "verification"
             description = "Verifies this MiniApp's boundaries, tests, and Android/iOS compilation."
             dependsOn(validate)
+            dependsOn(validateResources)
             dependsOn("allTests")
             dependsOn("compileAndroidMain")
             dependsOn("compileKotlinIosSimulatorArm64")
@@ -74,7 +80,9 @@ class MiniAppConventionPlugin : Plugin<Project> {
                 .sorted()
             })
         }
-        tasks.matching { it.name == "check" || it.name == "allTests" }.configureEach { dependsOn(validate) }
+        tasks.matching { it.name == "check" || it.name == "allTests" }.configureEach {
+            dependsOn(validate, validateResources)
+        }
     }
 
     private fun configureResources(resources: MultiplatformResourcesPluginExtension, resourcePackage: String) {

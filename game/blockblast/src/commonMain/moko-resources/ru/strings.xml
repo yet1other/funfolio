@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">Размещайте блоки, очищайте линии и побейте свой рекорд.</string>
-    <string name="score">Счет</string>
-    <string name="best">Рекорд</string>
-    <string name="game_over">Игра окончена</string>
-    <string name="game_over_subtitle">На доске не осталось ходов</string>
-    <string name="new_best">Новый рекорд</string>
-    <string name="revive">Продолжить</string>
-    <string name="restart">Новая игра</string>
-    <string name="new_game">Новая игра</string>
-    <string name="exit_to_home">Выйти</string>
-    <string name="cd_settings">Настройки</string>
-    <string name="cd_back">Назад</string>
-    <string name="cd_close">Закрыть</string>
-    <string name="cd_advertisement">Реклама</string>
-    <string name="feedback_amazing">Потрясающе!</string>
-    <string name="feedback_good">Хорошо</string>
-    <string name="feedback_great">Отлично!</string>
-    <string name="feedback_excellent">Замечательно!</string>
-    <string name="feedback_unbelievable">Невероятно!</string>
-    <string name="feedback_combo">Комбо</string>
-    <string name="tutorial_grid_title">Перетащите на доску</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">Размещайте блоки, очищайте линии и побейте свой рекорд.</string>
+    <string name="blockblast_score">Счет</string>
+    <string name="blockblast_best">Рекорд</string>
+    <string name="blockblast_game_over">Игра окончена</string>
+    <string name="blockblast_game_over_subtitle">На доске не осталось ходов</string>
+    <string name="blockblast_new_best">Новый рекорд</string>
+    <string name="blockblast_revive">Продолжить</string>
+    <string name="blockblast_restart">Новая игра</string>
+    <string name="blockblast_new_game">Новая игра</string>
+    <string name="blockblast_exit_to_home">Выйти</string>
+    <string name="blockblast_cd_settings">Настройки</string>
+    <string name="blockblast_cd_back">Назад</string>
+    <string name="blockblast_cd_close">Закрыть</string>
+    <string name="blockblast_cd_advertisement">Реклама</string>
+    <string name="blockblast_feedback_amazing">Потрясающе!</string>
+    <string name="blockblast_feedback_good">Хорошо</string>
+    <string name="blockblast_feedback_great">Отлично!</string>
+    <string name="blockblast_feedback_excellent">Замечательно!</string>
+    <string name="blockblast_feedback_unbelievable">Невероятно!</string>
+    <string name="blockblast_feedback_combo">Комбо</string>
+    <string name="blockblast_tutorial_grid_title">Перетащите на доску</string>
 </resources>

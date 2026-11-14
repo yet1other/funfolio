@@ -52,7 +52,8 @@ means that evidence is attached to the change or can be reproduced locally.
 - [ ] Focus behavior is defined for overlays and result states.
 - [ ] Reduced-motion behavior is supported for meaningful animations.
 - [ ] User-visible strings are moko resources, and every translated locale has every `base` key.
-- [ ] The catalog icon is `moko-resources/images/miniapp_icon.svg`.
+- [ ] The catalog icon is `moko-resources/images/<project>_miniapp_icon.svg`.
+- [ ] Every moko key (strings, plurals, images, files) starts with `<project>_`; `validateMiniAppResources` passes.
 - [ ] The plugin does not create inert catalog actions or duplicate host chrome.
 - [ ] Catalog-facing metadata is complete even though the compact launcher card
       intentionally omits the description.

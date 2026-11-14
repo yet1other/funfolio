@@ -1,25 +1,25 @@
 <resources>
     <!-- BlockBlast resources -->
-    <string name="miniapp_title">Block Blast</string>
-    <string name="miniapp_description">ব্লক বসান, লাইন পরিষ্কার করুন এবং নিজের সেরা স্কোর ভাঙুন।</string>
-    <string name="score">স্কোর</string>
-    <string name="best">সেরা</string>
-    <string name="game_over">খেলা শেষ</string>
-    <string name="game_over_subtitle">বোর্ডে আর কোনো চাল বাকি নেই</string>
-    <string name="new_best">নতুন রেকর্ড</string>
-    <string name="revive">চালিয়ে যান</string>
-    <string name="restart">নতুন খেলা</string>
-    <string name="new_game">নতুন খেলা</string>
-    <string name="exit_to_home">বেরিয়ে যান</string>
-    <string name="cd_settings">সেটিংস</string>
-    <string name="cd_back">পিছনে</string>
-    <string name="cd_close">বন্ধ করুন</string>
-    <string name="cd_advertisement">বিজ্ঞাপন</string>
-    <string name="feedback_amazing">অসাধারণ!</string>
-    <string name="feedback_good">ভালো</string>
-    <string name="feedback_great">দুর্দান্ত!</string>
-    <string name="feedback_excellent">চমৎকার!</string>
-    <string name="feedback_unbelievable">অবিশ্বাস্য!</string>
-    <string name="feedback_combo">কম্বো</string>
-    <string name="tutorial_grid_title">এটি বোর্ডে রাখুন</string>
+    <string name="blockblast_miniapp_title">Block Blast</string>
+    <string name="blockblast_miniapp_description">ব্লক বসান, লাইন পরিষ্কার করুন এবং নিজের সেরা স্কোর ভাঙুন।</string>
+    <string name="blockblast_score">স্কোর</string>
+    <string name="blockblast_best">সেরা</string>
+    <string name="blockblast_game_over">খেলা শেষ</string>
+    <string name="blockblast_game_over_subtitle">বোর্ডে আর কোনো চাল বাকি নেই</string>
+    <string name="blockblast_new_best">নতুন রেকর্ড</string>
+    <string name="blockblast_revive">চালিয়ে যান</string>
+    <string name="blockblast_restart">নতুন খেলা</string>
+    <string name="blockblast_new_game">নতুন খেলা</string>
+    <string name="blockblast_exit_to_home">বেরিয়ে যান</string>
+    <string name="blockblast_cd_settings">সেটিংস</string>
+    <string name="blockblast_cd_back">পিছনে</string>
+    <string name="blockblast_cd_close">বন্ধ করুন</string>
+    <string name="blockblast_cd_advertisement">বিজ্ঞাপন</string>
+    <string name="blockblast_feedback_amazing">অসাধারণ!</string>
+    <string name="blockblast_feedback_good">ভালো</string>
+    <string name="blockblast_feedback_great">দুর্দান্ত!</string>
+    <string name="blockblast_feedback_excellent">চমৎকার!</string>
+    <string name="blockblast_feedback_unbelievable">অবিশ্বাস্য!</string>
+    <string name="blockblast_feedback_combo">কম্বো</string>
+    <string name="blockblast_tutorial_grid_title">এটি বোর্ডে রাখুন</string>
 </resources>

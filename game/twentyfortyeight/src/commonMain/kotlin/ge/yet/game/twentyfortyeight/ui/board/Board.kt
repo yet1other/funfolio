@@ -30,13 +30,13 @@ import ge.yet.game.twentyfortyeight.domain.model.RuntimeBoard
 import ge.yet.game.twentyfortyeight.domain.model.TileId
 import ge.yet.game.twentyfortyeight.domain.model.TileValue
 import ge.yet.game.twentyfortyeight.generated.resources.MR
-import ge.yet.game.twentyfortyeight.generated.resources.board_empty_cell
-import ge.yet.game.twentyfortyeight.generated.resources.board_row_summary
-import ge.yet.game.twentyfortyeight.generated.resources.board_summary
-import ge.yet.game.twentyfortyeight.generated.resources.move_down
-import ge.yet.game.twentyfortyeight.generated.resources.move_left
-import ge.yet.game.twentyfortyeight.generated.resources.move_right
-import ge.yet.game.twentyfortyeight.generated.resources.move_up
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_board_empty_cell
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_board_row_summary
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_board_summary
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_move_down
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_move_left
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_move_right
+import ge.yet.game.twentyfortyeight.generated.resources.twentyfortyeight_move_up
 import ge.yet.game.twentyfortyeight.component.playing.store.VisualTransition
 import ge.yet.game.twentyfortyeight.ui.motion.rememberMotionPolicy
 import dev.icerock.moko.resources.compose.stringResource
@@ -88,10 +88,10 @@ internal fun TwentyFortyEightBoard(
     onTransitionCompleted: (Long) -> Unit = {},
     focusRequester: FocusRequester? = null,
 ) {
-    val emptyCell = stringResource(MR.strings.board_empty_cell)
+    val emptyCell = stringResource(MR.strings.twentyfortyeight_board_empty_cell)
     val summaryCells = model.tiles.map { tile -> tile?.value?.value?.toString() ?: emptyCell }
     val firstRow = stringResource(
-        MR.strings.board_row_summary,
+        MR.strings.twentyfortyeight_board_row_summary,
         1,
         summaryCells[0],
         summaryCells[1],
@@ -99,7 +99,7 @@ internal fun TwentyFortyEightBoard(
         summaryCells[3],
     )
     val secondRow = stringResource(
-        MR.strings.board_row_summary,
+        MR.strings.twentyfortyeight_board_row_summary,
         2,
         summaryCells[4],
         summaryCells[5],
@@ -107,7 +107,7 @@ internal fun TwentyFortyEightBoard(
         summaryCells[7],
     )
     val thirdRow = stringResource(
-        MR.strings.board_row_summary,
+        MR.strings.twentyfortyeight_board_row_summary,
         3,
         summaryCells[8],
         summaryCells[9],
@@ -115,7 +115,7 @@ internal fun TwentyFortyEightBoard(
         summaryCells[11],
     )
     val fourthRow = stringResource(
-        MR.strings.board_row_summary,
+        MR.strings.twentyfortyeight_board_row_summary,
         4,
         summaryCells[12],
         summaryCells[13],
@@ -123,17 +123,17 @@ internal fun TwentyFortyEightBoard(
         summaryCells[15],
     )
     val summary = stringResource(
-        MR.strings.board_summary,
+        MR.strings.twentyfortyeight_board_summary,
         firstRow,
         secondRow,
         thirdRow,
         fourthRow,
     )
     val actionLabels = mapOf(
-        Direction.Up to stringResource(MR.strings.move_up),
-        Direction.Down to stringResource(MR.strings.move_down),
-        Direction.Left to stringResource(MR.strings.move_left),
-        Direction.Right to stringResource(MR.strings.move_right),
+        Direction.Up to stringResource(MR.strings.twentyfortyeight_move_up),
+        Direction.Down to stringResource(MR.strings.twentyfortyeight_move_down),
+        Direction.Left to stringResource(MR.strings.twentyfortyeight_move_left),
+        Direction.Right to stringResource(MR.strings.twentyfortyeight_move_right),
     )
     val occupiedTiles = if (model.transition == null) model.tiles.filterNotNull() else emptyList()
     val tileTheme = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {

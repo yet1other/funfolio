@@ -16,7 +16,7 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.fallingblocks.component.game.FallingBlocksComponent
 import ge.yet.game.fallingblocks.domain.model.Board
 import ge.yet.game.fallingblocks.generated.resources.MR
-import ge.yet.game.fallingblocks.generated.resources.board_description
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_board_description
 import ge.yet.game.fallingblocks.ui.board.BoardGeometry
 import ge.yet.game.fallingblocks.ui.board.CrtBoard
 import ge.yet.game.fallingblocks.ui.board.FallingBlocksBoardEffects
@@ -62,7 +62,7 @@ internal fun FallingBlocksScreen(
         val boardHeight = geometry.height.dp
         val cellSize = boardWidth / Board.WIDTH
         val description = stringResource(
-            MR.strings.board_description,
+            MR.strings.fallingblocks_board_description,
             state.score,
             state.level,
             state.lines,

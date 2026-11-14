@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.fallingblocks.component.root.RootComponent
 import ge.yet.game.fallingblocks.generated.resources.MR
-import ge.yet.game.fallingblocks.generated.resources.best_label
-import ge.yet.game.fallingblocks.generated.resources.score_label
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_best_label
+import ge.yet.game.fallingblocks.generated.resources.fallingblocks_score_label
 import ge.yet.game.uikit.components.modifier.ringShadow
 import ge.yet.game.uikit.components.modifier.whisperShadow
 import ge.yet.game.uikit.components.score.compactScore
@@ -86,20 +86,20 @@ internal fun FallingBlocksScoreHeader(
     ) {
         if (isRecord) {
             ScorePill(
-                label = stringResource(MR.strings.best_label),
+                label = stringResource(MR.strings.fallingblocks_best_label),
                 value = score,
                 highlight = true,
                 compact = compact,
             )
         } else {
             ScorePill(
-                label = stringResource(MR.strings.score_label),
+                label = stringResource(MR.strings.fallingblocks_score_label),
                 value = score,
                 highlight = false,
                 compact = compact,
             )
             ScorePill(
-                label = stringResource(MR.strings.best_label),
+                label = stringResource(MR.strings.fallingblocks_best_label),
                 value = bestScore,
                 highlight = true,
                 compact = compact,

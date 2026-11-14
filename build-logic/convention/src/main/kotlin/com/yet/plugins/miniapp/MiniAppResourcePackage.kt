@@ -10,4 +10,14 @@ internal object MiniAppResourcePackage {
         }
         return "ge.yet.${segments.joinToString(".")}.generated.resources"
     }
+
+    /**
+     * Prefix every resource key of the project must carry. moko-resources turns keys into Android
+     * resource names, and Android merges those app-wide: two MiniApps declaring `title` would
+     * silently share one value (and one icon).
+     */
+    fun keyPrefix(projectPath: String): String {
+        from(projectPath)
+        return projectPath.substringAfterLast(':') + "_"
+    }
 }

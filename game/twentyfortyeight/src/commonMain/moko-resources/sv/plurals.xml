@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plural name="games_count">
+    <plural name="twentyfortyeight_games_count">
         <item quantity="one">%1$d spel</item>
         <item quantity="other">%1$d spel</item>
     </plural>
-    <plural name="moves_count">
+    <plural name="twentyfortyeight_moves_count">
         <item quantity="one">%1$d drag</item>
         <item quantity="other">%1$d drag</item>
     </plural>
-    <plural name="merges_count">
+    <plural name="twentyfortyeight_merges_count">
         <item quantity="one">%1$d sammanfogning</item>
         <item quantity="other">%1$d slås samman</item>
     </plural>
-    <plural name="undo_uses_count">
+    <plural name="twentyfortyeight_undo_uses_count">
         <item quantity="one">%1$d Ångra användning</item>
         <item quantity="other">%1$d Ångra användningar</item>
     </plural>
