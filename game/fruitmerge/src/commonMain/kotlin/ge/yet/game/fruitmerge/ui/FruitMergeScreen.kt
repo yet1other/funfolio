@@ -1,6 +1,10 @@
 package ge.yet.game.fruitmerge.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -157,6 +161,12 @@ internal fun FruitMergeScreen(
     }
 
     val game = model.game
+    val tutorialActive = game.phase == RunPhase.PLAYING && model.tutorialStep != null
+    // The Next card is not composed while the tutorial shows Skip in its slot,
+    // so forget its anchor instead of animating drops from a stale position.
+    LaunchedEffect(tutorialActive) {
+        if (tutorialActive) nextFruitAnchor = null
+    }
     val dropEnabled = model.initialized && model.tutorialReady &&
         game.phase == RunPhase.PLAYING && game.targetingMode == TargetingMode.NONE &&
         game.dropCooldownSeconds <= 0f && transfer == null
@@ -224,6 +234,8 @@ internal fun FruitMergeScreen(
                         val token = component.requestShakeGate()
                         if (token != null) requestShakeAd(token)
                     },
+                    tutorialActive = tutorialActive,
+                    onSkipTutorial = component::skipTutorial,
                     onNextFruitAnchorChanged = { anchor ->
                         if (anchor != nextFruitAnchor) nextFruitAnchor = anchor
                     },
@@ -283,7 +295,6 @@ internal fun FruitMergeScreen(
                 boardBoundsInViewport = boardBoundsInViewport,
                 previewX = game.previewX,
                 reducedMotion = reducedMotion,
-                onSkip = component::skipTutorial,
                 onComplete = component::completeTutorial,
                 modifier = Modifier.fillMaxSize(),
             )
@@ -302,6 +313,8 @@ private fun GameHeader(
     isTargeting: Boolean,
     isShaking: Boolean,
     shakeStepsRemaining: Int,
+    tutorialActive: Boolean,
+    onSkipTutorial: () -> Unit,
     onClear: () -> Unit,
     onCancelClear: () -> Unit,
     onShake: () -> Unit,
@@ -325,12 +338,32 @@ private fun GameHeader(
                 onShake = onShake,
             )
             Spacer(Modifier.weight(1f))
-            NextFruitCard(
-                level = nextLevel,
-                faceTimeSeconds = faceTimeSeconds,
-                reducedMotion = reducedMotion,
-                onFruitAnchorChanged = onNextFruitAnchorChanged,
-            )
+            // Skip first, Next only after the tutorial: both share one slot.
+            AnimatedContent(
+                targetState = tutorialActive,
+                transitionSpec = {
+                    val duration = if (reducedMotion) 0 else 200
+                    fadeIn(tween(duration)) togetherWith fadeOut(tween(duration))
+                },
+                contentAlignment = Alignment.CenterEnd,
+                label = "next_or_skip",
+            ) { showSkip ->
+                if (showSkip) {
+                    Box(
+                        modifier = Modifier.width(136.dp).height(56.dp),
+                        contentAlignment = Alignment.CenterEnd,
+                    ) {
+                        FruitMergeTutorialSkipButton(onSkip = onSkipTutorial)
+                    }
+                } else {
+                    NextFruitCard(
+                        level = nextLevel,
+                        faceTimeSeconds = faceTimeSeconds,
+                        reducedMotion = reducedMotion,
+                        onFruitAnchorChanged = onNextFruitAnchorChanged,
+                    )
+                }
+            }
         }
     }
 }

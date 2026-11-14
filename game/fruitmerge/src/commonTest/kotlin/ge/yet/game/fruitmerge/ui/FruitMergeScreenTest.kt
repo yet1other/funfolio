@@ -300,6 +300,9 @@ class FruitMergeScreenTest {
         }
 
         onNodeWithTag(FruitMergeTestTags.Tutorial).assertIsDisplayed()
+        // Skip takes the Next slot while the tutorial runs, so they never overlap.
+        onNodeWithTag(FruitMergeTestTags.TutorialSkip).assertIsDisplayed()
+        onNodeWithTag(FruitMergeTestTags.Next).assertDoesNotExist()
         onNodeWithTag(FruitMergeTestTags.Viewport).performTouchInput {
             click(Offset(40f, 300f))
         }

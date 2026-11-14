@@ -52,7 +52,6 @@ internal fun FruitMergeTutorial(
     boardBoundsInViewport: Rect,
     previewX: Float,
     reducedMotion: Boolean,
-    onSkip: () -> Unit,
     onComplete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -89,7 +88,6 @@ internal fun FruitMergeTutorial(
                 boardBounds = boardBoundsInViewport,
                 previewX = previewX,
                 reducedMotion = motionMode == TutorialMotionMode.STATIC,
-                onSkip = onSkip,
                 modifier = Modifier
                     .fillMaxSize()
                     .semantics { testTag = FruitMergeTestTags.Tutorial },
@@ -107,7 +105,6 @@ private fun TutorialLayer(
     boardBounds: Rect,
     previewX: Float,
     reducedMotion: Boolean,
-    onSkip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val progress = remember { Animatable(if (reducedMotion) 0.58f else 0f) }
@@ -131,33 +128,44 @@ private fun TutorialLayer(
         }
     }
 
-    val skipDescription = stringResource(MR.strings.fruitmerge_tutorial_skip)
     Box(modifier = modifier) {
         Canvas(Modifier.fillMaxSize()) {
             drawTutorialCard(step, boardBounds, previewX, progress.value, palette)
         }
-        Surface(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(12.dp)
-                .size(48.dp)
-                .semantics {
-                    testTag = FruitMergeTestTags.TutorialSkip
-                    contentDescription = skipDescription
-                }
-                .clickable(onClick = onSkip),
-            shape = CircleShape,
-            color = palette.paper,
-            contentColor = palette.coral,
-            shadowElevation = 3.dp,
-        ) {
-            Canvas(Modifier.fillMaxSize().padding(13.dp)) {
-                val width = 3.dp.toPx()
-                repeat(2) { index ->
-                    val x = size.width * (0.25f + index * 0.34f)
-                    drawLine(palette.coral, Offset(x, size.height * 0.20f), Offset(x + size.width * 0.28f, size.height * 0.50f), width, StrokeCap.Round)
-                    drawLine(palette.coral, Offset(x + size.width * 0.28f, size.height * 0.50f), Offset(x, size.height * 0.80f), width, StrokeCap.Round)
-                }
+    }
+}
+
+/**
+ * Skip control for the tutorial. The header shows it in the Next-fruit slot
+ * while the tutorial runs, so it never overlaps the Next card; Next replaces
+ * it once the tutorial is finished or skipped.
+ */
+@Composable
+internal fun FruitMergeTutorialSkipButton(
+    onSkip: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = rememberFruitMergePalette()
+    val skipDescription = stringResource(MR.strings.fruitmerge_tutorial_skip)
+    Surface(
+        modifier = modifier
+            .size(48.dp)
+            .semantics {
+                testTag = FruitMergeTestTags.TutorialSkip
+                contentDescription = skipDescription
+            }
+            .clickable(onClick = onSkip),
+        shape = CircleShape,
+        color = palette.paper,
+        contentColor = palette.coral,
+        shadowElevation = 3.dp,
+    ) {
+        Canvas(Modifier.fillMaxSize().padding(13.dp)) {
+            val width = 3.dp.toPx()
+            repeat(2) { index ->
+                val x = size.width * (0.25f + index * 0.34f)
+                drawLine(palette.coral, Offset(x, size.height * 0.20f), Offset(x + size.width * 0.28f, size.height * 0.50f), width, StrokeCap.Round)
+                drawLine(palette.coral, Offset(x + size.width * 0.28f, size.height * 0.50f), Offset(x, size.height * 0.80f), width, StrokeCap.Round)
             }
         }
     }
