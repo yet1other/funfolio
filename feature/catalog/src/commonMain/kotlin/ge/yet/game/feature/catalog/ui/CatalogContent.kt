@@ -1,6 +1,7 @@
 package ge.yet.game.feature.catalog.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,7 +40,6 @@ import ge.yet.game.feature.catalog.generated.resources.MR
 import ge.yet.game.feature.catalog.generated.resources.catalog_empty_title
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppManifest
-import ge.yet.game.uikit.components.background.AmbientMeshBackground
 import ge.yet.game.uikit.theme.FunfolioTheme
 import dev.icerock.moko.resources.compose.stringResource
 
@@ -51,11 +51,11 @@ fun CatalogContent(
     val model by component.model.subscribeAsState()
 
     Box(modifier = modifier) {
-        AmbientMeshBackground(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .testTag("catalog_ambient_background"),
-            baseColor = MaterialTheme.colorScheme.background,
+                .background(MaterialTheme.colorScheme.background)
+                .testTag("catalog_background"),
         )
         CatalogScreen(
             manifests = model.manifests,

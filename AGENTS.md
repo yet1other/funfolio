@@ -187,7 +187,9 @@ publish a Decompose `Value<MiniAppFrameMode>` derived from their active internal
 child; the default is `Standard`, while screens such as results can select
 `ContentOnly` without imperative visibility flags on `MiniAppPlugin` or leaking
 game-specific navigation types into the host. Root owns navigation and sheets.
-Catalog owns its ambient background. The host always paints the resolved opaque
+Catalog paints the plain theme background (no animated backgrounds: a full-screen
+infinite animation redraws every frame; the dark theme background is true black
+for OLED). The host always paints the resolved opaque
 session background, then lets a MiniApp draw optional decorative art through the
 full-frame background layer. System bars remain transparent so the frame and
 top app bar draw edge-to-edge beneath system icons; games never manage platform

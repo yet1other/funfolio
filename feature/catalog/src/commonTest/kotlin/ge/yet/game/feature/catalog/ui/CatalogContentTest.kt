@@ -36,10 +36,10 @@ class CatalogContentTest {
         setContent { TestCatalog(component) }
 
         onNodeWithTag("catalog_title").assertIsDisplayed()
-        onNodeWithTag("catalog_ambient_background").assertIsDisplayed()
+        onNodeWithTag("catalog_background").assertIsDisplayed()
         assertEquals(
             onNodeWithTag("catalog_content").getUnclippedBoundsInRoot(),
-            onNodeWithTag("catalog_ambient_background").getUnclippedBoundsInRoot(),
+            onNodeWithTag("catalog_background").getUnclippedBoundsInRoot(),
         )
         onNodeWithTag("catalog_play_game.blockblast").assertDoesNotExist()
         onNodeWithTag("catalog_card_game.blockblast")

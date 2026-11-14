@@ -1,6 +1,9 @@
 package ge.yet.game.blockblast.ui.screen.root
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -14,7 +17,6 @@ import ge.yet.game.blockblast.ui.game.BlockBlastGameContent
 import ge.yet.game.blockblast.ui.result.GameResultContent
 import ge.yet.game.miniapp.compose.MiniAppAdKind
 import ge.yet.game.miniapp.compose.MiniAppAdsCapability
-import ge.yet.game.uikit.components.background.AmbientMeshBackground
 
 @Composable
 internal fun RootContent(
@@ -53,8 +55,11 @@ internal fun RootContent(
 internal fun RootBackground(
     modifier: Modifier = Modifier,
 ) {
-    AmbientMeshBackground(
-        modifier = modifier.testTag("blockblast_ambient_background"),
-        baseColor = MaterialTheme.colorScheme.background,
+    // A static fill: an animated background redrew the whole screen every frame.
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .testTag("blockblast_background"),
     )
 }

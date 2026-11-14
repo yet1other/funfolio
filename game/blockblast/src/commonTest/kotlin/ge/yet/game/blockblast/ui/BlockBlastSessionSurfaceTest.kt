@@ -36,11 +36,11 @@ class BlockBlastSessionSurfaceTest {
             }
         }
 
-        onAllNodesWithTag("blockblast_ambient_background").assertCountEquals(1)
-        onNodeWithTag("blockblast_ambient_background").assertIsDisplayed()
+        onAllNodesWithTag("blockblast_background").assertCountEquals(1)
+        onNodeWithTag("blockblast_background").assertIsDisplayed()
         assertEquals(
             onNodeWithTag("blockblast_session_host").getUnclippedBoundsInRoot(),
-            onNodeWithTag("blockblast_ambient_background").getUnclippedBoundsInRoot(),
+            onNodeWithTag("blockblast_background").getUnclippedBoundsInRoot(),
         )
     }
 }

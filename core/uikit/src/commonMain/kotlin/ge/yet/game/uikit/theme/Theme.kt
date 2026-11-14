@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 // ── Warm dark intermediates (between NearBlack and DarkSurface) ───────────────
-private val Dark050 = Color(0xFF0E0E0D) // page background — a shade deeper than NearBlack
+private val Dark050 = Color(0xFF000000) // page background — true black, so OLED pixels stay off
 private val Dark100 = Color(0xFF1A1A18) // surfaceContainerLow
 private val Dark150 = Color(0xFF1E1E1C) // surfaceContainer / secondaryContainer
 private val Dark200 = Color(0xFF252523) // outlineVariant
@@ -91,13 +91,13 @@ private val ClaudeDarkScheme = darkColorScheme(
 
     // Tertiary
     tertiary            = CoralAccent,    // #d97757 — warm accent
-    onTertiary          = Dark050,        // #141413
+    onTertiary          = Dark050,        // #000000
     tertiaryContainer   = DarkCoral,      // #2d1810
     onTertiaryContainer = CoralAccent,
 
     // Background & Surface
     //   background = the deep canvas; onBackground = headline text (Ivory, max contrast)
-    background       = Dark050,           // #141413 — AnthropicNearBlack
+    background       = Dark050,           // #000000 — true black for OLED battery life
     onBackground     = Ivory,             // #faf9f5 — warm white for primary text
     surface          = Dark300,           // #30302e — DarkSurface for cards/sheets
     onSurface        = Ivory,             // #faf9f5
@@ -105,7 +105,7 @@ private val ClaudeDarkScheme = darkColorScheme(
     onSurfaceVariant = WarmSilver,        // #b0aea5 — secondary text
 
     // Surface containers (used by Scaffold, TopAppBar, BottomSheet, NavigationBar…)
-    surfaceContainerLowest  = Dark050,    // #141413
+    surfaceContainerLowest  = Dark050,    // #000000
     surfaceContainerLow     = Dark100,    // #1a1a18
     surfaceContainer        = Dark150,    // #1e1e1c
     surfaceContainerHigh    = Dark300,    // #30302e
@@ -113,7 +113,7 @@ private val ClaudeDarkScheme = darkColorScheme(
 
     // Surface tones
     surfaceBright = Dark400,              // #3a3a38
-    surfaceDim    = Dark050,              // #141413
+    surfaceDim    = Dark050,              // #000000
 
     // Inverse (for snackbars, tooltips on dark)
     inverseSurface   = Ivory,            // #faf9f5

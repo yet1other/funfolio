@@ -80,7 +80,7 @@ class RootContentTest {
         onNodeWithContentDescription("Settings").assertDoesNotExist()
         onNodeWithTag("test_banner").assertDoesNotExist()
         onNodeWithTag("root_ambient_background").assertDoesNotExist()
-        onNodeWithTag("catalog_ambient_background").assertIsDisplayed()
+        onNodeWithTag("catalog_background").assertIsDisplayed()
         onNodeWithTag("catalog_content").assertExists()
     }
 
@@ -97,7 +97,7 @@ class RootContentTest {
             )
         }
 
-        onNodeWithTag("catalog_ambient_background").assertDoesNotExist()
+        onNodeWithTag("catalog_background").assertDoesNotExist()
 
         val viewportBounds = onNodeWithTag("session_viewport").getUnclippedBoundsInRoot()
         val backControl = onNodeWithTag("miniapp_back_control")

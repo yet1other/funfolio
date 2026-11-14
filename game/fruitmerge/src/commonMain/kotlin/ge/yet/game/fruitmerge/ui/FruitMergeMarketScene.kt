@@ -1,6 +1,7 @@
 package ge.yet.game.fruitmerge.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,7 +37,6 @@ import androidx.compose.ui.unit.dp
 import ge.yet.game.fruitmerge.generated.resources.MR
 import ge.yet.game.fruitmerge.generated.resources.best_score
 import ge.yet.game.fruitmerge.generated.resources.score
-import ge.yet.game.uikit.components.background.AmbientMeshBackground
 import ge.yet.game.uikit.components.score.ScoreCardState
 import ge.yet.game.uikit.components.score.compactScore
 import ge.yet.game.uikit.components.score.scoreCardState
@@ -84,11 +84,7 @@ internal fun MarketStallBackground(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .semantics { testTag = FruitMergeTestTags.Background },
     ) {
-        AmbientMeshBackground(
-            modifier = Modifier.fillMaxSize(),
-            baseColor = palette.canvas,
-            animated = false,
-        )
+        Box(Modifier.fillMaxSize().background(palette.canvas))
         Canvas(Modifier.fillMaxSize()) {
             drawRect(
                 color = palette.canvasShade.copy(alpha = 0.30f),
