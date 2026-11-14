@@ -32,21 +32,33 @@ sealed interface AudioParameter {
     data class Control internal constructor(
         val name: AudioControlName,
         override val outputRange: ClosedFloatingPointRange<Float>,
-    ) : AudioParameter
+    ) : AudioParameter {
+        // Primitive bounds for the render hot path: reading a generic range boxes on every access.
+        internal val outputStart: Float = outputRange.start
+        internal val outputEnd: Float = outputRange.endInclusive
+    }
 
     @ConsistentCopyVisibility
     data class SineLfo internal constructor(
         val rate: Frequency,
         val phaseCycles: Float,
         override val outputRange: ClosedFloatingPointRange<Float>,
-    ) : AudioParameter
+    ) : AudioParameter {
+        // Primitive bounds for the render hot path: reading a generic range boxes on every access.
+        internal val outputStart: Float = outputRange.start
+        internal val outputEnd: Float = outputRange.endInclusive
+    }
 
     @ConsistentCopyVisibility
     data class SmoothNoise internal constructor(
         val seed: Long,
         val rate: Frequency,
         override val outputRange: ClosedFloatingPointRange<Float>,
-    ) : AudioParameter
+    ) : AudioParameter {
+        // Primitive bounds for the render hot path: reading a generic range boxes on every access.
+        internal val outputStart: Float = outputRange.start
+        internal val outputEnd: Float = outputRange.endInclusive
+    }
 
     @ConsistentCopyVisibility
     data class NoteFrequency internal constructor(

@@ -18,12 +18,12 @@ internal fun mixMonoToStereo(
 ) {
     require(frameCount >= 0 && monoOffset >= 0 && monoOffset + frameCount <= mono.size)
     require(outputOffset >= 0 && outputOffset + frameCount <= left.size && outputOffset + frameCount <= right.size)
-    val safeGain = gain.takeIf { it.isFinite() }?.coerceIn(0f, 4f) ?: 0f
-    val angle = ((pan.takeIf { it.isFinite() }?.coerceIn(-1f, 1f) ?: 0f) + 1f) * PI / 4.0
+    val safeGain = gain.finiteCoerceIn(0f, 4f, 0f)
+    val angle = (pan.finiteCoerceIn(-1f, 1f, 0f) + 1f) * PI / 4.0
     val leftGain = (cos(angle) * safeGain).toFloat()
     val rightGain = (sin(angle) * safeGain).toFloat()
     for (frame in 0 until frameCount) {
-        val input = mono[monoOffset + frame].takeIf { it.isFinite() } ?: 0f
+        val input = mono[monoOffset + frame].finiteOr(0f)
         val index = outputOffset + frame
         left[index] += input * leftGain
         right[index] += input * rightGain
@@ -47,14 +47,14 @@ internal fun mixMonoToStereoAutomated(
         val frameGain = evaluateAudioParameter(gain, absoluteFrame, sampleRate, controlPositions).coerceIn(0f, 4f)
         val framePan = evaluateAudioParameter(pan, absoluteFrame, sampleRate, controlPositions).coerceIn(-1f, 1f)
         val angle = (framePan + 1f) * PI / 4.0
-        val input = mono[frame].takeIf(Float::isFinite) ?: 0f
+        val input = mono[frame].finiteOr(0f)
         left[frame] += input * (cos(angle) * frameGain).toFloat()
         right[frame] += input * (sin(angle) * frameGain).toFloat()
     }
 }
 
 internal class SmoothedGainState(initial: Float) {
-    internal var current = initial.takeIf { it.isFinite() } ?: 0f
+    internal var current = initial.finiteOr(0f)
     internal var target = current
     internal var step = 0f
     internal var remaining = 0
@@ -69,7 +69,7 @@ internal fun applySmoothedGain(
     offset: Int = 0,
 ) {
     require(rampFrames >= 0 && frameCount >= 0 && offset >= 0 && offset + frameCount <= buffer.size)
-    val safeTarget = target.takeIf { it.isFinite() }?.coerceIn(0f, 4f) ?: 0f
+    val safeTarget = target.finiteCoerceIn(0f, 4f, 0f)
     if (safeTarget != state.target) {
         state.target = safeTarget
         state.remaining = rampFrames
@@ -83,7 +83,7 @@ internal fun applySmoothedGain(
             if (state.remaining == 0) state.current = state.target
         }
         val index = offset + frame
-        val input = buffer[index].takeIf { it.isFinite() } ?: 0f
+        val input = buffer[index].finiteOr(0f)
         buffer[index] = input * state.current
     }
 }

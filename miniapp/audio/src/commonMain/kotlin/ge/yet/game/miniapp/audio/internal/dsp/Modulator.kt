@@ -14,9 +14,9 @@ internal fun renderSineLfo(
     outputOffset: Int = 0,
 ) {
     require(sampleRate > 0 && frameCount >= 0 && outputOffset >= 0 && outputOffset + frameCount <= output.size)
-    val frequency = frequencyHz.takeIf { it.isFinite() }?.coerceIn(0.0, sampleRate * 0.49) ?: 0.0
+    val frequency = frequencyHz.finiteCoerceIn(0.0, sampleRate * 0.49, 0.0)
     val increment = frequency / sampleRate
-    var phase = state.phase.takeIf { it.isFinite() }?.let { it - it.toLong() } ?: 0.0
+    var phase = state.phase.let { if (it.isFinite()) it - it.toLong() else 0.0 }
     if (phase < 0.0) phase += 1.0
     for (frame in 0 until frameCount) {
         output[outputOffset + frame] = sin(2.0 * PI * phase).toFloat()
@@ -42,7 +42,7 @@ internal fun renderSmoothNoise(
     outputOffset: Int = 0,
 ) {
     require(sampleRate > 0 && frameCount >= 0 && outputOffset >= 0 && outputOffset + frameCount <= output.size)
-    val frequency = frequencyHz.takeIf { it.isFinite() }?.coerceIn(0.001, sampleRate.toDouble()) ?: 0.001
+    val frequency = frequencyHz.finiteCoerceIn(0.001, sampleRate.toDouble(), 0.001)
     val segmentFrames = (sampleRate / frequency).toInt().coerceAtLeast(1)
     for (frame in 0 until frameCount) {
         val t = state.position.toDouble() / segmentFrames

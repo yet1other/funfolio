@@ -89,10 +89,10 @@ internal fun processBiquad(
     var y2 = state.y2
     for (frame in 0 until frameCount) {
         val index = offset + frame
-        val input = buffer[index].takeIf { it.isFinite() }?.toDouble() ?: 0.0
+        val input = buffer[index].finiteOr(0f).toDouble()
         val raw = coefficients.b0 * input + coefficients.b1 * x1 + coefficients.b2 * x2 -
             coefficients.a1 * y1 - coefficients.a2 * y2
-        val output = raw.takeIf { it.isFinite() } ?: 0.0
+        val output = raw.finiteOr(0.0)
         buffer[index] = output.coerceIn(-8.0, 8.0).toFloat()
         x2 = x1
         x1 = input

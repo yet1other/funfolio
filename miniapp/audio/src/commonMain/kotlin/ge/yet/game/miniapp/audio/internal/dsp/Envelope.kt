@@ -100,7 +100,7 @@ internal class EnvelopeState(
                 }
             }
         }
-        return current.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0f
+        return current.finiteCoerceIn(0f, 1f, 0f)
     }
 
     private fun transitionFromAttack() {
@@ -124,7 +124,7 @@ internal fun applyEnvelope(
     require(frameCount >= 0 && offset >= 0 && offset + frameCount <= buffer.size)
     for (frame in 0 until frameCount) {
         val index = offset + frame
-        val input = buffer[index].takeIf { it.isFinite() } ?: 0f
+        val input = buffer[index].finiteOr(0f)
         buffer[index] = input * state.nextValue()
     }
 }

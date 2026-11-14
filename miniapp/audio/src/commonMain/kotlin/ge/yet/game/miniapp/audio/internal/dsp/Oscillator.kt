@@ -19,8 +19,8 @@ internal fun renderOscillator(
 ) {
     require(sampleRate > 0)
     require(frameCount >= 0 && outputOffset >= 0 && outputOffset + frameCount <= output.size)
-    val frequency = frequencyHz.takeIf { it.isFinite() }?.coerceIn(0.0, sampleRate * 0.49) ?: 0.0
-    val width = pulseWidth.takeIf { it.isFinite() }?.coerceIn(0.01, 0.99) ?: 0.5
+    val frequency = frequencyHz.finiteCoerceIn(0.0, sampleRate * 0.49, 0.0)
+    val width = pulseWidth.finiteCoerceIn(0.01, 0.99, 0.5)
     for (frame in 0 until frameCount) {
         output[outputOffset + frame] = nextOscillatorSample(shape, frequency, width, sampleRate, state)
     }
@@ -41,10 +41,10 @@ internal fun nextOscillatorSample(
         OscillatorShape.SQUARE -> if (phase < 0.5) 1f else -1f
         OscillatorShape.PULSE -> if (phase < pulseWidth.coerceIn(0.01, 0.99)) 1f else -1f
     }
-    val increment = frequencyHz.takeIf { it.isFinite() }?.coerceIn(0.0, sampleRate * 0.49)?.div(sampleRate) ?: 0.0
+    val increment = if (frequencyHz.isFinite()) frequencyHz.coerceIn(0.0, sampleRate * 0.49) / sampleRate else 0.0
     val advanced = phase + increment
     state.phase = if (advanced >= 1.0) advanced - advanced.toLong().toDouble() else advanced
-    return sample.takeIf { it.isFinite() } ?: 0f
+    return sample.finiteOr(0f)
 }
 
 private fun Double.moduloUnit(): Double {

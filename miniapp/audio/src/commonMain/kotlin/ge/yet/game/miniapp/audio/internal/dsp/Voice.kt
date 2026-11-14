@@ -141,7 +141,7 @@ internal class VoiceState(
                     partialStates[index],
                 ) * partial.gain.value * partialEnvelope
             }
-            output[offset + frame] = (sample * envelopeState.nextValue() * velocity).takeIf { it.isFinite() } ?: 0f
+            output[offset + frame] = (sample * envelopeState.nextValue() * velocity).finiteOr(0f)
             renderedFrames += 1
         }
         for (index in instrument.filters.indices) {

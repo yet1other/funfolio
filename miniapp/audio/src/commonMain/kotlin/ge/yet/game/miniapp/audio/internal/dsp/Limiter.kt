@@ -11,7 +11,7 @@ internal fun limitStereo(
     require(frameCount >= 0 && offset >= 0 && offset + frameCount <= left.size && offset + frameCount <= right.size)
     for (frame in 0 until frameCount) {
         val index = offset + frame
-        left[index] = left[index].takeIf { it.isFinite() }?.coerceIn(-ceiling, ceiling) ?: 0f
-        right[index] = right[index].takeIf { it.isFinite() }?.coerceIn(-ceiling, ceiling) ?: 0f
+        left[index] = left[index].finiteCoerceIn(-ceiling, ceiling, 0f)
+        right[index] = right[index].finiteCoerceIn(-ceiling, ceiling, 0f)
     }
 }

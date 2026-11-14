@@ -7,7 +7,8 @@ import ge.yet.game.miniapp.audio.AudioControlName
 internal class RealtimeControlPositions(
     val capacity: Int,
 ) : Map<AudioControlName, Float> {
-    private val names = arrayOfNulls<AudioControlName>(capacity)
+    // Raw names: comparing Strings keeps the realtime lookup free of value-class boxing.
+    private val names = arrayOfNulls<String>(capacity)
     private val positions = FloatArray(capacity)
 
     override var size: Int = 0
@@ -22,7 +23,7 @@ internal class RealtimeControlPositions(
         clear()
         for (index in declarations.indices) {
             val declaration = declarations[index]
-            names[index] = declaration.name
+            names[index] = declaration.name.value
             val width = declaration.range.endInclusive - declaration.range.start
             positions[index] = if (width == 0f) {
                 0f
@@ -46,6 +47,12 @@ internal class RealtimeControlPositions(
         size = 0
     }
 
+    /** The normalized position of [name], or [fallback]; allocation-free for the render hot path. */
+    fun positionOr(name: AudioControlName, fallback: Float): Float {
+        val index = indexOf(name)
+        return if (index < 0) fallback else positions[index]
+    }
+
     override fun get(key: AudioControlName): Float? {
         val index = indexOf(key)
         return if (index < 0) null else positions[index]
@@ -62,19 +69,20 @@ internal class RealtimeControlPositions(
 
     override val entries: Set<Map.Entry<AudioControlName, Float>>
         get() = buildSet(size) {
-            for (index in 0 until size) add(ControlEntry(requireNotNull(names[index]), positions[index]))
+            for (index in 0 until size) add(ControlEntry(AudioControlName(requireNotNull(names[index])), positions[index]))
         }
 
     override val keys: Set<AudioControlName>
         get() = buildSet(size) {
-            for (index in 0 until size) add(requireNotNull(names[index]))
+            for (index in 0 until size) add(AudioControlName(requireNotNull(names[index])))
         }
 
     override val values: Collection<Float>
         get() = List(size) { positions[it] }
 
     private fun indexOf(name: AudioControlName): Int {
-        for (index in 0 until size) if (names[index] == name) return index
+        val raw = name.value
+        for (index in 0 until size) if (names[index] == raw) return index
         return -1
     }
 

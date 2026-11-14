@@ -19,7 +19,7 @@ internal fun applyDistortion(
     val normalization = tanh(drive)
     for (frame in 0 until frameCount) {
         val index = offset + frame
-        val input = buffer[index].takeIf { it.isFinite() }?.toDouble() ?: 0.0
+        val input = buffer[index].finiteOr(0f).toDouble()
         buffer[index] = (tanh(input * drive) / normalization).coerceIn(-1.0, 1.0).toFloat()
     }
 }
@@ -43,7 +43,7 @@ internal fun applyBitCrush(
     for (frame in 0 until frameCount) {
         val index = offset + frame
         if (state.remaining == 0) {
-            val input = buffer[index].takeIf { it.isFinite() }?.coerceIn(-1f, 1f) ?: 0f
+            val input = buffer[index].finiteCoerceIn(-1f, 1f, 0f)
             state.held = (round(input * levels) / levels).coerceIn(-1f, 1f)
             state.remaining = sampleRateReduction - 1
         } else {
@@ -83,10 +83,10 @@ internal fun applyDelay(
     var writeIndex = state.writeIndex
     for (frame in 0 until frameCount) {
         val index = offset + frame
-        val input = buffer[index].takeIf { it.isFinite() } ?: 0f
+        val input = buffer[index].finiteOr(0f)
         val readIndex = (writeIndex - delayFrames).floorMod(state.samples.size)
         val delayed = state.samples[readIndex]
-        buffer[index] = (input + delayed * wet).takeIf { it.isFinite() } ?: 0f
+        buffer[index] = (input + delayed * wet).finiteOr(0f)
         state.samples[writeIndex] = (input + delayed * feedback).coerceIn(-2f, 2f)
         writeIndex += 1
         if (writeIndex == state.samples.size) writeIndex = 0
@@ -140,8 +140,8 @@ internal fun applyCompressorStereo(
     val release = smoothingCoefficient(releaseSeconds, sampleRate)
     var gain = state.gain
     for (frame in 0 until frameCount) {
-        val leftInput = left[frame].takeIf(Float::isFinite) ?: 0f
-        val rightInput = right[frame].takeIf(Float::isFinite) ?: 0f
+        val leftInput = left[frame].finiteOr(0f)
+        val rightInput = right[frame].finiteOr(0f)
         val peak = max(abs(leftInput), abs(rightInput))
         val compressedPeak = if (peak > threshold) threshold + (peak - threshold) / ratio else peak
         val targetGain = if (peak > 0f) compressedPeak / peak else 1f
@@ -168,8 +168,8 @@ internal fun applyLimiterStereo(
     val release = smoothingCoefficient(releaseSeconds, sampleRate)
     var gain = state.gain
     for (frame in 0 until frameCount) {
-        val leftInput = left[frame].takeIf(Float::isFinite) ?: 0f
-        val rightInput = right[frame].takeIf(Float::isFinite) ?: 0f
+        val leftInput = left[frame].finiteOr(0f)
+        val rightInput = right[frame].finiteOr(0f)
         val peak = max(abs(leftInput), abs(rightInput))
         val targetGain = if (peak > ceiling && peak > 0f) ceiling / peak else 1f
         gain = if (targetGain < gain) targetGain else targetGain + release * (gain - targetGain)
@@ -193,7 +193,7 @@ internal fun applyReverb(
     require(frameCount >= 0 && offset >= 0 && offset + frameCount <= buffer.size)
     for (frame in 0 until frameCount) {
         val index = offset + frame
-        val input = buffer[index].takeIf { it.isFinite() } ?: 0f
+        val input = buffer[index].finiteOr(0f)
         var wet = 0f
         for (combIndex in state.combs.indices) {
             val comb = state.combs[combIndex]

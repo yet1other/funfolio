@@ -60,5 +60,5 @@ internal fun nextNoiseSample(color: NoiseColor, state: NoiseState): Float {
             state.brown
         }
     }
-    return sample.takeIf { it.isFinite() }?.coerceIn(-1.0, 1.0)?.toFloat() ?: 0f
+    return if (sample.isFinite()) sample.coerceIn(-1.0, 1.0).toFloat() else 0f
 }
