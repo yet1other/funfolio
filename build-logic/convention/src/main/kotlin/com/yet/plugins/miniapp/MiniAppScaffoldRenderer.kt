@@ -40,16 +40,14 @@ internal class MiniAppScaffoldRenderer(
             The session-owned Decompose component lives in `component/root/RootComponent.kt` (`RootComponent` + `DefaultRootComponent`); session UI lives in `ui/screen/root/RootContent.kt`.
             $gameProfileGuidance
         """.trimIndent() + "\n")
-        write(root, "src/commonMain/composeResources/values/strings.xml", """
+        write(root, "src/commonMain/moko-resources/base/strings.xml", """
             <resources>
                 <string name="miniapp_title">${xml(displayName)}</string>
                 <string name="miniapp_description">${xml(displayName)} mini-app</string>
             </resources>
         """.trimIndent() + "\n")
-        write(root, "src/commonMain/composeResources/drawable/miniapp_icon.xml", """
-            <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-                <path android:fillColor="#FF6750A4" android:pathData="M3,3h18v18h-18z" />
-            </vector>
+        write(root, "src/commonMain/moko-resources/images/miniapp_icon.svg", """
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3,3h18v18h-18z" fill="#6750A4"/></svg>
         """.trimIndent() + "\n")
         write(
             root,
@@ -346,7 +344,7 @@ internal class MiniAppScaffoldRenderer(
         import ge.yet.game.miniapp.compose.MiniAppSession
         import ge.yet.game.miniapp.compose.MiniAppSessionContext
         import ge.yet.game.miniapp.metro.RetainedMiniAppSession
-        import $resourcePackage.Res
+        import $resourcePackage.MR
         import $resourcePackage.miniapp_description
         import $resourcePackage.miniapp_icon
         import $resourcePackage.miniapp_title
@@ -357,8 +355,8 @@ internal class MiniAppScaffoldRenderer(
             private val graphFactory: ${classPrefix}SessionGraph.Factory,
         ) : MiniAppPlugin {
             override val manifest = MiniAppManifest(
-                id = MiniAppId("$id"), title = Res.string.miniapp_title, description = Res.string.miniapp_description,
-                icon = Res.drawable.miniapp_icon, category = MiniAppCategoryId("${segments.first()}"), sortPriority = 0,
+                id = MiniAppId("$id"), title = MR.strings.miniapp_title, description = MR.strings.miniapp_description,
+                icon = MR.images.miniapp_icon, category = MiniAppCategoryId("${segments.first()}"), sortPriority = 0,
             )
             override fun createSession(context: MiniAppSessionContext): MiniAppSession {
                 val graph = graphFactory.$graphFactoryMethod(context)

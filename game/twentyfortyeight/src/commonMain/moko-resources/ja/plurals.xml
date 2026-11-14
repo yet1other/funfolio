@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d ゲーム</item>
+        <item quantity="other">%1$d ゲーム</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d 移動</item>
+        <item quantity="other">%1$d 移動</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d マージ</item>
+        <item quantity="other">%1$d 個のマージ</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d 使用を元に戻す</item>
+        <item quantity="other">%1$d の使用を元に戻す</item>
+    </plural>
+</resources>

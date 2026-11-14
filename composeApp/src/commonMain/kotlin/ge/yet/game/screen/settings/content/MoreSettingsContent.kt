@@ -10,7 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.advertising
 import funfolio.composeapp.generated.resources.advertising_disabled_subtitle
 import funfolio.composeapp.generated.resources.advertising_enabled_subtitle
@@ -36,7 +36,7 @@ import ge.yet.game.screen.settings.SettingsDivider
 import ge.yet.game.screen.settings.SettingsHeader
 import ge.yet.game.screen.settings.SettingsLinkRow
 import ge.yet.game.screen.settings.SettingsToggleRow
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun MoreSettingsContent(component: MoreSettingsComponent) {
@@ -49,7 +49,7 @@ fun MoreSettingsContent(component: MoreSettingsComponent) {
             .padding(horizontal = 16.dp),
     ) {
         SettingsHeader(
-            title = stringResource(Res.string.more),
+            title = stringResource(MR.strings.more),
             onBackClicked = component::onBackClicked,
         )
 
@@ -57,12 +57,12 @@ fun MoreSettingsContent(component: MoreSettingsComponent) {
 
         SettingsToggleRow(
             icon = Settings,
-            title = stringResource(Res.string.advertising),
+            title = stringResource(MR.strings.advertising),
             subtitle = stringResource(
                 if (model.adsEnabled) {
-                    Res.string.advertising_enabled_subtitle
+                    MR.strings.advertising_enabled_subtitle
                 } else {
-                    Res.string.advertising_disabled_subtitle
+                    MR.strings.advertising_disabled_subtitle
                 },
             ),
             checked = model.adsEnabled,
@@ -73,8 +73,8 @@ fun MoreSettingsContent(component: MoreSettingsComponent) {
 
         SettingsLinkRow(
             icon = PrivacyTip,
-            title = stringResource(Res.string.privacy_policy),
-            subtitle = stringResource(Res.string.privacy_policy_subtitle),
+            title = stringResource(MR.strings.privacy_policy),
+            subtitle = stringResource(MR.strings.privacy_policy_subtitle),
             external = true,
             onClick = { uriHandler.openUri(AppConfig.PRIVACY_POLICY_URL) },
         )
@@ -84,16 +84,16 @@ fun MoreSettingsContent(component: MoreSettingsComponent) {
         if (model.adsEnabled) {
             SettingsLinkRow(
                 icon = Github,
-                title = stringResource(Res.string.github),
-                subtitle = stringResource(Res.string.github_subtitle),
+                title = stringResource(MR.strings.github),
+                subtitle = stringResource(MR.strings.github_subtitle),
                 external = true,
                 onClick = { uriHandler.openUri(AppConfig.GITHUB_URL) },
             )
         } else {
             SettingsLinkRow(
                 icon = Github,
-                title = stringResource(Res.string.support_game),
-                subtitle = stringResource(Res.string.support_game_subtitle),
+                title = stringResource(MR.strings.support_game),
+                subtitle = stringResource(MR.strings.support_game_subtitle),
                 external = true,
                 onClick = {
                     component.onSupportClicked()
@@ -106,8 +106,8 @@ fun MoreSettingsContent(component: MoreSettingsComponent) {
 
         SettingsLinkRow(
             icon = OpenInNew,
-            title = stringResource(Res.string.open_source_libraries),
-            subtitle = stringResource(Res.string.open_source_libraries_subtitle),
+            title = stringResource(MR.strings.open_source_libraries),
+            subtitle = stringResource(MR.strings.open_source_libraries_subtitle),
             external = false,
             onClick = component::onLibrariesClicked,
         )
@@ -116,8 +116,8 @@ fun MoreSettingsContent(component: MoreSettingsComponent) {
 
         SettingsLinkRow(
             icon = Settings,
-            title = stringResource(Res.string.delete_game_data),
-            subtitle = stringResource(Res.string.delete_game_data_subtitle),
+            title = stringResource(MR.strings.delete_game_data),
+            subtitle = stringResource(MR.strings.delete_game_data_subtitle),
             external = false,
             destructive = true,
             onClick = component::onResetGameDataClicked,

@@ -26,14 +26,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.cd_back
 import funfolio.composeapp.generated.resources.cd_settings
 import ge.yet.game.miniapp.compose.MiniAppFrameMode
 import ge.yet.game.uikit.components.button.IconCircleButton
 import ge.yet.game.uikit.components.icon.ArrowBack
 import ge.yet.game.uikit.components.icon.Settings
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,7 +72,7 @@ fun MiniAppFrame(
                         navigationIcon = {
                             IconCircleButton(
                                 icon = ArrowBack,
-                                contentDescription = stringResource(Res.string.cd_back),
+                                contentDescription = stringResource(MR.strings.cd_back),
                                 onClick = onBack,
                                 modifier = Modifier.testTag("miniapp_back_control"),
                             )
@@ -80,7 +80,7 @@ fun MiniAppFrame(
                         actions = {
                             IconCircleButton(
                                 icon = Settings,
-                                contentDescription = stringResource(Res.string.cd_settings),
+                                contentDescription = stringResource(MR.strings.cd_settings),
                                 onClick = onSettings,
                                 modifier = Modifier.testTag("miniapp_settings_control"),
                             )

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d бозӣ</item>
+        <item quantity="other">%1$d бозӣ</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d ҳаракат</item>
+        <item quantity="other">%1$d ҳаракат</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d якҷоя</item>
+        <item quantity="other">%1$d якҷоя мешавад</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Бекор кардани истифода</item>
+        <item quantity="other">%1$d Бекор кардани истифода</item>
+    </plural>
+</resources>

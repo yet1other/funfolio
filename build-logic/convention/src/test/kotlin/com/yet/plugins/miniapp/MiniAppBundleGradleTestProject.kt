@@ -99,12 +99,15 @@ internal class MiniAppBundleGradleTestProject(
             "core/pattern", "miniapp/api", "miniapp/compose", "miniapp/metro", "miniapp/testkit",
             "miniapp/audio-presets",
         ).forEach { module -> copyCommonMain(sourceRoot, module) }
-        copyCommonMain(sourceRoot, "miniapp/audio") { relativePath ->
+        // The testkit resolves moko resources per platform.
+        copyCommonMain(sourceRoot, "miniapp/testkit", sourceSet = "androidMain")
+        copyCommonMain(sourceRoot, "miniapp/testkit", sourceSet = "iosMain")
+        copyCommonMain(sourceRoot, "miniapp/audio", includeFile = { relativePath ->
             "/internal/" !in "/$relativePath" &&
                 "/di/" !in "/$relativePath" &&
                 "/testing/" !in "/$relativePath" &&
                 !relativePath.endsWith("MiniAppAudioEngine.kt")
-        }
+        })
         write("core/pattern/build.gradle.kts", """
             plugins { id("com.plugins.kotlinMultiplatformPlugin") }
         """)
@@ -114,7 +117,7 @@ internal class MiniAppBundleGradleTestProject(
         """)
         write("miniapp/compose/build.gradle.kts", """
             plugins { id("com.plugins.kotlinMultiplatformPlugin"); id("com.plugins.composeMultiplatform") }
-            kotlin { sourceSets.commonMain.dependencies { api(project(":miniapp:api")); api(project(":miniapp:audio")); api(libs.decompose); api(libs.compose.components.resources) } }
+            kotlin { sourceSets.commonMain.dependencies { api(project(":miniapp:api")); api(project(":miniapp:audio")); api(libs.decompose); api(libs.moko.resources) } }
         """)
         write("miniapp/audio/build.gradle.kts", """
             plugins { id("com.plugins.kotlinMultiplatformPlugin") }
@@ -137,7 +140,7 @@ internal class MiniAppBundleGradleTestProject(
                     api(project(":miniapp:compose"))
                     api(project(":miniapp:metro"))
                     api(libs.decompose)
-                    api(libs.compose.components.resources)
+                    api(libs.moko.resources)
                     api(libs.kotlin.test)
                 }
             }
@@ -147,10 +150,11 @@ internal class MiniAppBundleGradleTestProject(
     private fun copyCommonMain(
         sourceRoot: Path,
         module: String,
+        sourceSet: String = "commonMain",
         includeFile: (String) -> Boolean = { true },
     ) {
-        val source = sourceRoot.resolve("$module/src/commonMain")
-        val target = root.resolve("$module/src/commonMain")
+        val source = sourceRoot.resolve("$module/src/$sourceSet")
+        val target = root.resolve("$module/src/$sourceSet")
         Files.walk(source).use { paths ->
             paths.forEach { sourcePath ->
                 val relativePath = source.relativize(sourcePath).toString().replace(java.io.File.separatorChar, '/')
@@ -286,6 +290,7 @@ internal class MiniAppBundleGradleTestProject(
             material3 = "1.10.0-alpha05"
             material3Adaptive = "1.3.0-beta02"
             decompose = "3.5.0"
+            moko = "0.27.1"
 
             [libraries]
             android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -302,7 +307,8 @@ internal class MiniAppBundleGradleTestProject(
             compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
             compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose" }
             compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose" }
-            compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
+            moko-resources = { module = "dev.icerock.moko:resources", version.ref = "moko" }
+            moko-resources-compose = { module = "dev.icerock.moko:resources-compose", version.ref = "moko" }
             decompose-compose = { module = "com.arkivanov.decompose:extensions-compose", version.ref = "decompose" }
             decompose = { module = "com.arkivanov.decompose:decompose", version.ref = "decompose" }
 

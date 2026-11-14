@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.disable_ads
 import funfolio.composeapp.generated.resources.disable_ads_anyway
 import funfolio.composeapp.generated.resources.disable_ads_body
@@ -21,7 +21,7 @@ import ge.yet.game.feature.settings.disableads.DisableAdsComponent
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
 import ge.yet.game.uikit.components.button.SecondaryWarmSandButton
 import ge.yet.game.screen.settings.SettingsHeader
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun DisableAdsContent(component: DisableAdsComponent) {
@@ -31,14 +31,14 @@ fun DisableAdsContent(component: DisableAdsComponent) {
             .padding(horizontal = 16.dp),
     ) {
         SettingsHeader(
-            title = stringResource(Res.string.disable_ads),
+            title = stringResource(MR.strings.disable_ads),
             onBackClicked = component::onBackClicked,
         )
 
         Spacer(Modifier.height(36.dp))
 
         Text(
-            text = stringResource(Res.string.disable_ads_title),
+            text = stringResource(MR.strings.disable_ads_title),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
@@ -48,7 +48,7 @@ fun DisableAdsContent(component: DisableAdsComponent) {
         Spacer(Modifier.height(16.dp))
 
         Text(
-            text = stringResource(Res.string.disable_ads_body),
+            text = stringResource(MR.strings.disable_ads_body),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -58,7 +58,7 @@ fun DisableAdsContent(component: DisableAdsComponent) {
         Spacer(Modifier.height(36.dp))
 
         PrimaryTerracottaButton(
-            text = stringResource(Res.string.keep_ads),
+            text = stringResource(MR.strings.keep_ads),
             onClick = component::onKeepAdsClicked,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -66,7 +66,7 @@ fun DisableAdsContent(component: DisableAdsComponent) {
         Spacer(Modifier.height(12.dp))
 
         SecondaryWarmSandButton(
-            text = stringResource(Res.string.disable_ads_anyway),
+            text = stringResource(MR.strings.disable_ads_anyway),
             onClick = component::onDisableAdsClicked,
             modifier = Modifier.fillMaxWidth(),
         )

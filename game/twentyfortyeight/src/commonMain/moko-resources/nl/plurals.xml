@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="other">%1$d spellen</item>
+        <item quantity="one">%1$d spel</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d verplaatsing</item>
+        <item quantity="other">%1$d bewegingen</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="other">%1$d samengevoegd</item>
+        <item quantity="one">%1$d samenvoegen</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Gebruik ongedaan maken</item>
+        <item quantity="other">%1$d Gebruik ongedaan maken</item>
+    </plural>
+</resources>

@@ -19,15 +19,15 @@ class CreateMiniAppTaskTest {
         MiniAppScaffoldRenderer("game.snake", "Snake & <Friends> \"'", ":game:snake").writeTo(target)
         assertEquals(
             setOf(
-                "AGENTS.md", "build.gradle.kts", "src/commonMain/composeResources/drawable/miniapp_icon.xml",
-                "src/commonMain/composeResources/values/strings.xml", "src/commonMain/kotlin/ge/yet/game/snake/component/root/RootComponent.kt",
+                "AGENTS.md", "build.gradle.kts", "src/commonMain/moko-resources/images/miniapp_icon.svg",
+                "src/commonMain/moko-resources/base/strings.xml", "src/commonMain/kotlin/ge/yet/game/snake/component/root/RootComponent.kt",
                 "src/commonMain/kotlin/ge/yet/game/snake/ui/screen/root/RootContent.kt", "src/commonMain/kotlin/ge/yet/game/snake/SnakePlugin.kt",
                 "src/commonMain/kotlin/ge/yet/game/snake/SnakeSession.kt", "src/commonMain/kotlin/ge/yet/game/snake/SnakeSessionGraph.kt",
                 "src/commonTest/kotlin/ge/yet/game/snake/SnakePluginContractTest.kt",
             ),
             target.walkTopDown().filter(File::isFile).map { it.relativeTo(target).invariantSeparatorsPath }.toSet(),
         )
-        assertEquals(true, target.resolve("src/commonMain/composeResources/values/strings.xml").readText().contains("Snake &amp; &lt;Friends&gt; &quot;&apos;"))
+        assertEquals(true, target.resolve("src/commonMain/moko-resources/base/strings.xml").readText().contains("Snake &amp; &lt;Friends&gt; &quot;&apos;"))
         assertContains(
             target.resolve("AGENTS.md").readText(),
             "MiniAppId(\"game.snake\").storageKey(localName)",
@@ -74,7 +74,7 @@ class CreateMiniAppTaskTest {
         assertEquals(
             true,
             target.resolve("src/commonMain/kotlin/ge/yet/sample/counter/CounterPlugin.kt").readText()
-                .contains("import ge.yet.miniapp.samples.counter.generated.resources.Res"),
+                .contains("import ge.yet.miniapp.samples.counter.generated.resources.MR"),
         )
         assertContains(
             target.resolve("AGENTS.md").readText(),

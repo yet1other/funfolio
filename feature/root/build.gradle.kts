@@ -23,6 +23,7 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.bundles.testing)
             implementation(projects.miniapp.testkit)
+            implementation(libs.moko.resources.test)
         }
     }
 }

@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.dark_theme
 import funfolio.composeapp.generated.resources.dark_theme_subtitle
 import funfolio.composeapp.generated.resources.more
@@ -32,7 +32,7 @@ import ge.yet.game.uikit.components.icon.Vibration
 import ge.yet.game.screen.settings.SettingsDivider
 import ge.yet.game.screen.settings.SettingsLinkRow
 import ge.yet.game.screen.settings.SettingsToggleRow
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun MainSettingsContent(component: MainSettingsComponent) {
@@ -44,7 +44,7 @@ fun MainSettingsContent(component: MainSettingsComponent) {
             .padding(horizontal = 16.dp),
     ) {
         Text(
-            text = stringResource(Res.string.settings),
+            text = stringResource(MR.strings.settings),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -53,8 +53,8 @@ fun MainSettingsContent(component: MainSettingsComponent) {
 
         SettingsToggleRow(
             icon = NotificationsActive,
-            title = stringResource(Res.string.music),
-            subtitle = stringResource(Res.string.music_subtitle),
+            title = stringResource(MR.strings.music),
+            subtitle = stringResource(MR.strings.music_subtitle),
             checked = model.musicEnabled,
             onCheckedChange = component::onMusicToggled,
         )
@@ -63,8 +63,8 @@ fun MainSettingsContent(component: MainSettingsComponent) {
 
         SettingsToggleRow(
             icon = NotificationsActive,
-            title = stringResource(Res.string.sfx),
-            subtitle = stringResource(Res.string.sfx_subtitle),
+            title = stringResource(MR.strings.sfx),
+            subtitle = stringResource(MR.strings.sfx_subtitle),
             checked = model.sfxEnabled,
             onCheckedChange = component::onSfxToggled,
         )
@@ -73,8 +73,8 @@ fun MainSettingsContent(component: MainSettingsComponent) {
 
         SettingsToggleRow(
             icon = Vibration,
-            title = stringResource(Res.string.vibration),
-            subtitle = stringResource(Res.string.vibration_subtitle),
+            title = stringResource(MR.strings.vibration),
+            subtitle = stringResource(MR.strings.vibration_subtitle),
             checked = model.vibrationEnabled,
             onCheckedChange = component::onVibrationToggled,
         )
@@ -83,8 +83,8 @@ fun MainSettingsContent(component: MainSettingsComponent) {
 
         SettingsToggleRow(
             icon = DarkMode,
-            title = stringResource(Res.string.dark_theme),
-            subtitle = stringResource(Res.string.dark_theme_subtitle),
+            title = stringResource(MR.strings.dark_theme),
+            subtitle = stringResource(MR.strings.dark_theme_subtitle),
             checked = model.darkTheme,
             onCheckedChange = component::onDarkThemeToggled,
         )
@@ -93,8 +93,8 @@ fun MainSettingsContent(component: MainSettingsComponent) {
 
         SettingsLinkRow(
             icon = Settings,
-            title = stringResource(Res.string.more),
-            subtitle = stringResource(Res.string.more_subtitle),
+            title = stringResource(MR.strings.more),
+            subtitle = stringResource(MR.strings.more_subtitle),
             external = false,
             onClick = component::onMoreClicked,
         )

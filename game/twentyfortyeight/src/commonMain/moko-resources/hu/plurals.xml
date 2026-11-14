@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d játék</item>
+        <item quantity="other">%1$d játék</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d lépés</item>
+        <item quantity="other">%1$d lépés</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d egyesítés</item>
+        <item quantity="other">%1$d egyesítés</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Használat visszavonása</item>
+        <item quantity="other">%1$d használat visszavonása</item>
+    </plural>
+</resources>

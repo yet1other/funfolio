@@ -14,12 +14,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.restart_description
 import ge.yet.game.twentyfortyeight.generated.resources.undo_description
 import ge.yet.game.uikit.components.icon.Restart
 import ge.yet.game.uikit.components.icon.Undo
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun GameActions(
@@ -34,14 +34,14 @@ internal fun GameActions(
     ) {
         GameIconAction(
             icon = Undo,
-            contentDescription = stringResource(Res.string.undo_description),
+            contentDescription = stringResource(MR.strings.undo_description),
             enabled = undoEnabled,
             onClick = onUndo,
             traversalIndex = 3f,
         )
         GameIconAction(
             icon = Restart,
-            contentDescription = stringResource(Res.string.restart_description),
+            contentDescription = stringResource(MR.strings.restart_description),
             enabled = true,
             onClick = onRestart,
             traversalIndex = 4f,

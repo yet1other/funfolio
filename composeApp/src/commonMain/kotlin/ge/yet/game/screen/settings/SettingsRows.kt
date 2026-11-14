@@ -21,13 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.cd_back
 import ge.yet.game.uikit.components.button.IconCircleButton
 import ge.yet.game.uikit.components.icon.ArrowBack
 import ge.yet.game.uikit.components.icon.OpenInNew
 import ge.yet.game.uikit.components.modifier.ringShadow
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun SettingsHeader(
@@ -42,7 +42,7 @@ internal fun SettingsHeader(
     ) {
         IconCircleButton(
             icon = ArrowBack,
-            contentDescription = stringResource(Res.string.cd_back),
+            contentDescription = stringResource(MR.strings.cd_back),
             onClick = onBackClicked,
         )
 

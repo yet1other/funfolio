@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.blockblast.component.result.GameResultComponent
-import ge.yet.game.blockblast.generated.resources.Res
+import ge.yet.game.blockblast.generated.resources.MR
 import ge.yet.game.blockblast.generated.resources.best
 import ge.yet.game.blockblast.generated.resources.cd_advertisement
 import ge.yet.game.blockblast.generated.resources.game_over
@@ -36,7 +36,7 @@ import ge.yet.game.blockblast.generated.resources.score
 import ge.yet.game.blockblast.ui.game.GameGrid
 import ge.yet.game.uikit.motion.rememberReducedMotion
 import ge.yet.game.miniapp.compose.MiniAppAdGate
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun GameResultContent(
@@ -195,7 +195,7 @@ private fun ResultTitle(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = stringResource(Res.string.game_over),
+            text = stringResource(MR.strings.game_over),
             style = when {
                 layoutPolicy.isUltraCompact -> MaterialTheme.typography.headlineSmall
                 layoutPolicy.isCompact -> MaterialTheme.typography.headlineMedium
@@ -206,7 +206,7 @@ private fun ResultTitle(
         )
         Spacer(Modifier.height(layoutPolicy.titleSpacingDp.dp))
         Text(
-            text = stringResource(Res.string.game_over_subtitle),
+            text = stringResource(MR.strings.game_over_subtitle),
             style = if (layoutPolicy.isUltraCompact) {
                 MaterialTheme.typography.bodySmall
             } else {
@@ -250,13 +250,13 @@ private fun ResultActions(
 ) {
     ResultCard(
         model = model,
-        scoreLabel = stringResource(Res.string.score),
-        bestLabel = stringResource(Res.string.best),
-        newBestLabel = stringResource(Res.string.new_best),
-        continueLabel = stringResource(Res.string.revive),
-        newGameLabel = stringResource(Res.string.new_game),
+        scoreLabel = stringResource(MR.strings.score),
+        bestLabel = stringResource(MR.strings.best),
+        newBestLabel = stringResource(MR.strings.new_best),
+        continueLabel = stringResource(MR.strings.revive),
+        newGameLabel = stringResource(MR.strings.new_game),
         advertisementLabel = if (willShowAd) {
-            stringResource(Res.string.cd_advertisement)
+            stringResource(MR.strings.cd_advertisement)
         } else {
             null
         },

@@ -29,19 +29,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.app.common.utils.formatScore
 import ge.yet.game.twentyfortyeight.component.result.ResultComponent
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.best
 import ge.yet.game.twentyfortyeight.generated.resources.game_over
 import ge.yet.game.twentyfortyeight.generated.resources.highest_tile
 import ge.yet.game.twentyfortyeight.generated.resources.new_game
 import ge.yet.game.twentyfortyeight.component.playing.store.UiErrorCode
 import ge.yet.game.twentyfortyeight.ui.common.errorText
-import ge.yet.game.twentyfortyeight.ui.common.movesValue
 import ge.yet.game.twentyfortyeight.ui.motion.MotionPolicy
 import ge.yet.game.twentyfortyeight.ui.motion.finiteEntryReveal
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
 import ge.yet.game.uikit.components.icon.Crown
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun ResultContent(
@@ -82,7 +81,7 @@ internal fun ResultContent(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Text(
-                        text = stringResource(Res.string.game_over),
+                        text = stringResource(MR.strings.game_over),
                         modifier = Modifier
                             .then(
                                 resultFocusRequester?.let { Modifier.focusRequester(it) }
@@ -103,13 +102,13 @@ internal fun ResultContent(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         ResultMetric(
-                            label = stringResource(Res.string.best),
+                            label = stringResource(MR.strings.best),
                             value = model.bestScore.formatScore(),
                             showCrown = true,
                             modifier = Modifier.weight(1f),
                         )
                         ResultMetric(
-                            label = stringResource(Res.string.highest_tile),
+                            label = stringResource(MR.strings.highest_tile),
                             value = model.highestTile.formatScore(),
                             modifier = Modifier.weight(1f),
                         )
@@ -123,7 +122,7 @@ internal fun ResultContent(
                         )
                     }
                     PrimaryTerracottaButton(
-                        text = stringResource(Res.string.new_game),
+                        text = stringResource(MR.strings.new_game),
                         onClick = onNewGame,
                         modifier = Modifier.fillMaxWidth(),
                     )

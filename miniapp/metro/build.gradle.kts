@@ -8,4 +8,7 @@ kotlin {
     sourceSets.commonMain.dependencies {
         api(projects.miniapp.compose)
     }
+    sourceSets.commonTest.dependencies {
+        implementation(libs.moko.resources.test)
+    }
 }

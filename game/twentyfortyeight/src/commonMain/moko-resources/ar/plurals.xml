@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">d$1% ﺔﺒﻌﻟ</item>
+        <item quantity="other">%1$d ﺔﺒﻌﻟ</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d ﺔﻛﺮﺣ</item>
+        <item quantity="other">%1$d ﺔﻛﺮﺣ</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d ﺞﻣﺩ</item>
+        <item quantity="other">d$1% ﺞﻣﺩ ﻢﺗ</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d ﻡﺍﺪﺨﺘﺳﻻ﻿ﺍ ﻦﻋ ﻊﺟﺍﺮﺗ</item>
+        <item quantity="other">%1$d ﺕﺎﻣﺍﺪﺨﺘﺳﻻ﻿ﺍ ﻦﻋ ﻊﺟﺍﺮﺗ</item>
+    </plural>
+</resources>

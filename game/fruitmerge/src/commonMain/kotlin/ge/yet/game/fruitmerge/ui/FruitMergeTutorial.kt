@@ -36,11 +36,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import ge.yet.game.fruitmerge.domain.model.FruitLevel
-import ge.yet.game.fruitmerge.generated.resources.Res
+import ge.yet.game.fruitmerge.generated.resources.MR
 import ge.yet.game.fruitmerge.generated.resources.tutorial_skip
 import ge.yet.game.fruitmerge.component.game.TutorialStep
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 import kotlin.math.abs
 
 private const val HAND_TIP_X = 0.41f
@@ -131,7 +131,7 @@ private fun TutorialLayer(
         }
     }
 
-    val skipDescription = stringResource(Res.string.tutorial_skip)
+    val skipDescription = stringResource(MR.strings.tutorial_skip)
     Box(modifier = modifier) {
         Canvas(Modifier.fillMaxSize()) {
             drawTutorialCard(step, boardBounds, previewX, progress.value, palette)

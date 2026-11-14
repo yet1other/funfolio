@@ -4,6 +4,12 @@ plugins {
     alias(libs.plugins.local.kotlin.multiplatform)
     alias(libs.plugins.local.compose.multiplatform)
     alias(libs.plugins.metro)
+    // Packages the Counter moko bundle into the iOS test executable.
+    alias(libs.plugins.mokoResources)
+}
+
+multiplatformResources {
+    resourcesPackage.set("ge.yet.game.miniapp.integration.generated.resources")
 }
 
 kotlin {
@@ -35,7 +41,7 @@ kotlin {
         implementation(projects.miniapp.metro)
         implementation(projects.miniapp.storage)
         implementation(projects.miniapp.testkit)
-        implementation(libs.compose.components.resources)
+        implementation(libs.moko.resources)
     }
 
     sourceSets.named("androidHostTest") {

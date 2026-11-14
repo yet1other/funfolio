@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import ge.yet.game.fruitmerge.component.result.FruitMergeResultSnapshot
 import ge.yet.game.fruitmerge.domain.model.FruitMergeState
 import ge.yet.game.fruitmerge.domain.model.RunPhase
-import ge.yet.game.fruitmerge.generated.resources.Res
+import ge.yet.game.fruitmerge.generated.resources.MR
 import ge.yet.game.fruitmerge.generated.resources.best_score
 import ge.yet.game.fruitmerge.generated.resources.board_description
 import ge.yet.game.fruitmerge.generated.resources.danger_line
@@ -36,7 +36,7 @@ import ge.yet.game.fruitmerge.generated.resources.score
 import ge.yet.game.uikit.components.score.ScoreCardState
 import ge.yet.game.uikit.components.score.compactScore
 import ge.yet.game.uikit.components.score.scoreCardState
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun FruitMergeResultContent(
@@ -67,7 +67,7 @@ internal fun FruitMergeResultContent(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = stringResource(Res.string.game_over),
+            text = stringResource(MR.strings.game_over),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Black,
             color = MaterialTheme.colorScheme.onBackground,
@@ -75,7 +75,7 @@ internal fun FruitMergeResultContent(
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            text = stringResource(Res.string.game_over_supporting),
+            text = stringResource(MR.strings.game_over_supporting),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -86,11 +86,11 @@ internal fun FruitMergeResultContent(
             faceTimeSeconds = faceTimeSeconds,
             reducedMotion = reducedMotion,
             boardDescription = stringResource(
-                Res.string.board_description,
+                MR.strings.board_description,
                 snapshot.score,
                 snapshot.bodies.size,
             ),
-            dangerDescription = stringResource(Res.string.danger_line),
+            dangerDescription = stringResource(MR.strings.danger_line),
             onClearTarget = {},
             showPreview = false,
             modifier = Modifier
@@ -107,7 +107,7 @@ internal fun FruitMergeResultContent(
         ) {
             if (scoreState != ScoreCardState.BestOnly) {
                 ResultValue(
-                    label = stringResource(Res.string.score),
+                    label = stringResource(MR.strings.score),
                     value = snapshot.score,
                     tag = FruitMergeTestTags.ResultScore,
                 )
@@ -115,9 +115,9 @@ internal fun FruitMergeResultContent(
             if (scoreState != ScoreCardState.ScoreOnly) {
                 ResultValue(
                     label = if (scoreState == ScoreCardState.BestOnly) {
-                        "♛ " + stringResource(Res.string.best_score)
+                        "♛ " + stringResource(MR.strings.best_score)
                     } else {
-                        stringResource(Res.string.best_score)
+                        stringResource(MR.strings.best_score)
                     },
                     value = snapshot.bestScore,
                     tag = FruitMergeTestTags.ResultBest,
@@ -135,7 +135,7 @@ internal fun FruitMergeResultContent(
                 contentColor = Color.White,
             ),
         ) {
-            Text(stringResource(Res.string.new_game), fontWeight = FontWeight.Black)
+            Text(stringResource(MR.strings.new_game), fontWeight = FontWeight.Black)
         }
     }
 }

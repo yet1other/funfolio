@@ -119,7 +119,9 @@ Use:
 - local snake-case storage names, never physical keys;
 - `MiniAppSessionContext.audio` and public audio presets for new audio;
 - `AdaptiveGameScaffold` where the game fits its layout model;
-- Compose resources for user-visible text and localized strings.
+- moko-resources for user-visible text, plurals and the SVG catalog icon
+  (`src/commonMain/moko-resources`); every translated locale must contain every
+  `base` key because iOS does not fall back to `base`.
 
 Do not depend on feature modules, application modules, another game/sample,
 native ad adapters, platform audio APIs or raw Multiplatform Settings. Do not

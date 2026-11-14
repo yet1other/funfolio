@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d Spiel</item>
+        <item quantity="other">%1$d Spiele</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d Umzug</item>
+        <item quantity="other">%1$d moves</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d zusammenführen</item>
+        <item quantity="other">%1$d führt zusammen</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Verwendung rückgängig machen</item>
+        <item quantity="other">%1$d Verwendungen rückgängig machen</item>
+    </plural>
+</resources>

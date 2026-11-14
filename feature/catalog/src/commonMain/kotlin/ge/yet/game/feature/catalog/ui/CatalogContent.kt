@@ -35,14 +35,13 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import ge.yet.game.feature.catalog.CatalogComponent
 import ge.yet.game.feature.catalog.PreviewCatalogComponent
-import ge.yet.game.feature.catalog.generated.resources.Res
-import ge.yet.game.feature.catalog.generated.resources.app_name
+import ge.yet.game.feature.catalog.generated.resources.MR
 import ge.yet.game.feature.catalog.generated.resources.catalog_empty_title
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppManifest
 import ge.yet.game.uikit.components.background.AmbientMeshBackground
 import ge.yet.game.uikit.theme.FunfolioTheme
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun CatalogContent(
@@ -83,7 +82,7 @@ private fun CatalogScreen(
             CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        text = stringResource(Res.string.app_name),
+                        text = "Funfolio",
                         modifier = Modifier.testTag("catalog_title"),
                     )
                 },
@@ -143,7 +142,7 @@ private fun CatalogGrid(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = stringResource(Res.string.catalog_empty_title),
+                    text = stringResource(MR.strings.catalog_empty_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

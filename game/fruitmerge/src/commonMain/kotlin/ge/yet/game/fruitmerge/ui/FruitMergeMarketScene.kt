@@ -33,7 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import ge.yet.game.fruitmerge.generated.resources.Res
+import ge.yet.game.fruitmerge.generated.resources.MR
 import ge.yet.game.fruitmerge.generated.resources.best_score
 import ge.yet.game.fruitmerge.generated.resources.score
 import ge.yet.game.uikit.components.background.AmbientMeshBackground
@@ -41,7 +41,7 @@ import ge.yet.game.uikit.components.score.ScoreCardState
 import ge.yet.game.uikit.components.score.compactScore
 import ge.yet.game.uikit.components.score.scoreCardState
 import ge.yet.game.uikit.theme.PieceColors
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Immutable
 internal data class FruitMergePalette(
@@ -124,8 +124,8 @@ internal fun MarketPriceTag(
 ) {
     val palette = rememberFruitMergePalette()
     val state = scoreCardState(bestScore, bestImprovedInRun)
-    val scoreLabel = stringResource(Res.string.score)
-    val bestLabel = stringResource(Res.string.best_score)
+    val scoreLabel = stringResource(MR.strings.score)
+    val bestLabel = stringResource(MR.strings.best_score)
     Surface(
         modifier = modifier.widthIn(min = 164.dp, max = 224.dp),
         shape = MaterialTheme.shapes.medium,

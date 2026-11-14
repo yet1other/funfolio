@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d קחשמ</item>
+        <item quantity="other">%1$d םיקחשמ</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d ךלהמ</item>
+        <item quantity="other">%1$d םיכלהמ</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d גוזימ</item>
+        <item quantity="other">%1$d םיגוזימ</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d שומיש לטב</item>
+        <item quantity="other">%1$d םישומיש לטב</item>
+    </plural>
+</resources>

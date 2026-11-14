@@ -2,25 +2,20 @@ package ge.yet.game.miniapp.testkit
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.arkivanov.decompose.ComponentContext
+import dev.icerock.moko.resources.test.createImageResourceMock
+import dev.icerock.moko.resources.test.createStringResourceMock
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.api.MiniAppId
-import ge.yet.game.miniapp.api.MiniAppSessionHost
-import ge.yet.game.miniapp.api.MiniAppVisibilitySource
 import ge.yet.game.miniapp.compose.MiniAppManifest
 import ge.yet.game.miniapp.compose.MiniAppPlugin
 import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.miniapp.compose.MiniAppSessionContext
 import ge.yet.game.miniapp.metro.DefaultMiniAppRegistry
 import ge.yet.game.miniapp.metro.RetainedMiniAppSession
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.InternalResourceApi
-import org.jetbrains.compose.resources.StringResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-@OptIn(InternalResourceApi::class)
 class MiniAppContractAssertionsTest {
     @Test
     fun `single plugin assertion accepts the expected contribution`() {
@@ -142,9 +137,9 @@ class MiniAppContractAssertionsTest {
     private class FakePlugin(id: MiniAppId) : MiniAppPlugin {
         override val manifest = MiniAppManifest(
             id = id,
-            title = StringResource("test:title", "title", emptySet()),
-            description = StringResource("test:description", "description", emptySet()),
-            icon = DrawableResource("test:icon", emptySet()),
+            title = createStringResourceMock(),
+            description = createStringResourceMock(),
+            icon = createImageResourceMock(),
             category = MiniAppCategoryId("sample"),
             sortPriority = 0,
         )

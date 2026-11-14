@@ -1,5 +1,8 @@
 package ge.yet.game.di
 
+import funfolio.composeapp.generated.resources.MR
+import funfolio.composeapp.generated.resources.aboutlibraries_json
+
 import android.content.Context
 import com.app.common.di.CommonBindings
 import dev.zacsweers.metro.AppScope
@@ -33,6 +36,10 @@ interface AndroidAppGraph : AppGraph {
 
     override val rootFactory: RootComponent.Factory
     val miniAppRegistry: MiniAppRegistry
+
+    @Provides
+    fun aboutLibrariesJson(context: Context): AboutLibrariesJson =
+        AboutLibrariesJson { MR.files.aboutlibraries_json.readText(context) }
 
     @DependencyGraph.Factory
     fun interface Factory {

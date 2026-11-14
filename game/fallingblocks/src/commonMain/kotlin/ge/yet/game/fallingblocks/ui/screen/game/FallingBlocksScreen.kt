@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.fallingblocks.component.game.FallingBlocksComponent
 import ge.yet.game.fallingblocks.domain.model.Board
-import ge.yet.game.fallingblocks.generated.resources.Res
+import ge.yet.game.fallingblocks.generated.resources.MR
 import ge.yet.game.fallingblocks.generated.resources.board_description
 import ge.yet.game.fallingblocks.ui.board.BoardGeometry
 import ge.yet.game.fallingblocks.ui.board.CrtBoard
@@ -24,7 +24,7 @@ import ge.yet.game.fallingblocks.ui.input.GestureEvent
 import ge.yet.game.fallingblocks.ui.input.fallingBlocksGestures
 import ge.yet.game.fallingblocks.ui.motion.rememberFallingBlocksMotionPolicy
 import ge.yet.game.fallingblocks.ui.tutorial.TutorialOverlay
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 internal object FallingBlocksTestTags {
     const val Board = "falling_blocks_board"
@@ -62,7 +62,7 @@ internal fun FallingBlocksScreen(
         val boardHeight = geometry.height.dp
         val cellSize = boardWidth / Board.WIDTH
         val description = stringResource(
-            Res.string.board_description,
+            MR.strings.board_description,
             state.score,
             state.level,
             state.lines,

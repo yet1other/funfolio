@@ -84,7 +84,7 @@ BlockBlast/
 | Module | Responsibility | Important dependencies |
 |---|---|---|
 | `:androidApp` | Android app entry point, packaging, Android SDK integration and Decompose Root retention across configuration changes | `:composeApp` |
-| `iosApp` | Native SwiftUI host, iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging | Imports the `ComposeApp` framework |
+| `iosApp` | Native SwiftUI host, copies moko-resources bundles in the `Copy moko-resources` build phase (`ENABLE_USER_SCRIPT_SANDBOXING = NO`), iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging | Imports the `ComposeApp` framework |
 | `:composeApp` | Shared application UI, app-owned resources, the common MiniApp frame and app composition | core, catalog/root/settings/review, monetization, the production MiniApp bundle and `:miniapp:compose` contracts |
 | `:core:domain` | Reusable platform-neutral domain contracts and app-level models | no project dependency declared |
 | `:core:common` | Shared reusable utilities and common infrastructure | no project dependency declared |
@@ -93,7 +93,7 @@ BlockBlast/
 | `:core:pattern` | Exact, bounded and audio-independent temporal event patterns | no project dependency declared |
 | `:core:uikit` | Shared Compose theme, design-system components and the reusable Material 3 adaptive game scaffold with a fold-aware rebalanced 50/50 two-pane policy | Compose convention, including Material 3 Adaptive |
 | `:feature:settings` | Settings components, stores and the confirmation/progress/result state holder for game-data reset | `:core:domain`, `:core:common`, `:miniapp:api` |
-| `:feature:catalog` | Registry-backed MiniApp catalog with adaptive host-owned Material 3 list cards and direct Play actions | `:miniapp:compose`, `:core:uikit`, Decompose, Compose resources and Haze |
+| `:feature:catalog` | Registry-backed MiniApp catalog with adaptive host-owned Material 3 list cards and direct Play actions | `:miniapp:compose`, `:core:uikit`, Decompose, moko-resources and Haze |
 | `:feature:review` | Reusable app-review policy, prompt persistence, analytics and component | `:core:domain`, `:core:common`, multiplatform-settings |
 | `:feature:root` | Decompose Catalog/running-MiniApp navigation and sheet ownership. Its runtime coordinator owns session creation, visibility, stale callbacks, session-bound audio opening/closure, reset/launch serialization and teardown-before-clear ordering. | core modules, `:feature:catalog`, `:feature:review`, `:feature:settings`, `:miniapp:api`, `:miniapp:audio`, `:miniapp:compose` |
 | `:game:blockblast` | Block Blast rules, models, persistence, bundled-audio filename mapping, Metro child graph, MiniApp plugin/session, components, tests and Compose UI | `funfolio.miniapp` convention; MiniApp/core contracts, ConfettiKit and MVIKotlin; no raw Settings, platform-audio or native-ad dependency |
@@ -107,9 +107,9 @@ BlockBlast/
 | `:miniapp:audio` | Procedural Music/SFX declarations, validation, shared PCM rendering and platform playback. Android uses an app-scoped streaming `AudioTrack` sink with float PCM and PCM16 fallback. iOS renders on a session-owned producer thread into a fixed SPSC stereo PCM ring; `AVAudioSourceNode` only drains prepared PCM through preallocated bridge buffers. | `:core:pattern`, `:miniapp:api`, `:core:common`, `:core:domain`, Essenty lifecycle; no Compose or feature dependency |
 | `:miniapp:audio-presets` | Original reusable instrument, SFX and deterministic soundscape fragments authored only through the public audio API | `:miniapp:audio` only |
 | `:miniapp:bundle` | Production MiniApp bundle with the generated registry expectation and allowlist verification | `:miniapp:metro`, allowlisted MiniApp projects only |
-| `:miniapp:testkit` | Reusable recording host, no-op audio/storage, mutable visibility source, lifecycle harness and plugin-contract assertions | MiniApp API, Compose and Metro contracts, Decompose, Compose resources, kotlin-test |
+| `:miniapp:testkit` | Reusable recording host, no-op audio/storage, mutable visibility source, lifecycle harness and plugin-contract assertions | MiniApp API, Compose and Metro contracts, Decompose, moko-resources, kotlin-test |
 | `:miniapp:samples:counter` | Generated reference plugin proving component state, runtime session inputs, child-graph scoping, retained sessions and asset-free procedural Music/SFX authoring | `funfolio.miniapp` convention; discovered automatically and intentionally absent from the shipping allowlist |
-| `:miniapp:integration-test` | Non-shipping host proving Counter Metro aggregation, generic Root/session lifecycle, real MiniAppFrame layout and Android/iOS Compose resources | `:miniapp:samples:counter` as `commonMainApi`, `:miniapp:metro`, `:miniapp:testkit`; test-only host composition dependencies |
+| `:miniapp:integration-test` | Non-shipping host proving Counter Metro aggregation, generic Root/session lifecycle, real MiniAppFrame layout and Android/iOS moko resources | `:miniapp:samples:counter` as `commonMainApi`, `:miniapp:metro`, `:miniapp:testkit`; test-only host composition dependencies |
 | `build-logic:convention` | Shared KMP setup for library modules | included Gradle build, not runtime code |
 | `build-logic:miniapp-settings` | Settings-phase discovery and typed shipping model for MiniApp projects | isolated Gradle plugin artifact; Gradle API only |
 
@@ -258,7 +258,7 @@ through a sibling staging directory. Discovery makes every project under
 invocation. There is no server, runtime catalog download or remote plugin
 loading.
 
-Generated projects apply only `funfolio.miniapp`. That convention supplies KMP, Compose resources, Metro, one direct `:miniapp:metro` framework edge, reusable `:miniapp:audio-presets` as an implementation dependency, and dependency-boundary validation. Contributors can use `MiniAppSessionContext.audio` and shared audio presets without declaring audio dependencies. They may use stable `:miniapp:*` contracts and the allowed inward core contracts, but must not depend on feature, application, concrete game/sample, data/telemetry, native-ad modules, platform audio APIs or external audio engines. Use `:miniapp:compose MiniAppAdsCapability` rather than `:monetization:ads`. Never add game-specific ad subtypes, placements or names to `:miniapp:compose`.
+Generated projects apply only `funfolio.miniapp`. That convention supplies KMP, Compose, moko-resources (`resourcesPackage` derived from the project path), Metro, one direct `:miniapp:metro` framework edge, reusable `:miniapp:audio-presets` as an implementation dependency, and dependency-boundary validation. Contributors can use `MiniAppSessionContext.audio` and shared audio presets without declaring audio dependencies. They may use stable `:miniapp:*` contracts and the allowed inward core contracts, but must not depend on feature, application, concrete game/sample, data/telemetry, native-ad modules, platform audio APIs or external audio engines. Use `:miniapp:compose MiniAppAdsCapability` rather than `:monetization:ads`. Never add game-specific ad subtypes, placements or names to `:miniapp:compose`.
 
 Do not inject or call the legacy `AudioRepository` from a generated MiniApp.
 Its bundled-file path is retained only for Block Blast and is not part of the
@@ -333,6 +333,21 @@ clickable card contains one Material 3 `ListItem` and launches the MiniApp as a
 single action; it contains no nested Play button or trailing affordance. The
 manifest exposes no cover art or per-game catalog colors. Details dialogs,
 context menus, Share actions and deep links are not part of the catalog UI.
+The `Funfolio` title is a literal, not a translated string.
+
+All modules use **moko-resources**, not Compose Resources:
+`src/commonMain/moko-resources/base/strings.xml` (English) and
+`<locale>/strings.xml`, `plurals.xml` with `<plural>`, `images/*.svg` and
+`files/`. Compose code uses `dev.icerock.moko.resources.compose.stringResource`,
+`pluralStringResource` and `painterResource` with `MR.strings|plurals|images.<key>`
+(accessors are imported per key, as generated by moko 0.27). A module that runs
+iOS tests against other modules' resources must apply the moko plugin itself so
+their bundles are packaged (as `:miniapp:integration-test` does). Manifest icons
+are SVG (`images/miniapp_icon.svg`); moko converts them to Android vector
+drawables and to vector assets in the iOS bundle. On iOS moko does **not** fall
+back to `base` for a key missing from a translated locale — the raw key is
+shown — so every translated locale must contain every base key. Tests use
+`dev.icerock.moko:resources-test` mocks instead of hand-built resources.
 
 ## Source Placement and Architecture
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d гульня</item>
+        <item quantity="other">%1$d гульняў</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d ход</item>
+        <item quantity="other">%1$d ходаў</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d зліццё</item>
+        <item quantity="other">%1$d аб'ядноўваецца</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Адмяніць выкарыстанне</item>
+        <item quantity="other">%1$d выкарыстання адмены</item>
+    </plural>
+</resources>

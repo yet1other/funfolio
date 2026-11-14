@@ -25,7 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.fallingblocks.component.result.ResultComponent
-import ge.yet.game.fallingblocks.generated.resources.Res
+import ge.yet.game.fallingblocks.generated.resources.MR
 import ge.yet.game.fallingblocks.generated.resources.advertisement_suffix
 import ge.yet.game.fallingblocks.generated.resources.best_label
 import ge.yet.game.fallingblocks.generated.resources.game_over_title
@@ -35,7 +35,7 @@ import ge.yet.game.fallingblocks.generated.resources.score_label
 import ge.yet.game.fallingblocks.generated.resources.try_again_action
 import ge.yet.game.fallingblocks.ui.board.CrtBoard
 import ge.yet.game.miniapp.compose.MiniAppAdGate
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 internal object FallingBlocksResultTags {
     const val Root = "falling_blocks_result"
@@ -131,7 +131,7 @@ private fun LandscapeResultLayout(
 @Composable
 private fun ResultTitle(policy: ResultLayoutPolicy) {
     Text(
-        text = stringResource(Res.string.game_over_title),
+        text = stringResource(MR.strings.game_over_title),
         style = when {
             policy.isUltraCompact -> MaterialTheme.typography.headlineSmall
             policy.isCompact -> MaterialTheme.typography.headlineMedium
@@ -145,7 +145,7 @@ private fun ResultTitle(policy: ResultLayoutPolicy) {
 @Composable
 private fun ResultBoard(model: ResultComponent.Model, budget: ResultLayoutBudget) {
     val occupied = model.snapshot.boardCells.count { it != null }
-    val boardDescription = stringResource(Res.string.result_board_description, occupied)
+    val boardDescription = stringResource(MR.strings.result_board_description, occupied)
     CrtBoard(
         board = model.snapshot.board(),
         active = model.snapshot.activePiece(),
@@ -169,12 +169,12 @@ private fun ResultActions(
 ) {
     ResultCard(
         model = model,
-        scoreLabel = stringResource(Res.string.score_label),
-        bestLabel = stringResource(Res.string.best_label),
-        continueLabel = stringResource(Res.string.try_again_action),
-        newGameLabel = stringResource(Res.string.new_game_action),
+        scoreLabel = stringResource(MR.strings.score_label),
+        bestLabel = stringResource(MR.strings.best_label),
+        continueLabel = stringResource(MR.strings.try_again_action),
+        newGameLabel = stringResource(MR.strings.new_game_action),
         advertisementLabel = if (advertisementExpected) {
-            stringResource(Res.string.advertisement_suffix)
+            stringResource(MR.strings.advertisement_suffix)
         } else {
             null
         },

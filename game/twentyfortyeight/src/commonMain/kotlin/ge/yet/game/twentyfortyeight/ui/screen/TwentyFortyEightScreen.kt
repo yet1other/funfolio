@@ -28,13 +28,13 @@ import ge.yet.game.twentyfortyeight.component.playing.store.UiErrorCode
 import ge.yet.game.twentyfortyeight.ui.gameplay.PlayingContent
 import ge.yet.game.twentyfortyeight.ui.overlay.OverlayContent
 import ge.yet.game.twentyfortyeight.ui.result.ResultContent
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.announcement_game_over
 import ge.yet.game.twentyfortyeight.generated.resources.announcement_move
 import ge.yet.game.twentyfortyeight.generated.resources.announcement_move_merge
 import ge.yet.game.twentyfortyeight.generated.resources.announcement_new_best
 import ge.yet.game.twentyfortyeight.generated.resources.announcement_victory
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun TwentyFortyEightScreen(
@@ -151,16 +151,16 @@ private fun AnnouncementLiveRegion(
 @Composable
 private fun announcementText(fact: AnnouncementFact): String = when (fact) {
     is AnnouncementFact.Move -> if (fact.largestMerge == null) {
-        stringResource(Res.string.announcement_move, fact.scoreDelta.toString())
+        stringResource(MR.strings.announcement_move, fact.scoreDelta.toString())
     } else {
         stringResource(
-            Res.string.announcement_move_merge,
+            MR.strings.announcement_move_merge,
             fact.scoreDelta.toString(),
             fact.largestMerge.toString(),
         )
     }
     is AnnouncementFact.NewBest ->
-        stringResource(Res.string.announcement_new_best, fact.value.toString())
-    AnnouncementFact.Victory -> stringResource(Res.string.announcement_victory)
-    AnnouncementFact.GameOver -> stringResource(Res.string.announcement_game_over)
+        stringResource(MR.strings.announcement_new_best, fact.value.toString())
+    AnnouncementFact.Victory -> stringResource(MR.strings.announcement_victory)
+    AnnouncementFact.GameOver -> stringResource(MR.strings.announcement_game_over)
 }

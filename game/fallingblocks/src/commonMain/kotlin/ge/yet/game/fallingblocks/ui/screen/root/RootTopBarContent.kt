@@ -25,13 +25,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.fallingblocks.component.root.RootComponent
-import ge.yet.game.fallingblocks.generated.resources.Res
+import ge.yet.game.fallingblocks.generated.resources.MR
 import ge.yet.game.fallingblocks.generated.resources.best_label
 import ge.yet.game.fallingblocks.generated.resources.score_label
 import ge.yet.game.uikit.components.modifier.ringShadow
 import ge.yet.game.uikit.components.modifier.whisperShadow
 import ge.yet.game.uikit.components.score.compactScore
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun RootTopBarContent(component: RootComponent) {
@@ -86,20 +86,20 @@ internal fun FallingBlocksScoreHeader(
     ) {
         if (isRecord) {
             ScorePill(
-                label = stringResource(Res.string.best_label),
+                label = stringResource(MR.strings.best_label),
                 value = score,
                 highlight = true,
                 compact = compact,
             )
         } else {
             ScorePill(
-                label = stringResource(Res.string.score_label),
+                label = stringResource(MR.strings.score_label),
                 value = score,
                 highlight = false,
                 compact = compact,
             )
             ScorePill(
-                label = stringResource(Res.string.best_label),
+                label = stringResource(MR.strings.best_label),
                 value = bestScore,
                 highlight = true,
                 compact = compact,

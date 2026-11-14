@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d ойын</item>
+        <item quantity="other">%1$d ойын</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d жылжыту</item>
+        <item quantity="other">%1$d жылжыту</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d біріктіру</item>
+        <item quantity="other">%1$d біріктіреді</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Пайдалануды болдырмау</item>
+        <item quantity="other">%1$d пайдалануды болдырмау</item>
+    </plural>
+</resources>

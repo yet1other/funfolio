@@ -11,8 +11,11 @@ kotlin {
             api(libs.compose.runtime)
             api(libs.compose.material3)
             api(libs.compose.ui)
-            api(libs.compose.components.resources)
+            api(libs.moko.resources)
             api(libs.decompose)
+        }
+        commonTest.dependencies {
+            implementation(libs.moko.resources.test)
         }
     }
 }

@@ -1,6 +1,5 @@
 package ge.yet.game.di
 
-import funfolio.composeapp.generated.resources.Res
 import com.app.common.AppDispatchers
 import com.mikepenz.aboutlibraries.Libs
 import dev.zacsweers.metro.Inject
@@ -8,18 +7,23 @@ import ge.yet.game.feature.settings.libraries.LibrariesProvider
 import ge.yet.game.feature.settings.libraries.LibrariesSettingsComponent
 import kotlinx.coroutines.withContext
 
-private const val ABOUT_LIBRARIES_RESOURCE = "files/aboutlibraries.json"
+/**
+ * Reads the bundled `moko-resources/files/aboutlibraries.json`. Platform graphs provide it
+ * because Android needs a [android.content.Context] to open moko file resources.
+ */
+fun interface AboutLibrariesJson {
+    fun read(): String
+}
 
 @Inject
 internal class ComposeLibrariesProvider(
     private val dispatchers: AppDispatchers,
+    private val aboutLibrariesJson: AboutLibrariesJson,
 ) : LibrariesProvider {
 
     override suspend fun loadLibraries(): List<LibrariesSettingsComponent.Library> =
         withContext(dispatchers.default) {
-            parseLibraries(
-                json = Res.readBytes(ABOUT_LIBRARIES_RESOURCE).decodeToString(),
-            )
+            parseLibraries(json = aboutLibrariesJson.read())
         }
 }
 

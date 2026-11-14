@@ -29,7 +29,7 @@ import ge.yet.game.twentyfortyeight.domain.model.Direction
 import ge.yet.game.twentyfortyeight.domain.model.RuntimeBoard
 import ge.yet.game.twentyfortyeight.domain.model.TileId
 import ge.yet.game.twentyfortyeight.domain.model.TileValue
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.board_empty_cell
 import ge.yet.game.twentyfortyeight.generated.resources.board_row_summary
 import ge.yet.game.twentyfortyeight.generated.resources.board_summary
@@ -39,7 +39,7 @@ import ge.yet.game.twentyfortyeight.generated.resources.move_right
 import ge.yet.game.twentyfortyeight.generated.resources.move_up
 import ge.yet.game.twentyfortyeight.component.playing.store.VisualTransition
 import ge.yet.game.twentyfortyeight.ui.motion.rememberMotionPolicy
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 internal data class BoardTileModel(
     val id: TileId,
@@ -88,10 +88,10 @@ internal fun TwentyFortyEightBoard(
     onTransitionCompleted: (Long) -> Unit = {},
     focusRequester: FocusRequester? = null,
 ) {
-    val emptyCell = stringResource(Res.string.board_empty_cell)
+    val emptyCell = stringResource(MR.strings.board_empty_cell)
     val summaryCells = model.tiles.map { tile -> tile?.value?.value?.toString() ?: emptyCell }
     val firstRow = stringResource(
-        Res.string.board_row_summary,
+        MR.strings.board_row_summary,
         1,
         summaryCells[0],
         summaryCells[1],
@@ -99,7 +99,7 @@ internal fun TwentyFortyEightBoard(
         summaryCells[3],
     )
     val secondRow = stringResource(
-        Res.string.board_row_summary,
+        MR.strings.board_row_summary,
         2,
         summaryCells[4],
         summaryCells[5],
@@ -107,7 +107,7 @@ internal fun TwentyFortyEightBoard(
         summaryCells[7],
     )
     val thirdRow = stringResource(
-        Res.string.board_row_summary,
+        MR.strings.board_row_summary,
         3,
         summaryCells[8],
         summaryCells[9],
@@ -115,7 +115,7 @@ internal fun TwentyFortyEightBoard(
         summaryCells[11],
     )
     val fourthRow = stringResource(
-        Res.string.board_row_summary,
+        MR.strings.board_row_summary,
         4,
         summaryCells[12],
         summaryCells[13],
@@ -123,17 +123,17 @@ internal fun TwentyFortyEightBoard(
         summaryCells[15],
     )
     val summary = stringResource(
-        Res.string.board_summary,
+        MR.strings.board_summary,
         firstRow,
         secondRow,
         thirdRow,
         fourthRow,
     )
     val actionLabels = mapOf(
-        Direction.Up to stringResource(Res.string.move_up),
-        Direction.Down to stringResource(Res.string.move_down),
-        Direction.Left to stringResource(Res.string.move_left),
-        Direction.Right to stringResource(Res.string.move_right),
+        Direction.Up to stringResource(MR.strings.move_up),
+        Direction.Down to stringResource(MR.strings.move_down),
+        Direction.Left to stringResource(MR.strings.move_left),
+        Direction.Right to stringResource(MR.strings.move_right),
     )
     val occupiedTiles = if (model.transition == null) model.tiles.filterNotNull() else emptyList()
     val tileTheme = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {

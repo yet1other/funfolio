@@ -1,5 +1,7 @@
 package ge.yet.game.feature.root
 
+import dev.icerock.moko.resources.test.createImageResourceMock
+import dev.icerock.moko.resources.test.createStringResourceMock
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.app.common.decompose.coroutineScope
@@ -53,9 +55,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.InternalResourceApi
-import org.jetbrains.compose.resources.StringResource
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -65,7 +64,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertSame
 
-@OptIn(ExperimentalCoroutinesApi::class, InternalResourceApi::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class MiniAppRuntimeCoordinatorTest {
     private val dispatcher = UnconfinedTestDispatcher()
     private val lifecycles = mutableListOf<LifecycleRegistry>()
@@ -852,9 +851,9 @@ class MiniAppRuntimeCoordinatorTest {
 
         private fun manifest(id: MiniAppId) = MiniAppManifest(
             id = id,
-            title = StringResource("test:${id.value}:title", "title", emptySet()),
-            description = StringResource("test:${id.value}:description", "description", emptySet()),
-            icon = DrawableResource("test:${id.value}:icon", emptySet()),
+            title = createStringResourceMock(),
+            description = createStringResourceMock(),
+            icon = createImageResourceMock(),
             category = MiniAppCategoryId("game"),
             sortPriority = 0,
         )

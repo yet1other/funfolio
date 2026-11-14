@@ -9,12 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.back_to_catalog
 import funfolio.composeapp.generated.resources.miniapp_unavailable
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun MiniAppUnavailableContent(
@@ -28,11 +28,11 @@ fun MiniAppUnavailableContent(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = stringResource(Res.string.miniapp_unavailable, id.value),
+            text = stringResource(MR.strings.miniapp_unavailable, id.value),
             style = MaterialTheme.typography.titleLarge,
         )
         PrimaryTerracottaButton(
-            text = stringResource(Res.string.back_to_catalog),
+            text = stringResource(MR.strings.back_to_catalog),
             onClick = onBack,
         )
     }

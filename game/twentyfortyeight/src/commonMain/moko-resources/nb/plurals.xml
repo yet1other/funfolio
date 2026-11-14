@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d spill</item>
+        <item quantity="other">%1$d spill</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d trekk</item>
+        <item quantity="other">%1$d trekk</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="other">%1$d fusjoner</item>
+        <item quantity="one">%1$d sammenslåing</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="other">%1$d Angre bruk</item>
+        <item quantity="one">%1$d Angre bruk</item>
+    </plural>
+</resources>

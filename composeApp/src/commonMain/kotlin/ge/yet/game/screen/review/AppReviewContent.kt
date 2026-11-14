@@ -25,12 +25,12 @@ import androidx.compose.ui.unit.dp
 import ge.yet.game.feature.review.AppReviewComponent
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
 import ge.yet.game.uikit.components.button.SecondaryWarmSandButton
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.review_prompt_body
 import funfolio.composeapp.generated.resources.review_prompt_dont_show
 import funfolio.composeapp.generated.resources.review_prompt_leave_feedback
 import funfolio.composeapp.generated.resources.review_prompt_title
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun AppReviewContent(component: AppReviewComponent) {
@@ -44,14 +44,14 @@ fun AppReviewContent(component: AppReviewComponent) {
         AnthropicMark()
         Spacer(Modifier.height(18.dp))
         Text(
-            text = stringResource(Res.string.review_prompt_title),
+            text = stringResource(MR.strings.review_prompt_title),
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            text = stringResource(Res.string.review_prompt_body),
+            text = stringResource(MR.strings.review_prompt_body),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -62,12 +62,12 @@ fun AppReviewContent(component: AppReviewComponent) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             PrimaryTerracottaButton(
-                text = stringResource(Res.string.review_prompt_leave_feedback),
+                text = stringResource(MR.strings.review_prompt_leave_feedback),
                 onClick = component::onLeaveFeedbackClicked,
                 modifier = Modifier.fillMaxWidth(),
             )
             SecondaryWarmSandButton(
-                text = stringResource(Res.string.review_prompt_dont_show),
+                text = stringResource(MR.strings.review_prompt_dont_show),
                 onClick = component::onDontShowAgainClicked,
                 modifier = Modifier.fillMaxWidth(),
             )

@@ -1,14 +1,10 @@
 package ge.yet.game.miniapp.metro
 
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.InternalResourceApi
-import org.jetbrains.compose.resources.StringResource
+import dev.icerock.moko.resources.test.createImageResourceMock
+import dev.icerock.moko.resources.test.createStringResourceMock
 
-@OptIn(InternalResourceApi::class)
-internal val fakeTitle = StringResource("test:title", "title", emptySet())
+internal val fakeTitle = createStringResourceMock()
 
-@OptIn(InternalResourceApi::class)
-internal val fakeDescription = StringResource("test:description", "description", emptySet())
+internal val fakeDescription = createStringResourceMock()
 
-@OptIn(InternalResourceApi::class)
-internal val fakeIcon = DrawableResource("test:icon", emptySet())
+internal val fakeIcon = createImageResourceMock()

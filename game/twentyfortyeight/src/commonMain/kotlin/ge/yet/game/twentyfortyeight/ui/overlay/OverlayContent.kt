@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.app.common.utils.formatScore
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.twentyfortyeight.component.overlay.OverlayComponent
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.best
 import ge.yet.game.twentyfortyeight.generated.resources.cancel
 import ge.yet.game.twentyfortyeight.generated.resources.continue_game
@@ -40,7 +40,7 @@ import ge.yet.game.twentyfortyeight.ui.motion.finiteEntryReveal
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
 import ge.yet.game.uikit.components.button.SecondaryWarmSandButton
 import ge.yet.game.uikit.components.sheet.ClaudeBottomSheet
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 internal fun OverlayContent(
@@ -84,7 +84,7 @@ private fun VictoryOverlay(
     ClaudeBottomSheet(onDismiss = onDismiss, modifier = modifier) {
         OverlayColumn {
             Text(
-                text = stringResource(Res.string.victory),
+                text = stringResource(MR.strings.victory),
                 modifier = Modifier
                     .then(
                         focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier,
@@ -100,7 +100,7 @@ private fun VictoryOverlay(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             OverlayStatisticRow(
-                stringResource(Res.string.score),
+                stringResource(MR.strings.score),
                 model.score.formatScore(),
                 Modifier.finiteEntryReveal(
                     normalDurationMs = MotionPolicy.Normal.crownMs,
@@ -108,7 +108,7 @@ private fun VictoryOverlay(
                 ),
             )
             OverlayStatisticRow(
-                stringResource(Res.string.best),
+                stringResource(MR.strings.best),
                 model.bestScore.formatScore(),
                 Modifier.finiteEntryReveal(
                     normalDurationMs = MotionPolicy.Normal.crownMs,
@@ -116,7 +116,7 @@ private fun VictoryOverlay(
                 ),
             )
             PrimaryTerracottaButton(
-                text = stringResource(Res.string.continue_game),
+                text = stringResource(MR.strings.continue_game),
                 onClick = onContinue,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -126,7 +126,7 @@ private fun VictoryOverlay(
                     ),
             )
             SecondaryWarmSandButton(
-                text = stringResource(Res.string.restart),
+                text = stringResource(MR.strings.restart),
                 onClick = onRestart,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -149,14 +149,14 @@ private fun RestartConfirmationOverlay(
     ClaudeBottomSheet(onDismiss = onDismiss, modifier = modifier) {
         OverlayColumn {
             Text(
-                text = stringResource(Res.string.restart_confirmation_title),
+                text = stringResource(MR.strings.restart_confirmation_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = stringResource(
-                    Res.string.restart_confirmation_body,
+                    MR.strings.restart_confirmation_body,
                     model.score.formatScore(),
                     movesValue(model.successfulMovesInRun),
                 ),
@@ -165,12 +165,12 @@ private fun RestartConfirmationOverlay(
                 textAlign = TextAlign.Center,
             )
             PrimaryTerracottaButton(
-                text = stringResource(Res.string.restart),
+                text = stringResource(MR.strings.restart),
                 onClick = onConfirm,
                 modifier = Modifier.fillMaxWidth(),
             )
             SecondaryWarmSandButton(
-                text = stringResource(Res.string.cancel),
+                text = stringResource(MR.strings.cancel),
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
             )

@@ -53,6 +53,7 @@ dependencies {
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.compose.gradlePlugin)
     compileOnly(libs.metro.plugin)
+    compileOnly(libs.moko.resources.gradlePlugin)
 
     compileOnly(projects.miniappSettings)
 
@@ -66,6 +67,7 @@ dependencies {
     testRuntimeOnly(libs.compose.compiler.gradle.plugin)
     testRuntimeOnly(libs.compose.gradlePlugin)
     testRuntimeOnly(libs.metro.plugin)
+    testRuntimeOnly(libs.moko.resources.gradlePlugin)
 }
 
 tasks.withType<Test>().configureEach {
@@ -86,5 +88,7 @@ tasks.withType<Test>().configureEach {
     inputs.dir(rootProject.projectDir.parentFile.resolve("miniapp/audio-presets/src/commonMain"))
     inputs.dir(rootProject.projectDir.parentFile.resolve("miniapp/metro/src/commonMain"))
     inputs.dir(rootProject.projectDir.parentFile.resolve("miniapp/testkit/src/commonMain"))
+    inputs.dir(rootProject.projectDir.parentFile.resolve("miniapp/testkit/src/androidMain"))
+    inputs.dir(rootProject.projectDir.parentFile.resolve("miniapp/testkit/src/iosMain"))
     inputs.dir(rootProject.projectDir.parentFile.resolve("core/pattern/src/commonMain"))
 }

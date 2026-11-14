@@ -20,11 +20,11 @@ const expectedLocales = applicationLocales.filter(
 );
 
 const resourceRoots = [
-  "composeApp/src/commonMain/composeResources",
-  "feature/catalog/src/commonMain/composeResources",
-  "game/blockblast/src/commonMain/composeResources",
-  "game/twentyfortyeight/src/commonMain/composeResources",
-  "game/fruitmerge/src/commonMain/composeResources",
+  "composeApp/src/commonMain/moko-resources",
+  "feature/catalog/src/commonMain/moko-resources",
+  "game/blockblast/src/commonMain/moko-resources",
+  "game/twentyfortyeight/src/commonMain/moko-resources",
+  "game/fruitmerge/src/commonMain/moko-resources",
 ];
 
 function assert(condition, message) {
@@ -34,8 +34,8 @@ function assert(condition, message) {
 function localesAt(relativeRoot) {
   return fs
     .readdirSync(path.join(repositoryRoot, relativeRoot), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name.startsWith("values"))
-    .map((entry) => (entry.name === "values" ? "en" : entry.name.slice("values-".length)))
+    .filter((entry) => entry.isDirectory() && !["images", "files"].includes(entry.name))
+    .map((entry) => (entry.name === "base" ? "en" : entry.name))
     .sort();
 }
 

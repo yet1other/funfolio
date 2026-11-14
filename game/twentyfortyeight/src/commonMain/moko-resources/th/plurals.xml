@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d เกม</item>
+        <item quantity="other">%1$d เกม</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d ย้าย</item>
+        <item quantity="other">%1$d เคลื่อนไหว</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="other">%1$d ผสานกัน</item>
+        <item quantity="one">%1$d ผสาน</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="other">%1$d เลิกทำการใช้งาน</item>
+        <item quantity="one">%1$d เลิกทำการใช้งาน</item>
+    </plural>
+</resources>

@@ -21,7 +21,7 @@ import ge.yet.game.miniapp.testkit.RecordingMiniAppSessionHost
 import ge.yet.game.miniapp.testkit.TestMiniAppSessionContext
 import ge.yet.game.twentyfortyeight.di.TwentyFortyEightAppBindings
 import ge.yet.game.twentyfortyeight.di.TwentyFortyEightSessionGraph
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.miniapp_description
 import ge.yet.game.twentyfortyeight.generated.resources.miniapp_icon
 import ge.yet.game.twentyfortyeight.generated.resources.miniapp_title
@@ -65,7 +65,7 @@ class TwentyFortyEightPluginContractTest {
         )
 
         assertEquals(MiniAppId("game.twentyfortyeight"), plugin.manifest.id)
-        assertEquals(Res.string.miniapp_title, plugin.manifest.title)
+        assertEquals(MR.strings.miniapp_title, plugin.manifest.title)
         assertEquals(0, graphCreations)
     }
 
@@ -76,9 +76,9 @@ class TwentyFortyEightPluginContractTest {
         )
 
         assertEquals(MiniAppId("game.twentyfortyeight"), plugin.manifest.id)
-        assertEquals(Res.string.miniapp_title, plugin.manifest.title)
-        assertEquals(Res.string.miniapp_description, plugin.manifest.description)
-        assertEquals(Res.drawable.miniapp_icon, plugin.manifest.icon)
+        assertEquals(MR.strings.miniapp_title, plugin.manifest.title)
+        assertEquals(MR.strings.miniapp_description, plugin.manifest.description)
+        assertEquals(MR.images.miniapp_icon, plugin.manifest.icon)
         assertEquals(MiniAppCategoryId("game"), plugin.manifest.category)
         assertEquals(100, plugin.manifest.sortPriority)
     }

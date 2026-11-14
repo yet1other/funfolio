@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">trò chơi %1$d</item>
+        <item quantity="other">%1$d trò chơi</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d di chuyển</item>
+        <item quantity="other">%1$d di chuyển</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">hợp nhất %1$d</item>
+        <item quantity="other">%1$d hợp nhất</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d Hoàn tác việc sử dụng</item>
+        <item quantity="other">%1$d Hoàn tác việc sử dụng</item>
+    </plural>
+</resources>

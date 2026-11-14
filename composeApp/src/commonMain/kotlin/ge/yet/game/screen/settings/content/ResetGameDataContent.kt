@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.cancel
 import funfolio.composeapp.generated.resources.clear_game_data_action
 import funfolio.composeapp.generated.resources.clear_game_data_body
@@ -34,7 +34,7 @@ import ge.yet.game.feature.settings.reset.ResetGameDataComponent
 import ge.yet.game.screen.settings.SettingsHeader
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
 import ge.yet.game.uikit.components.button.SecondaryWarmSandButton
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun ResetGameDataContent(
@@ -48,7 +48,7 @@ fun ResetGameDataContent(
             .padding(horizontal = 16.dp),
     ) {
         SettingsHeader(
-            title = stringResource(Res.string.clear_game_data_title),
+            title = stringResource(MR.strings.clear_game_data_title),
             onBackClicked = component::onBackClicked,
         )
         Spacer(Modifier.height(24.dp))
@@ -65,12 +65,12 @@ fun ResetGameDataContent(
 @Composable
 private fun ConfirmingContent(component: ResetGameDataComponent) {
     Text(
-        text = stringResource(Res.string.clear_game_data_body),
+        text = stringResource(MR.strings.clear_game_data_body),
         style = MaterialTheme.typography.bodyLarge,
     )
     Spacer(Modifier.height(12.dp))
     Text(
-        text = stringResource(Res.string.clear_game_data_preferences_kept),
+        text = stringResource(MR.strings.clear_game_data_preferences_kept),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -83,11 +83,11 @@ private fun ConfirmingContent(component: ResetGameDataComponent) {
             contentColor = MaterialTheme.colorScheme.onError,
         ),
     ) {
-        Text(stringResource(Res.string.clear_game_data_action), fontWeight = FontWeight.SemiBold)
+        Text(stringResource(MR.strings.clear_game_data_action), fontWeight = FontWeight.SemiBold)
     }
     Spacer(Modifier.height(12.dp))
     SecondaryWarmSandButton(
-        text = stringResource(Res.string.cancel),
+        text = stringResource(MR.strings.cancel),
         onClick = component::onBackClicked,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -101,16 +101,16 @@ private fun ClearingContent() {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         CircularProgressIndicator()
-        Text(stringResource(Res.string.clearing_game_data), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(MR.strings.clearing_game_data), style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable
 private fun SuccessContent(component: ResetGameDataComponent) {
-    Text(stringResource(Res.string.game_data_cleared), style = MaterialTheme.typography.bodyLarge)
+    Text(stringResource(MR.strings.game_data_cleared), style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(24.dp))
     PrimaryTerracottaButton(
-        text = stringResource(Res.string.done),
+        text = stringResource(MR.strings.done),
         onClick = component::onBackClicked,
         modifier = Modifier.fillMaxWidth().testTag("clear_game_data_done"),
     )
@@ -121,7 +121,7 @@ private fun FailureContent(
     component: ResetGameDataComponent,
     status: ResetGameDataComponent.Status.PartialFailure,
 ) {
-    Text(stringResource(Res.string.game_data_clear_failed), style = MaterialTheme.typography.bodyLarge)
+    Text(stringResource(MR.strings.game_data_clear_failed), style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(12.dp))
     Text(
         text = status.failedMiniAppIds.map { it.value }.sorted().joinToString(separator = "\n"),
@@ -131,13 +131,13 @@ private fun FailureContent(
     )
     Spacer(Modifier.height(24.dp))
     PrimaryTerracottaButton(
-        text = stringResource(Res.string.retry),
+        text = stringResource(MR.strings.retry),
         onClick = component::onRetryClicked,
         modifier = Modifier.fillMaxWidth().testTag("clear_game_data_retry"),
     )
     Spacer(Modifier.height(12.dp))
     SecondaryWarmSandButton(
-        text = stringResource(Res.string.done),
+        text = stringResource(MR.strings.done),
         onClick = component::onBackClicked,
         modifier = Modifier.fillMaxWidth(),
     )

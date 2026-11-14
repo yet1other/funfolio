@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$dটি গেম</item>
+        <item quantity="other">%1$dটি গেম</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d সরানো</item>
+        <item quantity="other">%1$d মুভ</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d মার্জ</item>
+        <item quantity="other">%1$dটি মার্জ</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d ব্যবহার পূর্বাবস্থায় ফেরান৷</item>
+        <item quantity="other">%1$d ব্যবহার পূর্বাবস্থায় ফেরান৷</item>
+    </plural>
+</resources>

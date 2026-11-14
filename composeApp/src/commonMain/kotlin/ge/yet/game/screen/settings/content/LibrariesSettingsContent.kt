@@ -19,14 +19,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import funfolio.composeapp.generated.resources.Res
+import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.open_source_libraries
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.feature.settings.libraries.LibrariesSettingsComponent
 import ge.yet.game.uikit.components.icon.OpenInNew
 import ge.yet.game.screen.settings.SettingsDivider
 import ge.yet.game.screen.settings.SettingsHeader
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun LibrariesSettingsContent(component: LibrariesSettingsComponent) {
@@ -55,7 +55,7 @@ private fun LibrariesSettingsContent(
     ) {
         item {
             SettingsHeader(
-                title = stringResource(Res.string.open_source_libraries),
+                title = stringResource(MR.strings.open_source_libraries),
                 onBackClicked = onBackClicked,
                 modifier = Modifier.padding(bottom = 12.dp),
             )

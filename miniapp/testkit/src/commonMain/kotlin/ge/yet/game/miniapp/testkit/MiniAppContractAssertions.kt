@@ -7,9 +7,6 @@ import ge.yet.game.miniapp.compose.MiniAppPlugin
 import ge.yet.game.miniapp.compose.MiniAppRegistry
 import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.miniapp.metro.RetainedMiniAppSession
-import org.jetbrains.compose.resources.getDrawableResourceBytes
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -59,10 +56,10 @@ object MiniAppContractAssertions {
         )
     }
 
-    suspend fun assertResourcesResolvable(manifest: MiniAppManifest) {
-        assertTrue(getString(manifest.title).isNotBlank())
-        assertTrue(getString(manifest.description).isNotBlank())
-        val environment = getSystemResourceEnvironment()
-        assertTrue(getDrawableResourceBytes(environment, manifest.icon).isNotEmpty())
+    /** Asserts the manifest's moko title, description and icon resolve on the current platform. */
+    fun assertResourcesResolvable(manifest: MiniAppManifest) {
+        assertTrue(resolveText(manifest.title).isNotBlank(), "title must resolve")
+        assertTrue(resolveText(manifest.description).isNotBlank(), "description must resolve")
+        assertTrue(imageResolves(manifest.icon), "icon must resolve")
     }
 }

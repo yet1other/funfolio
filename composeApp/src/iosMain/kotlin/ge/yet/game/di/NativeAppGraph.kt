@@ -3,6 +3,9 @@ package ge.yet.game.di
 import com.app.common.di.CommonBindings
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
+import funfolio.composeapp.generated.resources.MR
+import funfolio.composeapp.generated.resources.aboutlibraries_json
 import dev.zacsweers.metro.createGraphFactory
 import ge.yet.game.data.di.DataBindings
 import ge.yet.game.data.di.NativeDataBindings
@@ -33,6 +36,10 @@ interface NativeAppGraph : AppGraph {
 
     override val rootFactory: RootComponent.Factory
     val miniAppRegistry: MiniAppRegistry
+
+    @Provides
+    fun aboutLibrariesJson(): AboutLibrariesJson =
+        AboutLibrariesJson { MR.files.aboutlibraries_json.readText() }
 
     @DependencyGraph.Factory
     fun interface Factory {

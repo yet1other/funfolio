@@ -10,7 +10,7 @@ import ge.yet.game.miniapp.compose.MiniAppPlugin
 import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.miniapp.compose.MiniAppSessionContext
 import ge.yet.game.miniapp.metro.RetainedMiniAppSession
-import ge.yet.miniapp.samples.counter.generated.resources.Res
+import ge.yet.miniapp.samples.counter.generated.resources.MR
 import ge.yet.miniapp.samples.counter.generated.resources.miniapp_description
 import ge.yet.miniapp.samples.counter.generated.resources.miniapp_icon
 import ge.yet.miniapp.samples.counter.generated.resources.miniapp_title
@@ -22,9 +22,9 @@ class CounterPlugin(
 ) : MiniAppPlugin {
     override val manifest = MiniAppManifest(
         id = MiniAppId("sample.counter"),
-        title = Res.string.miniapp_title,
-        description = Res.string.miniapp_description,
-        icon = Res.drawable.miniapp_icon,
+        title = MR.strings.miniapp_title,
+        description = MR.strings.miniapp_description,
+        icon = MR.images.miniapp_icon,
         category = MiniAppCategoryId("sample"),
         sortPriority = 0,
     )

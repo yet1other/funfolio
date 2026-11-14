@@ -6,8 +6,7 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.getByType
-import org.jetbrains.compose.ComposeExtension
-import org.jetbrains.compose.resources.ResourcesExtension
+import dev.icerock.gradle.MultiplatformResourcesPluginExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 class MiniAppConventionPlugin : Plugin<Project> {
@@ -16,6 +15,7 @@ class MiniAppConventionPlugin : Plugin<Project> {
         pluginManager.apply("com.plugins.kotlinMultiplatformPlugin")
         pluginManager.apply("com.plugins.composeMultiplatform")
         pluginManager.apply("dev.zacsweers.metro")
+        pluginManager.apply("dev.icerock.mobile.multiplatform-resources")
 
         configureResources(extensions.getByType(), MiniAppResourcePackage.from(path))
         configureAndroidResources(extensions.getByType())
@@ -23,7 +23,8 @@ class MiniAppConventionPlugin : Plugin<Project> {
             sourceSets.getByName("commonMain").dependencies {
                 api(project(":miniapp:metro"))
                 implementation(project(":miniapp:audio-presets"))
-                implementation(catalog.findLibrary("compose-components-resources").get())
+                api(catalog.findLibrary("moko-resources").get())
+                implementation(catalog.findLibrary("moko-resources-compose").get())
                 implementation(catalog.findLibrary("decompose-compose").get())
             }
             sourceSets.getByName("commonTest").dependencies { implementation(project(":miniapp:testkit")) }
@@ -76,11 +77,8 @@ class MiniAppConventionPlugin : Plugin<Project> {
         tasks.matching { it.name == "check" || it.name == "allTests" }.configureEach { dependsOn(validate) }
     }
 
-    private fun configureResources(compose: ComposeExtension, resourcePackage: String) {
-        compose.extensions.configure<ResourcesExtension>("resources") {
-            publicResClass = false
-            packageOfResClass = resourcePackage
-        }
+    private fun configureResources(resources: MultiplatformResourcesPluginExtension, resourcePackage: String) {
+        resources.resourcesPackage.set(resourcePackage)
     }
 
     private fun configureAndroidResources(kotlin: KotlinMultiplatformExtension) {

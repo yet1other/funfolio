@@ -24,7 +24,7 @@ import ge.yet.game.twentyfortyeight.domain.model.RuntimeBoard
 import ge.yet.game.twentyfortyeight.domain.model.RuntimeTile
 import ge.yet.game.twentyfortyeight.domain.model.TileId
 import ge.yet.game.twentyfortyeight.domain.model.TileValue
-import ge.yet.game.twentyfortyeight.generated.resources.Res
+import ge.yet.game.twentyfortyeight.generated.resources.MR
 import ge.yet.game.twentyfortyeight.generated.resources.board_empty_cell
 import ge.yet.game.twentyfortyeight.generated.resources.board_row_summary
 import ge.yet.game.twentyfortyeight.generated.resources.board_summary
@@ -33,7 +33,7 @@ import ge.yet.game.twentyfortyeight.generated.resources.move_left
 import ge.yet.game.twentyfortyeight.generated.resources.move_right
 import ge.yet.game.twentyfortyeight.generated.resources.move_up
 import ge.yet.game.uikit.theme.FunfolioTheme
-import org.jetbrains.compose.resources.stringResource
+import dev.icerock.moko.resources.compose.stringResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -160,11 +160,11 @@ class BoardSemanticsTest {
 
     @Composable
     private fun ResourceExpectations(onResolved: (String, List<String>) -> Unit) {
-        val empty = stringResource(Res.string.board_empty_cell)
-        val firstRow = stringResource(Res.string.board_row_summary, 1, "2", empty, "4", "8")
-        val secondRow = stringResource(Res.string.board_row_summary, 2, "16", "32", "64", "128")
+        val empty = stringResource(MR.strings.board_empty_cell)
+        val firstRow = stringResource(MR.strings.board_row_summary, 1, "2", empty, "4", "8")
+        val secondRow = stringResource(MR.strings.board_row_summary, 2, "16", "32", "64", "128")
         val thirdRow = stringResource(
-            Res.string.board_row_summary,
+            MR.strings.board_row_summary,
             3,
             "256",
             "512",
@@ -172,7 +172,7 @@ class BoardSemanticsTest {
             "2048",
         )
         val fourthRow = stringResource(
-            Res.string.board_row_summary,
+            MR.strings.board_row_summary,
             4,
             "4096",
             "1152921504606846976",
@@ -180,17 +180,17 @@ class BoardSemanticsTest {
             "131072",
         )
         val summary = stringResource(
-            Res.string.board_summary,
+            MR.strings.board_summary,
             firstRow,
             secondRow,
             thirdRow,
             fourthRow,
         )
         val actionLabels = listOf(
-            stringResource(Res.string.move_up),
-            stringResource(Res.string.move_down),
-            stringResource(Res.string.move_left),
-            stringResource(Res.string.move_right),
+            stringResource(MR.strings.move_up),
+            stringResource(MR.strings.move_down),
+            stringResource(MR.strings.move_left),
+            stringResource(MR.strings.move_right),
         )
         SideEffect { onResolved(summary, actionLabels) }
     }

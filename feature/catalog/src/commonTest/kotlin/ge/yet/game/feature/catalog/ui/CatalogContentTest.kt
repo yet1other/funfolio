@@ -1,5 +1,6 @@
 package ge.yet.game.feature.catalog.ui
 
+import dev.icerock.moko.resources.test.createStringResourceMock
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -15,8 +16,8 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.value.MutableValue
 import ge.yet.game.feature.catalog.CatalogComponent
-import ge.yet.game.feature.catalog.generated.resources.Res
-import ge.yet.game.feature.catalog.generated.resources.app_name
+import ge.yet.game.feature.catalog.generated.resources.MR
+import ge.yet.game.feature.catalog.generated.resources.catalog_empty_title
 import ge.yet.game.feature.catalog.generated.resources.catalog_empty_title
 import ge.yet.game.feature.catalog.generated.resources.catalog_placeholder
 import ge.yet.game.miniapp.api.MiniAppCategoryId
@@ -89,9 +90,9 @@ class CatalogContentTest {
     ) : CatalogComponent {
         private val baseManifest = MiniAppManifest(
             id = MiniAppId("game.blockblast"),
-            title = Res.string.app_name,
-            description = Res.string.catalog_empty_title,
-            icon = Res.drawable.catalog_placeholder,
+            title = createStringResourceMock(),
+            description = MR.strings.catalog_empty_title,
+            icon = MR.images.catalog_placeholder,
             category = MiniAppCategoryId("game"),
             sortPriority = 0,
         )

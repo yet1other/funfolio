@@ -51,7 +51,8 @@ means that evidence is attached to the change or can be reproduced locally.
 - [ ] Important state changes have announcements where needed.
 - [ ] Focus behavior is defined for overlays and result states.
 - [ ] Reduced-motion behavior is supported for meaningful animations.
-- [ ] User-visible strings are Compose resources and have a localization path.
+- [ ] User-visible strings are moko resources, and every translated locale has every `base` key.
+- [ ] The catalog icon is `moko-resources/images/miniapp_icon.svg`.
 - [ ] The plugin does not create inert catalog actions or duplicate host chrome.
 - [ ] Catalog-facing metadata is complete even though the compact launcher card
       intentionally omits the description.

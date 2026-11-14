@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="games_count">
+        <item quantity="one">%1$d თამაში</item>
+        <item quantity="other">%1$d თამაში</item>
+    </plural>
+    <plural name="moves_count">
+        <item quantity="one">%1$d გადაადგილება</item>
+        <item quantity="other">%1$d მოძრაობს</item>
+    </plural>
+    <plural name="merges_count">
+        <item quantity="one">%1$d შერწყმა</item>
+        <item quantity="other">%1$d შერწყმა</item>
+    </plural>
+    <plural name="undo_uses_count">
+        <item quantity="one">%1$d გამოყენების გაუქმება</item>
+        <item quantity="other">%1$d გაუქმების გამოყენება</item>
+    </plural>
+</resources>

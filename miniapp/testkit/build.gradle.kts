@@ -9,7 +9,10 @@ kotlin {
         api(projects.miniapp.compose)
         api(projects.miniapp.metro)
         api(libs.decompose)
-        api(libs.compose.components.resources)
+        api(libs.moko.resources)
         api(libs.kotlin.test)
+    }
+    sourceSets.commonTest.dependencies {
+        implementation(libs.moko.resources.test)
     }
 }

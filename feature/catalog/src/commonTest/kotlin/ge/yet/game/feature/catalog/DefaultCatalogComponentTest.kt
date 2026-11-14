@@ -1,5 +1,7 @@
 package ge.yet.game.feature.catalog
 
+import dev.icerock.moko.resources.test.createImageResourceMock
+import dev.icerock.moko.resources.test.createStringResourceMock
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import ge.yet.game.miniapp.api.MiniAppCategoryId
@@ -11,11 +13,7 @@ import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.miniapp.compose.MiniAppSessionContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.InternalResourceApi
-import org.jetbrains.compose.resources.StringResource
 
-@OptIn(InternalResourceApi::class)
 class DefaultCatalogComponentTest {
 
     @Test
@@ -92,9 +90,9 @@ class DefaultCatalogComponentTest {
     private fun manifest(id: String): MiniAppManifest =
         MiniAppManifest(
             id = MiniAppId(id),
-            title = StringResource("test:$id:title", "title", emptySet()),
-            description = StringResource("test:$id:description", "description", emptySet()),
-            icon = DrawableResource("test:$id:icon", emptySet()),
+            title = createStringResourceMock(),
+            description = createStringResourceMock(),
+            icon = createImageResourceMock(),
             category = MiniAppCategoryId("game"),
             sortPriority = 0,
         )

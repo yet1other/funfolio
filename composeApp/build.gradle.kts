@@ -10,6 +10,7 @@ plugins {
     alias(libs.plugins.aboutLibraries)
 
     alias(libs.plugins.metro)
+    alias(libs.plugins.mokoResources)
 }
 
 kotlin {
@@ -74,7 +75,8 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
             implementation(libs.compose.ui)
-            implementation(libs.compose.components.resources)
+            api(libs.moko.resources)
+            implementation(libs.moko.resources.compose)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.aboutlibraries.core)
 
@@ -108,17 +110,13 @@ kotlin {
 
 aboutLibraries {
     export {
-        outputFile = file("src/commonMain/composeResources/files/aboutlibraries.json")
+        outputFile = file("src/commonMain/moko-resources/files/aboutlibraries.json")
         prettyPrint = true
     }
 }
 
-compose.resources {
-    packageOfResClass = "funfolio.composeapp.generated.resources"
-}
-
-tasks.named("copyNonXmlValueResourcesForCommonMain") {
-    dependsOn("exportLibraryDefinitions")
+multiplatformResources {
+    resourcesPackage.set("funfolio.composeapp.generated.resources")
 }
 
 tasks.withType<Test>().configureEach {

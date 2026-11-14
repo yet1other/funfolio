@@ -2,21 +2,16 @@ package ge.yet.game.miniapp.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
+import dev.icerock.moko.resources.test.createImageResourceMock
+import dev.icerock.moko.resources.test.createStringResourceMock
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.api.MiniAppId
-import ge.yet.game.miniapp.api.MiniAppSessionHost
-import ge.yet.game.miniapp.api.MiniAppVisibilitySource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.InternalResourceApi
-import org.jetbrains.compose.resources.StringResource
 
-@OptIn(InternalResourceApi::class)
 class MiniAppContractsTest {
 
     @Test
@@ -119,9 +114,9 @@ class MiniAppContractsTest {
                 manifestReadCount += 1
                 return MiniAppManifest(
                     id = MiniAppId("game.fake"),
-                    title = StringResource("fake_title", "fake_title", emptySet()),
-                    description = StringResource("fake_description", "fake_description", emptySet()),
-                    icon = DrawableResource("fake_icon", emptySet()),
+                    title = createStringResourceMock(),
+                    description = createStringResourceMock(),
+                    icon = createImageResourceMock(),
                     category = MiniAppCategoryId("game"),
                     sortPriority = 0,
                 )
