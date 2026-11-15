@@ -83,6 +83,7 @@ internal class TwentyFortyEightStoreFactory(
         ) : Msg
 
         data class QueueDirection(val direction: Direction) : Msg
+        data class MoveBlocked(val direction: Direction) : Msg
         data object ClearTransitionAndQueue : Msg
         data class OverlayChanged(val overlay: OverlayState?) : Msg
         data class VisibilityChanged(val visibility: MiniAppVisibility) : Msg
@@ -123,6 +124,12 @@ internal class TwentyFortyEightStoreFactory(
                     overlay = msg.overlay,
                 )
                 is Msg.QueueDirection -> copy(pendingDirection = msg.direction)
+                is Msg.MoveBlocked -> copy(
+                    blockedMove = TwentyFortyEightStore.BlockedMove(
+                        ordinal = (blockedMove?.ordinal ?: 0L) + 1L,
+                        direction = msg.direction,
+                    ),
+                )
                 Msg.ClearTransitionAndQueue -> copy(activeTransition = null, pendingDirection = null)
                 is Msg.OverlayChanged -> copy(overlay = msg.overlay)
                 is Msg.VisibilityChanged -> copy(visibility = msg.visibility)
@@ -296,7 +303,10 @@ internal class TwentyFortyEightStoreFactory(
                     },
                 )
             ) {
-                is MoveResult.Unchanged -> Unit
+                is MoveResult.Unchanged -> {
+                    dispatch(Msg.MoveBlocked(direction))
+                    publish(TwentyFortyEightStore.Label.Audio(AudioEvent.Blocked))
+                }
                 is MoveResult.Failed -> publish(
                     TwentyFortyEightStore.Label.Diagnostic(
                         TwentyFortyEightFailure.InvariantViolation(

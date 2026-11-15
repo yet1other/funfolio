@@ -8,62 +8,39 @@ import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertNotEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class TileStylePolicyTest {
     @Test
-    fun `board wells preserve exact themed surface tokens`() {
-        assertArgb(0xFFD8D0C1u, boardWellColor(TileTheme.Light), "light board well")
-        assertArgb(0xFF292826u, boardWellColor(TileTheme.Dark), "dark board well")
-    }
-
-    @Test
-    fun `authored exponent stops preserve their exact colors`() {
-        val lightBackgrounds = mapOf(
-            1 to 0xFFECE7DCu,
-            2 to 0xFFE2D7C3u,
-            3 to 0xFFD3B58Au,
-            4 to 0xFFC98A66u,
-            7 to 0xFF9C5A44u,
-            10 to 0xFF744638u,
-            11 to 0xFF5E4724u,
-            14 to 0xFF423B33u,
-            17 to 0xFF2A2724u,
+    fun `the ramp uses only the shared palette in both themes`() {
+        val expected = mapOf(
+            1 to (0xFFE8E6DCu to WARM_INK), // WarmSand
+            2 to (0xFFD1CFC5u to WARM_INK), // RingWarm
+            3 to (0xFFD8A051u to WARM_INK), // Ochre
+            4 to (0xFFD97757u to WARM_INK), // Coral
+            5 to (0xFFC96442u to WARM_INK), // Terracotta
+            6 to (0xFFB53333u to WHITE),    // Crimson
+            7 to (0xFF616C53u to IVORY),    // Olive 85% + NearBlack 15%
+            8 to (0xFF3898ECu to WARM_INK), // FocusBlue
+            9 to (0xFF3D3D3Au to IVORY),    // DarkWarm
+            10 to (0xFF141413u to CORAL),   // NearBlack / Coral
+            11 to (0xFF141413u to IVORY),   // NearBlack / Ivory
         )
-        val darkBackgrounds = mapOf(
-            1 to 0xFF353431u,
-            2 to 0xFF403D38u,
-            3 to 0xFF544A40u,
-            4 to 0xFF6C5041u,
-            7 to 0xFF86503Cu,
-            10 to 0xFF91482Fu,
-            11 to 0xFF6D541Fu,
-            14 to 0xFF514034u,
-            17 to 0xFF382E29u,
-        )
-
-        lightBackgrounds.forEach { (exponent, expected) ->
-            val style = TileStylePolicy.style(1L shl exponent, TileTheme.Light)
-            assertArgb(expected, style.background, "light background exponent $exponent")
-            assertArgb(
-                if (exponent <= 4) WARM_INK else IVORY,
-                style.foreground,
-                "light foreground exponent $exponent",
-            )
-        }
-        darkBackgrounds.forEach { (exponent, expected) ->
-            val style = TileStylePolicy.style(1L shl exponent, TileTheme.Dark)
-            assertArgb(expected, style.background, "dark background exponent $exponent")
-            assertArgb(IVORY, style.foreground, "dark foreground exponent $exponent")
+        TileTheme.entries.forEach { theme ->
+            expected.forEach { (exponent, colors) ->
+                val style = TileStylePolicy.style(1L shl exponent, theme)
+                assertArgb(colors.first, style.background, "$theme background 2^$exponent")
+                assertArgb(colors.second, style.foreground, "$theme numeral 2^$exponent")
+            }
         }
     }
 
     @Test
     fun `every legal tile value meets WCAG AA contrast in both themes`() {
         TileTheme.entries.forEach { theme ->
-            (0..62).forEach { exponent ->
+            (1..62).forEach { exponent ->
                 val value = 1L shl exponent
                 val style = TileStylePolicy.style(value, theme)
                 val ratio = contrastRatio(style.foreground, style.background)
@@ -76,42 +53,32 @@ class TileStylePolicyTest {
     }
 
     @Test
-    fun `light value 64 meets WCAG AA contrast`() {
-        val style = TileStylePolicy.style(64L, TileTheme.Light)
-        val ratio = contrastRatio(style.foreground, style.background)
-
-        assertTrue(ratio >= MIN_TEXT_CONTRAST, "value=64 contrast=$ratio")
+    fun `olive deep is the named mix of olive and near black`() {
+        val olive = Color(0xFF6E7C5E)
+        val ink = Color(0xFF141413)
+        fun mix(a: Float, b: Float) = a * 0.85f + b * 0.15f
+        val expected = Color(mix(olive.red, ink.red), mix(olive.green, ink.green), mix(olive.blue, ink.blue))
+        val actual = TileStylePolicy.OliveDeep
+        assertTrue(kotlin.math.abs(expected.red - actual.red) <= 1.5f / 255f)
+        assertTrue(kotlin.math.abs(expected.green - actual.green) <= 1.5f / 255f)
+        assertTrue(kotlin.math.abs(expected.blue - actual.blue) <= 1.5f / 255f)
     }
 
     @Test
-    fun `theme gold outlines retain best-label contrast against their canvases`() {
-        val lightGold = assertNotNull(TileStylePolicy.style(2048L, TileTheme.Light).outline)
-        val darkGold = assertNotNull(TileStylePolicy.style(2048L, TileTheme.Dark).outline)
-
-        assertArgb(LIGHT_GOLD, lightGold, "light gold")
-        assertArgb(DARK_GOLD, darkGold, "dark gold")
-        assertEquals(
-            expected = 6.23,
-            actual = contrastRatio(lightGold, Color(0xFFFAF9F5)),
-            absoluteTolerance = 0.02,
-        )
-        assertEquals(
-            expected = 6.84,
-            actual = contrastRatio(darkGold, Color(0xFF30302E)),
-            absoluteTolerance = 0.02,
-        )
+    fun `the pip rail counts the power of two and the notch starts at 128`() {
+        assertEquals(1, TileStylePolicy.style(2L, TileTheme.Light).pipCount)
+        assertEquals(9, TileStylePolicy.style(512L, TileTheme.Light).pipCount)
+        assertEquals(TileStylePolicy.MAX_PIPS, TileStylePolicy.style(1L shl 40, TileTheme.Light).pipCount)
+        assertFalse(TileStylePolicy.style(64L, TileTheme.Light).notched)
+        assertTrue(TileStylePolicy.style(128L, TileTheme.Light).notched)
+        assertTrue(TileStylePolicy.style(2048L, TileTheme.Dark).notched)
     }
 
     @Test
-    fun `missing exponent stop is perceptually interpolated instead of snapped`() {
-        val lower = TileStylePolicy.style(16L, TileTheme.Light)
-        val interpolated = TileStylePolicy.style(32L, TileTheme.Light)
-        val upper = TileStylePolicy.style(128L, TileTheme.Light)
-
-        assertNotEquals(lower.background.toArgb(), interpolated.background.toArgb())
-        assertNotEquals(upper.background.toArgb(), interpolated.background.toArgb())
-        assertEquals(0xFF, interpolated.background.toArgb() ushr 24)
-        assertTrue(contrastRatio(interpolated.foreground, interpolated.background) >= MIN_TEXT_CONTRAST)
+    fun `only the 2048 milestone carries the coral ring`() {
+        assertArgb(CORAL, assertNotNull(TileStylePolicy.style(2048L, TileTheme.Light).outline), "ring")
+        assertEquals(null, TileStylePolicy.style(1024L, TileTheme.Light).outline)
+        assertEquals(null, TileStylePolicy.style(4096L, TileTheme.Dark).outline)
     }
 
     @Test
@@ -124,7 +91,7 @@ class TileStylePolicyTest {
     }
 
     @Test
-    fun `values above the authored range clamp color and add bounded inset marks`() {
+    fun `values above the milestone keep one colour and add bounded inset marks`() {
         val exponent17 = TileStylePolicy.style(1L shl 17, TileTheme.Light)
         val exponent18 = TileStylePolicy.style(1L shl 18, TileTheme.Light)
         val exponent22 = TileStylePolicy.style(1L shl 22, TileTheme.Light)
@@ -172,7 +139,7 @@ class TileStylePolicyTest {
         const val MIN_TEXT_CONTRAST = 4.5
         const val WARM_INK = 0xFF141413u
         const val IVORY = 0xFFFAF9F5u
-        const val LIGHT_GOLD = 0xFF7A5710u
-        const val DARK_GOLD = 0xFFD7B769u
+        const val WHITE = 0xFFFFFFFFu
+        const val CORAL = 0xFFD97757u
     }
 }

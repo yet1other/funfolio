@@ -42,7 +42,12 @@ internal interface TwentyFortyEightStore :
         val requestedRevision: Long = 0L,
         val durableRevision: Long = 0L,
         val persistenceDirty: Boolean = false,
+        /** The last swipe that moved nothing, so the board can nudge once for each. */
+        val blockedMove: BlockedMove? = null,
     )
+
+    /** A swipe that moved nothing; [ordinal] grows by one per blocked swipe. */
+    data class BlockedMove(val ordinal: Long, val direction: Direction)
 
     sealed interface Label {
         data class NavigateToResult(val snapshot: ResultSnapshot) : Label

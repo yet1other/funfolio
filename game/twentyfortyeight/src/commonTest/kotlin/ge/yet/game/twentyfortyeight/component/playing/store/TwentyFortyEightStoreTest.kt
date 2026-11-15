@@ -1,5 +1,6 @@
 package ge.yet.game.twentyfortyeight.component.playing.store
 
+import ge.yet.game.twentyfortyeight.audio.AudioEvent
 import ge.yet.game.twentyfortyeight.domain.model.MoveInput
 import ge.yet.game.twentyfortyeight.domain.model.MoveResult
 import ge.yet.game.twentyfortyeight.data.PersistenceWriteException
@@ -384,7 +385,7 @@ class TwentyFortyEightStoreTest {
     }
 
     @Test
-    fun `unchanged move is silent and does not request persistence`() = runTest {
+    fun `unchanged move only knocks and nudges and does not request persistence`() = runTest {
         val board = runtimeBoardOf(
             2L, 4L, 8L, 16L,
             null, null, null, null,
@@ -400,7 +401,12 @@ class TwentyFortyEightStoreTest {
 
         assertNull(harness.store.state.activeTransition)
         assertEquals(beforeRevision, harness.store.state.requestedRevision)
-        assertEquals(beforeLabels, harness.labels.size)
+        // The only output is the muted knock; the board nudges from the blocked move.
+        assertEquals(
+            listOf<TwentyFortyEightStore.Label>(TwentyFortyEightStore.Label.Audio(AudioEvent.Blocked)),
+            harness.labels.drop(beforeLabels),
+        )
+        assertEquals(TwentyFortyEightStore.BlockedMove(1L, Direction.Left), harness.store.state.blockedMove)
     }
 
     @Test

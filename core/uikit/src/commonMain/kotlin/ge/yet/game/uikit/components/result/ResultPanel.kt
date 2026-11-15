@@ -38,6 +38,8 @@ const val ScoreDisplayMaxFontScale = 1.6f
  *
  * @param scoreDescription spoken instead of [score], for example the full value
  *   when [score] is abbreviated.
+ * @param headlineModifier applies to the headline, for example a focus requester
+ *   so keyboard and screen-reader focus lands on the result first.
  * @param primaryLeadingIcon and [primaryContentDescription] pass through to the
  *   primary button, for example to mark an action that plays an ad.
  */
@@ -54,6 +56,7 @@ fun ResultPanel(
     supporting: (@Composable ColumnScope.() -> Unit)? = null,
     primaryLeadingIcon: (@Composable (tint: Color) -> Unit)? = null,
     primaryContentDescription: String? = null,
+    headlineModifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
@@ -69,7 +72,7 @@ fun ResultPanel(
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
+            modifier = headlineModifier.semantics { heading() },
         )
         Text(
             text = score,

@@ -29,6 +29,7 @@ class TwentyFortyEightAudioTest {
                 "merge_mid",
                 "merge_high",
                 "undo",
+                "blocked",
                 "new_best",
                 "victory",
                 "game_over",
@@ -36,7 +37,7 @@ class TwentyFortyEightAudioTest {
             program.soundEffects.mapTo(linkedSetOf()) { it.name.value },
         )
         assertEquals(3, program.controls.map { it.name }.distinct().size)
-        assertEquals(9, program.soundEffects.map { it.name }.distinct().size)
+        assertEquals(10, program.soundEffects.map { it.name }.distinct().size)
         assertEquals(
             listOf(
                 Triple("progress", 0f, 0f..1f),
@@ -61,6 +62,7 @@ class TwentyFortyEightAudioTest {
                 TwentyFortyEightAudio.MergeMid,
                 TwentyFortyEightAudio.MergeHigh,
                 TwentyFortyEightAudio.Undo,
+                TwentyFortyEightAudio.Blocked,
                 TwentyFortyEightAudio.NewBest,
                 TwentyFortyEightAudio.Victory,
                 TwentyFortyEightAudio.GameOver,
@@ -113,6 +115,7 @@ class TwentyFortyEightAudioTest {
                 "tile_spawn" to listOf(7L),
                 "move" to listOf(7L),
                 "undo" to listOf(2_048_301L),
+                "blocked" to listOf(2_048_311L),
             ),
             program.soundEffects
                 .filter { it.noises.isNotEmpty() }

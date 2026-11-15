@@ -21,6 +21,15 @@ internal sealed interface MotionPolicy {
         const val slideDampingRatio: Float = 1f
         const val mergeCompressMs: Int = 70
         const val mergePulseMs: Int = 110
+        /** Every tile slides together over the 120 ms snap token. */
+        const val slideMs: Int = 120
+        /** Merge stamp after the slide lands: 0.92 → 1.10 → 1. */
+        const val mergeStampMs: Int = 220
+        /** A blocked swipe nudges the board 4 dp and back. */
+        const val blockedNudgeMs: Int = 160
+        const val blockedNudgeDp: Float = 4f
+        /** A new tile fades in from 0.6 after the slide ends. */
+        const val spawnDelayMs: Int = 100
         const val spawnMs: Int = 120
         const val scoreMs: Int = 160
         const val crownMs: Int = 220
@@ -29,7 +38,8 @@ internal sealed interface MotionPolicy {
         const val undoMs: Int = 160
 
         override val usesSpatialMotion: Boolean = true
-        override val transitionDurationMs: Int = undoMs
+        // Only the slide blocks input; the stamp and spawn play on the settled tiles.
+        override val transitionDurationMs: Int = slideMs
     }
 
     data object Reduced : MotionPolicy {

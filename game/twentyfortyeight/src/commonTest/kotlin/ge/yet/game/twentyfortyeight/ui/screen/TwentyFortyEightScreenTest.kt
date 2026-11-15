@@ -291,7 +291,8 @@ class TwentyFortyEightScreenTest {
         }
 
         onNodeWithText("Game over").assertIsDisplayed()
-        onNodeWithText("4,096").assertIsDisplayed()
+        // ResultPanel speaks the score through its description, so it is found by that.
+        onNodeWithContentDescription("4,096").assertIsDisplayed()
         onNodeWithText("Progress could not be saved").assertIsDisplayed()
         onNodeWithText("New game").assertHasClickAction().performClick()
         assertEquals(1, newGameRequests)

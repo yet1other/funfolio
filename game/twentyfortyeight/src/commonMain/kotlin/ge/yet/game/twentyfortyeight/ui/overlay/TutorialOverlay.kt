@@ -15,6 +15,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import ge.yet.game.uikit.theme.AnthropicNearBlack
+import ge.yet.game.uikit.theme.Ivory
+import ge.yet.game.uikit.theme.LocalFunfolioColors
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.DrawStyle
@@ -70,12 +73,10 @@ internal fun TutorialOverlay(
 
     if (mode == TutorialMotionMode.Hidden) return
 
-    val accent = MaterialTheme.colorScheme.primary
-    // The pointer is a light hand with a dark outline and drop shadow on a
-    // dimming scrim, so it reads the same on the light and the dark theme
-    // (an onSurface hand turned into a near-black blob on the light board).
-    val hand = Color.White
-    val handOutline = Color.Black.copy(alpha = 0.55f)
+    // The pointer is a pill that stretches along the swipe: Ivory on dark,
+    // NearBlack at 85% on light. The light scrim stays at 32% so the dark pill
+    // keeps its contrast on the light board (the readability fix of 9111aec6).
+    val pointer = tutorialPointerColor(isDark = LocalFunfolioColors.current.isDark)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -96,90 +97,14 @@ internal fun TutorialOverlay(
                 x = start.x + (end.x - start.x) * t,
                 y = start.y + (end.y - start.y) * t,
             )
-            val handWidth = minOf(size.width * 0.22f, 78.dp.toPx())
-            val handHeight = handWidth * 1.28f
+            val pillHeight = 26.dp.toPx()
 
             drawRect(Color.Black.copy(alpha = 0.32f))
-            drawSwipeGuide(start = start, end = end, color = accent)
-            drawCircle(
-                color = accent.copy(alpha = 0.18f),
-                radius = handWidth * 0.34f,
-                center = finger,
-            )
-            drawSwipeHand(
-                tip = finger,
-                width = handWidth,
-                height = handHeight,
-                color = hand,
-                outline = handOutline,
-            )
+            // The faint track of the whole swipe, then the pill grown to the finger.
+            drawSwipePill(start, end, pillHeight, pointer.copy(alpha = pointer.alpha * 0.25f))
+            drawSwipePill(start, finger, pillHeight, pointer)
         }
     }
-}
-
-private fun DrawScope.drawSwipeGuide(
-    start: Offset,
-    end: Offset,
-    color: Color,
-) {
-    val stroke = 4.dp.toPx()
-    val arrowHead = 14.dp.toPx()
-    val guide = color.copy(alpha = 0.8f)
-    drawLine(
-        color = guide,
-        start = start,
-        end = end,
-        strokeWidth = stroke,
-        cap = StrokeCap.Round,
-    )
-    drawLine(
-        color = guide,
-        start = end,
-        end = Offset(end.x + arrowHead, end.y - arrowHead * 0.7f),
-        strokeWidth = stroke,
-        cap = StrokeCap.Round,
-    )
-    drawLine(
-        color = guide,
-        start = end,
-        end = Offset(end.x + arrowHead, end.y + arrowHead * 0.7f),
-        strokeWidth = stroke,
-        cap = StrokeCap.Round,
-    )
-}
-
-private fun DrawScope.drawSwipeHand(
-    tip: Offset,
-    width: Float,
-    height: Float,
-    color: Color,
-    outline: Color,
-) {
-    val left = tip.x - width * 0.31f
-    val top = tip.y - height * 0.05f
-    drawHandShapes(
-        left = left + width * 0.05f,
-        top = top + height * 0.05f,
-        width = width,
-        height = height,
-        color = Color.Black.copy(alpha = 0.24f),
-    )
-    drawHandShapes(
-        left = left,
-        top = top,
-        width = width,
-        height = height,
-        color = outline,
-        // Drawn under the fill, so only the outer half shows as a 2 dp outline.
-        style = Stroke(width = 4.dp.toPx()),
-    )
-    drawHandShapes(
-        left = left,
-        top = top,
-        width = width,
-        height = height,
-        color = color,
-    )
 }
 
 private fun DrawScope.drawHandShapes(
@@ -218,5 +143,25 @@ private fun DrawScope.drawHandShapes(
     }
 }
 
+// One loop: 380 ms pause + 630 ms swipe + 190 ms rest = the shared 1.2 s hint.
 private const val TutorialPauseMs = 380L
-private const val TutorialSwipeMs = 820
+private const val TutorialSwipeMs = 630
+
+
+/** Ivory on dark, NearBlack at 85% on light. */
+internal fun tutorialPointerColor(isDark: Boolean): Color =
+    if (isDark) Ivory else AnthropicNearBlack.copy(alpha = 0.85f)
+
+/** A pill from [from] to [to] (a circle when they meet), [height] tall. */
+private fun DrawScope.drawSwipePill(from: Offset, to: Offset, height: Float, color: Color) {
+    val left = minOf(from.x, to.x) - height / 2f
+    val right = maxOf(from.x, to.x) + height / 2f
+    val top = minOf(from.y, to.y) - height / 2f
+    val bottom = maxOf(from.y, to.y) + height / 2f
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(left, top),
+        size = androidx.compose.ui.geometry.Size(right - left, bottom - top),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(height / 2f),
+    )
+}

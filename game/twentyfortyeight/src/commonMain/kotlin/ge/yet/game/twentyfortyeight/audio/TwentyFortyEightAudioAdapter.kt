@@ -20,6 +20,9 @@ internal sealed interface AudioEvent {
     ) : AudioEvent
 
     data object Undo : AudioEvent
+
+    /** A swipe that moved nothing: a muted knock. */
+    data object Blocked : AudioEvent
     data object NewBest : AudioEvent
     data object Victory : AudioEvent
     data object GameOver : AudioEvent
@@ -50,6 +53,7 @@ internal class TwentyFortyEightAudioAdapter @Inject constructor(
             AudioEvent.Move -> playSfx(TwentyFortyEightAudio.Move)
             is AudioEvent.MoveResolved -> playMove(event)
             AudioEvent.Undo -> playSfx(TwentyFortyEightAudio.Undo)
+            AudioEvent.Blocked -> playSfx(TwentyFortyEightAudio.Blocked)
             AudioEvent.NewBest -> playSfx(TwentyFortyEightAudio.NewBest)
             AudioEvent.Victory -> playSfx(TwentyFortyEightAudio.Victory)
             AudioEvent.GameOver -> playSfx(TwentyFortyEightAudio.GameOver)

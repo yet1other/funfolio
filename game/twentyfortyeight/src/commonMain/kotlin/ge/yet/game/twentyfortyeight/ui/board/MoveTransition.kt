@@ -88,16 +88,38 @@ internal fun mergeSourceVisual(
     )
 }
 
+/**
+ * The merged tile during the 120 ms slide: it appears as the sources land and
+ * waits at the stamp's start scale. The stamp itself (0.92 → 1.10 → 1) plays
+ * on the settled tile, so it never blocks the next swipe.
+ */
 internal fun mergeResultVisual(progress: Float): TransitionTileVisual {
     val frame = progress.coerceIn(0f, 1f)
-    val reveal = segment(frame, 0.44f, 0.60f)
-    val scale = if (frame <= 0.72f) {
-        interpolate(0.82f, 1.08f, segment(frame, 0.44f, 0.72f))
-    } else {
-        interpolate(1.08f, 1f, segment(frame, 0.72f, 1f))
-    }
-    return TransitionTileVisual(1f, reveal, scale, scale)
+    val reveal = segment(frame, 0.55f, 0.85f)
+    return TransitionTileVisual(1f, reveal, MERGE_STAMP_START, MERGE_STAMP_START)
 }
+
+/** Stamp scale at [t] (0..1) through the merge stamp: 0.92, up to 1.10 at 40%, back to 1. */
+internal fun mergeStampScale(t: Float): Float {
+    val frame = t.coerceIn(0f, 1f)
+    return if (frame <= MERGE_STAMP_PEAK_AT) {
+        interpolate(MERGE_STAMP_START, MERGE_STAMP_PEAK, frame / MERGE_STAMP_PEAK_AT)
+    } else {
+        interpolate(MERGE_STAMP_PEAK, 1f, (frame - MERGE_STAMP_PEAK_AT) / (1f - MERGE_STAMP_PEAK_AT))
+    }
+}
+
+internal const val MERGE_STAMP_START = 0.92f
+internal const val MERGE_STAMP_PEAK = 1.10f
+private const val MERGE_STAMP_PEAK_AT = 0.4f
+
+/** Spawn scale and alpha at [t] (0..1) of its 120 ms entrance: from 0.6, fading in. */
+internal fun spawnEntrance(t: Float): Pair<Float, Float> {
+    val frame = t.coerceIn(0f, 1f)
+    return interpolate(SPAWN_START_SCALE, 1f, frame) to frame
+}
+
+internal const val SPAWN_START_SCALE = 0.6f
 
 internal fun mergeEffectVisual(
     progress: Float,
@@ -410,11 +432,8 @@ private fun tileVisual(
             Position.fromIndex(tile.toIndex).row,
     )
     TransitionTileKind.MergeResult -> mergeResultVisual(progress)
-    TransitionTileKind.Spawn -> {
-        val reveal = segment(progress, 0.52f, 1f)
-        val scale = 0.72f + 0.28f * reveal
-        TransitionTileVisual(1f, reveal, scale, scale)
-    }
+    // The new tile arrives after the slide, as an entrance on the settled board.
+    TransitionTileKind.Spawn -> TransitionTileVisual(1f, 0f, SPAWN_START_SCALE, SPAWN_START_SCALE)
     TransitionTileKind.FadeOut -> TransitionTileVisual(1f, 1f - progress, 1f, 1f)
     TransitionTileKind.FadeIn -> TransitionTileVisual(1f, progress, 1f, 1f)
 }

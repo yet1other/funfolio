@@ -37,6 +37,14 @@ internal object TwentyFortyEightSfx {
             envelope(attack = 8.ms, decay = 45.ms, sustain = 0.3f, release = 115.ms)
             highPass(cutoff = 140.hz)
         }
+        // Blocked swipe: a muted knock, low and short, safe under rapid repeats.
+        sfx(TwentyFortyEightAudio.Blocked.value) {
+            oscillator(OscillatorShape.SINE, gain = 0.12f)
+            noise(NoiseColor.BROWN, gain = 0.03f, seed = 2_048_311L)
+            pitch(from = 140.hz, to = 110.hz, duration = 60.ms)
+            envelope(attack = 1.ms, decay = 45.ms, sustain = 0f, release = 40.ms)
+            lowPass(cutoff = 700.hz, resonance = 0.05f)
+        }
         sfx(TwentyFortyEightAudio.GameOver.value) {
             oscillator(OscillatorShape.SINE, gain = 0.15f)
             oscillator(OscillatorShape.TRIANGLE, gain = 0.055f, detuneCents = -8f)

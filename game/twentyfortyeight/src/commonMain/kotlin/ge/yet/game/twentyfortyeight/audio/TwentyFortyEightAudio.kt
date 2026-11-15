@@ -29,6 +29,7 @@ internal object TwentyFortyEightAudio {
     val MergeMid = SfxName("merge_mid")
     val MergeHigh = SfxName("merge_high")
     val Undo = SfxName("undo")
+    val Blocked = SfxName("blocked")
     val NewBest = SfxName("new_best")
     val Victory = SfxName("victory")
     val GameOver = SfxName("game_over")

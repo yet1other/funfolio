@@ -145,6 +145,7 @@ private fun BoardOrLoading(
                     onDirection = onDirection,
                     onTransitionCompleted = onTransitionCompleted,
                     focusRequester = boardFocusRequester,
+                    blockedMove = model.blockedMove,
                     modifier = Modifier
                         .fillMaxSize()
                         .testTag("game_board"),

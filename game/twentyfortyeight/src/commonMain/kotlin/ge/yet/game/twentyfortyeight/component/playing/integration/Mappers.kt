@@ -26,6 +26,7 @@ internal val stateToModel: (TwentyFortyEightStore.State) -> PlayingComponent.Mod
                 state.overlay == null,
         tutorialVisible = state.bootstrap == BootstrapState.Ready && !state.tutorialSeen,
         overlay = state.overlay,
+        blockedMove = state.blockedMove,
         persistenceStatus = when {
             state.persistenceDirty -> PlayingComponent.PersistenceStatus.Dirty
             state.requestedRevision > state.durableRevision -> PlayingComponent.PersistenceStatus.Saving

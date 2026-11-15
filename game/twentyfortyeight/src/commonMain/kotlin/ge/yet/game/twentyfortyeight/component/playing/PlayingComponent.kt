@@ -33,6 +33,8 @@ internal interface PlayingComponent {
         val tutorialVisible: Boolean,
         val overlay: OverlayState?,
         val persistenceStatus: PersistenceStatus,
+        /** The last swipe that moved nothing; the board nudges once per new value. */
+        val blockedMove: TwentyFortyEightStore.BlockedMove? = null,
     )
 
     enum class PersistenceStatus { Clean, Saving, Dirty }

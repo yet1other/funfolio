@@ -38,7 +38,8 @@ import ge.yet.game.twentyfortyeight.component.playing.store.UiErrorCode
 import ge.yet.game.twentyfortyeight.ui.common.errorText
 import ge.yet.game.twentyfortyeight.ui.motion.MotionPolicy
 import ge.yet.game.twentyfortyeight.ui.motion.finiteEntryReveal
-import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
+import ge.yet.game.uikit.components.result.ResultPanel
+import ge.yet.game.uikit.theme.TabularFigures
 import ge.yet.game.uikit.components.icon.Crown
 import dev.icerock.moko.resources.compose.stringResource
 
@@ -65,38 +66,20 @@ internal fun ResultContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Surface(
+            ResultPanel(
+                headline = stringResource(MR.strings.twentyfortyeight_game_over),
+                score = model.score.formatScore(),
+                primaryLabel = stringResource(MR.strings.twentyfortyeight_new_game),
+                onPrimary = onNewGame,
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 520.dp)
                     .testTag("result_card")
                     .finiteEntryReveal(MotionPolicy.Normal.gameOverMs),
-                shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 2.dp,
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    Text(
-                        text = stringResource(MR.strings.twentyfortyeight_game_over),
-                        modifier = Modifier
-                            .then(
-                                resultFocusRequester?.let { Modifier.focusRequester(it) }
-                                    ?: Modifier,
-                            )
-                            .focusable(),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = model.score.formatScore(),
-                        style = MaterialTheme.typography.displaySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                headlineModifier = Modifier
+                    .then(resultFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
+                    .focusable(),
+                supporting = {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -121,13 +104,8 @@ internal fun ResultContent(
                             textAlign = TextAlign.Center,
                         )
                     }
-                    PrimaryTerracottaButton(
-                        text = stringResource(MR.strings.twentyfortyeight_new_game),
-                        onClick = onNewGame,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
+                },
+            )
         }
     }
 }
@@ -161,8 +139,7 @@ private fun ResultMetric(
         }
         Text(
             text = value,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = TabularFigures),
             color = MaterialTheme.colorScheme.onSurface,
         )
     }

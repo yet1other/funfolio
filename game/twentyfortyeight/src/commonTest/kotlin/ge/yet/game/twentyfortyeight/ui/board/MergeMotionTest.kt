@@ -33,17 +33,35 @@ class MergeMotionTest {
     }
 
     @Test
-    fun `merge result rises from below one through bounded overshoot and settles`() {
-        val entering = mergeResultVisual(0.44f)
-        val peak = mergeResultVisual(0.72f)
-        val settled = mergeResultVisual(1f)
+    fun `merge result appears as the slide lands and waits at the stamp start`() {
+        val hidden = mergeResultVisual(0.2f)
+        val landed = mergeResultVisual(1f)
 
-        assertTrue(entering.scaleX < 1f)
-        assertEquals(1.08f, peak.scaleX, absoluteTolerance = 0.001f)
-        assertTrue(peak.scaleX <= 1.08f)
-        assertEquals(1f, settled.scaleX)
-        assertEquals(1f, settled.scaleY)
-        assertEquals(1f, settled.alpha)
+        assertEquals(0f, hidden.alpha)
+        assertEquals(1f, landed.alpha)
+        assertEquals(MERGE_STAMP_START, landed.scaleX)
+        assertEquals(MERGE_STAMP_START, landed.scaleY)
+    }
+
+    @Test
+    fun `merge stamp goes 0_92 to 1_10 and settles at 1`() {
+        assertEquals(0.92f, mergeStampScale(0f), absoluteTolerance = 0.001f)
+        assertEquals(1.10f, mergeStampScale(0.4f), absoluteTolerance = 0.001f)
+        assertEquals(1f, mergeStampScale(1f), absoluteTolerance = 0.001f)
+        assertTrue((0..100).map { mergeStampScale(it / 100f) }.all { it in 0.92f..1.10f })
+    }
+
+    @Test
+    fun `spawn fades in from 0_6 after the slide`() {
+        assertEquals(0.6f to 0f, spawnEntrance(0f))
+        assertEquals(1f to 1f, spawnEntrance(1f))
+    }
+
+    @Test
+    fun `blocked nudge travels out and home`() {
+        assertEquals(0f, nudgeOffset(0f))
+        assertEquals(1f, nudgeOffset(0.4f), absoluteTolerance = 0.001f)
+        assertEquals(0f, nudgeOffset(1f))
     }
 
     @Test
