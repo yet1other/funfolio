@@ -234,7 +234,7 @@ private fun DrawScope.drawGestureTutorial(
     drawLine(palette.coral.copy(alpha = 0.46f), Offset(railStart, railY), Offset(railEnd, railY), card.height * 0.025f, StrokeCap.Round)
     val xProgress = (previewX.coerceIn(0.15f, 0.85f) * 0.35f + progress * 0.65f).coerceIn(0f, 1f)
     val fruitX = railStart + (railEnd - railStart) * xProgress
-    drawFruit(FruitLevel.BLUEBERRY, Offset(fruitX, railY), card.height * 0.13f, 0f, 0f, 0f, progress, DangerVisual(0f, false), 1f)
+    drawFruit(FruitLevel.BLUEBERRY, Offset(fruitX, railY), card.height * 0.13f, 0f, 0f, 0f, DangerVisual(0f, false), 1f)
     repeat(5) { index ->
         drawCircle(
             color = palette.coral.copy(alpha = 0.58f - index * 0.07f),
@@ -259,11 +259,11 @@ private fun DrawScope.drawMergeTutorial(
     val sourceRadius = card.height * 0.14f
     val resultAlpha = ((progress - 0.70f) / 0.30f).coerceIn(0f, 1f)
     val sourceAlpha = 1f - resultAlpha
-    drawFruit(FruitLevel.RASPBERRY, center - Offset(travel, 0f), sourceRadius, 0f, 0f, progress, 0f, DangerVisual(0f, false), sourceAlpha)
-    drawFruit(FruitLevel.RASPBERRY, center + Offset(travel, 0f), sourceRadius, 0f, 0f, progress, 1f, DangerVisual(0f, false), sourceAlpha)
+    drawFruit(FruitLevel.RASPBERRY, center - Offset(travel, 0f), sourceRadius, 0f, 0f, progress, DangerVisual(0f, false), sourceAlpha)
+    drawFruit(FruitLevel.RASPBERRY, center + Offset(travel, 0f), sourceRadius, 0f, 0f, progress, DangerVisual(0f, false), sourceAlpha)
     if (resultAlpha > 0f) {
         drawCircle(palette.coral.copy(alpha = 0.16f * resultAlpha), sourceRadius * 1.55f, center)
-        drawFruit(FruitLevel.STRAWBERRY, center, sourceRadius * (0.9f + resultAlpha * 0.25f), 0f, 0f, 1f - resultAlpha, progress, DangerVisual(0f, false), resultAlpha)
+        drawFruit(FruitLevel.STRAWBERRY, center, sourceRadius * (0.9f + resultAlpha * 0.25f), 0f, 0f, 1f - resultAlpha, DangerVisual(0f, false), resultAlpha)
     }
 }
 
@@ -279,20 +279,20 @@ private fun DrawScope.drawTraitTutorial(
         Offset(card.center.x, y + card.height * 0.06f * progress),
         Offset(card.right - card.width * 0.23f, y),
     )
-    drawFruit(FruitLevel.STRAWBERRY, centers[0], radius, 0f, 0f, 0f, progress, DangerVisual(0f, false), 1f)
+    drawFruit(FruitLevel.STRAWBERRY, centers[0], radius, 0f, 0f, 0f, DangerVisual(0f, false), 1f)
     drawLine(palette.woodDark, Offset(centers[0].x - radius * 1.25f, y - radius), Offset(centers[0].x - radius * 1.25f, y + radius), radius * 0.16f, StrokeCap.Round)
     repeat(3) { index ->
         drawCircle(palette.coral.copy(alpha = 0.55f), radius * 0.07f, Offset(centers[0].x - radius * (0.96f + index * 0.10f), y + (index - 1) * radius * 0.34f))
     }
 
-    drawFruit(FruitLevel.APPLE, centers[1], radius * 1.08f, 0f, progress * 0.3f, progress, progress, DangerVisual(0f, false), 1f)
+    drawFruit(FruitLevel.APPLE, centers[1], radius * 1.08f, 0f, progress * 0.3f, progress, DangerVisual(0f, false), 1f)
     drawLine(palette.woodDark.copy(alpha = 0.66f), Offset(centers[1].x, y - radius * 1.70f), Offset(centers[1].x, y - radius * 1.20f), radius * 0.12f, StrokeCap.Round)
     drawLine(palette.woodDark.copy(alpha = 0.66f), Offset(centers[1].x, y - radius * 1.20f), Offset(centers[1].x - radius * 0.22f, y - radius * 1.42f), radius * 0.12f, StrokeCap.Round)
     drawLine(palette.woodDark.copy(alpha = 0.66f), Offset(centers[1].x, y - radius * 1.20f), Offset(centers[1].x + radius * 0.22f, y - radius * 1.42f), radius * 0.12f, StrokeCap.Round)
 
     val pulse = 1f + progress * 0.16f
     drawCircle(palette.leaf.copy(alpha = 0.16f * (1f - progress * 0.35f)), radius * 1.55f * pulse, centers[2])
-    drawFruit(FruitLevel.WATERMELON, centers[2], radius * 1.15f, 0f, 0f, progress, progress, DangerVisual(0f, false), 1f)
+    drawFruit(FruitLevel.WATERMELON, centers[2], radius * 1.15f, 0f, 0f, progress, DangerVisual(0f, false), 1f)
 }
 
 private fun DrawScope.drawTutorialHand(handSize: Size, ink: Color) {

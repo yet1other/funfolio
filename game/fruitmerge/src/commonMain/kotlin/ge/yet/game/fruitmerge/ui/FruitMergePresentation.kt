@@ -81,7 +81,6 @@ internal fun FruitMergePresentation(
                         angleRadians = 0f,
                         verticalVelocity = 0f,
                         impact = 0f,
-                        facePhase = progress,
                         danger = DangerVisual(0f, false),
                         alpha = (1f - progress * 0.35f).coerceIn(0f, 1f),
                         merging = true,

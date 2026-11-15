@@ -57,6 +57,8 @@ fun ResultPanel(
     primaryLeadingIcon: (@Composable (tint: Color) -> Unit)? = null,
     primaryContentDescription: String? = null,
     headlineModifier: Modifier = Modifier,
+    scoreModifier: Modifier = Modifier,
+    primaryModifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
@@ -80,13 +82,13 @@ fun ResultPanel(
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             textAlign = TextAlign.Center,
-            modifier = Modifier.clearAndSetSemantics { contentDescription = scoreDescription },
+            modifier = scoreModifier.clearAndSetSemantics { contentDescription = scoreDescription },
         )
         supporting?.invoke(this)
         PrimaryTerracottaButton(
             text = primaryLabel,
             onClick = onPrimary,
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            modifier = primaryModifier.fillMaxWidth().padding(top = 4.dp),
             leadingIcon = primaryLeadingIcon,
             contentDescription = primaryContentDescription,
         )

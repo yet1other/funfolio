@@ -11,6 +11,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import ge.yet.game.uikit.components.result.ResultPanel
+import ge.yet.game.uikit.theme.TabularFigures
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,21 +68,6 @@ internal fun FruitMergeResultContent(
             .semantics { testTag = FruitMergeTestTags.Result },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = stringResource(MR.strings.fruitmerge_game_over),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Black,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            text = stringResource(MR.strings.fruitmerge_game_over_supporting),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-        )
         FruitMergeBoard(
             game = frozenBoard,
             faceTimeSeconds = faceTimeSeconds,
@@ -98,45 +85,39 @@ internal fun FruitMergeResultContent(
                 .fillMaxWidth()
                 .semantics { testTag = FruitMergeTestTags.Board },
         )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(
-                24.dp,
-                Alignment.CenterHorizontally,
-            ),
-        ) {
-            if (scoreState != ScoreCardState.BestOnly) {
-                ResultValue(
-                    label = stringResource(MR.strings.fruitmerge_score),
-                    value = snapshot.score,
-                    tag = FruitMergeTestTags.ResultScore,
-                )
-            }
-            if (scoreState != ScoreCardState.ScoreOnly) {
-                ResultValue(
-                    label = if (scoreState == ScoreCardState.BestOnly) {
-                        "♛ " + stringResource(MR.strings.fruitmerge_best_score)
-                    } else {
-                        stringResource(MR.strings.fruitmerge_best_score)
-                    },
-                    value = snapshot.bestScore,
-                    tag = FruitMergeTestTags.ResultBest,
-                )
-            }
-        }
-        Button(
-            onClick = onNewGame,
+        // The result sits on the shared panel under the frozen sheet.
+        ResultPanel(
+            headline = stringResource(MR.strings.fruitmerge_game_over),
+            score = compactScore(snapshot.score),
+            scoreDescription = "${stringResource(MR.strings.fruitmerge_score)} ${snapshot.score}",
+            primaryLabel = stringResource(MR.strings.fruitmerge_new_game),
+            onPrimary = onNewGame,
             modifier = Modifier
-                .widthIn(min = 200.dp)
-                .padding(top = 12.dp, bottom = 4.dp)
-                .semantics { testTag = FruitMergeTestTags.NewGame },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = palette.coral,
-                contentColor = Color.White,
-            ),
-        ) {
-            Text(stringResource(MR.strings.fruitmerge_new_game), fontWeight = FontWeight.Black)
-        }
+                .fillMaxWidth()
+                .widthIn(max = 520.dp)
+                .padding(top = 12.dp),
+            scoreModifier = Modifier.semantics { testTag = FruitMergeTestTags.ResultScore },
+            primaryModifier = Modifier.semantics { testTag = FruitMergeTestTags.NewGame },
+            supporting = {
+                Text(
+                    text = stringResource(MR.strings.fruitmerge_game_over_supporting),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                if (scoreState != ScoreCardState.ScoreOnly) {
+                    ResultValue(
+                        label = if (scoreState == ScoreCardState.BestOnly) {
+                            "♛ " + stringResource(MR.strings.fruitmerge_best_score)
+                        } else {
+                            stringResource(MR.strings.fruitmerge_best_score)
+                        },
+                        value = snapshot.bestScore,
+                        tag = FruitMergeTestTags.ResultBest,
+                    )
+                }
+            },
+        )
     }
 }
 
@@ -160,8 +141,7 @@ private fun ResultValue(label: String, value: Long, tag: String) {
         )
         Text(
             compactScore(value),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Black,
+            style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = TabularFigures),
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             softWrap = false,

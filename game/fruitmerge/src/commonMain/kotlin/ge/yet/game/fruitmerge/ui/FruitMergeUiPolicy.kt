@@ -2,6 +2,7 @@ package ge.yet.game.fruitmerge.ui
 
 import ge.yet.game.fruitmerge.domain.engine.FruitMergeEngine
 import ge.yet.game.fruitmerge.domain.model.FruitBody
+import kotlin.math.PI
 import kotlin.math.sin
 
 internal data class ShakeVisualTransform(
@@ -58,21 +59,23 @@ internal fun shakeVisualTransform(
     stepsRemaining: Int,
     reducedMotion: Boolean,
 ): ShakeVisualTransform {
-    if (stepsRemaining <= 0) return ShakeVisualTransform(0f, 0f)
+    // Reduced motion: no tilt and no travel; the shake still happens in the physics.
+    if (stepsRemaining <= 0 || reducedMotion) return ShakeVisualTransform(0f, 0f)
     val bounded = stepsRemaining.coerceAtMost(FruitMergeEngine.SHAKE_DURATION_STEPS)
-    val elapsed = FruitMergeEngine.SHAKE_DURATION_STEPS - bounded
-    val envelope = 0.45f + 0.55f * bounded.toFloat() / FruitMergeEngine.SHAKE_DURATION_STEPS
-    val motionScale = if (reducedMotion) REDUCED_MOTION_SCALE else 1f
-    val lateralWave = sin(elapsed * 1.73f) + sin(elapsed * 2.91f) * 0.32f
-    val rotationWave = sin(elapsed * 0.91f) + sin(elapsed * 2.17f) * 0.24f
+    val progress = (FruitMergeEngine.SHAKE_DURATION_STEPS - bounded).toFloat() / FruitMergeEngine.SHAKE_DURATION_STEPS
+    // Two damped swings: the sheet tilts ±2° twice and travels at most 8 dp.
+    val swing = sin(progress * 2f * PI.toFloat() * SHAKE_SWINGS) * (1f - progress)
     return ShakeVisualTransform(
-        translationXDp = lateralWave * 11f * envelope * motionScale,
-        rotationDegrees = rotationWave * 1.7f * envelope * motionScale,
+        translationXDp = (swing * SHAKE_MAX_TRAVEL_DP).coerceIn(-SHAKE_MAX_TRAVEL_DP, SHAKE_MAX_TRAVEL_DP),
+        rotationDegrees = swing * SHAKE_MAX_TILT_DEGREES,
     )
 }
 
-private const val REDUCED_MOTION_SCALE: Float = 0.22f
-internal const val MERGE_PRESENTATION_SECONDS: Float = 0.145f
+internal const val SHAKE_SWINGS: Float = 2f
+internal const val SHAKE_MAX_TILT_DEGREES: Float = 2f
+internal const val SHAKE_MAX_TRAVEL_DP: Float = 8f
+/** The merge pop, the `merge` motion token (220 ms). */
+internal const val MERGE_PRESENTATION_SECONDS: Float = 0.220f
 private const val GUIDE_FADE_SECONDS: Float = 0.25f
 internal const val MAX_VISUAL_TILT_DEGREES: Float = 20f
 internal const val FACE_TILT_FOLLOW: Float = 0.25f

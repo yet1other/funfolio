@@ -496,7 +496,6 @@ private fun FruitTransferOverlay(
             angleRadians = 0f,
             verticalVelocity = 0f,
             impact = 0f,
-            facePhase = faceTimeSeconds + transfer.level.ordinal,
             danger = DangerVisual(0f, false),
             alpha = 1f,
         )
@@ -604,7 +603,6 @@ private fun FruitEvolutionStrip(
                     angleRadians = 0f,
                     verticalVelocity = 0f,
                     impact = 0f,
-                    facePhase = fruitRestingPhase(level),
                     danger = DangerVisual(0f, false),
                     alpha = 1f,
                 )

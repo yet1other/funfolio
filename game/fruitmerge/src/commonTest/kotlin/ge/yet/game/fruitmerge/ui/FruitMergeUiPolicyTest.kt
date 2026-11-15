@@ -20,22 +20,23 @@ class FruitMergeUiPolicyTest {
         assertEquals(ScoreCardState.ScoreOnly, scoreCardState(bestScore = 0, bestImprovedInRun = false))
     }
     @Test
-    fun `active shake uses a smaller transform for reduced motion`() {
-        val active = shakeVisualTransform(FruitMergeEngine.SHAKE_DURATION_STEPS - 1, false)
-        val reduced = shakeVisualTransform(FruitMergeEngine.SHAKE_DURATION_STEPS - 1, true)
+    fun `shake tilts at most 2 degrees and 8 dp and stays still in reduced motion`() {
         val idle = shakeVisualTransform(0, false)
+        val reduced = shakeVisualTransform(FruitMergeEngine.SHAKE_DURATION_STEPS - 1, true)
+        val samples = (1..FruitMergeEngine.SHAKE_DURATION_STEPS).map { shakeVisualTransform(it, false) }
 
-        assertNotEquals(0f, active.translationXDp)
-        assertNotEquals(0f, reduced.translationXDp)
-        assertTrue(abs(reduced.translationXDp) < abs(active.translationXDp))
-        assertTrue(abs(reduced.rotationDegrees) < abs(active.rotationDegrees))
         assertEquals(ShakeVisualTransform(0f, 0f), idle)
+        assertEquals(ShakeVisualTransform(0f, 0f), reduced)
+        assertTrue(samples.any { it.translationXDp != 0f })
+        assertTrue(samples.all { abs(it.translationXDp) <= SHAKE_MAX_TRAVEL_DP })
+        assertTrue(samples.all { abs(it.rotationDegrees) <= SHAKE_MAX_TILT_DEGREES })
     }
 
     @Test
     fun `merge squeeze is bounded to a short event and returns to rest`() {
         assertEquals(0f, mergePresentationProgress(-0.1f))
-        assertEquals(1f, mergePresentationProgress(0.15f))
+        assertEquals(1f, mergePresentationProgress(0.22f))
+        assertTrue(mergePresentationProgress(0.15f) < 1f)
         assertEquals(MergeSqueeze(1f, 1f), mergeSqueeze(0f))
         assertEquals(MergeSqueeze(1f, 1f), mergeSqueeze(1f))
         val middle = mergeSqueeze(0.5f)
@@ -75,15 +76,6 @@ class FruitMergeUiPolicyTest {
         )
 
         assertEquals(listOf(3L, 2L, 1L), fruitDrawOrder(bodies).map { it.id })
-    }
-
-    @Test
-    fun `face clock wrap is a multiple of every blink interval`() {
-        assertEquals((FACE_CLOCK_WRAP_SECONDS * 1000).toInt(), FACE_CLOCK_PERIOD_MILLIS)
-        val defaultRemainder = FACE_CLOCK_WRAP_SECONDS % DEFAULT_BLINK_INTERVAL_SECONDS
-        val calmRemainder = FACE_CLOCK_WRAP_SECONDS % CALM_BLINK_INTERVAL_SECONDS
-        assertTrue(defaultRemainder < 0.001f, "Wrap must not jump the default blink phase")
-        assertTrue(calmRemainder < 0.001f, "Wrap must not jump the calm blink phase")
     }
 
     @Test

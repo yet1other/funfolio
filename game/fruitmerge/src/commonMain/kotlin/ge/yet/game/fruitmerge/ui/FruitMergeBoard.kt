@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -12,6 +13,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp
+import ge.yet.game.uikit.theme.AnthropicNearBlack
+import ge.yet.game.uikit.theme.LocalFunfolioColors
+import ge.yet.game.uikit.theme.NotchShape
+import ge.yet.game.uikit.theme.crease
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -26,6 +34,7 @@ import ge.yet.game.fruitmerge.domain.engine.FruitMergeEngine
 import ge.yet.game.fruitmerge.domain.model.FruitMergeState
 import ge.yet.game.fruitmerge.domain.model.RunPhase
 import ge.yet.game.fruitmerge.domain.model.TargetingMode
+import kotlin.math.ceil
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -40,8 +49,13 @@ internal fun FruitMergeBoard(
     showPreview: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
-    val palette = rememberFruitMergePalette()
-    val dangerDash = remember { PathEffect.dashPathEffect(floatArrayOf(10f, 8f)) }
+    val isDark = LocalFunfolioColors.current.isDark
+    val sheetColor = MaterialTheme.colorScheme.surfaceContainerLow
+    val hairline = MaterialTheme.colorScheme.outlineVariant
+    val creaseIdle = MaterialTheme.colorScheme.outline
+    val guide = MaterialTheme.colorScheme.tertiary
+    val clearTarget = MaterialTheme.colorScheme.primary
+    val sheetShape = remember { NotchShape(cornerRadius = 18.dp, notch = 12.dp) }
     val targetingClear = game.targetingMode == TargetingMode.CLEAR
     val latestBodies = rememberUpdatedState(game.bodies)
     val latestClearTarget = rememberUpdatedState(onClearTarget)
@@ -67,62 +81,45 @@ internal fun FruitMergeBoard(
             },
     ) {
         val transform = BoardTransform(size)
-        val cornerRadius = transform.side * 0.045f
-        drawRoundRect(
-            color = palette.woodDark.copy(alpha = 0.20f),
-            topLeft = transform.origin + Offset(0f, transform.side * 0.018f),
-            size = Size(transform.side, transform.side),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius),
-        )
-        drawRoundRect(
-            color = palette.wood,
-            topLeft = transform.origin,
-            size = Size(transform.side, transform.side),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius),
-        )
-        val crateLip = transform.side * 0.026f
-        drawRoundRect(
-            color = palette.boardCream,
-            topLeft = transform.origin + Offset(crateLip, crateLip),
-            size = Size(transform.side - crateLip * 2f, transform.side - crateLip * 2f),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius * 0.62f),
-        )
-        drawRoundRect(
-            color = palette.woodDark.copy(alpha = 0.72f),
-            topLeft = transform.origin,
-            size = Size(transform.side, transform.side),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius),
-            style = Stroke(width = transform.side * 0.010f),
-        )
-        drawRoundRect(
-            color = palette.woodLight.copy(alpha = 0.72f),
-            topLeft = transform.origin + Offset(crateLip, crateLip),
-            size = Size(transform.side - crateLip * 2f, transform.side - crateLip * 2f),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius * 0.62f),
-            style = Stroke(width = transform.side * 0.008f),
-        )
-        val jointRadius = transform.side * 0.008f
-        listOf(
-            Offset(0.055f, 0.055f),
-            Offset(0.945f, 0.055f),
-            Offset(0.055f, 0.945f),
-            Offset(0.945f, 0.945f),
-        ).forEach { joint ->
-            drawCircle(
-                color = palette.woodDark.copy(alpha = 0.54f),
-                radius = jointRadius,
-                center = transform.world(joint.x, joint.y),
-            )
+        // The play space is a sheet of paper with the folio notch, not a crate.
+        val sheet = sheetShape.createOutline(Size(transform.side, transform.side), layoutDirection, this)
+        translate(transform.origin.x, transform.origin.y) {
+            drawOutline(sheet, sheetColor)
+            drawOutline(sheet, hairline, style = Stroke(width = 1.dp.toPx()))
         }
 
+        // The crease: the danger line is a fold that deepens while a fruit sits over it.
+        val fold = creaseStyle(game.dangerSeconds)
         val dangerY = transform.worldY(FruitMergeEngine.DANGER_Y)
+        val creaseStart = transform.origin.x + transform.side * 0.03f
+        val creaseEnd = transform.origin.x + transform.side * 0.97f
+        if (fold.risk > 0f) {
+            drawRect(
+                color = AnthropicNearBlack.copy(alpha = CREASE_SHADE_ALPHA * fold.risk),
+                topLeft = Offset(creaseStart, dangerY),
+                size = Size(creaseEnd - creaseStart, CREASE_SHADE_HEIGHT.toPx() * fold.risk),
+            )
+        }
         drawLine(
-            color = if (game.dangerSeconds > 0f) DangerActive else DangerIdle,
-            start = Offset(transform.origin.x + transform.side * 0.03f, dangerY),
-            end = Offset(transform.origin.x + transform.side * 0.97f, dangerY),
-            strokeWidth = transform.side * 0.006f,
-            pathEffect = dangerDash,
+            color = lerp(creaseIdle, crease(fold.risk), fold.risk),
+            start = Offset(creaseStart, dangerY),
+            end = Offset(creaseEnd, dangerY),
+            strokeWidth = (1.5f + fold.risk).dp.toPx(),
+            pathEffect = PathEffect.dashPathEffect(
+                floatArrayOf(CREASE_DASH.toPx(), fold.dashGap.dp.toPx()),
+            ),
         )
+        // Tick notches count down along the fold, so the risk reads without colour.
+        repeat(CREASE_TICKS) { index ->
+            val x = creaseEnd - (index + 1) * CREASE_TICK_SPACING.toPx()
+            val live = index < fold.ticksLeft
+            drawLine(
+                color = if (live) lerp(creaseIdle, crease(1f), fold.risk) else creaseIdle.copy(alpha = 0.35f),
+                start = Offset(x, dangerY - CREASE_TICK_LENGTH.toPx()),
+                end = Offset(x, dangerY + CREASE_TICK_LENGTH.toPx()),
+                strokeWidth = 1.5.dp.toPx(),
+            )
+        }
 
         if (game.phase == RunPhase.PLAYING && !targetingClear) {
             val previewCenter = transform.world(game.previewX, PREVIEW_Y)
@@ -132,7 +129,7 @@ internal fun FruitMergeBoard(
             repeat(GUIDE_DOT_COUNT) { index ->
                 val progress = index / (GUIDE_DOT_COUNT - 1f)
                 drawCircle(
-                    color = GuideCoral.copy(alpha = (0.78f - progress * 0.38f) * guideOpacity),
+                    color = guide.copy(alpha = (0.78f - progress * 0.38f) * guideOpacity),
                     radius = transform.side * (0.010f - progress * 0.003f),
                     center = Offset(previewCenter.x, dotStartY + (dotEndY - dotStartY) * progress),
                 )
@@ -145,9 +142,9 @@ internal fun FruitMergeBoard(
                     angleRadians = 0f,
                     verticalVelocity = 0f,
                     impact = 0f,
-                    facePhase = faceTimeSeconds + game.previewLevel.ordinal,
                     danger = DangerVisual(0f, false),
                     alpha = 1f,
+                    isDark = isDark,
                 )
             }
         }
@@ -165,18 +162,14 @@ internal fun FruitMergeBoard(
                 angleRadians = if (reducedMotion) 0f else body.angle,
                 verticalVelocity = body.velocity.y,
                 impact = body.impact,
-                facePhase = if (reducedMotion) {
-                    fruitRestingPhase(body.level)
-                } else {
-                    faceTimeSeconds + fruitBlinkOffset(body.id, body.level)
-                },
                 danger = danger,
                 alpha = 1f,
+                isDark = isDark,
             )
             if (targetingClear) {
                 val pulse = if (reducedMotion) 1f else 0.94f + sin(faceTimeSeconds * 5f + body.id) * 0.06f
                 drawCircle(
-                    color = ClearTarget,
+                    color = clearTarget,
                     radius = body.level.radius * transform.side * 1.14f * pulse,
                     center = transform.world(body.position.x, body.position.y),
                     style = Stroke(width = transform.side * 0.006f),
@@ -203,7 +196,6 @@ internal fun FruitPreview(
             angleRadians = 0f,
             verticalVelocity = 0f,
             impact = 0f,
-            facePhase = if (reducedMotion) fruitRestingPhase(level) else faceTimeSeconds + level.ordinal,
             danger = DangerVisual(0f, false),
             alpha = 1f,
         )
@@ -270,7 +262,28 @@ internal fun fruitPreviewCenterInWindow(boardBoundsInWindow: androidx.compose.ui
 private const val PREVIEW_Y: Float = 0.08f
 private const val GUIDE_DOT_COUNT: Int = 11
 private const val CLEAR_TOUCH_MARGIN: Float = 0.035f
-private val DangerIdle = Color(0xFFC9937E)
-private val DangerActive = Color(0xFFD84F4A)
-private val GuideCoral = Color(0xFFE56C62)
-private val ClearTarget = Color(0xFFCC5E43)
+/** How deep the crease is for [dangerSeconds] spent over the fold. */
+internal data class CreaseStyle(
+    /** 0 calm … 1 about to end the run. */
+    val risk: Float,
+    /** Dash gap in dp: 12 when calm, narrowing to 4. */
+    val dashGap: Float,
+    /** Tick notches still standing; one falls per third of the danger window. */
+    val ticksLeft: Int,
+)
+
+internal fun creaseStyle(dangerSeconds: Float): CreaseStyle {
+    val risk = (dangerSeconds / FruitMergeEngine.DANGER_DURATION_SECONDS).coerceIn(0f, 1f)
+    val gap = CREASE_GAP_CALM + (CREASE_GAP_DEEP - CREASE_GAP_CALM) * risk
+    val ticks = if (risk <= 0f) CREASE_TICKS else (CREASE_TICKS - ceil(risk * CREASE_TICKS).toInt()).coerceAtLeast(0)
+    return CreaseStyle(risk = risk, dashGap = gap, ticksLeft = ticks)
+}
+
+private const val CREASE_GAP_CALM = 12f
+private const val CREASE_GAP_DEEP = 4f
+internal const val CREASE_TICKS = 3
+private const val CREASE_SHADE_ALPHA = 0.35f
+private val CREASE_SHADE_HEIGHT = 22.dp
+private val CREASE_DASH = 10.dp
+private val CREASE_TICK_SPACING = 14.dp
+private val CREASE_TICK_LENGTH = 4.dp

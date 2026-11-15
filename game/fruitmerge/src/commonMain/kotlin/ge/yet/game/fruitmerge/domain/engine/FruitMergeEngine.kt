@@ -297,7 +297,7 @@ internal class FruitMergeEngine @Inject constructor(
         const val SHAKE_IMPULSE_INTERVAL_STEPS: Int = 12
 
         private const val SPAWN_Y: Float = 0.08f
-        private const val DANGER_DURATION_SECONDS: Float = 1.5f
+        const val DANGER_DURATION_SECONDS: Float = 1.5f
         private const val DANGER_EPSILON: Float = 0.000_1f
         private const val ACTION_GRACE_SECONDS: Float = 0.75f
         private const val MERGE_GRACE_SECONDS: Float = 0.75f
