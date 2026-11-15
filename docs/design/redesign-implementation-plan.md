@@ -62,7 +62,10 @@ The owner accepted the suggested default for every question above:
 - **Q7:** Add the tabletop arrangement and the hinge keep-out to
   `AdaptiveGameScaffold`.
 - **Q8:** Spike the iPhone Duo hinge API in Phase 5; until then use the even
-  50/50 split.
+  50/50 split. Spike result (Phase 5): Compose reads hinges through Material 3
+  Adaptive's `windowPosture`, whose iOS implementation always reports no
+  hinges, so no hinge rectangle reaches Compose on the iPhone Duo. iOS keeps
+  the even 50/50 split; Android uses the reported `FoldingFeature` bounds.
 - **Q11:** No revive for 2048 or Falling Blocks in this redesign.
 
 ## Phase overview

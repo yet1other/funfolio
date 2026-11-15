@@ -92,7 +92,7 @@ BlockBlast/
 | `:core:data` | App settings, reusable audio playback and repository implementations | `:core:domain`, `:core:common` |
 | `:core:telemetry` | Shared analytics and crash-reporting facade | `:core:domain` |
 | `:core:pattern` | Exact, bounded and audio-independent temporal event patterns | no project dependency declared |
-| `:core:uikit` | Shared Compose theme, design-system components and the reusable Material 3 adaptive game scaffold with a fold-aware rebalanced 50/50 two-pane policy | Compose convention, including Material 3 Adaptive |
+| `:core:uikit` | Shared Compose theme (Pressed Paper tokens on the platform fonts), design-system components, the shared game kit (piece marks, bevel, popup placement and tiers, reward curve, particles, new-best sequence) and the reusable Material 3 adaptive game scaffold. The scaffold reads hinges from `currentWindowAdaptiveInfoV2().windowPosture` (Android `FoldingFeature`): a vertical separating hinge gives a book two-pane split at the hinge, a half-open horizontal hinge gives a tabletop layout (board on top, controls below), and no pane enters the hinge or the 8 dp keep-out on each side. iOS reports no hinge to Compose (including the iPhone Duo), so it keeps the even 50/50 two-pane split, which puts the pane gap on the fold axis | Compose convention, including Material 3 Adaptive |
 | `:feature:settings` | Settings components, stores and the confirmation/progress/result state holder for game-data reset | `:core:domain`, `:core:common`, `:miniapp:api` |
 | `:feature:catalog` | Registry-backed MiniApp catalog component and direct Play actions; its Compose cards live in `:composeApp` | `:miniapp:compose` contracts and Decompose |
 | `:feature:review` | Reusable app-review policy, prompt persistence, analytics and component | `:core:domain`, `:core:common`, multiplatform-settings |
@@ -424,6 +424,9 @@ structural changes.
   Compose UI testing to `commonTest` for Compose modules.
   Reusable breakpoint and pane policy belongs in `:core:uikit`; games consume the
   shared `AdaptiveGameScaffold` instead of redefining size classes or layout modes.
+  Arrangement changes animate with the 240 ms `pane-move` motion token (an
+  instant jump in reduced motion), and the scaffold leaves the system-gesture
+  edges free of controls.
 - Keep settings-phase MiniApp discovery in the isolated
   `build-logic/miniapp-settings` plugin artifact so applying it in root settings
   does not place project convention plugin descriptors on the build classpath.
