@@ -379,6 +379,44 @@ pops and sheet dismissals back to the components. A system pop is only a Back
 request: when the session consumes it and Kotlin keeps its stack, `StackView`
 pushes the running MiniApp again.
 
+## Pressed Paper Design System
+
+The app and every game use the Pressed Paper design system in `:core:uikit`
+(the redesign plan is `docs/design/redesign-implementation-plan.md`). Reuse it
+instead of local colours, shapes, timings or effects:
+
+- **Tokens.** Colours come from `Color.kt`/`Theme.kt` or are a named alpha or
+  mix of them; tokens without a Material role (pressed, disabled, state
+  overlay, dark `edgeLight`, ink marks, the crease) are read through
+  `LocalFunfolioColors` (which also carries `isDark`). Type uses the platform
+  serif and sans faces (no bundled fonts); score numerals use tabular figures
+  and stop growing at 1.6× font scale (`cappedScoreStyle`). Shapes are xs 4 …
+  xl 28 plus `NotchShape` (the folio notch); spacing is `LocalSpacing` on a
+  4 dp grid; motion uses `MotionTokens`, each with a reduced-motion fallback
+  (instant, a fade of 150 ms or less, or the platform's own). `contrastRatio`
+  is the shared WCAG check. `app/iosApp/.../UI/theme/FunfolioTheme.swift`
+  mirrors the colours, type scale, radii, spacing and `NotchShape`.
+- **Components.** Primary/secondary buttons and `PaperIconButton` (press-in,
+  focus ring, loading and error states), `PaperToggleRow`, `ScoreChip`,
+  `ClaudeBottomSheet` (with a `busy` state), `PaperDialog`, `ResultPanel` (every
+  game's result) and `TutorialOverlayScaffold` (every wordless tutorial). The
+  host frame's Back and Settings keep `IconCircleButton` and are not restyled.
+- **Game kit.** Pieces are paper tiles with a mark (`drawMarkedPiece`,
+  `PieceMark`): six family colours and marks (`FamilyMarkCount`), plus a
+  seventh StoneGray piece with a slash that only Falling Blocks uses, so colour
+  is never the only signal. Reward popups go through the shared `PopupPlacer`
+  (8 dp grid inset, clamped to the pane on a fold) at an S/M/L/XL `PopupTier`;
+  only XL may punch, and only the board layer. Flecks use `ParticleField`
+  (24 per event, 48 alive, one Canvas pass); a new best uses `NewBestSequence`;
+  squash keeps its area (`Squash`).
+- **Rules.** No glow longer than 300 ms, no blur, `RenderEffect`, scanlines or
+  vignettes, and no shadows on true black (dark depth is lightness steps plus
+  `edgeLight`). The only infinite animations are the tutorial hint and the
+  revive countdown, and both stop when hidden. Each game keeps its signature
+  element: Block Blast's margin rulers, 2048's pip rail, Fruit Merge's crease
+  and Falling Blocks' metronome margin. `LocalAdaptiveGamePane` tells a game's
+  controls whether they sit below or beside the board.
+
 ## Source Placement and Architecture
 
 - Put portable Kotlin in `commonMain`; keep tests in the matching `commonTest`

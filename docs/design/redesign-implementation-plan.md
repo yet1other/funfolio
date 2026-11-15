@@ -432,6 +432,27 @@ Common verification for each game:
    Then build the iOS app in Xcode and do a manual pass of each game on a
    phone, a tablet and a foldable.
 
+## Status (2026-11-15)
+
+Phases 1–11 are implemented on `feat/pressed-paper`, one commit per phase.
+
+- Fonts: platform serif and sans faces (owner decision), so no font files
+  or OFL notices ship. `aboutlibraries.json` only drops ConfettiKit, which
+  Block Blast no longer uses.
+- Checks run: `verifyMiniApp`, `:androidApp:assembleDebug`,
+  `:composeApp:linkDebugFrameworkIosSimulatorArm64`,
+  `:composeApp:iosSimulatorArm64Test`, `:core:uikit:allTests`, and an Xcode
+  Debug build of the `iosApp` scheme for the iPhone Duo simulator.
+- Still open:
+  - store screenshots (step 2): the owner's in-progress
+    `store-assets` work is left untouched;
+  - the Quiver icons (owner supplies them);
+  - a manual pass on a phone, tablet and foldable, and 60 fps profiling;
+  - the Falling Blocks landscape side pane, moving `TopBarContent` into the
+    supporting pane at 1.5× font scale, and the reset "n of 4" progress;
+  - `NewBestSequence` in 2048, Fruit Merge and Falling Blocks (Block Blast
+    uses it).
+
 ## Definition of done (the whole redesign)
 
 - [ ] Every color comes from the design system or is a named alpha or mix
