@@ -44,7 +44,7 @@ import ge.yet.game.blockblast.ui.game.effects.FeedbackPopupOverlay
 import ge.yet.game.blockblast.ui.game.effects.FeedbackPopupState
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreOverlay
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreState
-import ge.yet.game.blockblast.ui.game.effects.PopupPlacer
+import ge.yet.game.uikit.game.popup.PopupPlacer
 import ge.yet.game.blockblast.ui.game.effects.glitchEffect
 import ge.yet.game.blockblast.ui.game.effects.comboFlash
 import ge.yet.game.blockblast.ui.game.effects.comboZoom

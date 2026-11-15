@@ -44,6 +44,9 @@ import ge.yet.game.blockblast.domain.model.FeedbackType
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
 import dev.icerock.moko.resources.compose.stringResource
+import ge.yet.game.uikit.game.popup.PopupPlacer
+import ge.yet.game.uikit.game.popup.PlacedPopupLayout
+import ge.yet.game.uikit.game.popup.PopupBias
 
 internal class FeedbackPopupState {
     private var nextId = 0L

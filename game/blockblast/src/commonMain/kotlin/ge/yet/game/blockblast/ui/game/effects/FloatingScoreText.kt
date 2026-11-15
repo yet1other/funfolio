@@ -20,6 +20,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import ge.yet.game.uikit.game.popup.PopupPlacer
+import ge.yet.game.uikit.game.popup.PlacedPopupLayout
+import ge.yet.game.uikit.game.popup.PopupBias
 
 internal class FloatingScoreState {
     private var nextId = 0L

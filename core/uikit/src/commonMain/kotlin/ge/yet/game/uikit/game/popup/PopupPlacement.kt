@@ -1,4 +1,4 @@
-package ge.yet.game.blockblast.ui.game.effects
+package ge.yet.game.uikit.game.popup
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -8,23 +8,27 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 /** Which side of its anchor a popup prefers before collision avoidance moves it. */
-internal enum class PopupBias { Above, Center, Below }
+enum class PopupBias { Above, Center, Below }
 
 /**
- * Greedy label placement for score/praise/combo popups, in viewport pixels.
+ * Greedy label placement for score, praise and combo popups in every game, in
+ * viewport pixels. Lifted from Block Blast as the shared policy.
  *
  * Each popup starts at the spot on the grid that produced it (the cleared
  * lines, the placed piece), shifted by its [PopupBias]. If that rectangle
  * overlaps a popup that is still on screen, nearby candidates are tried in
  * order of distance — up/down by one popup height, then sideways — and the
- * first free one wins. Every candidate is clamped inside the grid bounds.
+ * first free one wins. Every candidate is clamped inside the bounds, which
+ * callers build with [popupBounds] (the grid inset by 8 dp, and the pane on a
+ * fold).
  * A placement is kept until [release], so a popup never jumps while it plays.
  */
-internal class PopupPlacer {
+class PopupPlacer {
     private val placed = LinkedHashMap<String, Rect>()
 
     fun place(
@@ -80,7 +84,7 @@ internal class PopupPlacer {
 private fun rectAround(center: Offset, size: Size): Rect =
     Rect(center - Offset(size.width / 2f, size.height / 2f), size)
 
-internal fun Rect.clampedInto(bounds: Rect): Rect {
+fun Rect.clampedInto(bounds: Rect): Rect {
     if (bounds.isEmpty) return this
     val dx = when {
         width >= bounds.width -> bounds.center.x - center.x
@@ -97,28 +101,53 @@ internal fun Rect.clampedInto(bounds: Rect): Rect {
     return translate(dx, dy)
 }
 
+/** Popups keep this far inside the grid edge. */
+val PopupGridInset: Dp = 8.dp
+
+/** Gap between neighbouring popups. */
+val PopupGap: Dp = 6.dp
+
+/**
+ * The rectangle popups may occupy: [grid] inset by [inset] px on every side,
+ * then cut to [pane] when the board sits in one pane of a folded device, so a
+ * popup never crosses the hinge. An inset larger than the grid collapses to
+ * its centre line rather than inverting.
+ */
+fun popupBounds(grid: Rect, inset: Float, pane: Rect? = null): Rect {
+    val dx = inset.coerceAtMost(grid.width / 2f).coerceAtLeast(0f)
+    val dy = inset.coerceAtMost(grid.height / 2f).coerceAtLeast(0f)
+    val inner = Rect(grid.left + dx, grid.top + dy, grid.right - dx, grid.bottom - dy)
+    if (pane == null || !pane.overlaps(inner)) return inner
+    return inner.intersect(pane)
+}
+
 /**
  * Lays out popups keyed by [keyOf] (applied with `layoutId`) at the rectangles
- * chosen by [placer]. Children without a known key fill nothing.
+ * chosen by [placer], inside [popupBounds] of [boundsInViewport] and
+ * [paneBoundsInViewport]. Children without a known key are not placed.
  */
 @Composable
-internal fun PlacedPopupLayout(
+fun PlacedPopupLayout(
     placer: PopupPlacer,
     boundsInViewport: Rect,
     anchorOf: (key: String) -> Pair<Offset, PopupBias>?,
     modifier: Modifier = Modifier,
+    paneBoundsInViewport: Rect? = null,
     content: @Composable () -> Unit,
 ) {
-    val gap = with(LocalDensity.current) { 6.dp.toPx() }
+    val density = LocalDensity.current
+    val gap = with(density) { PopupGap.toPx() }
+    val inset = with(density) { PopupGridInset.toPx() }
     Layout(content = content, modifier = modifier) { measurables, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val width = constraints.maxWidth
         val height = constraints.maxHeight
-        val bounds = if (boundsInViewport.isEmpty) {
+        val grid = if (boundsInViewport.isEmpty) {
             Rect(0f, 0f, width.toFloat(), height.toFloat())
         } else {
             boundsInViewport
         }
+        val bounds = popupBounds(grid, inset, paneBoundsInViewport)
         val placeables = measurables.map { measurable ->
             measurable.layoutId as? String to measurable.measure(loose)
         }
