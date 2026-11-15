@@ -11,12 +11,16 @@ class FallingBlocksMotionPolicyTest {
         val policy = fallingBlocksMotionPolicy(reducedMotion = false)
 
         assertTrue(policy.spatialMotionEnabled)
-        assertEquals(70, policy.moveDurationMillis)
-        assertEquals(280, policy.gameOverDurationMillis)
-        assertEquals(180, policy.hardDropBeamDurationMillis)
-        assertEquals(140, policy.hardDropImpactDurationMillis)
+        // Pressed Paper Motion board.
+        assertEquals(60, policy.moveDurationMillis)
+        assertEquals(60, policy.rotateDurationMillis)
+        assertEquals(60, policy.lockDurationMillis)
+        assertEquals(1_200, policy.gameOverDurationMillis)
+        assertEquals(150, policy.hardDropBeamDurationMillis)
+        assertEquals(150, policy.hardDropImpactDurationMillis)
         assertEquals(180, policy.lineClearFlashDurationMillis)
-        assertEquals(160, policy.lineClearCollapseDurationMillis)
+        assertEquals(280, policy.lineClearCollapseDurationMillis)
+        assertEquals(600, policy.levelDurationMillis)
     }
 
     @Test

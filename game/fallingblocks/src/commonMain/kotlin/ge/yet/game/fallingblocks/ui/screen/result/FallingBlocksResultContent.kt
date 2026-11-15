@@ -33,7 +33,7 @@ import ge.yet.game.fallingblocks.generated.resources.fallingblocks_new_game_acti
 import ge.yet.game.fallingblocks.generated.resources.fallingblocks_result_board_description
 import ge.yet.game.fallingblocks.generated.resources.fallingblocks_score_label
 import ge.yet.game.fallingblocks.generated.resources.fallingblocks_try_again_action
-import ge.yet.game.fallingblocks.ui.board.CrtBoard
+import ge.yet.game.fallingblocks.ui.board.LedgerBoard
 import ge.yet.game.miniapp.compose.MiniAppAdGate
 import dev.icerock.moko.resources.compose.stringResource
 
@@ -91,8 +91,6 @@ private fun PortraitResultLayout(
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ResultTitle(budget.policy)
-        Spacer(Modifier.height(budget.policy.sectionSpacingDp.dp))
         ResultBoard(model, budget)
         Spacer(Modifier.height(budget.policy.sectionSpacingDp.dp))
         ResultActions(model, budget.policy, advertisementExpected, onPrimary)
@@ -121,32 +119,16 @@ private fun LandscapeResultLayout(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            ResultTitle(budget.policy)
-            Spacer(Modifier.height(budget.policy.sectionSpacingDp.dp))
             ResultActions(model, budget.policy, advertisementExpected, onPrimary)
         }
     }
 }
 
 @Composable
-private fun ResultTitle(policy: ResultLayoutPolicy) {
-    Text(
-        text = stringResource(MR.strings.fallingblocks_game_over_title),
-        style = when {
-            policy.isUltraCompact -> MaterialTheme.typography.headlineSmall
-            policy.isCompact -> MaterialTheme.typography.headlineMedium
-            else -> MaterialTheme.typography.headlineLarge
-        },
-        color = MaterialTheme.colorScheme.onBackground,
-        textAlign = TextAlign.Center,
-    )
-}
-
-@Composable
 private fun ResultBoard(model: ResultComponent.Model, budget: ResultLayoutBudget) {
     val occupied = model.snapshot.boardCells.count { it != null }
     val boardDescription = stringResource(MR.strings.fallingblocks_result_board_description, occupied)
-    CrtBoard(
+    LedgerBoard(
         board = model.snapshot.board(),
         active = model.snapshot.activePiece(),
         spatialEffectsEnabled = false,
@@ -180,6 +162,7 @@ private fun ResultActions(
         },
         layoutPolicy = policy,
         onPrimary = onPrimary,
+        headline = stringResource(MR.strings.fallingblocks_game_over_title),
         modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp),
     )
 }

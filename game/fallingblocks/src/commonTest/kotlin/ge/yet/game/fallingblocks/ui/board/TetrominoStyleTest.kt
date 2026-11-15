@@ -4,40 +4,33 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import ge.yet.game.fallingblocks.domain.model.Tetromino
+import ge.yet.game.uikit.game.PieceMark
+import ge.yet.game.uikit.game.pieceMark
+import ge.yet.game.uikit.theme.StoneGray
+import ge.yet.game.uikit.theme.TerracottaBrand
+import ge.yet.game.uikit.theme.WarmSilver
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 
 class TetrominoStyleTest {
+    private val light = lightColorScheme(background = Color(0xFFF5F4ED))
+    private val dark = darkColorScheme(background = Color(0xFF000000))
+
     @Test
-    fun `every tetromino maps to a distinct Material color role`() {
-        val scheme = lightColorScheme(
-            primary = Color(0xFF010101),
-            secondary = Color(0xFF020202),
-            tertiary = Color(0xFF030303),
-            primaryContainer = Color(0xFF040404),
-            secondaryContainer = Color(0xFF050505),
-            tertiaryContainer = Color(0xFF060606),
-            inversePrimary = Color(0xFF070707),
-        )
-
-        val fills = Tetromino.entries.map { it.colors(scheme).fill }
-
-        assertEquals(Tetromino.entries.size, fills.distinct().size)
-        assertEquals(scheme.primary, Tetromino.I.colors(scheme).fill)
-        assertEquals(scheme.inversePrimary, Tetromino.Z.colors(scheme).fill)
+    fun `seven pieces take seven distinct palette colours and marks`() {
+        assertEquals(Tetromino.entries.size, Tetromino.entries.map { it.colors(light).fill }.distinct().size)
+        assertEquals(Tetromino.entries.size, Tetromino.entries.map { pieceMark(it.pieceColorId()) }.distinct().size)
+        assertEquals(TerracottaBrand, Tetromino.T.colors(light).fill)
+        assertEquals(PieceMark.Dot, pieceMark(Tetromino.T.pieceColorId()))
+        assertEquals(StoneGray, Tetromino.L.colors(light).fill)
+        assertEquals(PieceMark.Slash, pieceMark(Tetromino.L.pieceColorId()))
     }
 
     @Test
-    fun `piece colors follow the current theme`() {
-        val light = Tetromino.T.colors(lightColorScheme())
-        val dark = Tetromino.T.colors(darkColorScheme())
-
-        assertNotEquals(light.fill, dark.fill)
-        assertNotEquals(light.outline, dark.outline)
-        assertNotEquals(
-            ghostStyle(Tetromino.T, lightColorScheme()).outline,
-            ghostStyle(Tetromino.T, darkColorScheme()).outline,
-        )
+    fun `only the charcoal piece lifts on true black`() {
+        assertEquals(WarmSilver, Tetromino.J.colors(dark).fill)
+        Tetromino.entries.filter { it != Tetromino.J }.forEach {
+            assertEquals(it.colors(light).fill, it.colors(dark).fill, "$it")
+        }
     }
 }

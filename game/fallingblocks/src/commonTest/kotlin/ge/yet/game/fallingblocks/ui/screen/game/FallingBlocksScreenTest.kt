@@ -1,5 +1,7 @@
 package ge.yet.game.fallingblocks.ui.screen.game
 
+import ge.yet.game.fallingblocks.ui.board.MarginGap
+import ge.yet.game.fallingblocks.ui.board.MarginWidth
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
@@ -23,11 +25,12 @@ import ge.yet.game.fallingblocks.domain.engine.DefaultFallingBlocksEngine
 import ge.yet.game.uikit.theme.FunfolioTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class FallingBlocksScreenTest {
     @Test
-    fun `board is centered with next piece moved to app bar and no gameplay metrics`() = runComposeUiTest {
+    fun `board is centred with the margin and next and lines sit under the well`() = runComposeUiTest {
         setContent {
             FunfolioTheme(darkTheme = false) {
                 Box(Modifier.size(400.dp, 800.dp).testTag("falling_blocks_test_host")) {
@@ -38,23 +41,24 @@ class FallingBlocksScreenTest {
 
         val bounds = onNodeWithTag(FallingBlocksTestTags.Board).getUnclippedBoundsInRoot()
         val host = onNodeWithTag("falling_blocks_test_host").getUnclippedBoundsInRoot()
+        // The margin column and the well are centred together, so the well sits
+        // half the margin's width (10 dp + 8 dp gap) right of centre.
+        val marginSpace = (MarginWidth + MarginGap).value
         assertEquals(
-            ((host.left + host.right) / 2).value,
+            ((host.left + host.right) / 2).value + marginSpace / 2f,
             ((bounds.left + bounds.right) / 2).value,
             absoluteTolerance = 0.5f,
         )
-        assertEquals(
-            ((host.top + host.bottom) / 2).value,
-            ((bounds.top + bounds.bottom) / 2).value,
-            absoluteTolerance = 0.5f,
-        )
-        // Next preview now lives in the host app bar, not in the viewport.
-        onNodeWithTag(FallingBlocksTestTags.Preview).assertDoesNotExist()
-        onAllNodesWithTag(FallingBlocksTestTags.PreviewPiece).assertCountEquals(0)
-        onNodeWithText("Next").assertDoesNotExist()
-        onNodeWithTag("falling_blocks_level").assertDoesNotExist()
-        onNodeWithTag("falling_blocks_lines").assertDoesNotExist()
+        // The Next and lines row sits under the well, inside its width.
+        val preview = onNodeWithTag(FallingBlocksTestTags.Preview).getUnclippedBoundsInRoot()
+        val lines = onNodeWithTag(LinesTag).getUnclippedBoundsInRoot()
+        assertTrue(preview.top >= bounds.bottom, "next sits under the well")
+        assertTrue(lines.top >= bounds.bottom, "lines sit under the well")
+        assertTrue(preview.left >= bounds.left - 0.5.dp && lines.right <= bounds.right + 0.5.dp)
+        onNodeWithText("NEXT").assertExists()
+        // Score and level belong to the host top bar, not the viewport.
         onNodeWithText("Score").assertDoesNotExist()
+        onNodeWithTag("falling_blocks_level").assertDoesNotExist()
         onNodeWithText("Hold").assertDoesNotExist()
     }
 

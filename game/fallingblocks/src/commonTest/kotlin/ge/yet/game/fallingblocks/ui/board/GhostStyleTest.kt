@@ -9,13 +9,13 @@ import kotlin.test.assertTrue
 
 class GhostStyleTest {
     @Test
-    fun `ghost separates translucent fill from a readable outline in every theme`() {
+    fun `ghost is a readable outline with no fill in every theme`() {
         listOf(lightColorScheme(), darkColorScheme()).forEach { scheme ->
             Tetromino.entries.forEach { type ->
                 val style = ghostStyle(type, scheme)
                 val board = scheme.surfaceContainerLowest
 
-                assertTrue(style.fill.alpha in 0.18f..0.28f)
+                assertTrue(style.fill.alpha == 0f)
                 assertTrue(style.outline.alpha >= 0.62f)
                 assertTrue(
                     contrastRatio(style.outline.compositeOver(board), board) >= 3.0,

@@ -13,20 +13,36 @@ import androidx.compose.ui.graphics.luminance
 import ge.yet.game.uikit.theme.InkMark
 import ge.yet.game.uikit.theme.InkMarkDark
 import ge.yet.game.uikit.theme.Piece6Dark
+import ge.yet.game.uikit.theme.StoneGray
 import ge.yet.game.uikit.theme.pieceColor
 
 /**
- * The six pressed glyphs shared by every game. Each piece color has one mark,
- * so color is never the only signal.
+ * The pressed glyphs shared by every game. Each piece color has one mark, so
+ * color is never the only signal. The first [FamilyMarkCount] are the family
+ * marks of pieces 1–6; [Slash] belongs to the seventh piece (StoneGray), which
+ * only Falling Blocks uses.
  */
-enum class PieceMark { Dot, Bar, Ring, Cross, Chevron, Square }
+enum class PieceMark { Dot, Bar, Ring, Cross, Chevron, Square, Slash }
 
-/** The mark of piece [colorId] (1..6). Ids outside that range wrap around. */
-fun pieceMark(colorId: Int): PieceMark = PieceMark.entries[(colorId - 1).mod(PieceMark.entries.size)]
+/** The six family marks, before [PieceMark.Slash]. */
+const val FamilyMarkCount = 6
 
-/** Piece [colorId]'s fill, with DarkWarm (6) lifted to [Piece6Dark] on true black. */
-fun themedPieceColor(colorId: Int, isDark: Boolean): Color =
-    if (isDark && colorId == 6) Piece6Dark else pieceColor(colorId)
+/** Colour id of the seventh piece: StoneGray with the slash mark. */
+const val SeventhPieceId = 7
+
+/** The mark of piece [colorId]: the family marks for 1..6, the slash for 7; other ids wrap over 1..6. */
+fun pieceMark(colorId: Int): PieceMark =
+    if (colorId == SeventhPieceId) PieceMark.Slash else PieceMark.entries[(colorId - 1).mod(FamilyMarkCount)]
+
+/**
+ * Piece [colorId]'s fill, with DarkWarm (6) lifted to [Piece6Dark] on true
+ * black, and StoneGray for the seventh piece.
+ */
+fun themedPieceColor(colorId: Int, isDark: Boolean): Color = when {
+    colorId == SeventhPieceId -> StoneGray
+    isDark && colorId == 6 -> Piece6Dark
+    else -> pieceColor(colorId)
+}
 
 /** Ivory ink on dark pieces, NearBlack ink on light ones (Ochre, Blue, Piece6Dark). */
 fun inkMarkFor(fill: Color): Color = if (fill.luminance() > InkLuminanceThreshold) InkMarkDark else InkMark
@@ -89,6 +105,10 @@ private fun DrawScope.drawSingleMark(mark: PieceMark, center: Offset, cellSize: 
                 lineTo(center.x + w, center.y + h)
             }
             drawPath(path, color, style = Stroke(stroke * 1.4f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+        PieceMark.Slash -> {
+            val h = extent * 0.36f
+            drawLine(color, center + Offset(-h, h), center + Offset(h, -h), stroke * 1.4f, StrokeCap.Round)
         }
         PieceMark.Square -> {
             val side = extent * 0.7f

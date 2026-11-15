@@ -37,20 +37,22 @@ internal fun fallingBlocksMotionPolicy(reducedMotion: Boolean): FallingBlocksMot
             lineClearCollapseDurationMillis = 0,
         )
     } else {
+        // Pressed Paper Motion board: snap 60 · lock 60 · hard drop 150 · row fold
+        // 280 (cascading 90 ms a row) · level page-turn 600 · top out 1200.
         FallingBlocksMotionPolicy(
             spatialMotionEnabled = true,
-            moveDurationMillis = 70,
-            rotateDurationMillis = 110,
-            lockDurationMillis = 90,
-            lineClearDurationMillis = 140,
-            levelDurationMillis = 180,
+            moveDurationMillis = 60,
+            rotateDurationMillis = 60,
+            lockDurationMillis = 60,
+            lineClearDurationMillis = 280,
+            levelDurationMillis = 600,
             scoreDurationMillis = 160,
-            gameOverDurationMillis = 280,
+            gameOverDurationMillis = 1_200,
             opacityDurationMillis = 90,
-            hardDropBeamDurationMillis = 180,
-            hardDropImpactDurationMillis = 140,
+            hardDropBeamDurationMillis = 150,
+            hardDropImpactDurationMillis = 150,
             lineClearFlashDurationMillis = 180,
-            lineClearCollapseDurationMillis = 160,
+            lineClearCollapseDurationMillis = 280,
         )
     }
 

@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import ge.yet.game.fruitmerge.domain.model.FruitLevel
+import ge.yet.game.uikit.game.FamilyMarkCount
 import ge.yet.game.uikit.game.PieceMark
 import ge.yet.game.uikit.game.drawPieceMark
 import ge.yet.game.uikit.game.inkMarkFor
@@ -111,10 +112,10 @@ internal val ImpactSquash: Squash = Squash.horizontal(1.12f)
 internal val FallStretch: Squash = Squash.vertical(1.1f)
 
 /** The mark of [level]: the six family marks, repeated from tier 7. */
-internal fun fruitMark(level: FruitLevel): PieceMark = PieceMark.entries[level.ordinal % PieceMark.entries.size]
+internal fun fruitMark(level: FruitLevel): PieceMark = PieceMark.entries[level.ordinal % FamilyMarkCount]
 
 /** Tiers 7–10 carry their mark doubled. */
-internal fun fruitMarkDoubled(level: FruitLevel): Boolean = level.ordinal >= PieceMark.entries.size
+internal fun fruitMarkDoubled(level: FruitLevel): Boolean = level.ordinal >= FamilyMarkCount
 
 /**
  * Tier colours from the Fruit Merge board: palette colours, or a named mix of

@@ -66,16 +66,16 @@ class FallingblocksThemeIntegrationTest {
     }
 
     @Test
-    fun `toolbar score and best use block blast style pills`() = runComposeUiTest {
+    fun `toolbar shows score and level chips`() = runComposeUiTest {
         setContent {
             FunfolioTheme(darkTheme = false) {
-                FallingBlocksScoreHeader(score = 1_250, bestScore = 2_500)
+                FallingBlocksScoreHeader(score = 1_250, level = 4)
             }
         }
 
         onNodeWithContentDescription("Score 1250").assertExists()
-        onNodeWithContentDescription("Best 2500").assertExists()
-        onNodeWithText("Level").assertDoesNotExist()
+        onNodeWithContentDescription("Level 4").assertExists()
+        onNodeWithText("Best").assertDoesNotExist()
         onNodeWithText("Lines").assertDoesNotExist()
     }
 

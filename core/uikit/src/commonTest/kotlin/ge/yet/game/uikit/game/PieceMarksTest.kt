@@ -19,9 +19,18 @@ class PieceMarksTest {
     }
 
     @Test
-    fun ids_outside_one_to_six_wrap_instead_of_crashing() {
-        assertEquals(PieceMark.Dot, pieceMark(7))
+    fun ids_outside_the_set_wrap_over_the_six_family_marks() {
+        assertEquals(PieceMark.Bar, pieceMark(8))
+        assertEquals(PieceMark.Dot, pieceMark(13))
         assertEquals(PieceMark.Square, pieceMark(0))
+    }
+
+    @Test
+    fun the_seventh_piece_is_stone_gray_with_a_slash() {
+        assertEquals(PieceMark.Slash, pieceMark(SeventhPieceId))
+        assertEquals(ge.yet.game.uikit.theme.StoneGray, themedPieceColor(SeventhPieceId, isDark = false))
+        assertEquals(ge.yet.game.uikit.theme.StoneGray, themedPieceColor(SeventhPieceId, isDark = true))
+        assertEquals(6, FamilyMarkCount)
     }
 
     @Test

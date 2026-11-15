@@ -13,10 +13,16 @@ internal data class GhostStyle(
 )
 
 internal fun ghostStyle(type: Tetromino, scheme: ColorScheme): GhostStyle {
-    val board = scheme.surfaceContainerLowest
+    val board = scheme.surfaceVariant
     val piece = type.colors(scheme)
-    val outlineBase = listOf(piece.outline, scheme.onSurface).maxBy { candidate ->
-        contrastRatio(candidate.compositeOver(board), board)
+    // The ghost is a dashed outline in the piece colour, with no fill, so the
+    // stack under it stays readable; ink stands in where the colour would vanish.
+    val outlineBase = if (contrastRatio(piece.fill, board) >= MIN_GHOST_CONTRAST) {
+        piece.fill
+    } else {
+        listOf(piece.outline, scheme.onSurface).maxBy { candidate ->
+            contrastRatio(candidate.compositeOver(board), board)
+        }
     }
     val outline = GHOST_OUTLINE_ALPHAS
         .asSequence()
@@ -27,7 +33,7 @@ internal fun ghostStyle(type: Tetromino, scheme: ColorScheme): GhostStyle {
         ?: outlineBase.copy(alpha = 1f)
 
     return GhostStyle(
-        fill = piece.fill.copy(alpha = GHOST_FILL_ALPHA),
+        fill = Color.Transparent,
         outline = outline,
         strokeWidthFraction = GHOST_STROKE_WIDTH_FRACTION,
     )
@@ -42,6 +48,5 @@ internal fun contrastRatio(first: Color, second: Color): Double {
 }
 
 private val GHOST_OUTLINE_ALPHAS = listOf(0.72f, 0.84f, 1f)
-private const val GHOST_FILL_ALPHA = 0.22f
 private const val GHOST_STROKE_WIDTH_FRACTION = 0.075f
 private const val MIN_GHOST_CONTRAST = 3.0

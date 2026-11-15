@@ -1,6 +1,12 @@
 package ge.yet.game.fallingblocks.ui.screen.game
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
@@ -18,7 +24,10 @@ import ge.yet.game.fallingblocks.domain.model.Board
 import ge.yet.game.fallingblocks.generated.resources.MR
 import ge.yet.game.fallingblocks.generated.resources.fallingblocks_board_description
 import ge.yet.game.fallingblocks.ui.board.BoardGeometry
-import ge.yet.game.fallingblocks.ui.board.CrtBoard
+import ge.yet.game.fallingblocks.ui.board.LedgerBoard
+import ge.yet.game.fallingblocks.ui.board.MarginGap
+import ge.yet.game.fallingblocks.ui.board.MarginWidth
+import ge.yet.game.fallingblocks.ui.board.MetronomeMargin
 import ge.yet.game.fallingblocks.ui.board.FallingBlocksBoardEffects
 import ge.yet.game.fallingblocks.ui.input.GestureEvent
 import ge.yet.game.fallingblocks.ui.input.fallingBlocksGestures
@@ -51,8 +60,10 @@ internal fun FallingBlocksScreen(
             return@BoxWithConstraints
         }
 
+        // The metronome margin takes a 10 dp column 8 dp before the well.
+        val marginSpace = MarginWidth + MarginGap
         val geometry = BoardGeometry.fit(
-            viewportWidth = maxWidth.value,
+            viewportWidth = (maxWidth - marginSpace).value.coerceAtLeast(1f),
             viewportHeight = maxHeight.value,
             edgeInset = 24f,
             supportReserve = if (maxHeight < 700.dp) 48f else 64f,
@@ -68,39 +79,59 @@ internal fun FallingBlocksScreen(
             state.lines,
         )
 
-        FallingBlocksBoardEffects(
-            event = model.visualEvent,
-            motionPolicy = motion,
-            active = model.active,
-            modifier = Modifier
-                .size(boardWidth, boardHeight)
-                .fallingBlocksGestures(
-                    enabled = model.active && model.tutorialProgress?.complete != true,
-                    cellSize = cellSize,
-                ) { event ->
-                    when (event) {
-                        GestureEvent.Rotate -> component.rotate()
-                        is GestureEvent.MoveHorizontal -> component.move(event.cells)
-                        is GestureEvent.SoftDrop -> component.softDrop(event.cells)
-                        GestureEvent.HardDrop -> component.hardDrop()
+        val tutorialProgress = model.tutorialProgress
+        // The board's portrait layout: the margin column and the well, with the
+        // next piece and the line count on one row under the well.
+        Column(horizontalAlignment = Alignment.Start) {
+            Row(verticalAlignment = Alignment.Top) {
+                MetronomeMargin(
+                    level = state.level,
+                    step = state.active.origin.y,
+                    modifier = Modifier.size(MarginWidth, boardHeight),
+                )
+                Spacer(Modifier.width(MarginGap))
+                Box(Modifier.size(boardWidth, boardHeight)) {
+                    FallingBlocksBoardEffects(
+                        event = model.visualEvent,
+                        motionPolicy = motion,
+                        active = model.active,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .fallingBlocksGestures(
+                                enabled = model.active && model.tutorialProgress?.complete != true,
+                                cellSize = cellSize,
+                            ) { event ->
+                                when (event) {
+                                    GestureEvent.Rotate -> component.rotate()
+                                    is GestureEvent.MoveHorizontal -> component.move(event.cells)
+                                    is GestureEvent.SoftDrop -> component.softDrop(event.cells)
+                                    GestureEvent.HardDrop -> component.hardDrop()
+                                }
+                            }
+                            .testTag(FallingBlocksTestTags.Board)
+                            .semantics { contentDescription = description },
+                    ) {
+                        LedgerBoard(
+                            state = state,
+                            spatialEffectsEnabled = motion.spatialMotionEnabled,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    if (tutorialProgress != null) {
+                        TutorialOverlay(
+                            progress = tutorialProgress,
+                            reducedMotion = !motion.spatialMotionEnabled,
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     }
                 }
-                .testTag(FallingBlocksTestTags.Board)
-                .semantics { contentDescription = description },
-        ) {
-            CrtBoard(
-                state = state,
-                spatialEffectsEnabled = motion.spatialMotionEnabled,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
-
-        val tutorialProgress = model.tutorialProgress
-        if (tutorialProgress != null) {
-            TutorialOverlay(
-                progress = tutorialProgress,
-                reducedMotion = !motion.spatialMotionEnabled,
-                modifier = Modifier.size(boardWidth, boardHeight),
+            }
+            NextAndLinesRow(
+                next = if (tutorialProgress != null) null else state.preview.firstOrNull(),
+                lines = state.lines,
+                modifier = Modifier
+                    .padding(start = marginSpace, top = 8.dp)
+                    .width(boardWidth),
             )
         }
     }

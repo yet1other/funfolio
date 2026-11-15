@@ -40,7 +40,8 @@ class FallingBlocksResultContentTest {
             onNodeWithTag(FallingBlocksResultTags.Board).assertIsDisplayed()
             onNodeWithContentDescription("Final board with 0 occupied cells.").assertIsDisplayed()
             onNodeWithText("Game over").assertIsDisplayed()
-            onNodeWithText("1,250").assertIsDisplayed()
+            // ResultPanel speaks the score through its description.
+            onNodeWithContentDescription("1,250").assertIsDisplayed()
             onNodeWithText("Best · 2,500").assertIsDisplayed()
             onNodeWithText("Try Again (5)").assertIsDisplayed()
             onNodeWithContentDescription("Try Again (5). Advertisement").assertIsDisplayed()
