@@ -3,6 +3,8 @@ package ge.yet.game.screen.catalog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -23,7 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -37,6 +44,7 @@ import funfolio.composeapp.generated.resources.catalog_empty_title
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppManifest
 import ge.yet.game.uikit.theme.FunfolioTheme
+import ge.yet.game.uikit.theme.NotchShape
 import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
@@ -133,18 +141,11 @@ private fun CatalogGrid(
         )
 
         if (manifests.isEmpty()) {
-            Box(
+            CatalogEmptyState(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(scaffoldPadding),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(MR.strings.catalog_empty_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            )
             return@BoxWithConstraints
         }
 
@@ -173,6 +174,42 @@ private fun CatalogGrid(
                 )
             }
         }
+    }
+}
+
+/** Shown only for an empty registry: a dashed folio tile over the serif title. */
+@Composable
+private fun CatalogEmptyState(modifier: Modifier = Modifier) {
+    val dash = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(
+        modifier = modifier
+            .padding(horizontal = 32.dp)
+            .testTag("catalog_empty"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(72.dp)
+                .drawBehind {
+                    val outline = NotchShape(cornerRadius = 18.dp, notch = 16.dp)
+                        .createOutline(size, layoutDirection, this)
+                    drawOutline(
+                        outline,
+                        dash,
+                        style = Stroke(
+                            width = 1.5.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())),
+                        ),
+                    )
+                },
+        )
+        Text(
+            text = stringResource(MR.strings.catalog_empty_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

@@ -338,8 +338,11 @@ maintainer references, not authorization for contributors to modify the engine.
 The catalog mirrors the native iOS design: a large leading `Funfolio` title
 (Material 3 `LargeTopAppBar` collapsing on scroll over an opaque background, no
 blur) and an adaptive grid: one column
-below 840 dp and two columns at or above it, capped at 1200 dp. Each host-owned
-flat clickable card (22 dp corners, no elevation) contains one Material 3 `ListItem` and launches the MiniApp as a
+below 840 dp and two columns at or above it, capped at 1200 dp. From 600 dp
+to below 840 dp (a flat-open foldable) the single column is centred and capped
+at 560 dp so no card crosses the hinge; gutters are 16 dp, and 32 dp at 840 dp
+and above. Each host-owned
+flat clickable card (22 dp corners, no elevation, at least 72 dp tall, a 52 dp icon) contains one Material 3 `ListItem` and launches the MiniApp as a
 single action; it contains no nested Play button or trailing affordance. The
 manifest exposes no cover art or per-game catalog colors. Details dialogs,
 context menus, Share actions and deep links are not part of the catalog UI.

@@ -6,7 +6,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithTag
@@ -72,6 +77,44 @@ class CatalogContentTest {
         assertEquals(first.top, second.top)
         assertTrue(second.left > first.left)
         assertTrue(third.top > first.top)
+    }
+
+    @Test
+    fun header_has_only_the_title_and_cards_have_no_nested_actions() = runComposeUiTest {
+        val component = FakeCatalogComponent()
+        setContent { TestCatalog(component) }
+
+        onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag("catalog_top_bar"))).assertCountEquals(0)
+        onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag("catalog_card_game.blockblast")))
+            .assertCountEquals(0)
+        onNodeWithTag("catalog_card_game.blockblast").assertHeightIsAtLeast(72.dp)
+    }
+
+    @Test
+    fun medium_window_keeps_one_centred_column_capped_at_560dp() = runComposeUiTest {
+        val component = FakeCatalogComponent(count = 2)
+        setContent {
+            Box(Modifier.size(width = 700.dp, height = 800.dp)) {
+                TestCatalog(component)
+            }
+        }
+
+        val first = onNodeWithTag("catalog_card_game.test0").getUnclippedBoundsInRoot()
+        val second = onNodeWithTag("catalog_card_game.test1").getUnclippedBoundsInRoot()
+        assertTrue(second.top > first.top, "medium width must stay one column")
+        assertTrue(first.right - first.left <= 560.dp, "card was ${first.right - first.left}")
+        val startGap = first.left.value
+        val endGap = 700f - first.right.value
+        assertTrue(kotlin.math.abs(startGap - endGap) < 1f, "column must be centred: $startGap vs $endGap")
+    }
+
+    @Test
+    fun empty_registry_shows_the_empty_state() = runComposeUiTest {
+        setContent { TestCatalog(FakeCatalogComponent(count = 0)) }
+
+        onNodeWithTag("catalog_empty").assertIsDisplayed()
+        onNodeWithText("No apps yet").assertIsDisplayed()
+        onNodeWithTag("catalog_grid").assertDoesNotExist()
     }
 
     @Composable

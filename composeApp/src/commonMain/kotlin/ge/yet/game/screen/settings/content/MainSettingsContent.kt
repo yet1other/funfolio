@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -31,6 +29,7 @@ import ge.yet.game.uikit.components.icon.Settings
 import ge.yet.game.uikit.components.icon.Vibration
 import ge.yet.game.screen.settings.SettingsDivider
 import ge.yet.game.screen.settings.SettingsLinkRow
+import ge.yet.game.screen.settings.SettingsTitle
 import ge.yet.game.screen.settings.SettingsToggleRow
 import dev.icerock.moko.resources.compose.stringResource
 
@@ -43,11 +42,7 @@ fun MainSettingsContent(component: MainSettingsComponent) {
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
     ) {
-        Text(
-            text = stringResource(MR.strings.settings),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
+        SettingsTitle(stringResource(MR.strings.settings))
 
         Spacer(Modifier.height(20.dp))
 

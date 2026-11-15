@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import ge.yet.game.feature.review.AppReviewComponent
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
 import ge.yet.game.uikit.components.button.SecondaryWarmSandButton
+import ge.yet.game.uikit.theme.NotchShape
 import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.review_prompt_body
 import funfolio.composeapp.generated.resources.review_prompt_dont_show
@@ -44,7 +44,7 @@ fun AppReviewContent(component: AppReviewComponent) {
         Spacer(Modifier.height(18.dp))
         Text(
             text = stringResource(MR.strings.review_prompt_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
@@ -74,47 +74,29 @@ fun AppReviewContent(component: AppReviewComponent) {
     }
 }
 
+/** The folio tile: a Terracotta notch card carrying the asterisk mark. */
 @Composable
 private fun AnthropicMark() {
-    val ink = MaterialTheme.colorScheme.onSurface
+    val ink = MaterialTheme.colorScheme.onPrimary
     Box(
         modifier = Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .padding(top = 10.dp)
+            .size(64.dp)
+            .clip(NotchShape(cornerRadius = 16.dp, notch = 14.dp))
+            .background(MaterialTheme.colorScheme.primary),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(modifier = Modifier.size(24.dp)) {
+        Canvas(modifier = Modifier.size(26.dp)) {
             val center = Offset(size.width / 2f, size.height / 2f)
             val stroke = 2.4.dp.toPx()
-            drawLine(
-                color = ink,
-                start = Offset(center.x, 0f),
-                end = Offset(center.x, size.height),
-                strokeWidth = stroke,
-                cap = StrokeCap.Round,
-            )
-            drawLine(
-                color = ink,
-                start = Offset(0f, center.y),
-                end = Offset(size.width, center.y),
-                strokeWidth = stroke,
-                cap = StrokeCap.Round,
-            )
-            drawLine(
-                color = ink,
-                start = Offset(size.width * 0.16f, size.height * 0.16f),
-                end = Offset(size.width * 0.84f, size.height * 0.84f),
-                strokeWidth = stroke,
-                cap = StrokeCap.Round,
-            )
-            drawLine(
-                color = ink,
-                start = Offset(size.width * 0.84f, size.height * 0.16f),
-                end = Offset(size.width * 0.16f, size.height * 0.84f),
-                strokeWidth = stroke,
-                cap = StrokeCap.Round,
-            )
+            listOf(
+                Offset(center.x, 0f) to Offset(center.x, size.height),
+                Offset(0f, center.y) to Offset(size.width, center.y),
+                Offset(size.width * 0.16f, size.height * 0.16f) to Offset(size.width * 0.84f, size.height * 0.84f),
+                Offset(size.width * 0.84f, size.height * 0.16f) to Offset(size.width * 0.16f, size.height * 0.84f),
+            ).forEach { (start, end) ->
+                drawLine(color = ink, start = start, end = end, strokeWidth = stroke, cap = StrokeCap.Round)
+            }
         }
     }
 }

@@ -153,16 +153,22 @@ struct NotchShape: Shape {
 }
 
 extension View {
-    /// Liquid Glass on iOS 26+, the standard grouped-cell surface on earlier versions.
+    /// Liquid Glass on iOS 26+, the Pressed Paper low surface on earlier versions.
     @ViewBuilder
     func funfolioCardSurface(cornerRadius: CGFloat = 22) -> some View {
         if #available(iOS 26.0, *) {
             glassEffect(.regular.interactive(), in: .rect(cornerRadius: cornerRadius))
         } else {
             background(
-                Color(uiColor: .secondarySystemGroupedBackground),
+                Color.funfolioSurfaceLow,
                 in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             )
+            .overlay(alignment: .top) {
+                // Dark mode depth: a 1 pt Ivory top edge instead of a shadow.
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .stroke(Color.funfolioEdgeLight, lineWidth: 1)
+                    .mask(alignment: .top) { Rectangle().frame(height: 1) }
+            }
         }
     }
 

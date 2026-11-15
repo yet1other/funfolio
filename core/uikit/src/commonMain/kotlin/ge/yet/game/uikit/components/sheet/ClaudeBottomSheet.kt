@@ -24,7 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import ge.yet.game.uikit.components.modifier.edgeLight
+import ge.yet.game.uikit.theme.Ivory
+import ge.yet.game.uikit.theme.LocalFunfolioColors
 import ge.yet.game.uikit.theme.FunfolioShapeTokens
 
 /**
@@ -60,9 +64,9 @@ fun ClaudeBottomSheet(
         dragHandle = null,
         sheetGesturesEnabled = !busy,
         shape = RoundedCornerShape(topStart = FunfolioShapeTokens.xl, topEnd = FunfolioShapeTokens.xl),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = sheetContainerColor(),
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.fillMaxWidth().edgeLight(SheetEdgeLight.takeIf { LocalFunfolioColors.current.isDark } ?: Color.Transparent)) {
             Spacer(Modifier.height(12.dp))
             Box(
                 modifier = Modifier
@@ -105,6 +109,26 @@ fun ClaudeBottomSheet(
         }
     }
 }
+
+/** Ivory in light; one step up from true black (#1E1E1C) in dark, as on the Shell board. */
+@Composable
+fun sheetContainerColor(): Color =
+    if (LocalFunfolioColors.current.isDark) {
+        MaterialTheme.colorScheme.surfaceContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerLow
+    }
+
+/** Rows inside the sheet sit one step away from [sheetContainerColor]. */
+@Composable
+fun sheetRowColor(): Color =
+    if (LocalFunfolioColors.current.isDark) {
+        MaterialTheme.colorScheme.surface
+    } else {
+        MaterialTheme.colorScheme.background
+    }
+
+private val SheetEdgeLight = Ivory.copy(alpha = 0.08f)
 
 val SheetHandleWidth = 36.dp
 val SheetHandleHeight = 4.dp

@@ -6,17 +6,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.cancel
@@ -62,58 +63,87 @@ fun ResetGameDataContent(
     }
 }
 
+/** Each reset state is one lg 22 card with a hairline, as on the Shell board. */
 @Composable
-private fun ConfirmingContent(component: ResetGameDataComponent) {
-    Text(
-        text = stringResource(MR.strings.clear_game_data_body),
-        style = MaterialTheme.typography.bodyLarge,
-    )
-    Spacer(Modifier.height(12.dp))
-    Text(
-        text = stringResource(MR.strings.clear_game_data_preferences_kept),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(Modifier.height(24.dp))
-    Button(
-        onClick = component::onConfirmClicked,
-        modifier = Modifier.fillMaxWidth().height(56.dp).testTag("clear_game_data_confirm"),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.error,
-            contentColor = MaterialTheme.colorScheme.onError,
-        ),
-    ) {
-        Text(stringResource(MR.strings.clear_game_data_action), fontWeight = FontWeight.SemiBold)
-    }
-    Spacer(Modifier.height(12.dp))
-    SecondaryWarmSandButton(
-        text = stringResource(MR.strings.cancel),
-        onClick = component::onBackClicked,
-        modifier = Modifier.fillMaxWidth(),
+private fun ResetCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
     )
 }
 
 @Composable
+private fun ConfirmingContent(component: ResetGameDataComponent) {
+    ResetCard {
+        Text(
+            text = stringResource(MR.strings.clear_game_data_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(MR.strings.clear_game_data_preferences_kept),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryWarmSandButton(
+                text = stringResource(MR.strings.cancel),
+                onClick = component::onBackClicked,
+                modifier = Modifier.weight(1f),
+            )
+            // Destructive: Crimson with a verb.
+            PrimaryTerracottaButton(
+                text = stringResource(MR.strings.clear_game_data_action),
+                onClick = component::onConfirmClicked,
+                isError = true,
+                modifier = Modifier.weight(1f).testTag("clear_game_data_confirm"),
+            )
+        }
+    }
+}
+
+@Composable
 private fun ClearingContent() {
-    Column(
-        modifier = Modifier.fillMaxWidth().testTag("clear_game_data_progress"),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        CircularProgressIndicator()
-        Text(stringResource(MR.strings.clearing_game_data), style = MaterialTheme.typography.bodyLarge)
+    ResetCard(modifier = Modifier.testTag("clear_game_data_progress")) {
+        Text(
+            text = stringResource(MR.strings.clearing_game_data),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        // The reset reports no per-game progress yet, so the bar is indeterminate.
+        LinearProgressIndicator(
+            modifier = Modifier.fillMaxWidth().height(6.dp),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.secondary,
+        )
     }
 }
 
 @Composable
 private fun SuccessContent(component: ResetGameDataComponent) {
-    Text(stringResource(MR.strings.game_data_cleared), style = MaterialTheme.typography.bodyLarge)
-    Spacer(Modifier.height(24.dp))
-    PrimaryTerracottaButton(
-        text = stringResource(MR.strings.done),
-        onClick = component::onBackClicked,
-        modifier = Modifier.fillMaxWidth().testTag("clear_game_data_done"),
-    )
+    ResetCard {
+        Text(
+            text = stringResource(MR.strings.game_data_cleared),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Spacer(Modifier.height(4.dp))
+        PrimaryTerracottaButton(
+            text = stringResource(MR.strings.done),
+            onClick = component::onBackClicked,
+            modifier = Modifier.fillMaxWidth().testTag("clear_game_data_done"),
+        )
+    }
 }
 
 @Composable
@@ -121,24 +151,28 @@ private fun FailureContent(
     component: ResetGameDataComponent,
     status: ResetGameDataComponent.Status.PartialFailure,
 ) {
-    Text(stringResource(MR.strings.game_data_clear_failed), style = MaterialTheme.typography.bodyLarge)
-    Spacer(Modifier.height(12.dp))
-    Text(
-        text = status.failedMiniAppIds.map { it.value }.sorted().joinToString(separator = "\n"),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.error,
-        modifier = Modifier.testTag("clear_game_data_failed_ids"),
-    )
-    Spacer(Modifier.height(24.dp))
-    PrimaryTerracottaButton(
-        text = stringResource(MR.strings.retry),
-        onClick = component::onRetryClicked,
-        modifier = Modifier.fillMaxWidth().testTag("clear_game_data_retry"),
-    )
-    Spacer(Modifier.height(12.dp))
-    SecondaryWarmSandButton(
-        text = stringResource(MR.strings.done),
-        onClick = component::onBackClicked,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    ResetCard {
+        Text(
+            text = stringResource(MR.strings.game_data_clear_failed),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = status.failedMiniAppIds.map { it.value }.sorted().joinToString(separator = "\n"),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.testTag("clear_game_data_failed_ids"),
+        )
+        Spacer(Modifier.height(4.dp))
+        SecondaryWarmSandButton(
+            text = stringResource(MR.strings.retry),
+            onClick = component::onRetryClicked,
+            modifier = Modifier.fillMaxWidth().testTag("clear_game_data_retry"),
+        )
+        PrimaryTerracottaButton(
+            text = stringResource(MR.strings.done),
+            onClick = component::onBackClicked,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
