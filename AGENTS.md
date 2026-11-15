@@ -421,6 +421,18 @@ instead of local colours, shapes, timings or effects:
 
 - Put portable Kotlin in `commonMain`; keep tests in the matching `commonTest`
   source set unless a platform API is under test.
+- Every common test must pass on every target that runs it. Never exclude a
+  common suite from one platform's test task. In `:composeApp`, a common test
+  that needs a real platform runtime (`runComposeUiTest`, or Android framework
+  classes such as `android.util.Log` and `org.json`) extends
+  `ge.yet.game.testing.PlatformTest`. Its `androidHostTest` actual runs the
+  class under Robolectric (SDK 35, a `w1024dp-h768dp-mdpi` display that matches
+  the 1024 × 768 dp skiko test window on iOS); its `iosTest` actual is empty.
+  The host test needs `androidx-compose-ui-test-manifest` for the
+  `ComponentActivity` that `runComposeUiTest` launches. A Compose test that
+  renders a manifest title or icon uses a real moko resource: moko's Android
+  test mocks are resource ID 0 and do not resolve. Move the base to
+  `:miniapp:testkit` once a second module needs it.
 - Put Android-specific Kotlin and SDK calls in `androidMain` or `app/androidApp`.
 - Put iOS-specific Kotlin in `iosMain` and native Swift/SwiftUI lifecycle code
   in `app/iosApp/iosApp`.
@@ -570,8 +582,11 @@ the narrowest relevant task first, then broaden verification as appropriate.
 # Verify the Compose framework for the iOS simulator
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
 
-# Verify the native iOS host bridges (Root theme and ads-consent start)
+# Run the shared app's common tests (Compose UI included) on both platforms;
+# the iOS run also covers the native host bridges (Root theme and ads-consent start)
+./gradlew :composeApp:testAndroidHostTest
 ./gradlew :composeApp:iosSimulatorArm64Test
+./gradlew :composeApp:allTests
 ./gradlew :monetization:ads:allTests
 ```
 

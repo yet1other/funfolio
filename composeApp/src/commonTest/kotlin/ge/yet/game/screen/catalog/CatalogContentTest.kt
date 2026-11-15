@@ -1,6 +1,5 @@
 package ge.yet.game.screen.catalog
 
-import dev.icerock.moko.resources.test.createStringResourceMock
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -24,16 +23,18 @@ import ge.yet.game.feature.catalog.CatalogComponent
 import funfolio.composeapp.generated.resources.MR
 import funfolio.composeapp.generated.resources.catalog_empty_title
 import funfolio.composeapp.generated.resources.catalog_placeholder
+import funfolio.composeapp.generated.resources.play
 import ge.yet.game.miniapp.api.MiniAppCategoryId
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.miniapp.compose.MiniAppManifest
+import ge.yet.game.testing.PlatformTest
 import ge.yet.game.uikit.theme.FunfolioTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
-class CatalogContentTest {
+class CatalogContentTest : PlatformTest() {
     @Test
     fun card_is_the_only_direct_launch_action() = runComposeUiTest {
         val component = FakeCatalogComponent()
@@ -132,7 +133,9 @@ class CatalogContentTest {
     ) : CatalogComponent {
         private val baseManifest = MiniAppManifest(
             id = MiniAppId("game.blockblast"),
-            title = createStringResourceMock(),
+            // The card renders its title, so it needs a resource that resolves on
+            // every platform; moko's Android mock is resource ID 0.
+            title = MR.strings.play,
             description = MR.strings.catalog_empty_title,
             icon = MR.images.catalog_placeholder,
             category = MiniAppCategoryId("game"),

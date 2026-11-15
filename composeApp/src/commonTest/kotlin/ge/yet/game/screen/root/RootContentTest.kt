@@ -34,13 +34,14 @@ import ge.yet.game.miniapp.compose.MiniAppFrameMode
 import ge.yet.game.miniapp.compose.MiniAppSession
 import ge.yet.game.screen.miniapp.MiniAppFrame
 import ge.yet.game.screen.miniapp.LocalSystemChromeReporter
+import ge.yet.game.testing.PlatformTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
-class RootContentTest {
+class RootContentTest : PlatformTest() {
 
     @Test
     fun active_catalog_restores_base_system_chrome() = runComposeUiTest {

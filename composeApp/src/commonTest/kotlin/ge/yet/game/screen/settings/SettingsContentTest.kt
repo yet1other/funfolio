@@ -11,11 +11,12 @@ import com.arkivanov.decompose.value.Value
 import ge.yet.game.feature.settings.reset.ResetGameDataComponent
 import ge.yet.game.miniapp.api.MiniAppId
 import ge.yet.game.screen.settings.content.ResetGameDataContent
+import ge.yet.game.testing.PlatformTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 @OptIn(ExperimentalTestApi::class)
-class SettingsContentTest {
+class SettingsContentTest : PlatformTest() {
     @Test
     fun confirmation_distinguishes_game_data_from_preserved_app_preferences() = runComposeUiTest {
         val component = FakeResetComponent()

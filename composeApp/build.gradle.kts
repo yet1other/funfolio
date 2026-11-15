@@ -1,4 +1,3 @@
-import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -102,6 +101,7 @@ kotlin {
             dependencies {
                 implementation(projects.miniapp.testkit)
                 implementation(kotlin("test-junit"))
+                implementation(libs.androidx.compose.ui.test.manifest)
                 implementation(libs.core.ktx)
                 implementation(libs.junit)
                 implementation(libs.robolectric)
@@ -122,18 +122,4 @@ aboutLibraries {
 
 multiplatformResources {
     resourcesPackage.set("funfolio.composeapp.generated.resources")
-}
-
-tasks.withType<Test>().configureEach {
-    if (name == "testAndroidHostTest") {
-        // This common parser test calls Android framework stubs and is covered by native tests.
-        filter {
-            excludeTestsMatching("ge.yet.game.ComposeLibrariesProviderTest")
-            // Compose UI's Android host environment requires a Robolectric runner;
-            // this common suite executes on the iOS simulator in allTests.
-            excludeTestsMatching("ge.yet.game.screen.root.RootContentTest")
-            excludeTestsMatching("ge.yet.game.screen.settings.SettingsContentTest")
-            excludeTestsMatching("ge.yet.game.screen.catalog.CatalogContentTest")
-        }
-    }
 }

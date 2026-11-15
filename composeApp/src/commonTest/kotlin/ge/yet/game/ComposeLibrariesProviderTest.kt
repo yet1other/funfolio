@@ -5,11 +5,12 @@ import ge.yet.game.feature.settings.libraries.LibrariesSettingsComponent
 import ge.yet.game.di.libraryDescription
 import ge.yet.game.di.libraryUrl
 import ge.yet.game.di.sortedForDisplay
+import ge.yet.game.testing.PlatformTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-class ComposeLibrariesProviderTest {
+class ComposeLibrariesProviderTest : PlatformTest() {
 
     @Test
     fun aboutlibraries_json_is_parsed_into_libraries() {

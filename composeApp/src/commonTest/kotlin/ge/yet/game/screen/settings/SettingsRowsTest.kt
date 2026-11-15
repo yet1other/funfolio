@@ -16,13 +16,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import ge.yet.game.testing.PlatformTest
 import ge.yet.game.uikit.components.icon.DarkMode
 import ge.yet.game.uikit.theme.FunfolioTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 @OptIn(ExperimentalTestApi::class)
-class SettingsRowsTest {
+class SettingsRowsTest : PlatformTest() {
 
     @Test
     fun toggle_row_is_one_switch_target_that_commits_at_once() = runComposeUiTest {
