@@ -45,14 +45,13 @@ import ge.yet.game.blockblast.ui.game.effects.FeedbackPopupState
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreOverlay
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreState
 import ge.yet.game.uikit.game.popup.PopupPlacer
-import ge.yet.game.blockblast.ui.game.effects.glitchEffect
 import ge.yet.game.blockblast.ui.game.effects.comboFlash
 import ge.yet.game.blockblast.ui.game.effects.comboZoom
 import ge.yet.game.blockblast.ui.game.effects.rememberComboPunchState
 import ge.yet.game.blockblast.ui.game.effects.rememberComboStripesState
 import ge.yet.game.blockblast.ui.game.effects.rememberParticleBurstState
-import ge.yet.game.blockblast.ui.game.effects.rememberGlitchState
-import ge.yet.game.uikit.theme.pieceColor
+import ge.yet.game.uikit.game.themedPieceColor
+import ge.yet.game.uikit.theme.LocalFunfolioColors
 import ge.yet.game.uikit.motion.rememberReducedMotion
 import ge.yet.game.uikit.coordinates.windowToViewport
 import ge.yet.game.blockblast.ui.LocalVibrationEnabled
@@ -84,7 +83,6 @@ internal fun BlockBlastGameContent(
 
     // ── Effect states ────────────────────────────────────────────────────
     val dragDrop = rememberDragDropState()
-    val glitchState = rememberGlitchState()
     val comboStripes = rememberComboStripesState()
     val particleBurst = rememberParticleBurstState()
     val comboPunch = rememberComboPunchState()
@@ -96,6 +94,7 @@ internal fun BlockBlastGameContent(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val reducedMotion = rememberReducedMotion()
+    val isDark = LocalFunfolioColors.current.isDark
     val clearMotionGate = remember { OneShotMotionGate<Int>() }
     val gameOverMotionGate = remember { OneShotMotionGate<Unit>() }
     val screenMotion = gameMotionPolicy(
@@ -252,8 +251,9 @@ internal fun BlockBlastGameContent(
 
                 cells.forEach { pos ->
                     val slot = cellLineSlot[pos.x to pos.y] ?: 0
-                    val c = pieceColor(
-                        ((pos.x * 7 + pos.y * 13) and 0x7FFFFFFF) % 6,
+                    val c = themedPieceColor(
+                        (((pos.x * 7 + pos.y * 13) and 0x7FFFFFFF) % 6) + 1,
+                        isDark,
                     )
                     launch {
                         kotlinx.coroutines.delay(slot * perLineDelay)
@@ -275,7 +275,7 @@ internal fun BlockBlastGameContent(
         }
     }
 
-    // ── Game over → glitch effect ────────────────────────────────────────
+    // ── Game over: the grid desaturates row by row; here only the haptic ──
     LaunchedEffect(model.isGameOver, reducedMotion) {
         if (!model.isGameOver) {
             gameOverMotionGate.reset()
@@ -288,14 +288,12 @@ internal fun BlockBlastGameContent(
         )
         if (!motionDecision.isNewEvent) return@LaunchedEffect
 
-        if (motionDecision.shouldRunMotion) glitchState.trigger()
         haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.LongPress)
     }
 
     Box(
         modifier = modifier
             .onGloballyPositioned { viewportOriginInWindow = it.positionInWindow() }
-            .glitchEffect(glitchState)
             .comboFlash(comboPunch),
     ) {
         Column(
@@ -322,7 +320,6 @@ internal fun BlockBlastGameContent(
                 dragDropState = dragDrop,
                 comboStripes = comboStripes,
                 particleBurst = particleBurst,
-                comboLevel = model.comboLevel,
                 reducedMotion = reducedMotion,
                 clearedEvent = model.lastClearedCells,
                 isGameOver = model.isGameOver,
@@ -396,7 +393,6 @@ internal fun BlockBlastGameContent(
             val piece = dragDrop.draggedPiece!!
             DraggedPieceOverlay(
                 piece = piece,
-                color = pieceColor(piece.colorId),
                 cellSize = DRAG_GHOST_CELL_SIZE,
                 gap = DRAG_GHOST_GAP,
                 verticalLift = DRAG_GHOST_VERTICAL_LIFT,

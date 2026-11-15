@@ -1,6 +1,7 @@
 package ge.yet.game.blockblast.ui.game
 
 import androidx.compose.ui.geometry.Offset
+import ge.yet.game.blockblast.domain.model.Grid
 import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.domain.model.Polyomino
 import ge.yet.game.blockblast.domain.model.Position
@@ -78,6 +79,44 @@ class DragDropStateTest {
         assertEquals(DragPresentation.Idle, state.presentation)
         assertNull(state.draggedPiece)
         assertFalse(state.isReturning)
+    }
+
+    @Test
+    fun the_piece_dims_only_over_grid_cells_where_it_cannot_land() {
+        val state = DragDropState()
+        // A single cell piece; one 40 px cell per step, no gaps, no lift. The ghost's
+        // top-left sits half a cell left of and one cell above the finger.
+        fun dragTo(finger: Offset, grid: Grid) {
+            state.startDrag(piece(), finger, Offset.Zero, sourcePositionInWindow = Offset(0f, 900f))
+            state.updateDrag(
+                positionInWindow = finger,
+                gridOriginInWindow = Offset.Zero,
+                cellSizePx = 40f,
+                gapPx = 0f,
+                grid = grid,
+                ghostCellSizePx = 40f,
+                ghostGapPx = 0f,
+                verticalLiftPx = 0f,
+            )
+        }
+        val overCell23 = Offset(100f, 160f)
+        val belowTheGrid = Offset(100f, 600f)
+
+        dragTo(belowTheGrid, Grid())
+        assertFalse(state.isOverGrid)
+        assertFalse(state.isHoveringInvalid, "still over the tray: not a failed placement")
+        state.endDrag()
+
+        dragTo(overCell23, Grid().withCell(2, 3, colorId = 1))
+        assertTrue(state.isOverGrid)
+        assertTrue(state.isHoveringInvalid)
+        state.endDrag()
+
+        dragTo(overCell23, Grid())
+        assertTrue(state.isValidPlacement)
+        assertFalse(state.isHoveringInvalid)
+        state.beginReturn()
+        assertFalse(state.isOverGrid)
     }
 
     private fun piece() = Piece(

@@ -8,7 +8,6 @@ kotlin {
             implementation(projects.core.common)
             implementation(projects.core.domain)
             implementation(projects.core.uikit)
-            implementation(libs.confettikit)
             implementation(libs.bundles.mvi)
         }
 

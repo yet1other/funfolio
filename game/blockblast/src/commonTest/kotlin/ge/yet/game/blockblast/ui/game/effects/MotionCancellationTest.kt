@@ -71,52 +71,6 @@ class MotionCancellationTest {
     }
 
     @Test
-    fun cancelling_glitch_resets_intensity() = runMotionTest {
-        val state = GlitchState()
-        val glitch = launch(start = CoroutineStart.UNDISPATCHED) {
-            state.trigger(durationMillis = 10_000)
-        }
-
-        assertEquals(1f, state.intensity.value)
-
-        glitch.cancelAndJoin()
-
-        assertEquals(0f, state.intensity.value)
-    }
-
-    @Test
-    fun newer_glitch_trigger_keeps_ownership_after_previous_trigger_unwinds() = runMotionTest {
-        val state = GlitchState()
-        val first = launch {
-            state.trigger(durationMillis = 10_000)
-        }
-        runCurrent()
-
-        assertTrue(state.intensity.isRunning)
-
-        val second = launch {
-            state.trigger(durationMillis = 10_000)
-        }
-        runCurrent()
-        first.join()
-
-        assertTrue(first.isCompleted)
-        assertTrue(second.isActive)
-        assertTrue(state.intensity.isRunning)
-        assertTrue(state.intensity.value > 0f)
-
-        val initialIntensity = state.intensity.value
-        advanceTimeBy(32)
-        runCurrent()
-
-        assertTrue(state.intensity.value in 0f..<initialIntensity)
-        assertTrue(second.isActive)
-
-        second.cancelAndJoin()
-        assertEquals(0f, state.intensity.value)
-    }
-
-    @Test
     fun cancelling_particle_burst_removes_all_particles() = runMotionTest {
         val state = ParticleBurstState()
         val burst = launch {

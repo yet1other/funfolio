@@ -57,7 +57,8 @@ import ge.yet.game.blockblast.component.tray.PieceTrayComponent
 import ge.yet.game.blockblast.component.tray.TraySlotComponent
 import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.domain.model.Polyomino
-import ge.yet.game.uikit.theme.pieceColor
+import ge.yet.game.uikit.game.themedPieceColor
+import ge.yet.game.uikit.theme.LocalFunfolioColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -172,9 +173,10 @@ private fun TraySlot(
     var isPressed by remember { mutableStateOf(false) }
     val isHighlighted = isSelected || isPressed
 
+    // Press-in to 0.96, lift to 1.06 when selected; nothing grows on touch.
     val targetScale = when {
-        isPressed -> 1.08f
-        isSelected -> 1.12f
+        isPressed -> TrayPressedScale
+        isSelected -> LiftScale
         canFit -> 1f
         else -> 0.92f
     }
@@ -189,7 +191,7 @@ private fun TraySlot(
         label = "pieceAlpha",
     )
 
-    val pColor = pieceColor(piece.colorId)
+    val pColor = themedPieceColor(piece.colorId, LocalFunfolioColors.current.isDark)
     val slotBg = animateColorAsState(
         targetValue = if (isHighlighted) pColor.copy(alpha = 0.18f)
         else MaterialTheme.colorScheme.surfaceVariant,
@@ -232,13 +234,10 @@ private fun TraySlot(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        val visibleColor = if (isHighlighted) pColor else pColor.copy(alpha = 0.6f)
         Box(modifier = Modifier.graphicsLayer { alpha = pieceAlpha.value }) {
             MiniPiece(
                 shape = piece.shape,
-                color = visibleColor,
-                shimmerKey = piece.pieceId,
-                spatialMotionEnabled = spatialMotionEnabled,
+                colorId = piece.colorId,
             )
         }
     }
@@ -396,76 +395,23 @@ private fun Modifier.traySlotPointerInput(
 
 /* ────────────────────────────── Piece rendering ───────────────────────────── */
 
-/**
- * Renders a polyomino shape as tiny 3D-like [BlockPiece] cells.
- *
- * Includes a one-shot diagonal shimmer that sweeps across the piece on each
- * fresh spawn (keyed by [shimmerKey]), masked to the actual cells via
- * offscreen compositing + SrcAtop.
- */
+/** Renders a polyomino shape as small paper tiles with their marks. No gloss or shimmer. */
 @Composable
 private fun MiniPiece(
     shape: Polyomino,
-    color: Color,
+    colorId: Int,
     cellSize: Dp = 10.dp,
     gap: Dp = 2.dp,
-    shimmerKey: Any? = null,
-    spatialMotionEnabled: Boolean,
 ) {
     val cols = shape.width
     val rows = shape.height
     val totalW = cols * cellSize + (cols - 1) * gap
     val totalH = rows * cellSize + (rows - 1) * gap
-
-    val shimmer = remember(shimmerKey) {
-        Animatable(if (spatialMotionEnabled) -0.4f else 1.4f)
-    }
-    val shimmerGate = remember(shimmerKey) { OneShotMotionGate<Unit>() }
-    LaunchedEffect(shimmerKey, spatialMotionEnabled) {
-        val motionDecision = shimmerGate.consume(
-            eventIdentity = Unit,
-            motionEnabled = spatialMotionEnabled,
-        )
-        if (!spatialMotionEnabled) {
-            shimmer.snapTo(1.4f)
-        }
-        if (!motionDecision.shouldRunMotion) return@LaunchedEffect
-
-        delay(180)
-        shimmer.snapTo(-0.4f)
-        shimmer.animateTo(1.4f, tween(650, easing = LinearEasing))
-    }
-
-    Box(
-        modifier = Modifier
-            .size(totalW, totalH)
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .drawWithContent {
-                drawContent()
-                val p = shimmer.value
-                if (p in -0.4f..1.4f) {
-                    val xCenter = p * size.width
-                    val band = size.width * 0.18f
-                    drawRect(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                Color.Transparent,
-                                Color.White.copy(alpha = 0.45f),
-                                Color.Transparent,
-                            ),
-                            start = Offset(xCenter - band, 0f),
-                            end = Offset(xCenter + band, size.height),
-                        ),
-                        blendMode = BlendMode.SrcAtop,
-                    )
-                }
-            },
-    ) {
+    Box(modifier = Modifier.size(totalW, totalH)) {
         shape.cells.forEach { pos ->
             BlockPiece(
-                color = color,
+                colorId = colorId,
                 cellSize = cellSize,
-                filled = true,
                 modifier = Modifier.offset(
                     x = pos.x * (cellSize + gap),
                     y = pos.y * (cellSize + gap),
@@ -474,3 +420,6 @@ private fun MiniPiece(
         }
     }
 }
+
+/** Tray press-in scale. */
+private const val TrayPressedScale = 0.96f

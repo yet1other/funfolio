@@ -45,8 +45,6 @@ import ge.yet.game.blockblast.generated.resources.blockblast_tutorial_grid_title
 import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.domain.model.Polyomino
 import ge.yet.game.blockblast.ui.game.BlockPiece
-import ge.yet.game.blockblast.ui.game.effects.ConfettiEffect
-import ge.yet.game.uikit.theme.pieceColor
 import kotlinx.coroutines.delay
 import dev.icerock.moko.resources.compose.stringResource
 import kotlin.math.roundToInt
@@ -72,7 +70,7 @@ private val GHOST_LIFT = 30.dp
  *
  * Touches pass straight through: the player dismisses it simply by performing
  * the gesture themselves. The caller flips [dismissing] on first engagement,
- * which fires a confetti burst and a fade-out before [onExitComplete] runs
+ * which fades out before [onExitComplete] runs
  * (where the caller persists the "seen" flag and unmounts this overlay).
  * [trayBoundsInViewport] and [gridBoundsInViewport] are viewport-local pixels.
  */
@@ -113,7 +111,6 @@ internal fun GestureTutorial(
     val exitAlpha = remember { Animatable(1f) }
     var pressed by remember { mutableStateOf(false) }
     var ghostVisible by remember { mutableStateOf(false) }
-    var showConfetti by remember { mutableStateOf(false) }
 
     // Demo gesture loop — halts the moment the player engages so it doesn't
     // keep moving under the fade-out.
@@ -140,14 +137,11 @@ internal fun GestureTutorial(
         }
     }
 
-    // Exit: pop the confetti, fade the scrim/hand away, then hand control back
-    // to the caller (which persists "seen" and unmounts us). We stay mounted a
-    // beat longer so the confetti has time to fall.
+    // Exit: fade the scrim/hand away, then hand control back to the caller
+    // (which persists "seen" and unmounts us).
     LaunchedEffect(dismissing) {
         if (dismissing) {
-            showConfetti = true
             exitAlpha.animateTo(0f, tween(380))
-            delay(1100)
             onExitComplete()
         }
     }
@@ -194,7 +188,7 @@ internal fun GestureTutorial(
         if (ghostVisible) {
             GhostPiece(
                 shape = piece.shape,
-                color = pieceColor(piece.colorId),
+                colorId = piece.colorId,
                 modifier = Modifier.offset {
                     val x = lerp(trayPoint.x, boardPoint.x, progress.value)
                     val y = lerp(trayPoint.y, boardPoint.y, progress.value) - liftPx
@@ -238,8 +232,6 @@ internal fun GestureTutorial(
         }
       }
 
-        // Celebration burst — drawn outside the faded layer so it stays vivid.
-        if (showConfetti) ConfettiEffect()
     }
 }
 
@@ -304,7 +296,7 @@ private fun DrawScope.drawHandShapes(w: Float, h: Float, color: Color, o: Offset
 @Composable
 private fun GhostPiece(
     shape: Polyomino,
-    color: Color,
+    colorId: Int,
     modifier: Modifier = Modifier,
 ) {
     val w = shape.width * GHOST_CELL + (shape.width - 1) * GHOST_GAP
@@ -312,9 +304,8 @@ private fun GhostPiece(
     Box(modifier = modifier.size(w, h)) {
         shape.cells.forEach { pos ->
             BlockPiece(
-                color = color,
+                colorId = colorId,
                 cellSize = GHOST_CELL,
-                filled = true,
                 modifier = Modifier.offset(
                     x = pos.x * (GHOST_CELL + GHOST_GAP),
                     y = pos.y * (GHOST_CELL + GHOST_GAP),

@@ -3,7 +3,13 @@ package ge.yet.game.blockblast.ui.game.effects
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontWeight
+import ge.yet.game.uikit.game.popup.PopupTier
+import ge.yet.game.uikit.theme.TabularFigures
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -123,10 +129,15 @@ private fun FloatingScoreItem(
     }
 
     Box {
+        // Reward tier S: Inter 600 14 sp on a surface-high pill.
         Text(
             text = "+${popup.points}",
-            style = MaterialTheme.typography.headlineLarge,
-            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = PopupTier.S.fontSize,
+                fontFeatureSettings = TabularFigures,
+            ),
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .graphicsLayer {
                     translationY = animY.value
@@ -134,6 +145,8 @@ private fun FloatingScoreItem(
                     scaleX = animScale.value
                     scaleY = animScale.value
                 }
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }
 }

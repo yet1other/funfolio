@@ -49,6 +49,22 @@ fun DrawScope.drawPaperTile(
 }
 
 /**
+ * [color] with its saturation scaled to [saturation] (1 unchanged, 0 grey),
+ * keeping its luminance. Used for the game-over sweep.
+ */
+fun desaturate(color: Color, saturation: Float): Color {
+    val s = saturation.coerceIn(0f, 1f)
+    if (s >= 1f) return color
+    val grey = 0.2126f * color.red + 0.7152f * color.green + 0.0722f * color.blue
+    return Color(
+        red = grey + (color.red - grey) * s,
+        green = grey + (color.green - grey) * s,
+        blue = grey + (color.blue - grey) * s,
+        alpha = color.alpha,
+    )
+}
+
+/**
  * A paper tile with its piece mark: the common way to draw piece [colorId].
  * Ghost previews pass [alpha] 0.35 for the fill; the mark keeps [markAlpha].
  */
@@ -59,8 +75,9 @@ fun DrawScope.drawMarkedPiece(
     size: Size,
     alpha: Float = 1f,
     markAlpha: Float = alpha,
+    saturation: Float = 1f,
 ) {
-    val fill = themedPieceColor(colorId, isDark)
+    val fill = desaturate(themedPieceColor(colorId, isDark), saturation)
     drawPaperTile(fill, topLeft, size, alpha = alpha)
     val ink = inkMarkFor(fill)
     drawPieceMark(

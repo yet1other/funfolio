@@ -1,5 +1,14 @@
 package ge.yet.game.blockblast.ui.game.effects
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import ge.yet.game.uikit.game.popup.PopupTier
+import ge.yet.game.uikit.theme.AnthropicSans
+import ge.yet.game.uikit.theme.AnthropicSerif
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -162,38 +171,87 @@ private fun FeedbackPopupItem(
         enter = enterTransition,
         exit = exitTransition,
     ) {
-        Box(contentAlignment = Alignment.Center) {
+        val tier = when {
+            item.comboLevel != null && item.comboLevel >= 2 -> comboTier(item.comboLevel)
+            item.type != null -> feedbackTier(item.type)
+            else -> null
+        }
+        // The reward sits on a paper card so it stays readable over any piece
+        // color: Ivory for S–L, NearBlack for XL (the reward ladder).
+        Box(
+            modifier = if (tier == null) {
+                Modifier
+            } else {
+                Modifier
+                    .background(popupCardColor(tier), MaterialTheme.shapes.medium)
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
+            },
+            contentAlignment = Alignment.Center,
+        ) {
             if (item.comboLevel != null && item.comboLevel >= 2) {
                 ComboText(item.comboLevel)
             } else if (item.type != null) {
                 FeedbackText(item.type)
-                if (item.type == FeedbackType.UNBELIEVABLE && !reducedMotion) {
-                    ConfettiEffect()
-                }
             }
         }
     }
 }
 
+/** Reward tier of a combo popup: L for a ×2–×3 chain, XL (with tally strokes) from ×4. */
+internal fun comboTier(level: Int): PopupTier = if (level >= 4) PopupTier.XL else PopupTier.L
+
+/** Reward tier of a praise popup, growing with the praise. */
+internal fun feedbackTier(type: FeedbackType): PopupTier = when (type) {
+    FeedbackType.GOOD, FeedbackType.GREAT -> PopupTier.M
+    FeedbackType.EXCELLENT, FeedbackType.AMAZING -> PopupTier.L
+    FeedbackType.UNBELIEVABLE -> PopupTier.XL
+}
+
+@Composable
+private fun tierStyle(tier: PopupTier): TextStyle = MaterialTheme.typography.displayMedium.copy(
+    fontFamily = if (tier.serif) AnthropicSerif else AnthropicSans,
+    fontWeight = if (tier.serif) FontWeight.Normal else FontWeight.SemiBold,
+    fontSize = tier.fontSize,
+    lineHeight = tier.fontSize * 1.15f,
+)
+
+@Composable
+private fun popupCardColor(tier: PopupTier): Color =
+    if (tier == PopupTier.XL) MaterialTheme.colorScheme.inverseSurface else MaterialTheme.colorScheme.surface
+
+@Composable
+private fun tierColor(tier: PopupTier): Color = when (tier) {
+    PopupTier.S, PopupTier.M -> MaterialTheme.colorScheme.onSurface
+    PopupTier.L -> MaterialTheme.colorScheme.primary
+    PopupTier.XL -> MaterialTheme.colorScheme.tertiary
+}
+
 @Composable
 private fun ComboText(level: Int) {
+    val tier = comboTier(level)
     val comboStr = stringResource(MR.strings.blockblast_feedback_combo)
-    val text = buildAnnotatedString {
-        withStyle(SpanStyle(color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)) {
-            append("$comboStr ")
-        }
-        withStyle(SpanStyle(color = MaterialTheme.colorScheme.tertiary, fontSize = 48.sp, fontWeight = FontWeight.ExtraBold)) {
-            append("$level")
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(text = "$comboStr ×$level", style = tierStyle(tier), color = tierColor(tier))
+        if (tier == PopupTier.XL) TallyStrokes(count = level, color = tierColor(tier))
+    }
+}
+
+/** One stroke per chain step, grouped in fives like a tally. */
+@Composable
+private fun TallyStrokes(count: Int, color: Color) {
+    val strokes = count.coerceIn(1, 10)
+    Canvas(Modifier.size(width = (strokes * 6 + 4).dp, height = 24.dp)) {
+        val w = 2.dp.toPx()
+        for (i in 0 until strokes) {
+            val x = (i * 6 + 3).dp.toPx()
+            if ((i + 1) % 5 == 0) {
+                // Every fifth stroke crosses the previous four.
+                drawLine(color, Offset(x - 24.dp.toPx(), size.height * 0.75f), Offset(x, size.height * 0.25f), w)
+            } else {
+                drawLine(color, Offset(x, size.height * 0.15f), Offset(x, size.height * 0.85f), w)
+            }
         }
     }
-
-    // Shadow effect by drawing twice
-    Text(
-        text = text,
-        modifier = Modifier.offset(x = 2.dp, y = 2.dp),
-        style = TextStyle(color = MaterialTheme.colorScheme.surface)
-    )
-    Text(text = text)
 }
 
 @Composable
@@ -205,31 +263,6 @@ private fun FeedbackText(type: FeedbackType) {
         FeedbackType.EXCELLENT -> stringResource(MR.strings.blockblast_feedback_excellent)
         FeedbackType.UNBELIEVABLE -> stringResource(MR.strings.blockblast_feedback_unbelievable)
     }
-
-    val brush = if (type == FeedbackType.UNBELIEVABLE || type == FeedbackType.EXCELLENT) {
-        Brush.linearGradient(
-            colors = listOf(
-                MaterialTheme.colorScheme.primary,
-                MaterialTheme.colorScheme.secondary,
-                MaterialTheme.colorScheme.tertiary
-            )
-        )
-    } else null
-
-    val style = MaterialTheme.typography.displayMedium.copy(
-        fontWeight = FontWeight.ExtraBold
-    )
-
-    if (brush != null) {
-        Text(
-            text = text,
-            style = style.copy(brush = brush)
-        )
-    } else {
-        Text(
-            text = text,
-            style = style,
-            color = MaterialTheme.colorScheme.primary
-        )
-    }
+    val tier = feedbackTier(type)
+    Text(text = text, style = tierStyle(tier), color = tierColor(tier))
 }

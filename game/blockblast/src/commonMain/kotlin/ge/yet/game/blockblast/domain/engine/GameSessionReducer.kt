@@ -118,14 +118,7 @@ internal class GameSessionReducer @Inject constructor(
             )
         }
 
-    fun canPlace(shape: Polyomino, x: Int, y: Int, grid: Grid): Boolean {
-        for (cell in shape.cells) {
-            val gridX = x + cell.x
-            val gridY = y + cell.y
-            if (!grid.inBounds(gridX, gridY) || !grid.isEmpty(gridX, gridY)) return false
-        }
-        return true
-    }
+    fun canPlace(shape: Polyomino, x: Int, y: Int, grid: Grid): Boolean = canPlaceShape(shape, x, y, grid)
 
     fun place(state: GameState, pieceId: Long, x: Int, y: Int): GameTransition {
         if (state.isGameOver) {
@@ -141,12 +134,9 @@ internal class GameSessionReducer @Inject constructor(
         var grid = state.grid.withCells(absoluteCells, piece.colorId)
         val placementPoints = scoreCalculator.placementPoints(piece.shape)
 
-        val fullRows = (0 until Grid.SIZE).filter { row ->
-            (0 until Grid.SIZE).all { column -> !grid.isEmpty(column, row) }
-        }
-        val fullColumns = (0 until Grid.SIZE).filter { column ->
-            (0 until Grid.SIZE).all { row -> !grid.isEmpty(column, row) }
-        }
+        val completed = fullLines(grid)
+        val fullRows = completed.rows.sorted()
+        val fullColumns = completed.columns.sorted()
         val clearedCells = buildSet {
             for (row in fullRows) for (column in 0 until Grid.SIZE) add(Position(column, row))
             for (column in fullColumns) for (row in 0 until Grid.SIZE) add(Position(column, row))

@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import ge.yet.game.blockblast.domain.engine.canPlaceShape
 import ge.yet.game.blockblast.domain.model.Grid
 import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.domain.model.Polyomino
@@ -45,6 +46,17 @@ internal class DragDropState {
     var isValidPlacement by mutableStateOf(false)
         private set
 
+    /**
+     * Whether any cell of the held piece, at the current anchor, lies on the
+     * grid. Off the grid (still over the tray, say) a drop is not a failed
+     * placement, so the piece stays at full strength.
+     */
+    var isOverGrid by mutableStateOf(false)
+        private set
+
+    /** Over the grid but unable to land: the piece dims and no ghost is drawn. */
+    val isHoveringInvalid: Boolean get() = isDragging && isOverGrid && !isValidPlacement
+
     /** Offset from piece origin to finger (set on pickup). */
     var fingerOffset by mutableStateOf(Offset.Zero)
         private set
@@ -78,6 +90,7 @@ internal class DragDropState {
         returnStartPositionInWindow = Offset.Zero
         hoverAnchor = null
         isValidPlacement = false
+        isOverGrid = false
         presentation = DragPresentation.Dragging
     }
 
@@ -132,6 +145,7 @@ internal class DragDropState {
         // there's no need to gate the writes manually.
         hoverAnchor = anchorX to anchorY
         isValidPlacement = canPlacePiece(piece.shape, anchorX, anchorY, grid)
+        isOverGrid = piece.shape.cells.any { grid.inBounds(anchorX + it.x, anchorY + it.y) }
     }
 
     fun beginReturn() {
@@ -139,6 +153,7 @@ internal class DragDropState {
         returnStartPositionInWindow = dragPositionInWindow
         hoverAnchor = null
         isValidPlacement = false
+        isOverGrid = false
         fingerOffset = Offset.Zero
         presentation = DragPresentation.Returning
     }
@@ -156,6 +171,7 @@ internal class DragDropState {
         dragStartFingerPositionInWindow = Offset.Zero
         hoverAnchor = null
         isValidPlacement = false
+        isOverGrid = false
         fingerOffset = Offset.Zero
         sourcePositionInWindow = Offset.Zero
         returnStartPositionInWindow = Offset.Zero
@@ -168,15 +184,5 @@ private const val DRAG_SENSITIVITY = 1.15f
 @Composable
 internal fun rememberDragDropState(): DragDropState = remember { DragDropState() }
 
-/**
- * UI-side placement validity check — mirrors the domain placement rule.
- */
-internal fun canPlacePiece(shape: Polyomino, x: Int, y: Int, grid: Grid): Boolean {
-    for (cell in shape.cells) {
-        val gx = x + cell.x
-        val gy = y + cell.y
-        if (!grid.inBounds(gx, gy)) return false
-        if (!grid.isEmpty(gx, gy)) return false
-    }
-    return true
-}
+/** UI-side placement validity: the same rule the domain applies on drop. */
+internal fun canPlacePiece(shape: Polyomino, x: Int, y: Int, grid: Grid): Boolean = canPlaceShape(shape, x, y, grid)

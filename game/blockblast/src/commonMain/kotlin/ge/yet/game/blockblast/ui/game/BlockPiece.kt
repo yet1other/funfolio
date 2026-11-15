@@ -1,55 +1,73 @@
 package ge.yet.game.blockblast.ui.game
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import ge.yet.game.uikit.game.drawMarkedPiece
+import ge.yet.game.uikit.game.inkMarkFor
+import ge.yet.game.uikit.game.themedPieceColor
+import ge.yet.game.uikit.theme.FunfolioShapeTokens
+import ge.yet.game.uikit.theme.Ivory
+import ge.yet.game.uikit.theme.LocalFunfolioColors
+
+/** How a grid cell or piece cell is drawn. */
+internal enum class CellLook {
+    /** An empty grid cell: WarmSand (dark: #1E1E1C) with a 1 dp inner hairline. */
+    Empty,
+
+    /** A placed piece: an inked paper tile with its mark. */
+    Filled,
+
+    /** The drop preview: the piece color at 35% with its mark at 80%. */
+    Ghost,
+}
+
+internal const val GhostFillAlpha = 0.35f
+internal const val GhostMarkAlpha = 0.8f
+
+/** Alpha of the edge light that raises a cell in a line the held piece would clear. */
+private const val PredictEdgeAlpha = 0.45f
 
 /**
- * A single block cell rendered as a 3D-like composable — no Canvas.
+ * One Block Blast cell, drawn in a single pass with the shared paper tile and
+ * piece mark, so colour is never the only signal.
  *
- * The visual is achieved by layering three Boxes:
- * 1. **Base fill** — the piece color fills the entire cell.
- * 2. **Highlight inset** — a lighter semi-transparent strip on the top and left
- *    edges, simulating a light source from top-left.
- * 3. **Shadow inset** — a darker semi-transparent strip on the bottom and right
- *    edges, simulating shadow from the same light source.
- *
- * All layers are standard Compose UI (`Box`, `Modifier.background`, padding),
- * meaning every block can be individually targeted with `Modifier.scale`,
- * `Modifier.rotate`, `Modifier.offset`, etc., for animations later.
- *
- * @param color    Base piece color.
- * @param cellSize Outer size of the block.
- * @param filled   Whether this cell is actually occupied (false = empty grid cell).
+ * @param colorId the piece color (1..6); ignored for [CellLook.Empty].
+ * @param inkRingAlpha the one-cell ink ring drawn on a freshly placed cell.
+ * @param saturation lowers the fill's saturation for the game-over sweep; read
+ *   in the draw phase, so animating it redraws without recomposing.
+ * @param predictEdge raises the cell with 1 dp of edge light when the held
+ *   piece would clear its line. No glow until the drop.
  */
 @Composable
 internal fun BlockPiece(
-    color: Color,
+    colorId: Int,
     cellSize: Dp,
     modifier: Modifier = Modifier,
-    filled: Boolean = true,
+    look: CellLook = CellLook.Filled,
     scale: Float = 1f,
     scaleX: Float = 1f,
     scaleY: Float = 1f,
     alpha: Float = 1f,
-    flashAlpha: Float = 0f,
+    inkRingAlpha: Float = 0f,
     rotationDeg: Float = 0f,
     translateYPx: Float = 0f,
-    predictGlowAlpha: Float = 0f,
+    predictEdge: Boolean = false,
+    saturation: () -> Float = { 1f },
 ) {
-    val shape = RoundedCornerShape(4.dp)
-    val bevelWidth = (cellSize.value * 0.12f).coerceIn(1.5f, 4f).dp
-
+    val isDark = LocalFunfolioColors.current.isDark
+    val emptyFill = MaterialTheme.colorScheme.surfaceVariant
+    val hairline = MaterialTheme.colorScheme.outlineVariant
     Box(
         modifier = modifier
             .size(cellSize)
@@ -60,51 +78,47 @@ internal fun BlockPiece(
                 translationY = translateYPx
                 this.alpha = alpha
             }
-            .clip(shape)
-            .background(color),
-    ) {
-        if (filled) {
-            // Top-left highlight (lighter edge)
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bottom = bevelWidth, end = bevelWidth)
-                    .clip(shape)
-                    .background(Color.White.copy(alpha = 0.22f)),
-            )
-            // Bottom-right shadow (darker edge)
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = bevelWidth, start = bevelWidth)
-                    .clip(shape)
-                    .background(Color.Black.copy(alpha = 0.18f)),
-            )
-            // Inner face (the "top" of the block)
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bevelWidth)
-                    .clip(shape)
-                    .background(color),
-            )
-            // Flash overlay for animations
-            if (flashAlpha > 0f) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.White.copy(alpha = flashAlpha))
-                )
-            }
-        }
-        // Predictive line glow — pulses across cells that will be cleared
-        // if the currently hovered piece is dropped here.
-        if (predictGlowAlpha > 0f) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.White.copy(alpha = predictGlowAlpha))
-            )
-        }
-    }
+            .drawBehind {
+                val corner = CornerRadius(FunfolioShapeTokens.xs.toPx())
+                when (look) {
+                    CellLook.Empty -> {
+                        drawRoundRect(emptyFill, cornerRadius = corner)
+                        val inset = 0.5.dp.toPx()
+                        drawRoundRect(
+                            color = hairline,
+                            topLeft = Offset(inset, inset),
+                            size = Size(size.width - inset * 2, size.height - inset * 2),
+                            cornerRadius = corner,
+                            style = Stroke(1.dp.toPx()),
+                        )
+                    }
+                    CellLook.Filled -> drawMarkedPiece(
+                        colorId = colorId,
+                        isDark = isDark,
+                        topLeft = Offset.Zero,
+                        size = size,
+                        saturation = saturation(),
+                    )
+                    CellLook.Ghost -> drawMarkedPiece(
+                        colorId = colorId,
+                        isDark = isDark,
+                        topLeft = Offset.Zero,
+                        size = size,
+                        alpha = GhostFillAlpha,
+                        markAlpha = GhostMarkAlpha,
+                    )
+                }
+                if (predictEdge && look != CellLook.Empty) {
+                    drawRect(Ivory.copy(alpha = PredictEdgeAlpha), size = Size(size.width, 1.dp.toPx()))
+                }
+                if (inkRingAlpha > 0f && look == CellLook.Filled) {
+                    val ink = inkMarkFor(themedPieceColor(colorId, isDark))
+                    drawCircle(
+                        color = ink.copy(alpha = inkRingAlpha),
+                        radius = size.minDimension * 0.42f,
+                        style = Stroke(width = 1.5.dp.toPx()),
+                    )
+                }
+            },
+    )
 }
