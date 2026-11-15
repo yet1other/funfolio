@@ -26,7 +26,7 @@ class TutorialOverlayScaffoldTest {
         setContent {
             FunfolioTheme {
                 TutorialOverlayScaffold(
-                    spotlight = Rect(40f, 40f, 136f, 136f),
+                    spotlights = listOf(Rect(40f, 40f, 136f, 136f)),
                     fingerPath = listOf(Offset(60f, 60f), Offset(120f, 120f)),
                     skip = {
                         TutorialSkipButton("Skip", { skipped++ }, Modifier.align(Alignment.BottomEnd))

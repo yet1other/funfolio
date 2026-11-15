@@ -13,6 +13,7 @@ import ge.yet.game.blockblast.component.game.mapper.stateToModel
 import ge.yet.game.blockblast.component.game.store.GameAnalyticsLogger
 import ge.yet.game.blockblast.component.game.store.GameStore
 import ge.yet.game.blockblast.component.game.store.GameStoreFactory
+import ge.yet.game.blockblast.data.audio.BlockBlastAudioPlayer
 import ge.yet.game.blockblast.component.tray.DefaultPieceTrayComponent
 import ge.yet.game.blockblast.component.tray.PieceTrayComponent
 import ge.yet.game.blockblast.domain.model.GameState
@@ -33,6 +34,8 @@ internal class DefaultGameComponent(
     private val onGameCompletedCb: (GameState, Boolean, Boolean) -> Unit,
     private val onReviveCompletedCb: (GameState) -> Unit,
     private val onReviveFailedCb: () -> Unit,
+    /** Plays the drag sound moments; null keeps them silent (tests). */
+    private val dragAudio: BlockBlastAudioPlayer? = null,
 ) : ComponentContext by componentContext,
     GameComponent {
     private val store = instanceKeeper.getStore {
@@ -84,6 +87,15 @@ internal class DefaultGameComponent(
 
     override fun handleBack(): Boolean = false
 
+    override fun onDragCue(cue: GameComponent.DragCue) {
+        val audio = dragAudio ?: return
+        when (cue) {
+            GameComponent.DragCue.PickUp -> audio.playPickUp()
+            GameComponent.DragCue.RulerLit -> audio.playRulerLit()
+            GameComponent.DragCue.InvalidDrop -> audio.playInvalidDrop()
+        }
+    }
+
     private inline fun whenActive(action: () -> Unit) {
         if (visibility.visibility.value == MiniAppVisibility.ACTIVE) action()
     }
@@ -98,6 +110,7 @@ internal class DefaultGameComponentFactory(
     private val tutorialRepository: BlockBlastTutorialRepository,
     private val analytics: AnalyticRepository,
     private val visibility: MiniAppVisibilitySource,
+    private val audio: BlockBlastAudioPlayer,
 ) : GameComponent.Factory {
     override fun create(
         componentContext: ComponentContext,
@@ -117,5 +130,6 @@ internal class DefaultGameComponentFactory(
         onGameCompletedCb = onGameCompleted,
         onReviveCompletedCb = onReviveCompleted,
         onReviveFailedCb = onReviveFailed,
+        dragAudio = audio,
     )
 }

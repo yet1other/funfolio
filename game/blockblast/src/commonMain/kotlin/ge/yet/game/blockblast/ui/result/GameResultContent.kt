@@ -1,5 +1,6 @@
 package ge.yet.game.blockblast.ui.result
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -112,11 +113,6 @@ private fun PortraitResultLayout(
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ResultTitle(
-            layoutPolicy = layoutPolicy,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(Modifier.height(layoutPolicy.sectionSpacingDp.dp))
         ResultBoard(
             model = model,
             reducedMotion = reducedMotion,
@@ -166,12 +162,8 @@ private fun LandscapeResultLayout(
                 .weight(1f)
                 .fillMaxHeight(),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            ResultTitle(
-                layoutPolicy = layoutPolicy,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(Modifier.height(layoutPolicy.sectionSpacingDp.dp))
             ResultActions(
                 model = model,
                 layoutPolicy = layoutPolicy,
@@ -182,39 +174,6 @@ private fun LandscapeResultLayout(
                     .widthIn(max = 420.dp),
             )
         }
-    }
-}
-
-@Composable
-private fun ResultTitle(
-    layoutPolicy: ResultLayoutPolicy,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(MR.strings.blockblast_game_over),
-            style = when {
-                layoutPolicy.isUltraCompact -> MaterialTheme.typography.headlineSmall
-                layoutPolicy.isCompact -> MaterialTheme.typography.headlineMedium
-                else -> MaterialTheme.typography.headlineLarge
-            },
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(layoutPolicy.titleSpacingDp.dp))
-        Text(
-            text = stringResource(MR.strings.blockblast_game_over_subtitle),
-            style = if (layoutPolicy.isUltraCompact) {
-                MaterialTheme.typography.bodySmall
-            } else {
-                MaterialTheme.typography.bodyMedium
-            },
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
     }
 }
 
@@ -263,6 +222,8 @@ private fun ResultActions(
         layoutPolicy = layoutPolicy,
         onPrimaryClicked = onPrimaryClicked,
         modifier = modifier,
+        headline = stringResource(MR.strings.blockblast_game_over),
+        subtitle = stringResource(MR.strings.blockblast_game_over_subtitle),
     )
 }
 

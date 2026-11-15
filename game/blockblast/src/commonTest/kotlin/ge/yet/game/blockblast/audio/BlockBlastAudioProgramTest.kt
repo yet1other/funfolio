@@ -15,7 +15,14 @@ class BlockBlastAudioProgramTest {
         assertEquals(
             setOf(
                 "place",
-                "clear_pop",
+                "clear_chord_1",
+                "clear_chord_2",
+                "clear_chord_3",
+                "pick_up",
+                "ruler_lit",
+                "invalid_drop",
+                "board_clear",
+                "chain_xl",
                 "game_over",
                 "revive",
                 "new_best",
@@ -27,11 +34,18 @@ class BlockBlastAudioProgramTest {
             ),
             program.soundEffects.mapTo(linkedSetOf()) { it.name.value },
         )
-        assertEquals(10, program.soundEffects.map { it.name }.distinct().size)
+        assertEquals(17, program.soundEffects.map { it.name }.distinct().size)
         assertEquals(
             setOf(
                 BlockBlastAudio.Place,
-                BlockBlastAudio.ClearPop,
+                BlockBlastAudio.ClearOne,
+                BlockBlastAudio.ClearTwo,
+                BlockBlastAudio.ClearThree,
+                BlockBlastAudio.PickUp,
+                BlockBlastAudio.RulerLit,
+                BlockBlastAudio.InvalidDrop,
+                BlockBlastAudio.BoardClear,
+                BlockBlastAudio.ChainXl,
                 BlockBlastAudio.GameOver,
                 BlockBlastAudio.Revive,
                 BlockBlastAudio.NewBest,
@@ -52,7 +66,10 @@ class BlockBlastAudioProgramTest {
         assertEquals(
             mapOf(
                 "place" to listOf(8_048_402L),
-                "clear_pop" to listOf(8_048_401L),
+                "clear_chord_1" to listOf(8_048_411L),
+                "clear_chord_2" to listOf(8_048_412L),
+                "clear_chord_3" to listOf(8_048_413L),
+                "pick_up" to listOf(5_120_771L),
             ),
             program.soundEffects
                 .filter { it.noises.isNotEmpty() }

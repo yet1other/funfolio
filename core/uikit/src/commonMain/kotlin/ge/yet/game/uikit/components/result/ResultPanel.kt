@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -37,6 +38,8 @@ const val ScoreDisplayMaxFontScale = 1.6f
  *
  * @param scoreDescription spoken instead of [score], for example the full value
  *   when [score] is abbreviated.
+ * @param primaryLeadingIcon and [primaryContentDescription] pass through to the
+ *   primary button, for example to mark an action that plays an ad.
  */
 @Composable
 fun ResultPanel(
@@ -49,6 +52,8 @@ fun ResultPanel(
     secondaryLabel: String? = null,
     onSecondary: (() -> Unit)? = null,
     supporting: (@Composable ColumnScope.() -> Unit)? = null,
+    primaryLeadingIcon: (@Composable (tint: Color) -> Unit)? = null,
+    primaryContentDescription: String? = null,
 ) {
     Column(
         modifier = modifier
@@ -79,6 +84,8 @@ fun ResultPanel(
             text = primaryLabel,
             onClick = onPrimary,
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            leadingIcon = primaryLeadingIcon,
+            contentDescription = primaryContentDescription,
         )
         if (secondaryLabel != null && onSecondary != null) {
             SecondaryWarmSandButton(

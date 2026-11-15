@@ -4,7 +4,6 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.animateBounds
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -14,13 +13,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -35,20 +34,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.LookaheadScope
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
@@ -57,6 +52,7 @@ import ge.yet.game.blockblast.component.tray.PieceTrayComponent
 import ge.yet.game.blockblast.component.tray.TraySlotComponent
 import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.domain.model.Polyomino
+import ge.yet.game.uikit.components.modifier.edgeLight
 import ge.yet.game.uikit.game.themedPieceColor
 import ge.yet.game.uikit.theme.LocalFunfolioColors
 import kotlinx.coroutines.delay
@@ -83,13 +79,13 @@ private const val SLOT_COUNT = 3
  * entrance Animatable is keyed on `pieceId` too, so it fires only for
  * newly-arrived pieces.
  */
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun PieceTray(
     tray: PieceTrayComponent,
     modifier: Modifier = Modifier,
     dragEnabled: Boolean = true,
     spatialMotionEnabled: Boolean = true,
+    vertical: Boolean = false,
     onDragStart: DragStart? = null,
     onDragMove: DragMove? = null,
     onDragEnd: DragEnd? = null,
@@ -99,22 +95,20 @@ internal fun PieceTray(
 
     BoxWithConstraints(
         modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .then(if (vertical) Modifier else Modifier.fillMaxWidth())
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .edgeLight(LocalFunfolioColors.current.edgeLight)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         // Each slot is exactly 1/3 of the tray, regardless of how many are
-        // present — combined with Arrangement.Start this turns "neighbour
-        // placed" into a fixed-distance leftward slide instead of a reflow.
-        val slotWidth: Dp = maxWidth / SLOT_COUNT
+        // present — combined with a start-aligned arrangement this turns
+        // "neighbour placed" into a fixed-distance slide instead of a reflow.
+        // Beside the board the tray stacks vertically with fixed-size slots.
+        val slotSize: Dp = if (vertical) VerticalTraySlot else maxWidth / SLOT_COUNT
 
         LookaheadScope {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            val slotsContent: @Composable () -> Unit = {
                 slots.forEach { slot ->
                     key(slot.piece.pieceId) {
                         TraySlot(
@@ -134,7 +128,7 @@ internal fun PieceTray(
                             dragEnabled = dragEnabled,
                             spatialMotionEnabled = spatialMotionEnabled,
                             modifier = Modifier
-                                .width(slotWidth)
+                                .size(slotSize)
                                 .then(
                                     if (spatialMotionEnabled) {
                                         Modifier.animateBounds(this@LookaheadScope)
@@ -145,6 +139,18 @@ internal fun PieceTray(
                         )
                     }
                 }
+            }
+            if (vertical) {
+                Column(
+                    verticalArrangement = Arrangement.Top,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) { slotsContent() }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Start,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) { slotsContent() }
             }
         }
     }
@@ -242,6 +248,9 @@ private fun TraySlot(
         }
     }
 }
+
+/** Slot size of the vertical tray beside the board. */
+private val VerticalTraySlot = 104.dp
 
 /* ────────────────────────────── Animation helpers ─────────────────────────── */
 

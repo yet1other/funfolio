@@ -45,14 +45,22 @@ import ge.yet.game.blockblast.ui.game.effects.FeedbackPopupState
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreOverlay
 import ge.yet.game.blockblast.ui.game.effects.FloatingScoreState
 import ge.yet.game.uikit.game.popup.PopupPlacer
-import ge.yet.game.blockblast.ui.game.effects.comboFlash
-import ge.yet.game.blockblast.ui.game.effects.comboZoom
-import ge.yet.game.blockblast.ui.game.effects.rememberComboPunchState
+import ge.yet.game.blockblast.ui.game.effects.boardPunch
+import ge.yet.game.blockblast.ui.game.effects.clearRewardTier
+import ge.yet.game.blockblast.ui.game.effects.clearedLineCount
+import ge.yet.game.blockblast.ui.game.effects.comboTier
+import ge.yet.game.blockblast.ui.game.effects.rememberBoardPunchState
 import ge.yet.game.blockblast.ui.game.effects.rememberComboStripesState
-import ge.yet.game.blockblast.ui.game.effects.rememberParticleBurstState
+import ge.yet.game.uikit.game.ParticleCanvas
+import ge.yet.game.uikit.game.ParticleField
+import ge.yet.game.uikit.game.popup.PopupTier
+import androidx.compose.runtime.withFrameMillis
 import ge.yet.game.uikit.game.themedPieceColor
 import ge.yet.game.uikit.theme.LocalFunfolioColors
 import ge.yet.game.uikit.motion.rememberReducedMotion
+import ge.yet.game.uikit.adaptive.AdaptiveGamePane
+import ge.yet.game.uikit.adaptive.AdaptiveGameScaffold
+import ge.yet.game.uikit.adaptive.LocalAdaptiveGamePane
 import ge.yet.game.uikit.coordinates.windowToViewport
 import ge.yet.game.blockblast.ui.LocalVibrationEnabled
 import kotlinx.coroutines.launch
@@ -84,8 +92,8 @@ internal fun BlockBlastGameContent(
     // ── Effect states ────────────────────────────────────────────────────
     val dragDrop = rememberDragDropState()
     val comboStripes = rememberComboStripesState()
-    val particleBurst = rememberParticleBurstState()
-    val comboPunch = rememberComboPunchState()
+    val flecks = remember { ParticleField() }
+    val boardPunch = rememberBoardPunchState()
     val floatingScore = remember { FloatingScoreState() }
     val feedbackPopups = remember { FeedbackPopupState() }
     val popupPlacer = remember { PopupPlacer() }
@@ -166,22 +174,9 @@ internal fun BlockBlastGameContent(
                     comboLevel = model.comboLevel,
                     anchorInViewport = cellsCenterInViewport(model.lastClearedCells.cells),
                 )
-                // Localize the flash on the centroid of the cells that were
-                // just cleared, so the radial bloom appears to emanate from
-                // the actual point of impact instead of washing the screen.
-                val cleared = model.lastClearedCells.cells
-                val originInViewport = if (cleared.isNotEmpty() && cellSizePx > 0f) {
-                    val avgX = cleared.map { it.x }.average().toFloat()
-                    val avgY = cleared.map { it.y }.average().toFloat()
-                    val step = cellSizePx + gapPx
-                    val originInWindow = Offset(
-                        x = gridOriginInWindowX + avgX * step + cellSizePx / 2f,
-                        y = gridOriginInWindowY + avgY * step + cellSizePx / 2f,
-                    )
-                    windowToViewport(originInWindow, viewportOriginInWindow)
-                } else null
-                if (!reducedMotion) {
-                    scope.launch { comboPunch.punch(model.comboLevel, originInViewport) }
+                // Only an XL chain punches, and only the board layer moves.
+                if (!reducedMotion && comboTier(model.comboLevel) == PopupTier.XL) {
+                    scope.launch { boardPunch.punch() }
                 }
             }
         }
@@ -230,46 +225,25 @@ internal fun BlockBlastGameContent(
             if (rows.isNotEmpty() || cols.isNotEmpty()) {
                 launch { comboStripes.sweep(rows, cols) }
 
-                // Cascade ordering: each cleared line gets its own slot in a
-                // sequence (rows first, then cols, in their natural order),
-                // and every cell inherits the slot of the *first* line it
-                // belongs to. Multi-line clears now ripple instead of all
-                // popping at the same instant.
-                val lineKeys: List<Pair<Char, Int>> =
-                    rows.map { 'r' to it } + cols.map { 'c' to it }
-                val cellLineSlot = HashMap<Pair<Int, Int>, Int>(cells.size)
-                lineKeys.forEachIndexed { idx, (kind, value) ->
-                    cells.forEach { pos ->
-                        val matches = if (kind == 'r') pos.y == value else pos.x == value
-                        val key = pos.x to pos.y
-                        if (matches && key !in cellLineSlot) cellLineSlot[key] = idx
-                    }
-                }
-                val perLineDelay = 90L
-                // Particle count grows with combo, so chains feel meatier.
-                val particleCount = (5 + model.comboLevel.coerceAtMost(5))
-
-                cells.forEach { pos ->
-                    val slot = cellLineSlot[pos.x to pos.y] ?: 0
-                    val c = themedPieceColor(
-                        (((pos.x * 7 + pos.y * 13) and 0x7FFFFFFF) % 6) + 1,
-                        isDark,
+                // Paper flecks by reward tier (M 8, L 16, XL 24), from the
+                // centre of the cleared cells, in one budgeted field.
+                val tier = clearRewardTier(
+                    linesCleared = clearedLineCount(cells),
+                    comboLevel = model.comboLevel,
+                    boardCleared = model.grid.isBoardEmpty(),
+                )
+                if (tier.particles > 0) {
+                    val now = withFrameMillis { it }
+                    flecks.emit(
+                        origin = cellsCenterInViewport(cells),
+                        count = tier.particles,
+                        colors = (1..6).map { themedPieceColor(it, isDark) },
+                        nowMillis = now,
                     )
-                    launch {
-                        kotlinx.coroutines.delay(slot * perLineDelay)
-                        particleBurst.burst(pos.x, pos.y, c, count = particleCount)
-                    }
                 }
-                // Shockwave at every row×column intersection — fire on the
-                // later of the two lines so it caps the cascade.
-                for (r in rows) for (c in cols) {
-                    val rSlot = lineKeys.indexOf('r' to r)
-                    val cSlot = lineKeys.indexOf('c' to c)
-                    val slot = maxOf(rSlot, cSlot).coerceAtLeast(0)
-                    launch {
-                        kotlinx.coroutines.delay(slot * perLineDelay)
-                        particleBurst.shockwave(c, r, Color.White)
-                    }
+                if (tier == PopupTier.XL && model.comboLevel < 4) {
+                    // A board clear or a four-line clear punches even without a chain.
+                    launch { boardPunch.punch() }
                 }
             }
         }
@@ -293,100 +267,106 @@ internal fun BlockBlastGameContent(
 
     Box(
         modifier = modifier
-            .onGloballyPositioned { viewportOriginInWindow = it.positionInWindow() }
-            .comboFlash(comboPunch),
+            .onGloballyPositioned { viewportOriginInWindow = it.positionInWindow() },
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .comboZoom(comboPunch)
-                .padding(horizontal = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            GameGrid(
-                grid = model.grid,
-                selectedPiece = selectedPiece,
-                onCellTapped = { x, y ->
-                    val piece = selectedPiece
-                    if (piece != null) {
-                        component.onCellClicked(piece.pieceId, x, y)
-                        component.pieceTray.clearSelection()
-                    }
-                },
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .widthIn(max = 500.dp)
-                    .onGloballyPositioned { gridBoundsInWindow = it.boundsInWindow() },
-                dragDropState = dragDrop,
-                comboStripes = comboStripes,
-                particleBurst = particleBurst,
-                reducedMotion = reducedMotion,
-                clearedEvent = model.lastClearedCells,
-                isGameOver = model.isGameOver,
-                onGridMeasured = { originInWindowX, originInWindowY, cs, gp ->
-                    gridOriginInWindowX = originInWindowX
-                    gridOriginInWindowY = originInWindowY
-                    cellSizePx = cs
-                    gapPx = gp
-                },
-            )
-
-            Spacer(Modifier.height(24.dp))
-
-            PieceTray(
-                tray = component.pieceTray,
-                dragEnabled = !dragDrop.isReturning,
-                spatialMotionEnabled = screenMotion.spatialMotionEnabled,
-                modifier = Modifier
-                    .widthIn(max = 500.dp)
-                    .padding(bottom = 8.dp)
-                    .onGloballyPositioned { trayBoundsInWindow = it.boundsInWindow() },
-                onDragStart = { piece, startPositionInWindow, offset, sourcePositionInWindow ->
-                    if (!dragDrop.isDragging && !dragDrop.isReturning) {
-                        dragDrop.startDrag(
-                            piece,
-                            startPositionInWindow,
-                            offset,
-                            sourcePositionInWindow,
+        // The shared adaptive scaffold places the board and the tray: the tray
+        // sits under the board on phones and beside it, stacked vertically, in
+        // landscape, on tablets and on a book-posture foldable.
+        AdaptiveGameScaffold(
+            modifier = Modifier.fillMaxSize(),
+            primary = {
+                GameGrid(
+                    grid = model.grid,
+                    selectedPiece = selectedPiece,
+                    onCellTapped = { x, y ->
+                        val piece = selectedPiece
+                        if (piece != null) {
+                            component.onCellClicked(piece.pieceId, x, y)
+                            component.pieceTray.clearSelection()
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .boardPunch(boardPunch)
+                        .onGloballyPositioned { gridBoundsInWindow = it.boundsInWindow() },
+                    dragDropState = dragDrop,
+                    comboStripes = comboStripes,
+                    onPreviewLinesChanged = { previous, current ->
+                        // One ping per newly lit ruler tick; none as lines unlight.
+                        if (current > previous) component.onDragCue(GameComponent.DragCue.RulerLit)
+                    },
+                    reducedMotion = reducedMotion,
+                    clearedEvent = model.lastClearedCells,
+                    isGameOver = model.isGameOver,
+                    onGridMeasured = { originInWindowX, originInWindowY, cs, gp ->
+                        gridOriginInWindowX = originInWindowX
+                        gridOriginInWindowY = originInWindowY
+                        cellSizePx = cs
+                        gapPx = gp
+                    },
+                )
+            },
+            supporting = {
+                val beside = LocalAdaptiveGamePane.current == AdaptiveGamePane.Beside
+                PieceTray(
+                    tray = component.pieceTray,
+                    dragEnabled = !dragDrop.isReturning,
+                    spatialMotionEnabled = screenMotion.spatialMotionEnabled,
+                    vertical = beside,
+                    modifier = Modifier
+                        // Beside the board the narrow vertical tray is centred in its pane.
+                        .then(if (beside) Modifier.align(Alignment.CenterHorizontally) else Modifier)
+                        .padding(top = if (beside) 0.dp else 16.dp, bottom = 8.dp)
+                        .onGloballyPositioned { trayBoundsInWindow = it.boundsInWindow() },
+                    onDragStart = { piece, startPositionInWindow, offset, sourcePositionInWindow ->
+                        if (!dragDrop.isDragging && !dragDrop.isReturning) {
+                            dragDrop.startDrag(
+                                piece,
+                                startPositionInWindow,
+                                offset,
+                                sourcePositionInWindow,
+                            )
+                            component.onDragCue(GameComponent.DragCue.PickUp)
+                            haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.LongPress)
+                        }
+                    },
+                    onDragMove = { positionInWindow ->
+                        dragDrop.updateDrag(
+                            positionInWindow = positionInWindow,
+                            gridOriginInWindow = Offset(
+                                gridOriginInWindowX,
+                                gridOriginInWindowY,
+                            ),
+                            cellSizePx = cellSizePx,
+                            gapPx = gapPx,
+                            grid = model.grid,
+                            ghostCellSizePx = with(density) { DRAG_GHOST_CELL_SIZE.toPx() },
+                            ghostGapPx = with(density) { DRAG_GHOST_GAP.toPx() },
+                            verticalLiftPx = with(density) { DRAG_GHOST_VERTICAL_LIFT.toPx() },
                         )
-                        haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.LongPress)
-                    }
-                },
-                onDragMove = { positionInWindow ->
-                    dragDrop.updateDrag(
-                        positionInWindow = positionInWindow,
-                        gridOriginInWindow = Offset(
-                            gridOriginInWindowX,
-                            gridOriginInWindowY,
-                        ),
-                        cellSizePx = cellSizePx,
-                        gapPx = gapPx,
-                        grid = model.grid,
-                        ghostCellSizePx = with(density) { DRAG_GHOST_CELL_SIZE.toPx() },
-                        ghostGapPx = with(density) { DRAG_GHOST_GAP.toPx() },
-                        verticalLiftPx = with(density) { DRAG_GHOST_VERTICAL_LIFT.toPx() },
-                    )
-                },
-                onDragEnd = {
-                    val piece = dragDrop.draggedPiece
-                    val anchor = dragDrop.hoverAnchor
-                    if (piece != null && anchor != null && dragDrop.isValidPlacement) {
-                        // Valid drop — place piece
-                        component.onCellClicked(piece.pieceId, anchor.first, anchor.second)
-                        haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.TextHandleMove)
-                        dragDrop.endDrag()
-                    } else if (piece != null) {
-                        // Invalid drop — retain the overlay while it returns
-                        // to the source slot; the haptic supplies the reject cue.
-                        haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.LongPress)
-                        dragDrop.beginReturn()
-                    } else {
-                        dragDrop.endDrag()
-                    }
-                },
-                onDragCancel = dragDrop::endDrag,
-            )
-        }
+                    },
+                    onDragEnd = {
+                        val piece = dragDrop.draggedPiece
+                        val anchor = dragDrop.hoverAnchor
+                        if (piece != null && anchor != null && dragDrop.isValidPlacement) {
+                            // Valid drop — place piece
+                            component.onCellClicked(piece.pieceId, anchor.first, anchor.second)
+                            haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.TextHandleMove)
+                            dragDrop.endDrag()
+                        } else if (piece != null) {
+                            // Invalid drop — retain the overlay while it returns
+                            // to the source slot; the haptic supplies the reject cue.
+                            haptic.vibrateIf(vibrationEnabled, HapticFeedbackType.LongPress)
+                            component.onDragCue(GameComponent.DragCue.InvalidDrop)
+                            dragDrop.beginReturn()
+                        } else {
+                            dragDrop.endDrag()
+                        }
+                    },
+                    onDragCancel = dragDrop::endDrag,
+                )
+            },
+        )
 
         // ── Floating dragged piece overlay ───────────────────────────
         if (dragDrop.isDragging || dragDrop.isReturning) {
@@ -420,7 +400,6 @@ internal fun BlockBlastGameContent(
                     viewportOriginInWindow,
                 ),
                 piece = traySlots.firstOrNull()?.piece,
-                captionTopPadding = 8.dp,
                 dismissing = tutorialDismissing,
                 onExitComplete = {
                     tutorialDismissed = true
@@ -429,6 +408,8 @@ internal fun BlockBlastGameContent(
                 modifier = Modifier.fillMaxSize(),
             )
         }
+
+        ParticleCanvas(field = flecks, modifier = Modifier.fillMaxSize())
 
         // ── Floating score & feedback overlays ──────────────────────────
         // Popups rise from where the move happened (praise and combo from the

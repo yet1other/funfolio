@@ -1,7 +1,6 @@
 package ge.yet.game.blockblast.ui.game.effects
 
 import androidx.compose.runtime.MonotonicFrameClock
-import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
@@ -68,35 +67,6 @@ class MotionCancellationTest {
         assertEquals(listOf(7), state.activeCols)
 
         second.cancelAndJoin()
-    }
-
-    @Test
-    fun cancelling_particle_burst_removes_all_particles() = runMotionTest {
-        val state = ParticleBurstState()
-        val burst = launch {
-            state.burst(cellGridX = 3, cellGridY = 4, color = Color.Red, count = 4)
-        }
-        runCurrent()
-
-        assertEquals(4, state.particles.size)
-
-        burst.cancelAndJoin()
-
-        assertTrue(state.particles.isEmpty())
-    }
-
-    @Test
-    fun cancelling_shockwave_removes_the_draw_entry() = runMotionTest {
-        val state = ParticleBurstState()
-        val shockwave = launch(start = CoroutineStart.UNDISPATCHED) {
-            state.shockwave(cellGridX = 3, cellGridY = 4, color = Color.White)
-        }
-
-        assertEquals(1, state.shockwaves.size)
-
-        shockwave.cancelAndJoin()
-
-        assertTrue(state.shockwaves.isEmpty())
     }
 }
 

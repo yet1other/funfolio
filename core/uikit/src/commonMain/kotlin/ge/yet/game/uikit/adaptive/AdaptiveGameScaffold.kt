@@ -37,7 +37,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.adaptive.HingeInfo
 import androidx.compose.material3.adaptive.Posture
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
@@ -102,6 +104,30 @@ internal data class AdaptiveHinge(
 ) {
     val keepOutStart: Float get() = (if (isVertical) left else top) - HINGE_KEEP_OUT_DP
     val keepOutEnd: Float get() = (if (isVertical) right else bottom) + HINGE_KEEP_OUT_DP
+}
+
+/** Where the supporting controls sit relative to the board. */
+enum class AdaptiveGamePane {
+    /** Under the board: phones, flat-open foldables and tabletop. */
+    Below,
+
+    /** Next to the board: tablets, phone landscape and book posture. */
+    Beside,
+}
+
+/**
+ * Provided by [AdaptiveGameScaffold] to its header and supporting slots, so a
+ * game can, for example, stack its tray vertically when it sits beside the board.
+ */
+val LocalAdaptiveGamePane = staticCompositionLocalOf { AdaptiveGamePane.Below }
+
+/** The pane relation of [arrangement]. */
+internal fun AdaptiveGameArrangement.pane(): AdaptiveGamePane = when (this) {
+    AdaptiveGameArrangement.Vertical, AdaptiveGameArrangement.Tabletop -> AdaptiveGamePane.Below
+    AdaptiveGameArrangement.TwoPane,
+    AdaptiveGameArrangement.CompactHeightTwoPane,
+    AdaptiveGameArrangement.HingeTwoPane,
+    -> AdaptiveGamePane.Beside
 }
 
 enum class AdaptiveGameLayoutPolicy {
@@ -359,6 +385,7 @@ fun AdaptiveGameScaffold(
             AdaptiveGameLayoutPolicy.CenteredVertical -> AdaptiveGameArrangement.Vertical
         }
         val primary = primaryInPane
+        CompositionLocalProvider(LocalAdaptiveGamePane provides arrangement.pane()) {
         when (arrangement) {
             AdaptiveGameArrangement.Vertical -> VerticalGameLayout(
                 metrics = metrics,
@@ -400,6 +427,7 @@ fun AdaptiveGameScaffold(
                 primary = primary,
                 supporting = movableSupporting,
             )
+        }
         }
     }
     }

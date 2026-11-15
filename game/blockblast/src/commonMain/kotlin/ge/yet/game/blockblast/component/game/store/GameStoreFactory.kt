@@ -151,6 +151,8 @@ internal class GameStoreFactory(
             audio.playPlace()
             event.feedback?.let(audio::playFeedback)
             if (event.linesCount > 0) audio.playClear(event.linesCount)
+            if (event.isBoardEmpty) audio.playBoardClear()
+            if (event.linesCount > 0 && event.comboLevel >= XL_CHAIN_LEVEL) audio.playChainXl()
             logger.log("piece_place_success", state, moveParams)
             if (event.linesCount > 0) logger.log("lines_cleared", state, moveParams)
             if (event.linesCount > 0 && event.comboLevel >= 2) {
@@ -338,3 +340,6 @@ internal class GameStoreFactory(
             beatBy >= ReviewOpportunityConfig.BEST_SCORE_DELTA
     }
 }
+
+/** A chain of this length reaches the XL reward tier. */
+private const val XL_CHAIN_LEVEL = 4

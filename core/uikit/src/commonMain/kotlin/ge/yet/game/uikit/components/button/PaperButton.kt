@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -84,6 +86,8 @@ internal fun PaperButton(
     loading: Boolean,
     isError: Boolean,
     interactionSource: MutableInteractionSource?,
+    leadingIcon: (@Composable (tint: Color) -> Unit)? = null,
+    contentDescription: String? = null,
 ) {
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -108,6 +112,9 @@ internal fun PaperButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (!loading && leadingIcon != null) {
+            leadingIcon(colors.content)
+        }
         if (loading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
@@ -122,6 +129,12 @@ internal fun PaperButton(
             color = colors.content,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            // On the label itself, so it replaces the text instead of being read after it.
+            modifier = if (contentDescription != null) {
+                Modifier.semantics { this.contentDescription = contentDescription }
+            } else {
+                Modifier
+            },
         )
     }
 }

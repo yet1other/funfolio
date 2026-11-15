@@ -16,6 +16,21 @@ internal interface BlockBlastAudioPlayer {
     fun playGameOver()
     fun playRevive()
     fun playNewBest()
+
+    /** A piece is lifted from the tray. */
+    fun playPickUp() = Unit
+
+    /** The held piece now completes one more line; one ping per newly lit ruler tick. */
+    fun playRulerLit() = Unit
+
+    /** The piece could not land and returns to its slot. */
+    fun playInvalidDrop() = Unit
+
+    /** The clear emptied the whole board. */
+    fun playBoardClear() = Unit
+
+    /** A chain reached the XL tier (four or more). */
+    fun playChainXl() = Unit
 }
 
 // Session-scoped (not by state — stateless — but by the graph identity test);
@@ -39,7 +54,27 @@ internal class ProceduralBlockBlastAudioPlayer @Inject constructor(
     }
 
     override fun playClear(lines: Int) {
-        if (lines > 0) sfx.playSfx(BlockBlastAudio.ClearPop)
+        BlockBlastAudio.clearChord(lines)?.let(sfx::playSfx)
+    }
+
+    override fun playPickUp() {
+        sfx.playSfx(BlockBlastAudio.PickUp)
+    }
+
+    override fun playRulerLit() {
+        sfx.playSfx(BlockBlastAudio.RulerLit)
+    }
+
+    override fun playInvalidDrop() {
+        sfx.playSfx(BlockBlastAudio.InvalidDrop)
+    }
+
+    override fun playBoardClear() {
+        sfx.playSfx(BlockBlastAudio.BoardClear)
+    }
+
+    override fun playChainXl() {
+        sfx.playSfx(BlockBlastAudio.ChainXl)
     }
 
     override fun playGameOver() {

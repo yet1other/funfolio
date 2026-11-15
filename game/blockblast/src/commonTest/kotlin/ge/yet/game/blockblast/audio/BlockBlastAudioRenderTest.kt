@@ -104,15 +104,15 @@ class BlockBlastAudioRenderTest {
     }
 
     @Test
-    fun `clear pop rises while game over falls in windowed pitch`() {
-        val clearPop = renderSfx(BlockBlastAudio.ClearPop)
-        val clearEarly = dominantFrequency(clearPop, startFrame = 64, windowFrames = CLEAR_PITCH_WINDOW_FRAMES)
-        val clearLate = dominantFrequency(clearPop, startFrame = 640, windowFrames = CLEAR_PITCH_WINDOW_FRAMES)
+    fun `clear chords step up with the line count while game over falls`() {
+        val one = dominantFrequency(renderSfx(BlockBlastAudio.ClearOne), startFrame = 64, windowFrames = CLEAR_PITCH_WINDOW_FRAMES)
+        val two = dominantFrequency(renderSfx(BlockBlastAudio.ClearTwo), startFrame = 64, windowFrames = CLEAR_PITCH_WINDOW_FRAMES)
+        val three = dominantFrequency(renderSfx(BlockBlastAudio.ClearThree), startFrame = 64, windowFrames = CLEAR_PITCH_WINDOW_FRAMES)
         val gameOver = renderSfx(BlockBlastAudio.GameOver)
         val gameOverEarly = dominantFrequency(gameOver, startFrame = 256, windowFrames = PITCH_WINDOW_FRAMES)
         val gameOverLate = dominantFrequency(gameOver, startFrame = 3_200, windowFrames = PITCH_WINDOW_FRAMES)
 
-        assertTrue(clearEarly < clearLate, "Expected Clear Pop to rise: $clearEarly -> $clearLate")
+        assertTrue(one < two && two < three, "Expected the clear chord to rise by line count: $one, $two, $three")
         assertTrue(gameOverEarly > gameOverLate, "Expected Game Over to fall: $gameOverEarly -> $gameOverLate")
     }
 
@@ -127,7 +127,7 @@ class BlockBlastAudioRenderTest {
             ),
         )
         val place = AudioTestSfxTrigger(BlockBlastAudio.Place, frameOffset = 0)
-        val clear = AudioTestSfxTrigger(BlockBlastAudio.ClearPop, frameOffset = CLEAR_OFFSET)
+        val clear = AudioTestSfxTrigger(BlockBlastAudio.ClearOne, frameOffset = CLEAR_OFFSET)
         val voice = AudioTestSfxTrigger(BlockBlastAudio.VoiceGreat, frameOffset = VOICE_OFFSET)
 
         val placeOnly = render(place)
@@ -276,7 +276,14 @@ class BlockBlastAudioRenderTest {
     private companion object {
         val APPROVED_SFX = listOf(
             BlockBlastAudio.Place,
-            BlockBlastAudio.ClearPop,
+            BlockBlastAudio.ClearOne,
+            BlockBlastAudio.ClearTwo,
+            BlockBlastAudio.ClearThree,
+            BlockBlastAudio.PickUp,
+            BlockBlastAudio.RulerLit,
+            BlockBlastAudio.InvalidDrop,
+            BlockBlastAudio.BoardClear,
+            BlockBlastAudio.ChainXl,
             BlockBlastAudio.GameOver,
             BlockBlastAudio.Revive,
             BlockBlastAudio.NewBest,

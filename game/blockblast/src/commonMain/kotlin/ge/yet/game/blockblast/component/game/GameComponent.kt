@@ -24,6 +24,11 @@ internal interface GameComponent {
     fun onTutorialSeen()
     fun handleBack(): Boolean
 
+    /** A sound moment raised by the drag gesture, which the store never sees. */
+    fun onDragCue(cue: DragCue) = Unit
+
+    enum class DragCue { PickUp, RulerLit, InvalidDrop }
+
 
     fun interface Factory {
         fun create(

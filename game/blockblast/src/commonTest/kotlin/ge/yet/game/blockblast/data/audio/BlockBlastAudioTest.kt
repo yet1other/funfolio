@@ -89,12 +89,44 @@ class BlockBlastAudioTest {
         assertEquals(
             listOf<Command>(
                 Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.Place),
-                Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.ClearPop),
-                Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.ClearPop),
+                Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.ClearOne),
+                Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.ClearThree),
                 Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.GameOver),
                 Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.Revive),
                 Command.PlaySfx(BlockBlastAudio.program, BlockBlastAudio.NewBest),
             ),
+            audio.commands,
+        )
+    }
+
+    @Test
+    fun clear_chord_rises_with_the_line_count() {
+        assertEquals(null, BlockBlastAudio.clearChord(0))
+        assertEquals(BlockBlastAudio.ClearOne, BlockBlastAudio.clearChord(1))
+        assertEquals(BlockBlastAudio.ClearTwo, BlockBlastAudio.clearChord(2))
+        assertEquals(BlockBlastAudio.ClearThree, BlockBlastAudio.clearChord(3))
+        assertEquals(BlockBlastAudio.ClearThree, BlockBlastAudio.clearChord(6))
+    }
+
+    @Test
+    fun drag_and_reward_moments_map_to_their_own_sfx() {
+        val audio = RecordingMiniAppAudio()
+        val player = ProceduralBlockBlastAudioPlayer(audio)
+
+        player.playPickUp()
+        player.playRulerLit()
+        player.playInvalidDrop()
+        player.playBoardClear()
+        player.playChainXl()
+
+        assertEquals<List<Command>>(
+            listOf(
+                BlockBlastAudio.PickUp,
+                BlockBlastAudio.RulerLit,
+                BlockBlastAudio.InvalidDrop,
+                BlockBlastAudio.BoardClear,
+                BlockBlastAudio.ChainXl,
+            ).map { Command.PlaySfx(BlockBlastAudio.program, it) },
             audio.commands,
         )
     }

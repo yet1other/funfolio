@@ -80,6 +80,27 @@ class PaperButtonsTest {
     }
 
     @Test
+    fun a_custom_label_replaces_the_visible_text_once() = runComposeUiTest {
+        setContent {
+            FunfolioTheme {
+                PrimaryTerracottaButton(
+                    text = "Continue (4)",
+                    onClick = {},
+                    leadingIcon = { tint -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier) },
+                    contentDescription = "Continue (4), Advertisement",
+                )
+            }
+        }
+
+        onNode(isButton).assert(
+            SemanticsMatcher.expectValue(
+                SemanticsProperties.ContentDescription,
+                listOf("Continue (4), Advertisement"),
+            ),
+        )
+    }
+
+    @Test
     fun icon_button_has_its_description_and_a_48dp_target() = runComposeUiTest {
         var clicks = 0
         setContent { FunfolioTheme { PaperIconButton(Restart, "Restart", { clicks++ }) } }

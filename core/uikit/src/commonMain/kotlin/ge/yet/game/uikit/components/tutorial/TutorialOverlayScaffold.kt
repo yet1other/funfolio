@@ -51,27 +51,29 @@ const val TutorialScrimAlpha = 0.55f
 const val TutorialHintLoopMillis = 1_200
 
 /**
- * The shared wordless tutorial layer: a NearBlack scrim at 55% with a dashed
- * [spotlight] cut out of it, and a ghost finger that travels [fingerPath] in
+ * The shared wordless tutorial layer: a NearBlack scrim at 55% with dashed
+ * [spotlights] cut out of it, and a ghost finger that travels [fingerPath] in
  * one 1.2 s loop. Touches pass through to the game underneath, so the player
  * can perform the gesture being shown.
  *
- * Each game supplies its own [content] and places its own Skip in [skip],
+ * Each game supplies its own [content], which receives the finger's current
+ * position (read it in a layout or draw lambda so the loop does not recompose),
+ * and places its own Skip in [skip],
  * usually with [TutorialSkipButton]. Fruit Merge keeps Skip in the Next slot.
  * The loop stops when this leaves composition; in reduced motion the finger
  * rests at the start of the path.
  *
- * @param spotlight in this layer's own pixels (viewport coordinates); null for none.
+ * @param spotlights in this layer's own pixels (viewport coordinates); empty for none.
  * @param fingerPath two or more points in the same coordinates; empty for no finger.
  */
 @Composable
 fun TutorialOverlayScaffold(
-    spotlight: Rect?,
+    spotlights: List<Rect>,
     modifier: Modifier = Modifier,
     fingerPath: List<Offset> = emptyList(),
     spotlightCornerRadius: Dp = 18.dp,
     skip: @Composable BoxScope.() -> Unit = {},
-    content: @Composable BoxScope.() -> Unit = {},
+    content: @Composable BoxScope.(fingerAt: () -> Offset) -> Unit = {},
 ) {
     val reduced = rememberReducedMotion()
     val progress: State<Float> = if (reduced || fingerPath.size < 2) {
@@ -99,10 +101,10 @@ fun TutorialOverlayScaffold(
             val scrim = Path().apply {
                 fillType = PathFillType.EvenOdd
                 addRect(Rect(Offset.Zero, size))
-                spotlight?.let { addRoundRect(RoundRect(it, radius)) }
+                spotlights.forEach { addRoundRect(RoundRect(it, radius)) }
             }
             drawPath(scrim, AnthropicNearBlack.copy(alpha = TutorialScrimAlpha))
-            spotlight?.let {
+            spotlights.forEach {
                 drawPath(
                     Path().apply { addRoundRect(RoundRect(it, radius)) },
                     Ivory,
@@ -120,7 +122,7 @@ fun TutorialOverlayScaffold(
                 )
             }
         }
-        content()
+        content { if (fingerPath.isEmpty()) Offset.Zero else pointAlong(fingerPath, progress.value) }
         skip()
     }
 }

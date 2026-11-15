@@ -11,6 +11,8 @@ internal data class BlockBlastResultSnapshot(
     val finalGrid: Grid,
     val isNewBest: Boolean,
     val revivesUsed: Int,
+    /** The best score before this round, for the new-best strike-through. Older saves default to 0. */
+    val previousBest: Long = 0L,
 ) {
     companion object {
         fun from(state: GameState): BlockBlastResultSnapshot =
@@ -20,6 +22,7 @@ internal data class BlockBlastResultSnapshot(
                 finalGrid = Grid(state.grid.cells.copyOf()),
                 isNewBest = state.score > state.bestAtRoundStart,
                 revivesUsed = state.revivesUsed,
+                previousBest = state.bestAtRoundStart,
             )
     }
 }

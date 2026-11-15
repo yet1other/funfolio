@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.MutatorMutex
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import ge.yet.game.uikit.motion.MotionTokens
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -17,7 +18,7 @@ import androidx.compose.ui.graphics.Color
  *
  * Inspired by Sina Samaki's "Animated Stripes" — a bright highlight bar
  * sweeps horizontally (for row clears) or vertically (for column clears)
- * across the grid in ~350ms, giving a satisfying "wipe" effect.
+ * across the grid in 280 ms (the clear token; a glow never lasts over 300 ms), giving a satisfying "wipe" effect.
  *
  * Call [ComboStripesState.sweep] to trigger; the Modifier renders the
  * sweeping bar at [ComboStripesState.progress] (0f–1f).
@@ -32,7 +33,7 @@ internal class ComboStripesState {
     suspend fun sweep(
         rows: List<Int>,
         cols: List<Int>,
-        durationMillis: Int = 350,
+        durationMillis: Int = MotionTokens.Clear.durationMillis,
     ) = mutationMutex.mutate {
         activeRows = rows
         activeCols = cols

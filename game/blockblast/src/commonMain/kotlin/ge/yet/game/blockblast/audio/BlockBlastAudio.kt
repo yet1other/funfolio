@@ -19,7 +19,22 @@ import ge.yet.game.pattern.humanize
 
 internal object BlockBlastAudio {
     val Place = SfxName("place")
-    val ClearPop = SfxName("clear_pop")
+    val ClearOne = SfxName("clear_chord_1")
+    val ClearTwo = SfxName("clear_chord_2")
+    val ClearThree = SfxName("clear_chord_3")
+    val PickUp = SfxName("pick_up")
+    val RulerLit = SfxName("ruler_lit")
+    val InvalidDrop = SfxName("invalid_drop")
+    val BoardClear = SfxName("board_clear")
+    val ChainXl = SfxName("chain_xl")
+
+    /** The clear chord for [lines] cleared lines: root, then +1 and +2 scale steps. */
+    fun clearChord(lines: Int): SfxName? = when {
+        lines <= 0 -> null
+        lines == 1 -> ClearOne
+        lines == 2 -> ClearTwo
+        else -> ClearThree
+    }
     val GameOver = SfxName("game_over")
     val Revive = SfxName("revive")
     val NewBest = SfxName("new_best")
@@ -41,6 +56,8 @@ internal object BlockBlastAudio {
     val program = audioProgram {
         include(PowerUp(name = Revive.value, gain = 0.26f))
         include(SuccessSweep(name = NewBest.value, gain = 0.30f))
+        // The XL chain flourish reuses the rising sweep, a little brighter and louder.
+        include(SuccessSweep(name = ChainXl.value, gain = 0.34f))
         include(WoodenPlacementThock(name = Place.value))
         include(BlockBlastSfx.fragment)
 

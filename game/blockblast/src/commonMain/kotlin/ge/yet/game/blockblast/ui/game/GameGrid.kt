@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,9 +47,7 @@ import ge.yet.game.blockblast.domain.model.Piece
 import ge.yet.game.blockblast.ui.game.effects.CellAnimState
 import ge.yet.game.blockblast.ui.game.effects.ClearStaggerMillis
 import ge.yet.game.blockblast.ui.game.effects.ComboStripesState
-import ge.yet.game.blockblast.ui.game.effects.ParticleBurstState
 import ge.yet.game.blockblast.ui.game.effects.comboStripes
-import ge.yet.game.blockblast.ui.game.effects.particleBurst
 import ge.yet.game.uikit.game.PieceMark
 import ge.yet.game.uikit.game.drawPieceMark
 import ge.yet.game.uikit.game.pieceMark
@@ -98,10 +97,10 @@ internal fun GameGrid(
     interactive: Boolean = true,
     dragDropState: DragDropState? = null,
     comboStripes: ComboStripesState? = null,
-    particleBurst: ParticleBurstState? = null,
     reducedMotion: Boolean = false,
     clearedEvent: ClearEvent = ClearEvent(),
     isGameOver: Boolean = false,
+    onPreviewLinesChanged: ((previous: Int, current: Int) -> Unit)? = null,
     onGridMeasured: ((gridOriginInWindowX: Float, gridOriginInWindowY: Float, cellSizePx: Float, gapPx: Float) -> Unit)? = null,
 ) {
     val density = LocalDensity.current
@@ -119,6 +118,17 @@ internal fun GameGrid(
             CompletedLines.None
         }
     }
+    // Report lit-line changes (for the ruler ping); a new drag starts from zero.
+    val previewCount = completed.count
+    val latestPreviewCallback = rememberUpdatedState(onPreviewLinesChanged)
+    var lastPreviewCount by remember { mutableIntStateOf(0) }
+    LaunchedEffect(previewCount) {
+        if (previewCount != lastPreviewCount) {
+            latestPreviewCallback.value?.invoke(lastPreviewCount, previewCount)
+            lastPreviewCount = previewCount
+        }
+    }
+
     // Invalid cells show no ghost at all; the floating piece dims instead.
     val ghostCells = remember(hoverAnchor, draggedPiece, isDragging, hoverValid) {
         if (isDragging && hoverValid && hoverAnchor != null && draggedPiece != null) {
@@ -172,7 +182,6 @@ internal fun GameGrid(
             }
             .padding(start = RULER_MARGIN, top = RULER_MARGIN, end = BOARD_PAD, bottom = BOARD_PAD)
             .then(if (comboStripes != null) Modifier.comboStripes(comboStripes) else Modifier)
-            .then(if (particleBurst != null) Modifier.particleBurst(particleBurst) else Modifier)
             .onGloballyPositioned { coords ->
                 val pos = coords.positionInWindow()
                 val widthPx = coords.size.width.toFloat()

@@ -1,96 +1,58 @@
 package ge.yet.game.blockblast.ui.game.effects
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
+import androidx.compose.ui.unit.dp
+import ge.yet.game.blockblast.domain.model.Grid
+import ge.yet.game.uikit.game.popup.PopupTier
+import ge.yet.game.uikit.motion.FunfolioEasing
+import ge.yet.game.uikit.motion.RewardCurve
 
 /**
- * Combo punch: a short white screen flash plus a tiny camera-style zoom-in
- * applied to the whole game container, fired on combo ≥ 2 to amplify the
- * "satisfying" payoff of chained line clears.
+ * The reward tier of a line clear, from the Block Blast reward ladder: S for
+ * one line, M for two, L for three, XL for four or more, for a chain of four
+ * or more, or for clearing the whole board.
  */
-internal class ComboPunchState {
-    val flashAlpha = Animatable(0f)
-    val zoom = Animatable(1f)
-    /**
-     * Origin of the radial flash in container-local pixels.
-     * Null falls back to a full-bounds white wash (legacy behavior).
-     */
-    var flashOriginInViewport: Offset? by mutableStateOf(null)
-        private set
-    /** Cached level so the modifier can scale flash radius to combo intensity. */
-    var lastLevel: Int by mutableStateOf(0)
-        private set
+internal fun clearRewardTier(linesCleared: Int, comboLevel: Int, boardCleared: Boolean): PopupTier = when {
+    boardCleared || linesCleared >= 4 || comboLevel >= 4 -> PopupTier.XL
+    linesCleared == 3 -> PopupTier.L
+    linesCleared == 2 -> PopupTier.M
+    else -> PopupTier.S
+}
 
-    suspend fun punch(level: Int, originInViewport: Offset? = null) {
-        flashOriginInViewport = originInViewport
-        lastLevel = level
-        val flashStrength = (0.10f + 0.06f * level).coerceAtMost(0.32f)
-        val zoomTarget = (1f + 0.012f * level).coerceAtMost(1.045f)
-        coroutineScope {
-            launch {
-                flashAlpha.animateTo(flashStrength, tween(70))
-                flashAlpha.animateTo(0f, tween(220, easing = FastOutSlowInEasing))
-            }
-            launch {
-                zoom.animateTo(zoomTarget, tween(110, easing = FastOutSlowInEasing))
-                zoom.animateTo(1f, tween(260, easing = FastOutSlowInEasing))
-            }
-        }
+/** Lines in a clear: rows and columns whose cells were all cleared. */
+internal fun clearedLineCount(cells: List<ge.yet.game.blockblast.domain.model.Position>): Int {
+    val rows = cells.groupingBy { it.y }.eachCount().count { it.value == Grid.SIZE }
+    val cols = cells.groupingBy { it.x }.eachCount().count { it.value == Grid.SIZE }
+    return rows + cols
+}
+
+/**
+ * The XL board punch: the board layer alone drops 6 dp after the 80 ms
+ * anticipation hold and springs back. The host frame and the tray never move,
+ * and nothing punches in reduced motion (the caller skips it).
+ */
+internal class BoardPunchState {
+    val offsetDp = Animatable(0f)
+
+    suspend fun punch() {
+        val total = 900
+        val peak = RewardCurve.peakMillis(total) - RewardCurve.HoldMillis
+        offsetDp.snapTo(0f)
+        kotlinx.coroutines.delay(RewardCurve.HoldMillis.toLong())
+        offsetDp.animateTo(PopupTier.XL.punch.value, tween(peak, easing = FunfolioEasing.Standard))
+        offsetDp.animateTo(0f, tween(total - RewardCurve.HoldMillis - peak, easing = FunfolioEasing.Drop))
     }
 }
 
 @Composable
-internal fun rememberComboPunchState(): ComboPunchState = remember { ComboPunchState() }
+internal fun rememberBoardPunchState(): BoardPunchState = remember { BoardPunchState() }
 
-/** Applies the camera-zoom factor of [state] to a container. */
-internal fun Modifier.comboZoom(state: ComboPunchState): Modifier = this.graphicsLayer {
-    val z = state.zoom.value
-    scaleX = z
-    scaleY = z
-}
-
-/**
- * Renders the combo flash overlay. If [ComboPunchState.flashOriginInViewport] is set,
- * the flash is a radial bloom centered on that point (container-local px),
- * shrinking to a point with combo level boosting the radius. Otherwise it
- * falls back to a full-bounds white wash.
- */
-internal fun Modifier.comboFlash(state: ComboPunchState): Modifier = this.drawWithContent {
-    drawContent()
-    val a = state.flashAlpha.value
-    if (a <= 0f) return@drawWithContent
-    val originInViewport = state.flashOriginInViewport
-    if (originInViewport == null) {
-        drawRect(color = Color.White.copy(alpha = a))
-    } else {
-        // Radius scales with combo level — a single line is a focused puff,
-        // a 5+ chain washes most of the visible board.
-        val baseR = size.minDimension * 0.18f
-        val radius = baseR * (1f + 0.35f * state.lastLevel).coerceAtMost(2.4f)
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(
-                    Color.White.copy(alpha = a),
-                    Color.White.copy(alpha = a * 0.55f),
-                    Color.Transparent,
-                ),
-                center = originInViewport,
-                radius = radius,
-            ),
-        )
-    }
+/** Applies the board punch of [state] to the board layer. */
+internal fun Modifier.boardPunch(state: BoardPunchState): Modifier = this.graphicsLayer {
+    translationY = state.offsetDp.value.dp.toPx()
 }
