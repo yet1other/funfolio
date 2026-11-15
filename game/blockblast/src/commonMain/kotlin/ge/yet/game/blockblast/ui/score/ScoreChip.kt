@@ -1,5 +1,6 @@
 package ge.yet.game.blockblast.ui.score
 
+import ge.yet.game.uikit.components.result.cappedScoreStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -65,9 +66,9 @@ internal fun ScoreChip(
         )
         AnimatedCounter(
             value = value,
-            style = MaterialTheme.typography.titleLarge.copy(
+            style = cappedScoreStyle(MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Medium,
-            ),
+            )),
             color = valueColor,
         )
     }

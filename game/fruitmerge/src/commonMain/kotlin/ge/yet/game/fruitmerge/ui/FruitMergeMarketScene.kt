@@ -1,5 +1,6 @@
 package ge.yet.game.fruitmerge.ui
 
+import ge.yet.game.uikit.components.result.cappedScoreStyle
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
@@ -169,7 +170,7 @@ private fun PriceValue(
         )
         Text(
             text = compactScore(value),
-            style = MaterialTheme.typography.titleLarge,
+            style = cappedScoreStyle(MaterialTheme.typography.titleLarge),
             color = palette.ink,
             fontWeight = FontWeight.Black,
             maxLines = 1,

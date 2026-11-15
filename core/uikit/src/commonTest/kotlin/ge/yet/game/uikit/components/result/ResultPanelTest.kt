@@ -11,6 +11,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import ge.yet.game.uikit.theme.FunfolioTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalTestApi::class)
 class ResultPanelTest {
@@ -44,5 +45,36 @@ class ResultPanelTest {
         setContent { FunfolioTheme { ResultPanel("You win", "2048", "Keep going", {}) } }
         onNodeWithText("Keep going").assertExists()
         onNodeWithText("Catalog").assertDoesNotExist()
+    }
+
+    @Test
+    fun score_display_stops_growing_at_1_6x_font_scale() = runComposeUiTest {
+        var capped: androidx.compose.ui.text.TextStyle? = null
+        val base = androidx.compose.ui.text.TextStyle(fontSize = 56.sp, lineHeight = 60.sp)
+        setContent {
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density = 2f, fontScale = 2f),
+            ) {
+                val style = cappedScoreStyle(base)
+                androidx.compose.runtime.SideEffect { capped = style }
+            }
+        }
+        // At 2x the 56 sp numeral renders as 56 * 1.6 = 89.6 effective sp: 44.8 sp scaled by 2.
+        assertEquals(56f * ScoreDisplayMaxFontScale / 2f, capped!!.fontSize.value, 0.01f)
+    }
+
+    @Test
+    fun score_display_is_untouched_below_the_cap() = runComposeUiTest {
+        var result: androidx.compose.ui.text.TextStyle? = null
+        val base = androidx.compose.ui.text.TextStyle(fontSize = 56.sp)
+        setContent {
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density = 2f, fontScale = 1.3f),
+            ) {
+                val style = cappedScoreStyle(base)
+                androidx.compose.runtime.SideEffect { result = style }
+            }
+        }
+        assertEquals(56f, result!!.fontSize.value, 0.01f)
     }
 }

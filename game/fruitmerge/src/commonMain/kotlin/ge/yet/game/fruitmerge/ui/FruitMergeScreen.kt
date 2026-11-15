@@ -156,7 +156,11 @@ internal fun FruitMergeScreen(
             if (activePresentations.isNotEmpty()) {
                 activePresentations.removeAll { it.isExpired(nextPresentationTime) }
             }
-            if (!reducedMotion) faceTimeSeconds = (faceTimeSeconds + elapsed) % FACE_CLOCK_WRAP_SECONDS
+            // The clock only drives the clear-target pulse, so it runs only while
+            // the player is choosing a fruit to clear.
+            if (!reducedMotion && model.game.targetingMode == TargetingMode.CLEAR) {
+                faceTimeSeconds = (faceTimeSeconds + elapsed) % FACE_CLOCK_WRAP_SECONDS
+            }
         }
     }
 
@@ -288,6 +292,7 @@ internal fun FruitMergeScreen(
             nowSeconds = presentationTimeSeconds,
             boardBoundsInViewport = boardBoundsInViewport,
             modifier = Modifier.fillMaxSize(),
+            reducedMotion = reducedMotion,
         )
         if (model.game.phase == RunPhase.PLAYING) {
             FruitMergeTutorial(

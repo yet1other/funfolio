@@ -34,8 +34,11 @@ internal fun FruitMergePresentation(
     nowSeconds: Float,
     boardBoundsInViewport: Rect,
     modifier: Modifier = Modifier,
+    reducedMotion: Boolean = false,
 ) {
-    if (events.isEmpty() || boardBoundsInViewport == Rect.Zero) return
+    // These landing arcs, merge pops and clear bursts are decorative movement on
+    // top of the fruit the board already draws, so reduced motion shows none.
+    if (reducedMotion || events.isEmpty() || boardBoundsInViewport == Rect.Zero) return
     val palette = rememberFruitMergePalette()
     Canvas(modifier) {
         val side = min(boardBoundsInViewport.width, boardBoundsInViewport.height)

@@ -1,5 +1,6 @@
 package ge.yet.game.fruitmerge.ui
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -154,7 +155,7 @@ internal fun FruitMergeTutorialSkipButton(
                 testTag = FruitMergeTestTags.TutorialSkip
                 contentDescription = skipDescription
             }
-            .clickable(onClick = onSkip),
+            .clickable(role = Role.Button, onClick = onSkip),
         shape = CircleShape,
         color = palette.paper,
         contentColor = palette.coral,

@@ -1,11 +1,5 @@
 package ge.yet.game.fruitmerge.ui
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -20,24 +14,10 @@ internal fun FruitMergeResultScreen(
 ) {
     val model by component.model.subscribeAsState()
     val reducedMotion = rememberReducedMotion()
-    // Infinite transitions stay idle-friendly for UI tests, unlike a raw frame loop.
-    val faceTransition = rememberInfiniteTransition(label = "resultFace")
-    val animatedFaceTime by faceTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = FACE_CLOCK_WRAP_SECONDS,
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = FACE_CLOCK_PERIOD_MILLIS,
-                easing = LinearEasing,
-            ),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "resultFaceTime",
-    )
-    val faceTimeSeconds = if (reducedMotion) 0f else animatedFaceTime
+    // The result is still: no clock runs here, so the screen draws once and idles.
     FruitMergeResultContent(
         snapshot = model.snapshot,
-        faceTimeSeconds = faceTimeSeconds,
+        faceTimeSeconds = 0f,
         reducedMotion = reducedMotion,
         onNewGame = component::onNewGame,
         modifier = modifier,

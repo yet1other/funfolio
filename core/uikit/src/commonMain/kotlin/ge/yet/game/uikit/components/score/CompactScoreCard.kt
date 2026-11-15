@@ -1,5 +1,6 @@
 package ge.yet.game.uikit.components.score
 
+import ge.yet.game.uikit.components.result.cappedScoreStyle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -164,10 +165,10 @@ fun ScoreChip(
                     is ScoreChipValue.NotSaved -> format(value.value)
                     else -> EmptyNumeral
                 },
-                style = MaterialTheme.typography.headlineMedium.copy(
+                style = cappedScoreStyle(MaterialTheme.typography.headlineMedium.copy(
                     lineHeight = 32.sp,
                     fontFeatureSettings = TabularFigures,
-                ),
+                )),
                 color = numeralColor,
                 maxLines = 1,
             )

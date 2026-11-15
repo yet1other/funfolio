@@ -1,5 +1,6 @@
 package ge.yet.game.fallingblocks.ui.screen.root
 
+import ge.yet.game.uikit.components.result.cappedScoreStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -94,11 +95,11 @@ private fun TopBarChip(
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.titleLarge.copy(
+            style = cappedScoreStyle(MaterialTheme.typography.titleLarge.copy(
                 fontSize = 17.sp,
                 lineHeight = 20.sp,
                 fontFeatureSettings = TabularFigures,
-            ),
+            )),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             softWrap = false,

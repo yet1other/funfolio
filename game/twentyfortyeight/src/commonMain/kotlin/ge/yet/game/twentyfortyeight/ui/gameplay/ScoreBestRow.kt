@@ -1,5 +1,6 @@
 package ge.yet.game.twentyfortyeight.ui.gameplay
 
+import ge.yet.game.uikit.components.result.cappedScoreStyle
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -124,7 +125,7 @@ private fun ScoreCardContent(
                 modifier = Modifier
                     .testTag("score_value")
                     .scorePulse(scoreKey, MotionPolicy.Normal.scoreMs),
-                style = MaterialTheme.typography.headlineMedium,
+                style = cappedScoreStyle(MaterialTheme.typography.headlineMedium),
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -144,7 +145,7 @@ private fun ScoreCardContent(
             Text(
                 text = bestScore,
                 modifier = Modifier.testTag("best_value"),
-                style = MaterialTheme.typography.headlineMedium,
+                style = cappedScoreStyle(MaterialTheme.typography.headlineMedium),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
