@@ -1,13 +1,5 @@
 package ge.yet.game.uikit.components.sheet
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -22,77 +14,98 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import ge.yet.game.uikit.theme.FunfolioShapeTokens
 
 /**
- * Anthropic-styled bottom sheet wrapper.
+ * The Pressed Paper bottom sheet: an M3 [ModalBottomSheet] with xl 28 top
+ * corners and a 36×4 handle. It opens and closes with the platform motion.
  *
- * Builds on Material3's [ModalBottomSheet] (which gives us the swipe-to-dismiss
- * scrim and gesture handling for free) but layers a custom dialog-style
- * entrance on the *content*: spring scale-up + slide-up + fade.  The handle is
- * rendered manually as a soft warm pill and the container is tinted Parchment
- * with a top-rounded shape to match the literary-salon aesthetic.
- *
- * Use this in place of the older [ModalBottomSheet] wrapper anywhere you want
- * the custom Sina-Samaki-style dialog motion.
+ * States:
+ * - open: the handle is the ring color;
+ * - dragging: the handle turns Coral;
+ * - [busy]: the handle hides, the sheet cannot be dismissed and the content
+ *   ignores touches, for example while game data is being reset;
+ * - error: the content shows an inline row; the sheet itself does not change.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClaudeBottomSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    busy: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var contentVisible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { contentVisible = true }
+    val isBusy by rememberUpdatedState(busy)
+    val sheetState = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true,
+        confirmValueChange = { target -> !(isBusy && target == SheetValue.Hidden) },
+    )
+    val dragging = sheetState.currentValue != sheetState.targetValue
 
     ModalBottomSheet(
         modifier = modifier.statusBarsPadding(),
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!isBusy) onDismiss() },
         sheetState = sheetState,
         dragHandle = null,
-        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+        sheetGesturesEnabled = !busy,
+        shape = RoundedCornerShape(topStart = FunfolioShapeTokens.xl, topEnd = FunfolioShapeTokens.xl),
         containerColor = MaterialTheme.colorScheme.background,
     ) {
-        AnimatedVisibility(
-            visible = contentVisible,
-            enter = slideInVertically(
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMediumLow,
-                ),
-            ) { it / 4 } + fadeIn(tween(260)),
-            exit = slideOutVertically(animationSpec = tween(180)) { it / 4 } +
-                fadeOut(tween(140)),
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                // Soft warm handle pill
-                Spacer(Modifier.height(12.dp))
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .size(width = 44.dp, height = 4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(MaterialTheme.colorScheme.outline)
-                        .clickable(onClick =  onDismiss),
-                )
-                Spacer(Modifier.height(8.dp))
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Spacer(Modifier.height(12.dp))
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .size(width = SheetHandleWidth, height = SheetHandleHeight)
+                    .then(
+                        if (busy) {
+                            Modifier
+                        } else {
+                            Modifier
+                                .background(
+                                    if (dragging) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outline,
+                                    RoundedCornerShape(SheetHandleHeight / 2),
+                                )
+                                .clickable(onClick = onDismiss)
+                        },
+                    )
+                    .testTag(SheetHandleTag)
+                    .clearAndSetSemantics { },
+            )
+            Spacer(Modifier.height(8.dp))
 
-                Box(modifier = Modifier.padding(bottom = 8.dp)) {
-                    content()
+            Box(modifier = Modifier.padding(bottom = 8.dp)) {
+                content()
+                if (busy) {
+                    // Consumes every touch so the content stays as it is while busy.
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .pointerInput(Unit) {
+                                awaitPointerEventScope {
+                                    while (true) {
+                                        awaitPointerEvent().changes.forEach { it.consume() }
+                                    }
+                                }
+                            },
+                    )
                 }
             }
         }
     }
 }
+
+val SheetHandleWidth = 36.dp
+val SheetHandleHeight = 4.dp
+const val SheetHandleTag = "sheet_handle"

@@ -1,47 +1,31 @@
 package ge.yet.game.uikit.components.button
 
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import ge.yet.game.uikit.components.modifier.ringShadow
 
+/**
+ * The Pressed Paper secondary button: WarmSand in light, DarkSurface in dark.
+ * [loading] and [isError] behave as on [PrimaryTerracottaButton].
+ */
 @Composable
 fun SecondaryWarmSandButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    loading: Boolean = false,
+    isError: Boolean = false,
+    interactionSource: MutableInteractionSource? = null,
 ) {
-    val shape = RoundedCornerShape(16.dp)
-    FilledTonalButton(
+    PaperButton(
+        kind = PaperButtonKind.Secondary,
+        text = text,
         onClick = onClick,
-        modifier = modifier
-            .height(56.dp)
-            .ringShadow(
-                color = MaterialTheme.colorScheme.outline,
-                shape = shape,
-            ),
+        modifier = modifier,
         enabled = enabled,
-        shape = shape,
-        colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.secondary,
-            contentColor = MaterialTheme.colorScheme.onSecondary,
-        ),
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontWeight = FontWeight.Medium,
-                letterSpacing = 0.4.sp,
-            ),
-        )
-    }
+        loading = loading,
+        isError = isError,
+        interactionSource = interactionSource,
+    )
 }

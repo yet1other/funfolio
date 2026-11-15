@@ -12,6 +12,8 @@ import androidx.compose.ui.graphics.Color
  */
 @Immutable
 data class FunfolioColors(
+    /** True for the dark set; for the few states whose recipe differs by mode. */
+    val isDark: Boolean,
     val primaryPressed: Color,
     val primaryDisabled: Color,
     val secondaryPressed: Color,
@@ -26,6 +28,7 @@ data class FunfolioColors(
 )
 
 val LightFunfolioColors = FunfolioColors(
+    isDark = false,
     primaryPressed = PrimaryPressed,
     primaryDisabled = PrimaryDisabled,
     secondaryPressed = RingWarm,
@@ -38,6 +41,7 @@ val LightFunfolioColors = FunfolioColors(
 )
 
 val DarkFunfolioColors = FunfolioColors(
+    isDark = true,
     primaryPressed = PrimaryPressed,
     primaryDisabled = PrimaryDisabled,
     secondaryPressed = Color(0xFF3A3A38), // Dark400
