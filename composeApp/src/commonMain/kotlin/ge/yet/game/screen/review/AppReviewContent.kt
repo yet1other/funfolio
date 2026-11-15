@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ge.yet.game.feature.review.AppReviewComponent
@@ -45,7 +44,7 @@ fun AppReviewContent(component: AppReviewComponent) {
         Spacer(Modifier.height(18.dp))
         Text(
             text = stringResource(MR.strings.review_prompt_title),
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
+            style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )

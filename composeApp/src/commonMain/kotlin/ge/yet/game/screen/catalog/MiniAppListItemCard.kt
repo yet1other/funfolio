@@ -43,7 +43,7 @@ internal fun MiniAppListItemCard(
             headlineContent = {
                 Text(
                     text = stringResource(manifest.title),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -78,7 +78,7 @@ private fun CompactScoreMetric(
         )
         Text(
             text = compactScore(value),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.Black,
             maxLines = 1,

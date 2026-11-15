@@ -171,7 +171,7 @@ private fun ScorePill(
         )
         Text(
             text = compactScore(value),
-            style = MaterialTheme.typography.titleSmall.copy(
+            style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Medium,
                 fontSize = 13.sp,
             ),

@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 
 // ── Warm dark intermediates (between NearBlack and DarkSurface) ───────────────
@@ -70,8 +71,9 @@ private val ClaudeLightScheme = lightColorScheme(
     onErrorContainer = Color(0xFF2D0A0A),
 
     // Outlines
-    outline        = BorderCream,   // #f0eee6 — subtle warm border on light
-    outlineVariant = WarmSand,      // #e8e6dc
+    // Tokens board: outline is the ring, outlineVariant the hairline.
+    outline        = RingWarm,      // #d1cfc5 — ring
+    outlineVariant = BorderCream,   // #f0eee6 — hairline
 
     scrim = AnthropicNearBlack,
 )
@@ -139,9 +141,15 @@ fun FunfolioTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) ClaudeDarkScheme else ClaudeLightScheme,
-        typography  = Typography,
-        content     = content,
-    )
+    CompositionLocalProvider(
+        LocalFunfolioColors provides if (darkTheme) DarkFunfolioColors else LightFunfolioColors,
+        LocalSpacing provides Spacing(),
+    ) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) ClaudeDarkScheme else ClaudeLightScheme,
+            typography  = Typography,
+            shapes      = FunfolioShapes,
+            content     = content,
+        )
+    }
 }

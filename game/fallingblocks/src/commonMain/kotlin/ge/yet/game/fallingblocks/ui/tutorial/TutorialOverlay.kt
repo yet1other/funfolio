@@ -95,7 +95,7 @@ internal fun TutorialOverlay(
         ) {
             Text(
                 text = instruction,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 color = scheme.onSurface,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

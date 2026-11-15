@@ -65,7 +65,7 @@ internal fun ScoreChip(
         )
         AnimatedCounter(
             value = value,
-            style = MaterialTheme.typography.titleSmall.copy(
+            style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Medium,
             ),
             color = valueColor,

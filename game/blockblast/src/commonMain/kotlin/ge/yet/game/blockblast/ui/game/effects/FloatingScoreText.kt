@@ -122,7 +122,7 @@ private fun FloatingScoreItem(
     Box {
         Text(
             text = "+${popup.points}",
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier
                 .graphicsLayer {

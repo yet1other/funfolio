@@ -40,7 +40,7 @@ fun RowCard(
 
         Text(
             text = secondText,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onPrimary,
             textAlign = TextAlign.Right,
         )

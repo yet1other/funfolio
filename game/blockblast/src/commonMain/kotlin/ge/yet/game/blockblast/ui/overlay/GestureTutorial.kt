@@ -185,7 +185,7 @@ internal fun GestureTutorial(
         ) {
             Text(
                 text = stringResource(MR.strings.blockblast_tutorial_grid_title),
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }

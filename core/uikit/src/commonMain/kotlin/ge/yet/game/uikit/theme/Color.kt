@@ -40,3 +40,37 @@ val PieceColors = listOf(
 
 fun pieceColor(colorId: Int): Color = PieceColors.getOrElse(colorId - 1) { OliveGray }
 fun pieceColorPreview(colorId: Int): Color = pieceColor(colorId).copy(alpha = 0.35f)
+
+// ── Derived tokens (Pressed Paper) ────────────────────────────────────────
+// Each value is an alpha of an existing color or a mix of two. Nothing here is a
+// new hue. Composables read them through [LocalFunfolioColors].
+
+/** Terracotta 85% mixed with NearBlack 15%, in sRGB. Primary button pressed. */
+val PrimaryPressed = Color(0xFFAE583A)
+
+/** Terracotta at 38%. Disabled primary fill; its label uses on-primary at 60%. */
+val PrimaryDisabled = TerracottaBrand.copy(alpha = 0.38f)
+
+/** NearBlack at 8%. Pressed overlay on light cards. */
+val StateOverlay = AnthropicNearBlack.copy(alpha = 0.08f)
+
+/** Ivory at 8%. Pressed overlay on dark cards. */
+val StateOverlayDark = Ivory.copy(alpha = 0.08f)
+
+/** Ivory at 6%. The 1 dp top edge that gives dark surfaces depth instead of a shadow. */
+val EdgeLight = Ivory.copy(alpha = 0.06f)
+
+/** WarmSilver. Replaces the DarkWarm piece (6) on true black so it stays visible. */
+val Piece6Dark = WarmSilver
+
+/** Ivory at 55%. Piece glyph on dark pieces. */
+val InkMark = Ivory.copy(alpha = 0.55f)
+
+/** NearBlack at 45%. Piece glyph on the Ochre and Blue pieces. */
+val InkMarkDark = AnthropicNearBlack.copy(alpha = 0.45f)
+
+/** Highest alpha of the Fruit Merge danger crease. */
+const val CreaseMaxAlpha = 0.9f
+
+/** ErrorCrimson with an alpha set by risk: 0 at no risk, [CreaseMaxAlpha] at full risk. */
+fun crease(risk: Float): Color = ErrorCrimson.copy(alpha = CreaseMaxAlpha * risk.coerceIn(0f, 1f))

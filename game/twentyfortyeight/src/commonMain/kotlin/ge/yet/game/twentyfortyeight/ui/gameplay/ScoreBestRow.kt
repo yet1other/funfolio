@@ -124,7 +124,7 @@ private fun ScoreCardContent(
                 modifier = Modifier
                     .testTag("score_value")
                     .scorePulse(scoreKey, MotionPolicy.Normal.scoreMs),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -144,7 +144,7 @@ private fun ScoreCardContent(
             Text(
                 text = bestScore,
                 modifier = Modifier.testTag("best_value"),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )

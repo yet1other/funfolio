@@ -169,7 +169,7 @@ private fun PriceValue(
         )
         Text(
             text = compactScore(value),
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleLarge,
             color = palette.ink,
             fontWeight = FontWeight.Black,
             maxLines = 1,
