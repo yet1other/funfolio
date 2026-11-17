@@ -198,7 +198,7 @@ internal fun CheckersScreen(
         }
     }
     if (movesOpen) {
-        MoveListSheet(plies = position.plies, largeType = LocalDensity.current.fontScale >= 1.5f, onDismiss = { movesOpen = false })
+        MoveListSheet(plies = position.plies, onDismiss = { movesOpen = false })
     }
     if (state.sheetOpen && state.tutorial == null) {
         NewGameSheet(

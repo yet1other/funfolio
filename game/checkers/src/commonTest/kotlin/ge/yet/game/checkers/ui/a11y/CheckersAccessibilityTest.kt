@@ -1,5 +1,12 @@
 package ge.yet.game.checkers.ui.a11y
 
+import kotlin.test.assertFalse
+import ge.yet.game.checkers.ui.screen.game.moveRows
+import ge.yet.game.checkers.ui.screen.game.moveColumns
+import ge.yet.game.checkers.ui.screen.game.MoveListSheet
+import ge.yet.game.checkers.domain.rules.CheckersRules
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
@@ -52,5 +59,59 @@ class CheckersAccessibilityTest {
         }
         onNodeWithContentDescription("White man c3-d4")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+    }
+
+    @Test
+    fun each_move_row_is_one_node_read_as_the_move_and_both_plies() = runComposeUiTest {
+        val plies = checkersState(listOf("c3-d4", "f6-e5", "d4:f6")).position!!.plies
+        setContent { movesHost(fontScale = 1f) { MoveListSheet(plies = plies, onDismiss = {}) } }
+        onNodeWithContentDescription("Move 1, White c3-d4, Black f6-e5").assertExists()
+        onNodeWithContentDescription("Move 2, White d4:f6").assertExists()
+    }
+
+    @Test
+    fun at_200_percent_type_the_table_keeps_three_columns() = runComposeUiTest {
+        val plies = checkersState(listOf("c3-d4", "f6-e5")).position!!.plies
+        setContent { movesHost(fontScale = 2f) { MoveListSheet(plies = plies, onDismiss = {}) } }
+        onNodeWithContentDescription("Move 1, White c3-d4, Black f6-e5").assertExists()
+        assertFalse(moveColumns(390.dp, fontScale = 2f).oneColumn)
+        assertTrue(moveColumns(250.dp, fontScale = 2f).oneColumn)
+    }
+
+    @Test
+    fun the_sheet_opens_scrolled_to_the_newest_move() = runComposeUiTest {
+        // At least 40 plies of legal moves, picked deterministically (the first stride whose game lasts that long).
+        val moves = (1..30).asSequence().map { stride ->
+            val rules = CheckersRules.standard()
+            buildList {
+                while (size < 44 && rules.outcome() == null) {
+                    val legal = rules.legalMoves()
+                    val move = legal[(size * stride) % legal.size]
+                    add(move.notation)
+                    rules.doMove(move)
+                }
+            }
+        }.first { it.size >= 40 }
+        val plies = checkersState(moves).position!!.plies
+        setContent { movesHost(fontScale = 1f) { MoveListSheet(plies = plies, onDismiss = {}) } }
+        waitForIdle()
+        val last = moveRows(plies).last()
+        val description = if (last.black != null) {
+            "Move ${last.number}, White ${last.white!!.move.notation}, Black ${last.black.move.notation}"
+        } else {
+            "Move ${last.number}, White ${last.white!!.move.notation}"
+        }
+        assertTrue(plies.size >= 40, "plies ${plies.size}")
+        onNodeWithContentDescription(description).assertIsDisplayed()
+    }
+}
+
+@Composable
+private fun movesHost(fontScale: Float, content: @Composable () -> Unit) {
+    val base = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(base.density, fontScale)) {
+        FunfolioTheme(darkTheme = true) {
+            Box(Modifier.size(390.dp, 760.dp)) { content() }
+        }
     }
 }

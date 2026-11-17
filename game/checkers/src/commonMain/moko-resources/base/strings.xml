@@ -26,6 +26,9 @@
     <string name="checkers_note_blocked_piece">%1$s cannot move: another disc must capture.</string>
     <string name="checkers_note_king">%1$s is now a king.</string>
     <string name="checkers_moves_title">Moves</string>
+    <string name="checkers_moves_row">Move %1$d, White %2$s, Black %3$s</string>
+    <string name="checkers_moves_row_white">Move %1$d, White %2$s</string>
+    <string name="checkers_moves_row_black">Move %1$d, Black %2$s</string>
     <string name="checkers_saved_game_unreadable">Saved game could not be read.</string>
 
     <string name="checkers_undo">Undo</string>
