@@ -37,6 +37,14 @@ miniApps {
         projectPath = ":game:fallingblocks",
         expectedId = "game.fallingblocks",
     )
+    include(
+        projectPath = ":game:chess",
+        expectedId = "game.chess",
+    )
+    include(
+        projectPath = ":game:checkers",
+        expectedId = "game.checkers",
+    )
 }
 
 dependencyResolutionManagement {
