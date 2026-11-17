@@ -56,6 +56,7 @@ import ge.yet.game.chess.ui.board.MoveAnnouncer
 import ge.yet.game.chess.ui.board.rememberChessBoardColors
 import ge.yet.game.chess.ui.common.colorRes
 import ge.yet.game.chess.ui.common.levelRes
+import ge.yet.game.chess.ui.common.rememberChessChromeColors
 import ge.yet.game.chess.ui.tutorial.ChessTutorialOverlay
 import ge.yet.game.uikit.motion.rememberReducedMotion
 
@@ -199,7 +200,7 @@ private fun BoardArea(state: ChessStore.State, position: ChessPosition, flipped:
                 }
                 .testTag(ChessScreenTags.Board),
         ) {
-            ChessBoardEffects(event = state.event, geometry = geometry, labels = labels, reducedMotion = reduced) {
+            ChessBoardEffects(event = state.event, geometry = geometry, labels = labels, chrome = rememberChessChromeColors(), reducedMotion = reduced) {
                 ChessBoard(
                     model = model,
                     geometry = geometry,
