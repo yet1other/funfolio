@@ -1,4 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="checkers_miniapp_title">Checkers</string>
-    <string name="checkers_miniapp_description">Checkers mini-app</string>
+    <string name="checkers_miniapp_description">Russian draughts against the computer at five levels or a friend on one device.</string>
+
+    <string name="checkers_white">White</string>
+    <string name="checkers_black">Black</string>
+    <string name="checkers_man">man</string>
+    <string name="checkers_king">king</string>
+
+    <string name="checkers_you">You</string>
+    <string name="checkers_ai_name">Computer · %1$s</string>
+    <string name="checkers_thinking">Thinking</string>
+    <string name="checkers_to_move">%1$s to move</string>
+    <string name="checkers_material_lead">+%1$d</string>
+    <string name="checkers_captured_description">%1$s has captured %2$d pieces</string>
+    <string name="checkers_moves_strip_description">Move list, last moves %1$s. Opens the full list.</string>
+    <string name="checkers_moves_empty">No moves yet</string>
+    <string name="checkers_moves_title">Moves</string>
+    <string name="checkers_saved_game_unreadable">Saved game could not be read.</string>
+
+    <string name="checkers_undo">Undo</string>
+    <string name="checkers_hint">Hint</string>
+    <string name="checkers_new_game">New game</string>
+    <string name="checkers_resign">Resign</string>
+    <string name="checkers_start">Start</string>
+
+    <string name="checkers_level_1">Novice</string>
+    <string name="checkers_level_2">Casual</string>
+    <string name="checkers_level_3">Club</string>
+    <string name="checkers_level_4">Strong</string>
+    <string name="checkers_level_5">Expert</string>
+    <string name="checkers_level_label">Level %1$d · %2$s</string>
+
+    <string name="checkers_mode_title">Opponent</string>
+    <string name="checkers_mode_ai">Computer</string>
+    <string name="checkers_mode_two_players">Two players</string>
+    <string name="checkers_level_title">Level</string>
+    <string name="checkers_side_title">You play</string>
+    <string name="checkers_side_random">Random</string>
+
+    <string name="checkers_board_description">Draughts board. %1$s</string>
+    <string name="checkers_cell_light">%1$s, not playable</string>
+    <string name="checkers_cell_empty">%1$s, empty</string>
+    <string name="checkers_cell_piece">%1$s, %2$s %3$s</string>
+    <string name="checkers_state_selected">selected</string>
+    <string name="checkers_state_must_capture">must capture</string>
+    <string name="checkers_state_step">legal move</string>
+    <string name="checkers_state_landing">landing %1$d</string>
+    <string name="checkers_state_on_path">landing %1$d, on the path</string>
+    <string name="checkers_landing_announcement">Landing %1$d, %2$d possible next</string>
+    <string name="checkers_move_announcement">%1$s %2$s %3$s</string>
+
+    <string name="checkers_popup_king">King</string>
+    <string name="checkers_popup_win">Win</string>
+    <string name="checkers_popup_draw">Draw</string>
+    <string name="checkers_popup_multi">×%1$d</string>
+
+    <string name="checkers_result_win">Win</string>
+    <string name="checkers_result_loss">Loss</string>
+    <string name="checkers_result_draw">Draw</string>
+    <string name="checkers_result_score">%1$s</string>
+    <string name="checkers_result_draw_score">Draw</string>
+    <string name="checkers_result_detail">%1$s. %2$s</string>
+    <string name="checkers_reason_no_pieces">%1$s has no pieces left.</string>
+    <string name="checkers_reason_no_moves">%1$s has no legal move.</string>
+    <string name="checkers_reason_repetition">The same position came up three times.</string>
+    <string name="checkers_reason_king_moves">Fifteen moves each with only kings and no capture.</string>
+    <string name="checkers_reason_resigned">%1$s resigned.</string>
+    <string name="checkers_result_hints">Hints used: %1$d</string>
+    <string name="checkers_result_review">Review</string>
+    <string name="checkers_level_beaten">Level %1$d beaten</string>
+
+    <string name="checkers_tutorial_skip">Skip</string>
 </resources>
