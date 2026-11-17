@@ -18,10 +18,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dev.icerock.moko.resources.compose.pluralStringResource
 import dev.icerock.moko.resources.compose.stringResource
 import ge.yet.game.chess.component.result.ChessResultComponent
@@ -47,7 +44,10 @@ import ge.yet.game.chess.generated.resources.chess_result_stalemate
 import ge.yet.game.chess.generated.resources.chess_result_wins
 import ge.yet.game.chess.ui.common.colorRes
 import ge.yet.game.uikit.components.result.ResultPanel
+import ge.yet.game.uikit.components.result.ResultPanelAction
+import ge.yet.game.uikit.components.result.ResultPanelPlacement
 import ge.yet.game.uikit.game.NewBestSequence
+import ge.yet.game.uikit.game.NewBestStampStyle
 
 internal object ChessResultTags {
     const val Panel = "chess_result_panel"
@@ -85,11 +85,10 @@ internal fun ChessResultContent(component: ChessResultComponent, modifier: Modif
 }
 
 /**
- * The shared [ResultPanel], filled as it intends: the headline ("Checkmate",
- * "Stalemate", "Draw"), the score slot with the game's score in chess
- * notation ("1–0", "0–1", "½–½"), one 13 sp line ("White wins · 34 moves",
- * two lines at most), the new-best stamp, New game and Review. Take back is
- * absent: undo ends with the game (owner override).
+ * The shared [ResultPanel] over the final board ([ResultPanelPlacement.OverBoard]):
+ * the headline, no score line, one detail line ("White wins · 34 moves", two
+ * lines at most), the hints line, the outlined stamp-only new-best moment, New
+ * game and Review. Take back is absent: undo ends with the game (owner override).
  */
 @Composable
 internal fun ChessResultPanel(
@@ -118,43 +117,30 @@ internal fun ChessResultPanel(
         ChessResultKind.FIFTY_MOVES -> stringResource(MR.strings.chess_reason_fifty).trimEnd('.')
         ChessResultKind.INSUFFICIENT_MATERIAL -> stringResource(MR.strings.chess_reason_material).trimEnd('.')
     }
-    val score = when (snapshot.whiteWon) {
-        true -> "1–0"
-        false -> "0–1"
-        null -> "½–½"
-    }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     ResultPanel(
         headline = headline,
-        score = score,
+        score = null,
+        detail = stringResource(MR.strings.chess_result_line, outcome, moves),
         primaryLabel = stringResource(MR.strings.chess_new_game),
         onPrimary = onNewGame,
-        secondaryLabel = stringResource(MR.strings.chess_result_review),
-        onSecondary = onReview,
+        secondaryActions = listOf(ResultPanelAction(stringResource(MR.strings.chess_result_review), onReview)),
+        placement = ResultPanelPlacement.OverBoard,
         headlineModifier = Modifier.focusRequester(focus),
         modifier = modifier,
         supporting = {
-            Text(
-                text = stringResource(MR.strings.chess_result_line, outcome, moves),
-                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-            )
             if (snapshot.vsAi && snapshot.hintsUsed > 0) {
                 Text(
                     text = stringResource(MR.strings.chess_result_hints, snapshot.hintsUsed),
-                    style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             snapshot.newBestLevel?.let { level ->
                 NewBestSequence(
-                    previousBest = 0L,
-                    newBest = level.toLong(),
-                    stampLabel = stringResource(MR.strings.chess_level_beaten, level).uppercase(),
-                    format = { it.toString() },
+                    stampLabel = stringResource(MR.strings.chess_level_beaten, level),
+                    stampStyle = NewBestStampStyle.Outlined,
                 )
             }
         },
