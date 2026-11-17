@@ -9,3 +9,6 @@ import ge.yet.game.chess.component.root.RootComponent
 internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier) {
     Box(modifier = modifier)
 }
+
+@Composable
+internal fun RootTopBarContent(component: RootComponent) = Unit

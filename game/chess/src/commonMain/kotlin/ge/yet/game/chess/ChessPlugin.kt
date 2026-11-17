@@ -14,6 +14,7 @@ import ge.yet.game.chess.generated.resources.MR
 import ge.yet.game.chess.generated.resources.chess_miniapp_description
 import ge.yet.game.chess.generated.resources.chess_miniapp_icon
 import ge.yet.game.chess.generated.resources.chess_miniapp_title
+import ge.yet.game.chess.di.ChessSessionGraph
 
 @Inject
 @ContributesIntoSet(AppScope::class)
