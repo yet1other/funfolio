@@ -9,7 +9,7 @@ import ge.yet.game.chess.ChessSession
 import ge.yet.game.chess.ai.ChessAiRunner
 import ge.yet.game.chess.ai.DefaultChessAiRunner
 import ge.yet.game.chess.audio.ChessAudioPlayer
-import ge.yet.game.chess.audio.SilentChessAudioPlayer
+import ge.yet.game.chess.audio.ChessAudioAdapter
 import ge.yet.game.chess.component.game.ChessComponent
 import ge.yet.game.chess.component.game.DefaultChessComponentFactory
 import ge.yet.game.chess.component.game.store.ChessCoin
@@ -25,7 +25,7 @@ import ge.yet.game.miniapp.metro.MiniAppSessionScope
 @BindingContainer
 abstract class ChessSessionBindings {
     @Binds internal abstract fun bindRepository(impl: ChessPersistence): ChessRepository
-    @Binds internal abstract fun bindAudio(impl: SilentChessAudioPlayer): ChessAudioPlayer
+    @Binds internal abstract fun bindAudio(impl: ChessAudioAdapter): ChessAudioPlayer
     @Binds internal abstract fun bindAi(impl: DefaultChessAiRunner): ChessAiRunner
     @Binds internal abstract fun bindCoin(impl: DefaultChessCoin): ChessCoin
     @Binds internal abstract fun bindGameFactory(impl: DefaultChessComponentFactory): ChessComponent.Factory
