@@ -399,7 +399,11 @@ instead of local colours, shapes, timings or effects:
 - **Components.** Primary/secondary buttons and `PaperIconButton` (press-in,
   focus ring, loading and error states), `PaperToggleRow`, `ScoreChip`,
   `ClaudeBottomSheet` (with a `busy` state), `PaperDialog`, `ResultPanel` (every
-  game's result) and `TutorialOverlayScaffold` (every wordless tutorial). The
+  game's result; the score is optional, an optional `detail` line sits under the
+  headline, and one or two `ResultPanelAction`s share a row until 2× font scale
+  or 280 dp; a panel over the final board uses `ResultPanelPlacement.OverBoard`,
+  the sheet surface: Ivory in light, `surfaceContainer` #1E1E1C in dark) and
+  `TutorialOverlayScaffold` (every wordless tutorial). The
   host frame's Back and Settings keep `IconCircleButton` and are not restyled.
 - **Game kit.** Pieces are paper tiles with a mark (`drawMarkedPiece`,
   `PieceMark`): six family colours and marks (`FamilyMarkCount`), plus a
@@ -407,7 +411,9 @@ instead of local colours, shapes, timings or effects:
   is never the only signal. Reward popups go through the shared `PopupPlacer`
   (8 dp grid inset, clamped to the pane on a fold) at an S/M/L/XL `PopupTier`;
   only XL may punch, and only the board layer. Flecks use `ParticleField`
-  (24 per event, 48 alive, one Canvas pass); a new best uses `NewBestSequence`;
+  (24 per event, 48 alive, one Canvas pass); a new best uses `NewBestSequence`
+  (strike, count, stamp), and an achievement without a number uses its
+  stamp-only form; the stamp is `Filled` or `Outlined` (`NewBestStampStyle`);
   squash keeps its area (`Squash`).
 - **Rules.** No glow longer than 300 ms, no blur, `RenderEffect`, scanlines or
   vignettes, and no shadows on true black (dark depth is lightness steps plus

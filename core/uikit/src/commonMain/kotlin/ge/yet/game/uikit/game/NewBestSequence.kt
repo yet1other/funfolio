@@ -4,6 +4,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -25,6 +27,8 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import ge.yet.game.uikit.components.score.compactScore
 import ge.yet.game.uikit.motion.FunfolioEasing
@@ -59,7 +63,7 @@ object NewBestTimeline {
  * with one short fade.
  *
  * Screen readers hear "[stampLabel] [newBest]" once, politely, as soon as the
- * sequence starts.
+ * sequence starts. [stampStyle] picks the stamp's look; both forms share it.
  */
 @Composable
 fun NewBestSequence(
@@ -69,6 +73,7 @@ fun NewBestSequence(
     modifier: Modifier = Modifier,
     format: (Long) -> String = ::compactScore,
     onFinished: () -> Unit = {},
+    stampStyle: NewBestStampStyle = NewBestStampStyle.Filled,
 ) {
     val reduced = rememberReducedMotion()
     val finished by rememberUpdatedState(onFinished)
@@ -133,20 +138,93 @@ fun NewBestSequence(
             style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = TabularFigures),
             color = MaterialTheme.colorScheme.onSurface,
         )
-        Text(
-            text = stampLabel,
+        Stamp(label = stampLabel, style = stampStyle, progress = { stamp.value })
+    }
+}
+
+/** How the new-best stamp is drawn. */
+enum class NewBestStampStyle {
+    /** Terracotta fill with an on-primary label. */
+    Filled,
+
+    /**
+     * A 2 dp Terracotta outline (xs 4 corners) around a bold, tracked, uppercase
+     * Terracotta label, as a rubber stamp on paper.
+     */
+    Outlined,
+}
+
+/**
+ * The stamp-only form of the new-best moment, for an achievement without a
+ * number to count: no strike and no count, only the stamp phase
+ * ([NewBestTimeline.StampMillis], landing from [NewBestTimeline.StampStartScale]
+ * with the overshoot easing). In reduced motion it appears with one short fade.
+ *
+ * Screen readers hear [stampLabel] once, politely.
+ */
+@Composable
+fun NewBestSequence(
+    stampLabel: String,
+    modifier: Modifier = Modifier,
+    stampStyle: NewBestStampStyle = NewBestStampStyle.Filled,
+    onFinished: () -> Unit = {},
+) {
+    val reduced = rememberReducedMotion()
+    val finished by rememberUpdatedState(onFinished)
+    val stamp = remember { Animatable(0f) }
+    val fade = remember { Animatable(if (reduced) 0f else 1f) }
+
+    LaunchedEffect(stampLabel, reduced) {
+        if (reduced) {
+            stamp.snapTo(1f)
+            fade.animateTo(1f, tween(MaxReducedFadeMillis, easing = LinearEasing))
+        } else {
+            fade.snapTo(1f)
+            stamp.snapTo(0f)
+            stamp.animateTo(1f, tween(NewBestTimeline.StampMillis, easing = FunfolioEasing.Overshoot))
+        }
+        finished()
+    }
+
+    Box(
+        modifier = modifier
+            .graphicsLayer { alpha = fade.value }
+            .clearAndSetSemantics {
+                contentDescription = stampLabel
+                liveRegion = LiveRegionMode.Polite
+            },
+    ) {
+        Stamp(label = stampLabel, style = stampStyle, progress = { stamp.value })
+    }
+}
+
+/** The one stamp both forms draw; [progress] runs 0 → 1 over the stamp phase. */
+@Composable
+private fun Stamp(label: String, style: NewBestStampStyle, progress: () -> Float) {
+    val landing = Modifier.graphicsLayer {
+        val p = progress()
+        val s = NewBestTimeline.StampStartScale + (1f - NewBestTimeline.StampStartScale) * p
+        scaleX = s
+        scaleY = s
+        alpha = p.coerceIn(0f, 1f)
+        rotationZ = -4f
+    }
+    when (style) {
+        NewBestStampStyle.Filled -> Text(
+            text = label,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onPrimary,
-            modifier = Modifier
-                .graphicsLayer {
-                    val s = NewBestTimeline.StampStartScale + (1f - NewBestTimeline.StampStartScale) * stamp.value
-                    scaleX = s
-                    scaleY = s
-                    alpha = stamp.value.coerceIn(0f, 1f)
-                    rotationZ = -4f
-                }
+            modifier = landing
                 .background(MaterialTheme.colorScheme.primary, MaterialTheme.shapes.extraSmall)
                 .padding(horizontal = 8.dp, vertical = 2.dp),
+        )
+        NewBestStampStyle.Outlined -> Text(
+            text = label.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.12.em),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = landing
+                .border(2.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.extraSmall)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }
 }
