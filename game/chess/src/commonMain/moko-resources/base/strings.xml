@@ -44,7 +44,6 @@
     <string name="chess_level_4">Strong</string>
     <string name="chess_level_5">Expert</string>
     <string name="chess_level_number">Level %1$d</string>
-    <string name="chess_level_label">Level %1$d · %2$s</string>
     <string name="chess_level_tab">%1$s · level %2$d</string>
 
     <!-- New-game sheet -->
@@ -80,8 +79,6 @@
     <string name="chess_result_draw">Draw</string>
     <string name="chess_result_resigned">Resigned</string>
     <string name="chess_result_wins">%1$s wins</string>
-    <string name="chess_result_draw_score">Draw</string>
-    <string name="chess_result_detail">%1$s. %2$s</string>
     <string name="chess_result_line">%1$s · %2$s</string>
     <string name="chess_reason_checkmate">The king has no way out of check.</string>
     <string name="chess_reason_stalemate">No legal move, and the king is not in check.</string>

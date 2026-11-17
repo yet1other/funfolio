@@ -82,7 +82,7 @@ class RootComponentTest {
         assertEquals(ChessResultKind.CHECKMATE, result.snapshot.kind)
         assertEquals(false, result.snapshot.whiteWon)
         assertEquals(2, result.snapshot.moves)
-        assertEquals(MiniAppFrameMode.ContentOnly, root.frameMode.value)
+        assertEquals(MiniAppFrameMode.Standard, root.frameMode.value, "the host bar stays over the result panel")
         assertFalse(root.handleBack(), "Back on Result returns false so the host closes the session")
         assertIs<RootComponent.Child.Result>(root.stack.value.active.instance)
     }
