@@ -13,3 +13,11 @@
 
 This profile includes a pure state/action/engine seam. Keep rules in `ChessGameEngine`, keep state immutable, and keep UI side-effect free. It is a small starting point, not a universal game engine.
 
+
+## Chess specifics
+
+- `engine/chesslib/` is a port of kchesslib (Apache-2.0; see its `LICENSE`, `NOTICE` and file headers). Do not change its algorithms; add missing rules in the adapter.
+- Everything else reaches chess only through `domain/rules/ChessRules` (the adapter) and the plain types in `ChessModel.kt`.
+- The AI (`ai/`) is original and uses only `ChessRules`. It runs on `Dispatchers.Default` and checks time and cancellation every 2048 nodes.
+- The iOS tests run from an optimized (release) test binary (`build.gradle.kts`), so perft and the AI timing tests measure shipping code.
+- One layout only (owner override): see `docs/miniapp/proposals/game.chess/brief.md`.
