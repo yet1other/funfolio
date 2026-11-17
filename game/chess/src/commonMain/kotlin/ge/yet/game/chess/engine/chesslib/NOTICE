@@ -1,0 +1,19 @@
+Chess rules engine (this directory)
+
+Ported from kchesslib, https://github.com/cvb941/kchesslib
+at commit 06e174023e4bcbf5a5ebb4c1ad4a32c3093d1149,
+a Kotlin Multiplatform fork of chesslib, https://github.com/bhlangonijr/chesslib.
+Copyright 2017 Ben-Hur Carlos Vieira Langoni Junior and the kchesslib contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE in this directory).
+
+Modified for Funfolio (Apache-2.0 section 4(b)):
+- package renamed from com.github.bhlangonijr.chesslib to
+  ge.yet.game.chess.engine.chesslib;
+- every top-level declaration made `internal`, so the engine stays inside
+  the :game:chess module;
+- not ported: the game/ package except GameContext, GameMode and
+  VariationType (Board's castling rules need GameContext), and pgn/,
+  unicode/, util/LargeFile.kt, util/Extensions.kt and eco.pgn;
+- GameContext: the unused `event: Event?` property was removed because
+  game/Event.kt is not ported.
+No move-generation, board or notation algorithm was changed.

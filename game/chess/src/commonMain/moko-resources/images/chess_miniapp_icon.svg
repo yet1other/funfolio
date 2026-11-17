@@ -1,1 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3,3h18v18h-18z" fill="#6750A4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+    <!-- Full-bleed opaque ivory background -->
+    <rect width="1024" height="1024" fill="#FAF9F5" />
+
+    <!-- Subtle ruled outer border of the 2x2 chessboard -->
+    <rect x="174" y="174" width="676" height="676" fill="none" stroke="#D1CFC5" stroke-width="3" />
+
+    <!-- Two quiet rank tick marks in the left margin aligned to row centers -->
+    <g id="margin-ticks" fill="#3D3D3A">
+        <rect x="144" y="343" width="20" height="6" />
+        <rect x="144" y="675" width="20" height="6" />
+    </g>
+
+    <!-- 2x2 inlaid paper chessboard (warm sand #E8E6DC & ring #D1CFC5 with 8px hairline gaps) -->
+    <g id="chessboard-tiles">
+        <!-- Top-left: Warm Sand -->
+        <rect x="184" y="184" width="324" height="324" fill="#E8E6DC" />
+        <rect x="184" y="184" width="324" height="4" fill="#FAF9F5" fill-opacity="0.40" />
+        <rect x="184" y="504" width="324" height="4" fill="#141413" fill-opacity="0.08" />
+
+        <!-- Top-right: Ring -->
+        <rect x="516" y="184" width="324" height="324" fill="#D1CFC5" />
+        <rect x="516" y="184" width="324" height="4" fill="#FAF9F5" fill-opacity="0.35" />
+        <rect x="516" y="504" width="324" height="4" fill="#141413" fill-opacity="0.10" />
+
+        <!-- Bottom-left: Ring -->
+        <rect x="184" y="516" width="324" height="324" fill="#D1CFC5" />
+        <rect x="184" y="516" width="324" height="4" fill="#FAF9F5" fill-opacity="0.35" />
+        <rect x="184" y="836" width="324" height="4" fill="#141413" fill-opacity="0.10" />
+
+        <!-- Bottom-right: Warm Sand -->
+        <rect x="516" y="516" width="324" height="324" fill="#E8E6DC" />
+        <rect x="516" y="516" width="324" height="4" fill="#FAF9F5" fill-opacity="0.40" />
+        <rect x="516" y="836" width="324" height="4" fill="#141413" fill-opacity="0.08" />
+    </g>
+
+    <!-- Bold central Knight piece -->
+    <g id="knight-piece">
+        <!-- Soft flat offset shadows cast onto the board -->
+        <g fill="#141413" fill-opacity="0.15">
+            <path d="M 392 696
+               C 402 618, 448 550, 484 504
+               L 376 484
+               L 362 430
+               L 506 316
+               L 564 258
+               L 604 322
+               C 674 420, 684 572, 648 696 Z" />
+            <rect x="392" y="696" width="256" height="28" />
+            <rect x="362" y="730" width="316" height="46" />
+        </g>
+
+        <!-- Upper Knight head and neck in charcoal #3D3D3A -->
+        <path d="M 384 684
+             C 394 606, 440 538, 476 492
+             L 368 472
+             L 354 418
+             L 498 304
+             L 556 246
+             L 596 310
+             C 666 408, 676 560, 640 684 Z" fill="#3D3D3A" />
+
+        <!-- Subtle lighter top edge along forehead & ear -->
+        <path d="M 354 418 L 498 304 L 556 246 L 556 252 L 501 308 L 357 422 Z" fill="#FAF9F5"
+            fill-opacity="0.22" />
+
+        <!-- Subtle darker bottom edge along jaw & neck base -->
+        <path d="M 368 472 L 476 492 L 473 497 L 369 477 Z" fill="#141413" fill-opacity="0.24" />
+        <rect x="384" y="680" width="256" height="4" fill="#141413" fill-opacity="0.24" />
+
+        <!-- Tiny pressed eye dot in ivory at 55% opacity -->
+        <circle cx="468" cy="378" r="10" fill="#FAF9F5" fill-opacity="0.55" />
+
+        <!-- Terracotta #C96442 pressed collar band -->
+        <rect x="384" y="684" width="256" height="28" fill="#C96442" />
+        <rect x="384" y="684" width="256" height="4" fill="#FAF9F5" fill-opacity="0.26" />
+        <rect x="384" y="708" width="256" height="4" fill="#141413" fill-opacity="0.22" />
+
+        <!-- Stepped pedestal base in charcoal #3D3D3A -->
+        <rect x="354" y="718" width="316" height="46" fill="#3D3D3A" />
+        <rect x="354" y="718" width="316" height="4" fill="#FAF9F5" fill-opacity="0.22" />
+        <rect x="354" y="760" width="316" height="4" fill="#141413" fill-opacity="0.26" />
+    </g>
+</svg>
