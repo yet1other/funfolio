@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import ge.yet.game.checkers.ui.common.CheckersChromeColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
@@ -24,7 +28,6 @@ import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ge.yet.game.checkers.component.game.CheckersVisualEvent
 import ge.yet.game.checkers.domain.model.CheckersEnd
@@ -37,7 +40,6 @@ import ge.yet.game.uikit.game.popup.PopupPlacer
 import ge.yet.game.uikit.game.popup.PopupTier
 import ge.yet.game.uikit.motion.MaxReducedFadeMillis
 import ge.yet.game.uikit.motion.MotionTokens
-import ge.yet.game.uikit.theme.AnthropicSans
 import ge.yet.game.uikit.theme.AnthropicSerif
 import kotlinx.coroutines.delay
 import kotlin.math.sin
@@ -60,6 +62,7 @@ internal fun CheckersBoardEffects(
     event: CheckersVisualEvent?,
     geometry: BoardGeometry,
     labels: EffectLabels,
+    chrome: CheckersChromeColors,
     reducedMotion: Boolean,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
@@ -84,13 +87,20 @@ internal fun CheckersBoardEffects(
             }
         }
         if (n >= 3) popups += BoardPopup(moved.id * 4, labels.multi(n), PopupTier.L, to, PopupBias.Above)
-        if (ply.move.promotes) popups += BoardPopup(moved.id * 4 + 1, labels.king, PopupTier.M, to, PopupBias.Below)
+        if (ply.move.promotes) {
+            // Canvas `king`: the chip sits beside the crowned disc on its row, toward the board's middle.
+            val side = if (geometry.column(ply.move.to) < 4) 1f else -1f
+            popups += BoardPopup(moved.id * 4 + 1, labels.king, PopupTier.M, to + Offset(side * geometry.cell * 1.4f, 0f), PopupBias.Center)
+        }
         val end = moved.end
         when {
             end is CheckersEnd.ByRule && end.winner != null -> {
-                popups += BoardPopup(moved.id * 4 + 2, labels.win, PopupTier.XL, geometry.boardRect.center, PopupBias.Center)
+                // Canvas `win`: tier XL "Win".
+                // Over the last landing, kept in the board's upper part so the result panel never covers it.
+                val anchor = Offset(to.x, minOf(to.y, geometry.boardSize * 0.4f))
+                popups += BoardPopup(moved.id * 4 + 2, labels.win, PopupTier.XL, anchor, PopupBias.Center)
                 if (!reducedMotion) {
-                    withFrameMillis { now -> flecks.emit(geometry.boardRect.center, PopupTier.XL.particles, fleckColors, now, speedPx = geometry.cell * 5f) }
+                    withFrameMillis { now -> flecks.emit(to, PopupTier.XL.particles, fleckColors, now, speedPx = geometry.cell * 5f) }
                     punch.snapTo(0f)
                     punch.animateTo(1f, MotionTokens.Combo.spec(false, durationMillis = MotionTokens.Combo.maxDurationMillis))
                 }
@@ -116,7 +126,7 @@ internal fun CheckersBoardEffects(
             for (popup in popups) {
                 key(popup.id) {
                     Box(Modifier.layoutId(popup.key)) {
-                        PopupText(popup, reducedMotion) {
+                        PopupText(popup, geometry.cell, chrome, reducedMotion) {
                             placer.release(popup.key)
                             popups.remove(popup)
                         }
@@ -127,24 +137,35 @@ internal fun CheckersBoardEffects(
     }
 }
 
+/**
+ * The canvas popup chip: a serif label on an Ivory (dark #252523) chip. M
+ * ("King", "Draw") is ink at 0.42 of a cell; L ("×3") Terracotta at the tier
+ * size; XL ("Win") Terracotta at 0.8 of a cell with a 3 dp Terracotta
+ * underline, the same chip as Chess's "Checkmate".
+ */
 @Composable
-private fun PopupText(popup: BoardPopup, reducedMotion: Boolean, onFinished: () -> Unit) {
+private fun PopupText(popup: BoardPopup, cellPx: Float, chrome: CheckersChromeColors, reducedMotion: Boolean, onFinished: () -> Unit) {
     val progress = remember { Animatable(0f) }
-    val risePx = with(LocalDensity.current) { popup.tier.rise.toPx() }
+    val density = LocalDensity.current
+    val risePx = with(density) { popup.tier.rise.toPx() }
     LaunchedEffect(popup.id) {
         progress.animateTo(1f, tween(if (reducedMotion) MaxReducedFadeMillis * 3 else popup.tier.durationMillis, easing = LinearEasing))
         onFinished()
     }
-    val scheme = MaterialTheme.colorScheme
-    val style = when (popup.tier) {
-        PopupTier.S -> TextStyle(fontFamily = AnthropicSans, fontWeight = FontWeight.SemiBold, fontSize = popup.tier.fontSize, color = scheme.onSurface)
-        PopupTier.M -> TextStyle(fontFamily = AnthropicSerif, fontSize = popup.tier.fontSize, color = scheme.onSurface)
-        PopupTier.L -> TextStyle(fontFamily = AnthropicSerif, fontSize = popup.tier.fontSize, color = scheme.primary)
-        PopupTier.XL -> TextStyle(fontFamily = AnthropicSerif, fontSize = popup.tier.fontSize, color = scheme.onSurface)
+    val xl = popup.tier == PopupTier.XL
+    val fontSize = when (popup.tier) {
+        PopupTier.XL -> with(density) { (cellPx * 0.8f).toSp() }
+        PopupTier.M -> with(density) { (cellPx * 0.42f).toSp() }
+        else -> popup.tier.fontSize
     }
+    val ink = if (popup.tier == PopupTier.L || xl) chrome.accent else chrome.ink
+    val style = TextStyle(fontFamily = AnthropicSerif, fontSize = fontSize, lineHeight = fontSize * 1.1f, color = ink)
+    val shape = RoundedCornerShape(if (xl) 14.dp else 10.dp)
+    val underline = with(density) { 3.dp.toPx() }
     Text(
         text = popup.text,
         style = style,
+        maxLines = 1,
         modifier = Modifier
             .clearAndSetSemantics { }
             .graphicsLayer {
@@ -158,7 +179,12 @@ private fun PopupText(popup: BoardPopup, reducedMotion: Boolean, onFinished: () 
                     scaleY = s
                 }
             }
-            .background(if (popup.tier == PopupTier.S) scheme.surfaceContainerHigh else scheme.surface.copy(alpha = 0.86f), RoundedCornerShape(10.dp))
-            .padding(horizontal = 10.dp, vertical = 2.dp),
+            .clip(shape)
+            .background(chrome.chip)
+            .drawBehind {
+                if (xl) drawRect(chrome.accent, topLeft = Offset(0f, size.height - underline), size = Size(size.width, underline))
+            }
+            .padding(horizontal = if (xl) 14.dp else 10.dp, vertical = if (xl) 4.dp else 2.dp)
+            .padding(bottom = if (xl) 3.dp else 0.dp),
     )
 }

@@ -49,6 +49,8 @@ internal data class CheckersBoardColors(
     val blackStraightedge: Color,
     val stateOverlay: Color,
     val bevelShade: Color,
+    /** Faint dashed lines to the next landings: StoneGray, WarmSilver in dark mode. */
+    val faintThread: Color,
 )
 
 @Composable
@@ -75,6 +77,7 @@ internal val LightBoardColors = CheckersBoardColors(
     blackStraightedge = StoneGray,
     stateOverlay = AnthropicNearBlack.copy(alpha = 0.08f),
     bevelShade = AnthropicNearBlack.copy(alpha = 0.18f),
+    faintThread = StoneGray,
 )
 
 internal val DarkBoardColors = CheckersBoardColors(
@@ -88,12 +91,13 @@ internal val DarkBoardColors = CheckersBoardColors(
     blackFill = StoneGray,
     blackInner = AnthropicNearBlack,
     selection = TerracottaBrand,
-    dot = Ivory.copy(alpha = 0.35f),
-    capture = Ivory.copy(alpha = 0.45f),
+    dot = Ivory.copy(alpha = 0.38f),
+    capture = Ivory.copy(alpha = 0.5f),
     check = ErrorCrimson,
     whiteStraightedge = TerracottaBrand.copy(alpha = 0.7f),
     blackStraightedge = StoneGray,
     stateOverlay = Ivory.copy(alpha = 0.08f),
     // No shadows on true black: depth comes from lightness steps only.
     bevelShade = Color.Transparent,
+    faintThread = WarmSilver,
 )

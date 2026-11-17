@@ -57,6 +57,7 @@ import ge.yet.game.checkers.ui.board.EffectLabels
 import ge.yet.game.checkers.ui.board.rememberCheckersBoardColors
 import ge.yet.game.checkers.ui.common.colorRes
 import ge.yet.game.checkers.ui.common.levelRes
+import ge.yet.game.checkers.ui.common.rememberCheckersChromeColors
 import ge.yet.game.checkers.ui.tutorial.CheckersTutorialOverlay
 import ge.yet.game.uikit.motion.rememberReducedMotion
 
@@ -192,7 +193,7 @@ private fun BoardArea(state: CheckersStore.State, position: CheckersPosition, fl
                 }
                 .testTag(CheckersScreenTags.Board),
         ) {
-            CheckersBoardEffects(event = state.event, geometry = geometry, labels = labels, reducedMotion = reduced) {
+            CheckersBoardEffects(event = state.event, geometry = geometry, labels = labels, chrome = rememberCheckersChromeColors(), reducedMotion = reduced) {
                 CheckersBoard(
                     model = model,
                     geometry = geometry,

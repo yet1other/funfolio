@@ -18,11 +18,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.changedToUp
@@ -91,7 +96,7 @@ internal object StitchTimeline {
 
 /**
  * The whole board in one Canvas: cells, margin coordinates, the sewn thread of
- * the last move, discs, the must-capture rings (with a margin chevron), legal
+ * the last move, discs, the must-capture rings, legal
  * step dots, landing knots, the stitch path being built and its capture run.
  * Input reports taps and the squares a drag passes through; legality is the
  * store's job.
@@ -111,7 +116,7 @@ internal fun CheckersBoard(
     val disc = remember(geometry.cell, density.density, colors) { DiscStyle(geometry.cell, density.density, colors) }
     val cache = remember(geometry.cell, density.density) { StitchCache(geometry.cell, density.density) }
     val measurer = rememberTextMeasurer(cacheSize = 16)
-    val labelStyle = remember(colors) { TextStyle(fontFamily = AnthropicSans, fontSize = 11.sp, color = colors.coordinates) }
+    val labelStyle = remember(colors) { TextStyle(fontFamily = AnthropicSans, fontSize = 10.sp, color = colors.coordinates) }
     val labels = remember(geometry, labelStyle, measurer) {
         Labels(List(8) { measurer.measure(('a' + it).toString(), labelStyle) }, List(8) { measurer.measure(('1' + it).toString(), labelStyle) })
     }
@@ -185,8 +190,8 @@ internal fun CheckersBoard(
             }
         },
     ) {
-        drawCells(geometry, colors)
-        drawCoordinates(geometry, labels)
+        drawCells(geometry, colors, cache)
+        drawCoordinates(geometry, labels, cache)
 
         val moved = event as? CheckersVisualEvent.Moved
         val t = run.value
@@ -194,7 +199,7 @@ internal fun CheckersBoard(
 
         // The last move stays sewn at 40% until the next one.
         model.lastPly?.takeIf { !animating }?.let { ply ->
-            drawThread(geometry, ply.move.path, colors.selection.copy(alpha = 0.4f), cache.thread, null)
+            drawThread(geometry, ply.move.path, colors.selection.copy(alpha = 0.4f), cache.thread)
         }
         model.selected?.let { drawSelection(geometry, it, colors.selection, cache) }
 
@@ -217,24 +222,36 @@ internal fun CheckersBoard(
 
         if (animating && ply != null) drawCaptureRun(geometry, ply, t, colors, disc, cache)
 
-        // Must-capture: a dashed Terracotta ring (6/4) around each disc and a chevron in the margin row.
+        // Must-capture (canvas `mustR`): a dashed Terracotta ring of 18.5 units around each disc; it pulses ×1.1 once when a step is refused.
         val ringScale = if (pulse.value < 1f) 1f + 0.1f * sin(pulse.value * PI.toFloat()) else 1f
-        for (square in model.mustCapture) {
-            if (model.pieces[square] == null) continue
-            val center = geometry.cellCenter(square)
-            drawCircle(colors.selection, disc.radius * 1.12f * ringScale, center, style = cache.mustRing)
-            drawMarginChevron(geometry, square, colors.selection, cache)
+        // While a path is built the rings give way to the stitch (canvas `path`).
+        for (square in model.mustCapture.takeIf { model.path.isEmpty() }.orEmpty()) {
+            val piece = model.pieces[square] ?: continue
+            val center = geometry.cellCenter(square) + Offset(0f, if (piece.king) disc.kingShift else 0f)
+            drawCircle(colors.selection, disc.mustRadius * ringScale, center, style = disc.mustRing)
         }
 
-        // Legal steps: dots. Landings: dashed knot outlines.
+        // A refused step (canvas `must`): a Crimson dashed line from the disc toward the cell it tried.
+        (event as? CheckersVisualEvent.Blocked)?.toward?.let { toward ->
+            drawLine(colors.check, geometry.cellCenter(event.from), geometry.cellCenter(toward), cache.refused.width, StrokeCap.Round, cache.refused.pathEffect)
+        }
+
+        // Legal steps: dots, 28% of the cell.
         for (step in model.steps) {
             drawCircle(colors.dot, geometry.cell * 0.14f, geometry.cellCenter(step.to))
         }
-        if (model.path.size > 1) drawThread(geometry, model.path, colors.selection, cache.dashedThread, cache)
-        for (landing in model.landings) {
-            drawCircle(colors.selection, geometry.cell * 0.2f, geometry.cellCenter(landing), style = cache.knotOutline)
+        // The stitch path being built, then the next possible landings.
+        if (model.path.size > 1) drawStitch(geometry, model.path, model.pieces, colors.selection, cache)
+        model.path.lastOrNull()?.takeIf { model.landings.isNotEmpty() }?.let { from ->
+            val origin = geometry.cellCenter(from)
+            for (landing in model.landings) {
+                drawLine(colors.faintThread, origin, geometry.cellCenter(landing), cache.faint.width, StrokeCap.Round, cache.faint.pathEffect)
+            }
+            for (landing in model.landings) {
+                drawCircle(colors.selection, cache.nextKnot, geometry.cellCenter(landing), style = cache.knotOutline)
+            }
         }
-        model.hint?.let { drawThread(geometry, it.path, colors.selection, cache.dashedThread, cache) }
+        model.hint?.let { drawStitch(geometry, it.path, model.pieces, colors.selection, cache) }
 
         if (dragFrom >= 0) {
             model.pieces[dragFrom]?.let { piece ->
@@ -244,88 +261,133 @@ internal fun CheckersBoard(
     }
 }
 
-/** Strokes and dash effects for one cell size, built once. */
+/**
+ * Strokes and dash effects for one cell size, built once. Sizes follow the
+ * canvas stitch path (CheckersBoard.dc.html, variant `path`), in dp.
+ */
 internal class StitchCache(cell: Float, density: Float) {
-    val line = 1.5f * density
-    val thread = Stroke(width = 2f * density, cap = StrokeCap.Round)
-    val dashedThread = Stroke(width = 2f * density, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f * density, 4f * density)))
-    val mustRing = Stroke(width = 2f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f * density, 4f * density)))
-    val knotOutline = Stroke(width = 1.5f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f * density, 3f * density)))
-    val loop = Stroke(width = 1.5f * density)
-    val knot = cell * 0.08f
-    val tick = cell * 0.18f
-    val tickInset = cell * 0.08f
+    private val unit = cell / 40f
+    val radius = 4f * density
+    val coordinateLine = 14f * density
+    private val threadWidth = maxOf(2f * density, cell * 0.05f)
+
+    /** The sewn thread of the last move and of a tightened path: solid. */
+    val thread = Stroke(width = threadWidth, cap = StrokeCap.Round)
+
+    /** The thread while a path is built: dashed 7/5. */
+    val dashedThread = Stroke(width = threadWidth, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(7f * density, 5f * density)))
+
+    /** A dashed loop around each jumped disc: radius 0.42 cell, 2 dp, dashed 4/4. */
+    val loopRadius = cell * 0.42f
+    val loop = Stroke(width = 2f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 4f * density)))
+
+    /** A reached landing: a filled knot of 0.14 cell. */
+    val knot = cell * 0.14f
+
+    /** A possible next landing: a dashed knot ring of 0.2 cell, 2.4 dp, dashed 4/3. */
+    val nextKnot = cell * 0.2f
+    val knotOutline = Stroke(width = 2.4f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 3f * density)))
+
+    /** Faint dashed lines to the next landings: 2 dp, dashed 4/6. */
+    val faint = Stroke(width = 2f * density, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 6f * density)))
+
+    /** A refused step: 2.4 dp, dashed 2/4. */
+    val refused = Stroke(width = 2.4f * density, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f * density, 4f * density)))
+
+    /** Selection: four corner ticks 3 units in, 8 long, 2.6 wide, mitred (as Chess). */
+    val tickInset = 3f * unit
+    val tickLength = 8f * unit
+    val tickStroke = Stroke(width = 2.6f * unit, join = StrokeJoin.Miter, cap = StrokeCap.Butt)
+
     val nudge = 4f * density
     val dragLift = 56f * density
 }
 
 private class Labels(val files: List<TextLayoutResult>, val ranks: List<TextLayoutResult>)
 
-private fun DrawScope.drawCells(geometry: BoardGeometry, colors: CheckersBoardColors) {
-    for (square in 0 until 64) {
-        val color = if (CheckersSquare.isDark(square)) colors.darkCell else colors.lightCell
-        drawRect(color, geometry.cellTopLeft(square), Size(geometry.cell, geometry.cell))
+private fun DrawScope.drawCells(geometry: BoardGeometry, colors: CheckersBoardColors, cache: StitchCache) {
+    // The cell grid has 4 dp corners, as the canvas board.
+    val outline = Path().apply { addRoundRect(RoundRect(geometry.boardRect, CornerRadius(cache.radius))) }
+    clipPath(outline) {
+        for (square in 0 until 64) {
+            val color = if (CheckersSquare.isDark(square)) colors.darkCell else colors.lightCell
+            drawRect(color, geometry.cellTopLeft(square), Size(geometry.cell, geometry.cell))
+        }
     }
 }
 
-private fun DrawScope.drawCoordinates(geometry: BoardGeometry, labels: Labels) {
+/** File letters centred in a 14 dp line under each column; rank numbers at the left edge, centred on each row. */
+private fun DrawScope.drawCoordinates(geometry: BoardGeometry, labels: Labels, cache: StitchCache) {
     val cell = geometry.cell
     for (col in 0 until 8) {
         val file = if (geometry.flipped) 7 - col else col
         val text = labels.files[file]
-        drawText(text, topLeft = Offset(geometry.margin + col * cell + (cell - text.size.width) / 2f, geometry.boardSize + (geometry.margin - text.size.height).coerceAtLeast(0f) / 2f))
+        val y = geometry.boardSize + (cache.coordinateLine - text.size.height) / 2f
+        drawText(text, topLeft = Offset(geometry.margin + col * cell + (cell - text.size.width) / 2f, y.coerceAtLeast(geometry.boardSize)))
     }
     for (row in 0 until 8) {
         val rank = if (geometry.flipped) row else 7 - row
         val text = labels.ranks[rank]
-        // Rank numbers sit in the left part of the margin; the chevron uses the right part.
-        drawText(text, topLeft = Offset(((geometry.margin * 0.5f - text.size.width) / 2f).coerceAtLeast(0f), row * cell + (cell - text.size.height) / 2f))
+        drawText(text, topLeft = Offset(0f, row * cell + (cell - text.size.height) / 2f))
     }
 }
 
+/** Canvas `c.sel`: four Terracotta corner ticks ("M3 11V3h8" and its mirrors in the 40-unit cell), as Chess. */
 private fun DrawScope.drawSelection(geometry: BoardGeometry, square: Int, color: Color, cache: StitchCache) {
     val left = geometry.cellLeft(square) + cache.tickInset
     val top = geometry.cellTop(square) + cache.tickInset
     val right = geometry.cellLeft(square) + geometry.cell - cache.tickInset
     val bottom = geometry.cellTop(square) + geometry.cell - cache.tickInset
-    val l = cache.tick
-    val w = cache.line * 1.4f
-    drawLine(color, Offset(left, top), Offset(left + l, top), w)
-    drawLine(color, Offset(left, top), Offset(left, top + l), w)
-    drawLine(color, Offset(right, top), Offset(right - l, top), w)
-    drawLine(color, Offset(right, top), Offset(right, top + l), w)
-    drawLine(color, Offset(left, bottom), Offset(left + l, bottom), w)
-    drawLine(color, Offset(left, bottom), Offset(left, bottom - l), w)
-    drawLine(color, Offset(right, bottom), Offset(right - l, bottom), w)
-    drawLine(color, Offset(right, bottom), Offset(right, bottom - l), w)
+    val l = cache.tickLength
+    val ticks = Path().apply {
+        moveTo(left, top + l); lineTo(left, top); lineTo(left + l, top)
+        moveTo(right - l, top); lineTo(right, top); lineTo(right, top + l)
+        moveTo(right, bottom - l); lineTo(right, bottom); lineTo(right - l, bottom)
+        moveTo(left + l, bottom); lineTo(left, bottom); lineTo(left, bottom - l)
+    }
+    drawPath(ticks, color, style = cache.tickStroke)
 }
 
-/** A chevron in the left margin on the row of [square], pointing at the board. */
-private fun DrawScope.drawMarginChevron(geometry: BoardGeometry, square: Int, color: Color, cache: StitchCache) {
-    val y = geometry.cellTop(square) + geometry.cell / 2f
-    val tip = Offset(geometry.margin - 2f * cache.line, y)
-    val arm = geometry.margin * 0.2f
-    drawLine(color, tip, tip + Offset(-arm, -arm), cache.line, StrokeCap.Round)
-    drawLine(color, tip, tip + Offset(-arm, arm), cache.line, StrokeCap.Round)
+/** A plain thread through the centres of [path] (the last move at 40%, a tightened path). */
+private fun DrawScope.drawThread(geometry: BoardGeometry, path: List<Int>, color: Color, stroke: Stroke) {
+    for (i in 1 until path.size) {
+        drawLine(color, geometry.cellCenter(path[i - 1]), geometry.cellCenter(path[i]), stroke.width, stroke.cap, stroke.pathEffect)
+    }
 }
 
 /**
- * The stitch: a thread through the centres of [path], a knot at each landing and,
- * when [cache] is given, a short loop over each jumped piece between landings.
+ * The signature stitch path: a dashed thread from the origin through each
+ * landing ([tight] makes it solid), a dashed loop around the whole of each
+ * jumped disc and a filled knot at each landing reached.
  */
-private fun DrawScope.drawThread(geometry: BoardGeometry, path: List<Int>, color: Color, stroke: Stroke, cache: StitchCache?) {
+private fun DrawScope.drawStitch(
+    geometry: BoardGeometry,
+    path: List<Int>,
+    pieces: List<CheckersPiece?>,
+    color: Color,
+    cache: StitchCache,
+    tight: Boolean = false,
+) {
+    drawThread(geometry, path, color, if (tight) cache.thread else cache.dashedThread)
     for (i in 1 until path.size) {
-        val a = geometry.cellCenter(path[i - 1])
-        val b = geometry.cellCenter(path[i])
-        drawLine(color, a, b, stroke.width, stroke.cap, stroke.pathEffect)
-        if (cache != null) {
-            drawCircle(color, cache.knot, b)
-            val jumped = Offset((a.x + b.x) / 2f, (a.y + b.y) / 2f)
-            if (abs(CheckersSquare.row(path[i]) - CheckersSquare.row(path[i - 1])) == 2) {
-                drawCircle(color, geometry.cell * 0.16f, jumped, style = cache.loop)
-            }
-        }
+        jumpedBetween(path[i - 1], path[i], pieces, path.first())?.let { drawCircle(color, cache.loopRadius, geometry.cellCenter(it), style = cache.loop) }
+        drawCircle(color, cache.knot, geometry.cellCenter(path[i]))
     }
+}
+
+/** The disc a capture from [from] to [to] jumps: the first occupied square between them on the diagonal (a flying king may jump from afar). */
+private fun jumpedBetween(from: Int, to: Int, pieces: List<CheckersPiece?>, origin: Int): Int? {
+    val dc = CheckersSquare.column(to) - CheckersSquare.column(from)
+    val dr = CheckersSquare.row(to) - CheckersSquare.row(from)
+    if (abs(dc) != abs(dr) || abs(dc) < 2) return null
+    val sc = if (dc > 0) 1 else -1
+    val sr = if (dr > 0) 1 else -1
+    for (k in 1 until abs(dc)) {
+        val square = CheckersSquare.of(CheckersSquare.column(from) + sc * k, CheckersSquare.row(from) + sr * k)
+        // The moving disc still stands on its origin while the path is built; it is never the jumped one.
+        if (square != origin && pieces.getOrNull(square) != null) return square
+    }
+    return null
 }
 
 /**
@@ -347,8 +409,13 @@ private fun DrawScope.drawCaptureRun(
     val n = captures.size
     if (n > 0) {
         val tight = (t / StitchTimeline.TIGHTEN).coerceIn(0f, 1f)
-        val stroke = if (tight < 1f) cache.dashedThread else cache.thread
-        drawThread(geometry, path, colors.selection.copy(alpha = 1f - 0.6f * ((t - StitchTimeline.arrival(ply)) / StitchTimeline.LIFT).coerceIn(0f, 1f)), stroke, cache)
+        val ink = colors.selection.copy(alpha = 1f - 0.6f * ((t - StitchTimeline.arrival(ply)) / StitchTimeline.LIFT).coerceIn(0f, 1f))
+        // The thread pulls tight (dashes join), the loops stay over the jumped discs until the run ends.
+        drawThread(geometry, path, ink, if (tight < 1f) cache.dashedThread else cache.thread)
+        if (t < StitchTimeline.arrival(ply)) {
+            captures.forEach { drawCircle(ink, cache.loopRadius, geometry.cellCenter(it), style = cache.loop) }
+        }
+        for (i in 1 until path.size) drawCircle(ink, cache.knot, geometry.cellCenter(path[i]))
         // Jumped discs stay until the run ends, then lift away one by one.
         val liftStart = StitchTimeline.arrival(ply)
         captures.forEachIndexed { index, square ->

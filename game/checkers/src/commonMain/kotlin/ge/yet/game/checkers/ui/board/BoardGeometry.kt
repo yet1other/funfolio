@@ -40,8 +40,8 @@ internal data class BoardGeometry(
     }
 
     companion object {
-        /** Margin for the coordinates and the must-capture chevron, in dp. */
-        const val MARGIN_DP = 22f
+        /** Margin for the coordinates, in dp (canvas: 16). */
+        const val MARGIN_DP = 16f
 
         /**
          * The fit rule: the largest board whose cells are whole pixels, inside a
