@@ -38,7 +38,7 @@ class ChessBoardReplayTest {
         val position = state.position!!
         val ply = position.plies.last()
         val event = ChessVisualEvent.Moved(1, ply, check = false, checkedKing = null, end = null, materialGain = 1)
-        val model = ChessBoardModel(pieces = position.pieces, lastPlies = position.plies.takeLast(2), event = event)
+        val model = ChessBoardModel(pieces = position.pieces, lastPly = position.lastPly, event = event)
         val geometry = BoardGeometry.fit(sidePx = 320f, marginPx = 16f, flipped = false)
         val recreation = Recreation()
         mainClock.autoAdvance = false

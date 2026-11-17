@@ -46,7 +46,7 @@ internal fun ChessBoardSemantics(model: ChessBoardModel, geometry: BoardGeometry
     val legal = stringResource(MR.strings.chess_state_legal)
     val capture = stringResource(MR.strings.chess_state_capture)
     val check = stringResource(MR.strings.chess_state_check)
-    val last = model.lastPlies.lastOrNull()
+    val last = model.lastPly
     val lastFrom = last?.let { stringResource(MR.strings.chess_state_last_from, ChessSquare.name(it.move.from)) }
     for (square in 0 until 64) {
         val name = ChessSquare.name(square)

@@ -63,11 +63,6 @@ internal data class ChessBoardColors(
     val dot: Color,
     val capture: Color,
     val check: Color,
-    /** The straightedge of your move (vs AI) or White's (two players): Terracotta at 85%. */
-    val whiteStraightedge: Color,
-    /** The straightedge of the reply: StoneGray, WarmSilver in dark mode. */
-    val blackStraightedge: Color,
-    val stateOverlay: Color,
     /** The last move's from and to cells, light and dark squares. */
     val lastMoveLightCell: Color,
     val lastMoveDarkCell: Color,
@@ -94,9 +89,6 @@ internal val LightBoardColors = ChessBoardColors(
     dot = AnthropicNearBlack.copy(alpha = 0.6f),
     capture = AnthropicNearBlack.copy(alpha = 0.6f),
     check = ErrorCrimson,
-    whiteStraightedge = TerracottaBrand.copy(alpha = 0.85f),
-    blackStraightedge = StoneGray,
-    stateOverlay = AnthropicNearBlack.copy(alpha = 0.08f),
     lastMoveLightCell = lastMoveTint(BoardLightCell, darkSquare = false),
     lastMoveDarkCell = lastMoveTint(BoardDarkCell, darkSquare = true),
     bevelShade = AnthropicNearBlack.copy(alpha = 0.18f),
@@ -116,9 +108,6 @@ internal val DarkBoardColors = ChessBoardColors(
     dot = Ivory.copy(alpha = 0.5f),
     capture = Ivory.copy(alpha = 0.5f),
     check = CheckDark,
-    whiteStraightedge = TerracottaBrand.copy(alpha = 0.85f),
-    blackStraightedge = WarmSilver,
-    stateOverlay = Ivory.copy(alpha = 0.08f),
     lastMoveLightCell = lastMoveTint(BoardLightCellDark, darkSquare = false),
     lastMoveDarkCell = lastMoveTint(BoardDarkCellDark, darkSquare = true),
     // No shadows on true black: depth comes from lightness steps only.

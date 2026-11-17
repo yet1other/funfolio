@@ -311,11 +311,10 @@ private fun BoardArea(state: ChessStore.State, position: ChessPosition, flipped:
             pieces = position.pieces,
             selected = state.selected ?: state.promotion?.from,
             targets = state.targets,
-            lastPlies = position.plies.takeLast(2),
+            lastPly = position.lastPly,
             checkedKing = position.checkedKing,
             hint = state.hint,
             event = state.event,
-            playerColor = position.setup.takeIf { it.mode == ChessMode.AI }?.humanColor,
         )
         val toMove = stringResource(MR.strings.chess_to_move, stringResource(colorRes(position.sideToMove)))
         val description = stringResource(MR.strings.chess_board_description, toMove)

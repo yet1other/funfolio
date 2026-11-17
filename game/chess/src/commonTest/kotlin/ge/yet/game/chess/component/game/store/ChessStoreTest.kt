@@ -237,6 +237,20 @@ class ChessStoreTest {
     }
 
     @Test
+    fun the_next_tap_clears_the_hint() = runTest(dispatcher) {
+        val store = createChessStore(ai = FakeChessAi())
+        start(store, ChessDraft(mode = ChessMode.AI, level = ChessAiLevel.NOVICE))
+        store.accept(Intent.Hint)
+        runCurrent()
+        assertNotNull(store.state.hint)
+        store.accept(Intent.TapSquare(sq("e2")))
+        runCurrent()
+        assertNull(store.state.hint)
+        assertEquals(sq("e2"), store.state.selected, "the tap still selects")
+        store.dispose()
+    }
+
+    @Test
     fun beating_a_level_for_the_first_time_records_it_and_ends_the_game() = runTest(dispatcher) {
         val repository = FakeChessRepository()
         val audio = RecordingChessAudio()

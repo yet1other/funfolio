@@ -64,17 +64,15 @@ internal data class ChessBoardModel(
     val pieces: List<ChessPiece?>,
     val selected: Int? = null,
     val targets: List<ChessMove> = emptyList(),
-    /** The last two plies, oldest first, for the straightedge. */
-    val lastPlies: List<ChessPly> = emptyList(),
+    /** The newest ply: its from and to cells are tinted. */
+    val lastPly: ChessPly? = null,
     val checkedKing: Int? = null,
     val hint: ChessMove? = null,
     val event: ChessVisualEvent? = null,
-    /** In AI mode the player's colour (their straightedge is Terracotta); null in two-player mode. */
-    val playerColor: ChessColor? = null,
 )
 
 /**
- * The whole board in one Canvas: cells, margin coordinates, the straightedge,
+ * The whole board in one Canvas: cells, margin coordinates, the last-move tint,
  * pieces, every state overlay and the drag preview. Tap-tap and drag input both
  * report squares; legality is the store's job.
  */
@@ -202,7 +200,7 @@ internal fun ChessBoard(
         drawCoordinates(geometry, labels, cache)
         val moved = event as? ChessVisualEvent.Moved
         // Last move: Terracotta mixed into its from and to cells, in both themes.
-        model.lastPlies.lastOrNull()?.let { ply -> drawLastMove(geometry, ply.move, colors) }
+        model.lastPly?.let { ply -> drawLastMove(geometry, ply.move, colors) }
         model.checkedKing?.let { drawCheck(geometry, it, colors, cache) }
         model.selected?.let { drawSelection(geometry, it, colors, cache) }
 
@@ -266,21 +264,16 @@ internal fun ChessBoard(
             }
         }
 
-        // Straightedge: older ply first; the newest draws itself in with the slide.
-        model.lastPlies.forEachIndexed { index, ply ->
-            val newest = index == model.lastPlies.lastIndex
-            val progress = if (newest && moved?.ply?.index == ply.index) slide.value else 1f
-            val color = straightedgeColor(ply, model.playerColor, colors)
-            drawStraightedge(geometry, ply.move, color, progress, cache, dashed = false, reducedMotion = reducedMotion)
-        }
-        model.hint?.let { drawStraightedge(geometry, it, colors.selection, 1f, cache, dashed = true, reducedMotion = reducedMotion) }
+        // Hint: the only line with an arrowhead, one thin dashed rule; the next tap clears it.
+        model.hint?.let { drawHint(geometry, it, colors.selection, cache) }
 
-        // Legal moves: dots on empty cells, corner wedges on captures.
+        // Legal moves: a small solid dot on an empty cell, a thin ring on a capture. No motion.
         for (target in model.targets) {
+            val center = geometry.cellCenter(target.to)
             if (model.pieces[target.to] != null || isEnPassantTarget(model, target)) {
-                drawCaptureWedges(geometry, target.to, colors.capture, cache)
+                drawCircle(colors.capture, geometry.cell * CAPTURE_RING_FRACTION / 2f, center, style = cache.captureRing)
             } else {
-                drawCircle(colors.dot, radius = geometry.cell * DOT_FRACTION / 2f, center = geometry.cellCenter(target.to))
+                drawCircle(colors.dot, geometry.cell * DOT_FRACTION / 2f, center)
             }
         }
 
@@ -308,11 +301,6 @@ private fun isEnPassantTarget(model: ChessBoardModel, move: ChessMove): Boolean 
     return piece.type == ChessPieceType.PAWN && ChessSquare.file(move.from) != ChessSquare.file(move.to) && model.pieces[move.to] == null
 }
 
-private fun straightedgeColor(ply: ChessPly, playerColor: ChessColor?, colors: ChessBoardColors): Color {
-    val primary = if (playerColor != null) ply.color == playerColor else ply.color == ChessColor.WHITE
-    return if (primary) colors.whiteStraightedge else colors.blackStraightedge
-}
-
 private fun lerp(a: Offset, b: Offset, t: Float): Offset = Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
 
 private class CoordinateLabels(val files: List<TextLayoutResult>, val ranks: List<TextLayoutResult>)
@@ -336,24 +324,17 @@ internal class BoardDrawCache(cell: Float, density: Float) {
     val hatchStroke = 2f * unit
     val hatchStep = 12f * unit
 
-    /** Straightedge: max(2 dp, 0.05 cell) wide, a 0.06-cell dot at the origin, the head 0.22 cell short of the target. */
-    val line = maxOf(2f * density, cell * 0.05f)
-    val originDot = cell * 0.06f
+    /** Hint: a 1.5 dp dashed rule whose open head sits 0.22 cell short of the target. */
+    val line = 1.5f * density
     val headGap = cell * 0.22f
-    val headSize = cell * 0.18f
+    val headSize = cell * 0.16f
+
+    /** A capture target: a thin ring, 1.5 dp. */
+    val captureRing = Stroke(width = 1.5f * density)
 
     val dashInset = 1.5f * density
     val dashedOutline = Stroke(width = 1.5f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 3f * density)))
     val hintEffect = PathEffect.dashPathEffect(floatArrayOf(6f * density, 4f * density))
-
-    /** Four corner triangles in a unit cell, 10 units on a side. */
-    val wedges = Path().apply {
-        val w = 0.25f
-        moveTo(0f, 0f); lineTo(w, 0f); lineTo(0f, w); close()
-        moveTo(1f, 0f); lineTo(1f - w, 0f); lineTo(1f, w); close()
-        moveTo(0f, 1f); lineTo(w, 1f); lineTo(0f, 1f - w); close()
-        moveTo(1f, 1f); lineTo(1f - w, 1f); lineTo(1f, 1f - w); close()
-    }
 }
 
 private fun DrawScope.drawCells(geometry: BoardGeometry, colors: ChessBoardColors, cache: BoardDrawCache) {
@@ -411,15 +392,6 @@ private fun DrawScope.drawSelection(geometry: BoardGeometry, square: Int, colors
     drawPath(ticks, colors.selection, style = cache.tickStroke)
 }
 
-private fun DrawScope.drawCaptureWedges(geometry: BoardGeometry, square: Int, color: Color, cache: BoardDrawCache) {
-    val topLeft = geometry.cellTopLeft(square)
-    translate(topLeft.x, topLeft.y) {
-        scale(geometry.cell, geometry.cell, pivot = Offset.Zero) {
-            drawPath(cache.wedges, color)
-        }
-    }
-}
-
 /**
  * Canvas `c.check`: a Crimson diagonal hatch at 30% (2-unit lines every 12
  * units, rising to the right) under a 2.4-unit rounded Crimson ring.
@@ -459,20 +431,11 @@ private fun DrawScope.drawLifted(
 }
 
 /**
- * The signature straightedge (canvas ChessBoard arrow): a ruled ink line from
- * the origin's centre, a dot of 0.06 cell at the origin, and an open chevron
- * whose point sits 0.22 cell before the target's centre. A knight's move is two
- * ruled segments with a right-angle corner; the head follows the last segment.
+ * The hint: one thin dashed rule from the origin's centre to an open chevron
+ * 0.22 cell before the target's centre. A knight's move is two ruled segments
+ * with a right-angle corner; the head follows the last segment.
  */
-private fun DrawScope.drawStraightedge(
-    geometry: BoardGeometry,
-    move: ChessMove,
-    color: Color,
-    progress: Float,
-    cache: BoardDrawCache,
-    dashed: Boolean,
-    reducedMotion: Boolean,
-) {
+private fun DrawScope.drawHint(geometry: BoardGeometry, move: ChessMove, color: Color, cache: BoardDrawCache) {
     val start = geometry.cellCenter(move.from)
     val target = geometry.cellCenter(move.to)
     val dc = abs(geometry.column(move.to) - geometry.column(move.from))
@@ -483,36 +446,22 @@ private fun DrawScope.drawStraightedge(
         dc == 2 -> Offset(target.x, start.y)
         else -> Offset(start.x, target.y)
     }
-    val lastFrom = if (knight) corner else start
-    val u = direction(lastFrom, target)
+    val u = direction(if (knight) corner else start, target)
     val tip = target - u * cache.headGap
-    // In reduced motion the line is not drawn in; it fades with the piece instead.
-    val t = if (reducedMotion) 1f else progress.coerceIn(0f, 1f)
-    val alpha = if (reducedMotion) progress.coerceIn(0f, 1f) else 1f
-    val ink = color.copy(alpha = color.alpha * alpha)
-    val effect = if (dashed) cache.hintEffect else null
-    val first = if (knight) distance(start, corner) else distance(start, tip)
-    val second = if (knight) distance(corner, tip) else 0f
-    val total = (first + second).coerceAtLeast(1f)
-    val drawn = total * t
-    val bend = if (knight) corner else tip
-    if (drawn <= first) {
-        drawLine(ink, start, lerp(start, bend, drawn / first.coerceAtLeast(1f)), cache.line, StrokeCap.Round, effect)
+    if (knight) {
+        drawLine(color, start, corner, cache.line, StrokeCap.Round, cache.hintEffect)
+        drawLine(color, corner, tip, cache.line, StrokeCap.Round, cache.hintEffect)
     } else {
-        drawLine(ink, start, corner, cache.line, StrokeCap.Round, effect)
-        drawLine(ink, corner, lerp(corner, tip, (drawn - first) / second.coerceAtLeast(1f)), cache.line, StrokeCap.Round, effect)
+        drawLine(color, start, tip, cache.line, StrokeCap.Round, cache.hintEffect)
     }
-    drawCircle(ink, cache.originDot, start)
-    if (t >= 1f) {
-        val h = cache.headSize
-        val n = Offset(-u.y, u.x)
-        val head = Path().apply {
-            moveTo(tip.x - u.x * h - n.x * h, tip.y - u.y * h - n.y * h)
-            lineTo(tip.x, tip.y)
-            lineTo(tip.x - u.x * h + n.x * h, tip.y - u.y * h + n.y * h)
-        }
-        drawPath(head, ink, style = Stroke(width = cache.line, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    val h = cache.headSize
+    val n = Offset(-u.y, u.x)
+    val head = Path().apply {
+        moveTo(tip.x - u.x * h - n.x * h, tip.y - u.y * h - n.y * h)
+        lineTo(tip.x, tip.y)
+        lineTo(tip.x - u.x * h + n.x * h, tip.y - u.y * h + n.y * h)
     }
+    drawPath(head, color, style = Stroke(width = cache.line, cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
 private fun distance(a: Offset, b: Offset): Float {
@@ -526,7 +475,9 @@ private fun direction(from: Offset, to: Offset): Offset {
     return if (d == 0f) Offset(1f, 0f) else Offset((to.x - from.x) / d, (to.y - from.y) / d)
 }
 
-private const val DOT_FRACTION = 0.28f
+/** A legal move: a solid dot 18% of the cell across; a capture: a ring 90% of the cell across. */
+private const val DOT_FRACTION = 0.18f
+private const val CAPTURE_RING_FRACTION = 0.9f
 private const val SELECT_SCALE = 1.06f
 
 /** The lift raises the piece by 4% of its 88% box: about 3.7% of the cell. */
