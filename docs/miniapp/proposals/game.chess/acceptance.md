@@ -26,7 +26,9 @@ Statuses: passed, failed, blocked-by-environment, not-run. Automated correctness
 | Cancellation stops the search in under 50 ms | `ChessSearchTest.cancellation_stops_the_search_within_fifty_milliseconds` | passed |
 | Level 1 noise is seeded and deterministic | `ChessSearchTest.level_one_noise_is_seeded_and_deterministic` | passed |
 | AI reply waits at least 250 ms | `ChessStoreTest.tap_tap_moves_and_the_ai_replies_no_sooner_than_250_ms` | passed |
-| One layout: strip above/below in portrait, beside in landscape, square centred board | `ChessScreenTest.portrait_…`, `landscape_…`; screenshots | passed |
+| One layout: canvas stack from the top in portrait, side panel in landscape | `ChessScreenTest.portrait_stacks_from_the_top_with_a_full_width_board`, `landscape_puts_the_strip_beside_the_board`; screenshots | passed |
+| Canvas presentation: turn tabs, check label, move strip, actions, overflow, Flip | `ChessScreenTest.rows_name_the_sides_and_mark_check`, `the_strip_shows_the_last_pairs_and_opens_all_moves`, `an_empty_game_shows_the_strip_with_an_empty_line`, `vs_ai_the_overflow_holds_new_game_and_resign`, `two_players_offer_undo_and_flip_and_flip_turns_the_rows`, `hint_is_offered_only_at_levels_one_to_three`; side-by-side renders against the canvas at 300 × 620 dp | passed |
+| Canvas result panel | Bottom-anchored over the final board with the host bar and the XL label visible. The shared `ResultPanel` always draws a display-size score (filled with "1–0", "0–1" or "½–½") and `NewBestSequence` always draws its count and a filled stamp, so the canvas panel (no score line, outlined stamp, #1E1E1C surface, 44 dp secondary buttons) needs a `:core:uikit` change | blocked (shared component) |
 | Undo: 2 plies vs AI, 1 between players, disabled after the end | `ChessStoreTest.undo_*`, `beating_a_level_…` | passed |
 | Hint at levels 1–3 only | `ChessStoreTest.hint_…`, `ChessScreenTest.hint_is_offered_only_at_levels_one_to_three` | passed |
 | Tutorial on the first game only, wordless, skippable | `ChessStoreTest.the_tutorial_walks_knight_then_rook_and_opens_the_sheet`, `skip_ends_the_tutorial`, `ChessTutorialOverlayTest` | passed |

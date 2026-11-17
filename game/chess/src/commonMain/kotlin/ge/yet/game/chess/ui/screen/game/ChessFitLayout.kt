@@ -3,7 +3,6 @@ package ge.yet.game.chess.ui.screen.game
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -11,76 +10,86 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * The one layout of the game (owner override 1): the board is the largest
- * square that fits once the info strip is reserved. The strip goes on the
- * viewport's long side: [top] above and [bottom] below the board when the
- * viewport is taller than wide, both stacked in a column beside the board when
- * it is wider than tall. Same components, same order; nothing else adapts.
- * The board is centred in the space left. It never shrinks below
- * [minBoardSide] (8 × 36 dp cells plus the coordinate margin) for large type:
- * the strip below scrolls instead.
+ * The one layout of the game (owner override 1), portrait half: the canvas
+ * stack from the top, never centred vertically. [top] (the opponent row), the
+ * board inset [boardInset] at each side, then [bottom] (own row, move strip,
+ * actions). The board takes the full width less the inset and is limited only
+ * by the height the rest of the stack needs; leftover height stays below the
+ * stack. The board never shrinks below [minBoardSide] for large type: the
+ * bottom part scrolls instead. On a wide portrait viewport the stack is as wide
+ * as the board and centred horizontally.
  */
 @Composable
-internal fun ChessFitLayout(
+internal fun ChessPortraitLayout(
     top: @Composable () -> Unit,
     board: @Composable () -> Unit,
     bottom: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    gap: Dp = 8.dp,
-    sideColumnMin: Dp = 220.dp,
-    sideColumnMax: Dp = 360.dp,
-    minBoardSide: Dp = 302.dp,
+    boardInset: Dp = 6.dp,
+    minBoardSide: Dp = MinBoardSide,
 ) {
-    Layout(
-        contents = listOf(top, board, bottom),
-        modifier = modifier,
-    ) { (topMeasurables, boardMeasurables, bottomMeasurables), constraints ->
+    Layout(contents = listOf(top, board, bottom), modifier = modifier) { (topM, boardM, bottomM), constraints ->
         val width = constraints.maxWidth
         val height = constraints.maxHeight
-        val gapPx = gap.roundToPx()
-        val portrait = height >= width
-        if (portrait) {
-            val loose = Constraints(maxWidth = width, maxHeight = height)
-            val tops = topMeasurables.map { it.measure(loose) }
-            val topHeight = tops.sumOf { it.height }
-            val wanted = bottomMeasurables.sumOf { it.maxIntrinsicHeight(width) }
-            // The board never drops below its minimum because of large type:
-            // the bottom strip scrolls instead.
-            val minBoard = min(width, minBoardSide.roundToPx())
-            val side = max(0, min(width, max(minBoard, height - topHeight - wanted - gapPx * 2)))
-            val bottomRoom = max(0, height - topHeight - side - gapPx * 2)
-            val bottoms = bottomMeasurables.map { it.measure(Constraints(maxWidth = width, maxHeight = bottomRoom)) }
-            val stripHeight = topHeight + bottoms.sumOf { it.height } + gapPx * 2
-            val boards = boardMeasurables.map { it.measure(Constraints.fixed(side, side)) }
-            layout(width, height) {
-                val content = stripHeight + side
-                var y = max(0, (height - content) / 2)
-                tops.forEach { it.place((width - it.width) / 2, y); y += it.height }
-                y += gapPx
-                boards.forEach { it.place((width - side) / 2, y) }
-                y += side + gapPx
-                bottoms.forEach { it.place((width - it.width) / 2, y); y += it.height }
-            }
-        } else {
-            val columnWidth = (width - height - gapPx).coerceIn(sideColumnMin.roundToPx(), sideColumnMax.roundToPx())
-                .coerceAtMost(width / 2)
-            val column = Constraints(maxWidth = columnWidth, maxHeight = height)
-            val tops = topMeasurables.map { it.measure(column) }
-            val bottoms = bottomMeasurables.map { it.measure(column) }
-            val side = max(0, min(height, width - columnWidth - gapPx))
-            val boards = boardMeasurables.map { it.measure(Constraints.fixed(side, side)) }
-            layout(width, height) {
-                val content = side + gapPx + columnWidth
-                val x0 = max(0, (width - content) / 2)
-                boards.forEach { it.place(x0, (height - side) / 2) }
-                val stack: List<Placeable> = tops + bottoms
-                val stackHeight = stack.sumOf { it.height } + gapPx
-                var y = max(0, (height - stackHeight) / 2)
-                val x = x0 + side + gapPx
-                tops.forEach { it.place(x, y); y += it.height }
-                y += gapPx
-                bottoms.forEach { it.place(x, y); y += it.height }
-            }
+        val inset = boardInset.roundToPx()
+        val topHeight = topM.sumOf { it.maxIntrinsicHeight(width) }
+        val wanted = bottomM.sumOf { it.maxIntrinsicHeight(width) }
+        val sideMax = max(0, width - inset * 2)
+        val minSide = min(sideMax, minBoardSide.roundToPx())
+        val side = max(0, min(sideMax, min(height - topHeight, max(minSide, height - topHeight - wanted))))
+        val stackWidth = min(width, side + inset * 2)
+        val tops = topM.map { it.measure(Constraints(minWidth = stackWidth, maxWidth = stackWidth)) }
+        val placedTop = tops.sumOf { it.height }
+        val bottomRoom = max(0, height - placedTop - side)
+        val bottoms = bottomM.map { it.measure(Constraints(minWidth = stackWidth, maxWidth = stackWidth, maxHeight = bottomRoom)) }
+        val boards = boardM.map { it.measure(Constraints.fixed(side, side)) }
+        layout(width, height) {
+            val x0 = (width - stackWidth) / 2
+            var y = 0
+            tops.forEach { it.place(x0, y); y += it.height }
+            boards.forEach { it.place(x0 + inset, y) }
+            y += side
+            bottoms.forEach { it.place(x0, y); y += it.height }
         }
     }
 }
+
+/**
+ * The landscape half: the board on the left at the full height less
+ * [verticalPadding], the info [panel] beside it (canvas landscape panel), both
+ * centred as a group. The panel is [panelMin]..[panelMax] wide and as tall as
+ * the board area.
+ */
+@Composable
+internal fun ChessLandscapeLayout(
+    board: @Composable () -> Unit,
+    panel: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    horizontalPadding: Dp = 16.dp,
+    verticalPadding: Dp = 12.dp,
+    gap: Dp = 16.dp,
+    panelMin: Dp = 220.dp,
+    panelMax: Dp = 360.dp,
+) {
+    Layout(contents = listOf(board, panel), modifier = modifier) { (boardM, panelM), constraints ->
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val padX = horizontalPadding.roundToPx()
+        val padY = verticalPadding.roundToPx()
+        val gapPx = gap.roundToPx()
+        val inner = max(0, width - padX * 2 - gapPx)
+        val side = max(0, min(height - padY * 2, inner - panelMin.roundToPx()))
+        val panelWidth = max(0, min(panelMax.roundToPx(), inner - side))
+        val panelHeight = max(0, height - padY * 2)
+        val boards = boardM.map { it.measure(Constraints.fixed(side, side)) }
+        val panels = panelM.map { it.measure(Constraints.fixed(panelWidth, panelHeight)) }
+        layout(width, height) {
+            val x0 = (width - (side + gapPx + panelWidth)) / 2
+            boards.forEach { it.place(x0, (height - side) / 2) }
+            panels.forEach { it.place(x0 + side + gapPx, padY) }
+        }
+    }
+}
+
+/** 8 × 36 dp cells plus the 16 dp coordinate margin. */
+internal val MinBoardSide: Dp = 304.dp

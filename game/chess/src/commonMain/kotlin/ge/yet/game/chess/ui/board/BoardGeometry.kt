@@ -41,7 +41,7 @@ internal data class BoardGeometry(
 
     companion object {
         /** Margin for the coordinates, in dp. */
-        const val MARGIN_DP = 14f
+        const val MARGIN_DP = 16f
 
         /**
          * The fit rule: the largest board whose cells are whole pixels, inside a

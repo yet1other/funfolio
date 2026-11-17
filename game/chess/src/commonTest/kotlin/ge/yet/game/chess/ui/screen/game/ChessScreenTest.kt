@@ -8,7 +8,10 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -29,7 +32,7 @@ class ChessScreenTest {
     private val host = "chess_test_host"
 
     @Test
-    fun portrait_puts_the_strip_above_and_below_a_square_centred_board() = runComposeUiTest {
+    fun portrait_stacks_from_the_top_with_a_full_width_board() = runComposeUiTest {
         setContent {
             FunfolioTheme(darkTheme = false) {
                 Box(Modifier.size(390.dp, 760.dp).testTag(host)) { ChessScreen(state = chessState(), onIntent = {}) }
@@ -42,6 +45,9 @@ class ChessScreenTest {
         assertTrue(strip.top >= board.bottom, "the move strip sits below the board")
         assertEquals(((root.left + root.right) / 2).value, ((board.left + board.right) / 2).value, absoluteTolerance = 1f)
         assertTrue((board.right - board.left).value >= 288f, "the board keeps at least 36 dp cells")
+        // Canvas: the board uses the width less 6 dp a side, and the stack starts at the top, not centred.
+        assertEquals((root.right - root.left).value - 12f, (board.right - board.left).value, absoluteTolerance = 8f)
+        assertTrue((board.top - root.top).value < 60f, "the board sits under the opponent row, ${board.top - root.top}")
     }
 
     @Test
@@ -144,6 +150,87 @@ class ChessScreenTest {
         }
         onNodeWithText("Hint").assertDoesNotExist()
         onNodeWithText("Undo").assertExists()
-        onNodeWithText("New game").assertExists()
+        // New game is never a primary button during play: it lives in the overflow.
+        onNodeWithText("New game").assertDoesNotExist()
+        onNodeWithContentDescription("More").assertExists()
+    }
+
+    @Test
+    fun vs_ai_the_overflow_holds_new_game_and_resign() = runComposeUiTest {
+        val intents = mutableListOf<ChessStore.Intent>()
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    ChessScreen(state = chessState(listOf("e4", "e5")), onIntent = { intents += it })
+                }
+            }
+        }
+        onNodeWithText("Hint").assertExists()
+        onNodeWithContentDescription("More").performClick()
+        onNodeWithText("Resign").assertExists()
+        onNodeWithText("New game").performClick()
+        assertEquals<ChessStore.Intent>(ChessStore.Intent.OpenNewGame, intents.last())
+    }
+
+    @Test
+    fun two_players_offer_undo_and_flip_and_flip_turns_the_rows() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = true) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    ChessScreen(state = chessState(listOf("e4"), setup = ChessSetup(mode = ChessMode.TWO_PLAYERS)), onIntent = {})
+                }
+            }
+        }
+        onNodeWithText("Hint").assertDoesNotExist()
+        val blackTab = onNodeWithText("Black · to move").assertIsSelected().getUnclippedBoundsInRoot()
+        val whiteTab = onNodeWithText("White").assertIsNotSelected().getUnclippedBoundsInRoot()
+        assertTrue(blackTab.top < whiteTab.top, "Black plays from the top")
+        onNodeWithText("Flip").performClick()
+        val flippedBlack = onNodeWithText("Black · to move").getUnclippedBoundsInRoot()
+        val flippedWhite = onNodeWithText("White").getUnclippedBoundsInRoot()
+        assertTrue(flippedBlack.top > flippedWhite.top, "after Flip Black sits at the bottom")
+    }
+
+    @Test
+    fun rows_name_the_sides_and_mark_check() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    ChessScreen(state = chessState(listOf("e4", "f5", "Qh5+")), onIntent = {})
+                }
+            }
+        }
+        onNodeWithText("You · White").assertIsNotSelected()
+        onNodeWithText("Black").assertIsSelected()
+        onNodeWithText("+ Check").assertExists()
+    }
+
+    @Test
+    fun the_strip_shows_the_last_pairs_and_opens_all_moves() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    ChessScreen(state = chessState(listOf("e4", "e5", "Nf3", "Nc6", "Bb5", "a6")), onIntent = {})
+                }
+            }
+        }
+        onNodeWithText("2.", useUnmergedTree = true).assertExists()
+        onNodeWithText("3.", useUnmergedTree = true).assertExists()
+        onNodeWithText("1.", useUnmergedTree = true).assertDoesNotExist()
+        onNodeWithText("a6", useUnmergedTree = true).assertExists()
+        onNodeWithTag(ChessScreenTags.MoveStrip).performClick()
+        waitForIdle()
+        onNodeWithTag(ChessSheetTags.Moves).assertExists()
+    }
+
+    @Test
+    fun an_empty_game_shows_the_strip_with_an_empty_line() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) { ChessScreen(state = chessState(), onIntent = {}) }
+            }
+        }
+        onNodeWithText("No moves yet", useUnmergedTree = true).assertExists()
+        onNodeWithText("All moves", useUnmergedTree = true).assertExists()
     }
 }

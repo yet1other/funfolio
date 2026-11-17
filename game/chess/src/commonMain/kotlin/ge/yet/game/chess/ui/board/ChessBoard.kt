@@ -17,14 +17,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
@@ -89,7 +93,7 @@ internal fun ChessBoard(
     val strokes = remember(geometry.cell, density.density, colors) { PieceStrokes(geometry.cell, density.density, colors) }
     val cache = remember(geometry.cell, density.density) { BoardDrawCache(geometry.cell, density.density) }
     val measurer = rememberTextMeasurer(cacheSize = 16)
-    val labelStyle = remember(colors) { TextStyle(fontFamily = AnthropicSans, fontSize = 11.sp, color = colors.coordinates) }
+    val labelStyle = remember(colors) { TextStyle(fontFamily = AnthropicSans, fontSize = 10.sp, color = colors.coordinates) }
     val labels = remember(geometry, labelStyle, measurer) {
         CoordinateLabels(
             files = List(8) { measurer.measure(('a' + it).toString(), labelStyle) },
@@ -188,8 +192,8 @@ internal fun ChessBoard(
             }
         },
     ) {
-        drawCells(geometry, colors)
-        drawCoordinates(geometry, labels)
+        drawCells(geometry, colors, cache)
+        drawCoordinates(geometry, labels, cache)
         val moved = event as? ChessVisualEvent.Moved
         // Last move: a state overlay on its two cells, then the straightedge for the last two plies.
         model.lastPlies.lastOrNull()?.let { ply ->
@@ -214,7 +218,8 @@ internal fun ChessBoard(
                 topLeft = lerp(lifted, topLeft, snapBack.value)
             }
             if (square == model.selected) {
-                drawLifted(piece, topLeft, geometry.cell, SELECT_SCALE, colors, strokes)
+                // Selected: scale 1.06 and up by 4% of the piece, as the canvas lift.
+                drawLifted(piece, topLeft - Offset(0f, geometry.cell * SELECT_RISE), geometry.cell, SELECT_SCALE, colors, strokes)
             } else {
                 drawChessPiece(piece, topLeft, geometry.cell, colors, strokes)
             }
@@ -311,19 +316,36 @@ private class CoordinateLabels(val files: List<TextLayoutResult>, val ranks: Lis
 
 /** Strokes, dash effects and the capture-wedge path for one cell size, built once. */
 internal class BoardDrawCache(cell: Float, density: Float) {
-    val line = 1.5f * density
-    val tickLength = cell * 0.18f
-    val tickInset = cell * 0.08f
-    val ringStroke = Stroke(width = 2f * density)
-    val hatchStroke = 1f * density
+    /** Canvas cell units: the board component draws each cell in a 40 × 40 view box. */
+    private val unit = cell / 40f
+    val radius = 4f * density
+    val coordinateLine = 14f * density
+
+    /** Selection: four corner ticks 3 units in, 8 long, 2.6 wide, mitred. */
+    val tickInset = 3f * unit
+    val tickLength = 8f * unit
+    val tickStroke = Stroke(width = 2.6f * unit, join = StrokeJoin.Miter, cap = StrokeCap.Butt)
+
+    /** Check: a 2.4-unit ring with 3-unit corners 2 units in, over a 2-unit diagonal hatch every 12 units. */
+    val ringInset = 2f * unit
+    val ringCorner = 3f * unit
+    val ringStroke = Stroke(width = 2.4f * unit)
+    val hatchStroke = 2f * unit
+    val hatchStep = 12f * unit
+
+    /** Straightedge: max(2 dp, 0.05 cell) wide, a 0.06-cell dot at the origin, the head 0.22 cell short of the target. */
+    val line = maxOf(2f * density, cell * 0.05f)
+    val originDot = cell * 0.06f
+    val headGap = cell * 0.22f
+    val headSize = cell * 0.18f
+
     val dashInset = 1.5f * density
     val dashedOutline = Stroke(width = 1.5f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 3f * density)))
     val hintEffect = PathEffect.dashPathEffect(floatArrayOf(6f * density, 4f * density))
-    val chevron = cell * 0.16f
 
-    /** Four corner triangles in a unit cell. */
+    /** Four corner triangles in a unit cell, 10 units on a side. */
     val wedges = Path().apply {
-        val w = 0.24f
+        val w = 0.25f
         moveTo(0f, 0f); lineTo(w, 0f); lineTo(0f, w); close()
         moveTo(1f, 0f); lineTo(1f - w, 0f); lineTo(1f, w); close()
         moveTo(0f, 1f); lineTo(w, 1f); lineTo(0f, 1f - w); close()
@@ -331,48 +353,51 @@ internal class BoardDrawCache(cell: Float, density: Float) {
     }
 }
 
-private fun DrawScope.drawCells(geometry: BoardGeometry, colors: ChessBoardColors) {
+private fun DrawScope.drawCells(geometry: BoardGeometry, colors: ChessBoardColors, cache: BoardDrawCache) {
     val cell = geometry.cell
-    for (square in 0 until 64) {
-        val color = if (ChessSquare.isLight(square)) colors.lightCell else colors.darkCell
-        drawRect(color, geometry.cellTopLeft(square), Size(cell, cell))
+    val rect = geometry.boardRect
+    // The cell grid has 4 dp corners, as the canvas board.
+    val outline = Path().apply { addRoundRect(RoundRect(rect, CornerRadius(cache.radius))) }
+    clipPath(outline) {
+        for (square in 0 until 64) {
+            val color = if (ChessSquare.isLight(square)) colors.lightCell else colors.darkCell
+            drawRect(color, geometry.cellTopLeft(square), Size(cell, cell))
+        }
     }
 }
 
-private fun DrawScope.drawCoordinates(geometry: BoardGeometry, labels: CoordinateLabels) {
+/** File letters centred in a 14 dp line under each column; rank numbers at the left edge, centred on each row. */
+private fun DrawScope.drawCoordinates(geometry: BoardGeometry, labels: CoordinateLabels, cache: BoardDrawCache) {
     val cell = geometry.cell
     for (col in 0 until 8) {
         val file = if (geometry.flipped) 7 - col else col
         val text = labels.files[file]
         val x = geometry.margin + col * cell + (cell - text.size.width) / 2f
-        val y = geometry.boardSize + (geometry.margin - text.size.height) / 2f
+        val y = geometry.boardSize + (cache.coordinateLine - text.size.height) / 2f
         drawText(text, topLeft = Offset(x, y.coerceAtLeast(geometry.boardSize)))
     }
     for (row in 0 until 8) {
         val rank = if (geometry.flipped) row else 7 - row
         val text = labels.ranks[rank]
-        val x = (geometry.margin - text.size.width) / 2f
         val y = row * cell + (cell - text.size.height) / 2f
-        drawText(text, topLeft = Offset(x.coerceAtLeast(0f), y))
+        drawText(text, topLeft = Offset(0f, y))
     }
 }
 
+/** Canvas `c.sel`: four Terracotta corner ticks ("M3 11V3h8" and its mirrors in the 40-unit cell). */
 private fun DrawScope.drawSelection(geometry: BoardGeometry, square: Int, colors: ChessBoardColors, cache: BoardDrawCache) {
     val left = geometry.cellLeft(square) + cache.tickInset
     val top = geometry.cellTop(square) + cache.tickInset
     val right = geometry.cellLeft(square) + geometry.cell - cache.tickInset
     val bottom = geometry.cellTop(square) + geometry.cell - cache.tickInset
     val l = cache.tickLength
-    val c = colors.selection
-    val w = cache.line * 1.4f
-    drawLine(c, Offset(left, top), Offset(left + l, top), w, StrokeCap.Square)
-    drawLine(c, Offset(left, top), Offset(left, top + l), w, StrokeCap.Square)
-    drawLine(c, Offset(right, top), Offset(right - l, top), w, StrokeCap.Square)
-    drawLine(c, Offset(right, top), Offset(right, top + l), w, StrokeCap.Square)
-    drawLine(c, Offset(left, bottom), Offset(left + l, bottom), w, StrokeCap.Square)
-    drawLine(c, Offset(left, bottom), Offset(left, bottom - l), w, StrokeCap.Square)
-    drawLine(c, Offset(right, bottom), Offset(right - l, bottom), w, StrokeCap.Square)
-    drawLine(c, Offset(right, bottom), Offset(right, bottom - l), w, StrokeCap.Square)
+    val ticks = Path().apply {
+        moveTo(left, top + l); lineTo(left, top); lineTo(left + l, top)
+        moveTo(right - l, top); lineTo(right, top); lineTo(right, top + l)
+        moveTo(right, bottom - l); lineTo(right, bottom); lineTo(right - l, bottom)
+        moveTo(left + l, bottom); lineTo(left, bottom); lineTo(left, bottom - l)
+    }
+    drawPath(ticks, colors.selection, style = cache.tickStroke)
 }
 
 private fun DrawScope.drawCaptureWedges(geometry: BoardGeometry, square: Int, color: Color, cache: BoardDrawCache) {
@@ -384,24 +409,29 @@ private fun DrawScope.drawCaptureWedges(geometry: BoardGeometry, square: Int, co
     }
 }
 
+/**
+ * Canvas `c.check`: a Crimson diagonal hatch at 30% (2-unit lines every 12
+ * units, rising to the right) under a 2.4-unit rounded Crimson ring.
+ */
 private fun DrawScope.drawCheck(geometry: BoardGeometry, square: Int, colors: ChessBoardColors, cache: BoardDrawCache) {
     val rect = geometry.cellRect(square)
+    val hatch = colors.check.copy(alpha = 0.3f)
     clipRect(rect.left, rect.top, rect.right, rect.bottom) {
-        // Diagonal hatch at 25%.
-        val step = geometry.cell / 6f
-        var offset = -geometry.cell
-        while (offset < geometry.cell) {
-            drawLine(
-                colors.check.copy(alpha = 0.25f),
-                Offset(rect.left + offset, rect.bottom),
-                Offset(rect.left + offset + geometry.cell, rect.top),
-                cache.hatchStroke,
-            )
-            offset += step
+        // Lines x + y = k for k = 8, 20, 32 … in cell units (the canvas "M-4 12 12-4" family).
+        var k = cache.hatchStep * (2f / 3f)
+        while (k < geometry.cell * 2f) {
+            drawLine(hatch, Offset(rect.left + k - geometry.cell, rect.top + geometry.cell), Offset(rect.left + k, rect.top), cache.hatchStroke)
+            k += cache.hatchStep
         }
     }
-    val inset = cache.ringStroke.width / 2f
-    drawRect(colors.check, Offset(rect.left + inset, rect.top + inset), Size(rect.width - inset * 2, rect.height - inset * 2), style = cache.ringStroke)
+    val inset = cache.ringInset
+    drawRoundRect(
+        color = colors.check,
+        topLeft = Offset(rect.left + inset, rect.top + inset),
+        size = Size(rect.width - inset * 2, rect.height - inset * 2),
+        cornerRadius = CornerRadius(cache.ringCorner),
+        style = cache.ringStroke,
+    )
 }
 
 private fun DrawScope.drawLifted(
@@ -418,9 +448,10 @@ private fun DrawScope.drawLifted(
 }
 
 /**
- * The signature straightedge: a ruled ink line from the origin's centre to the
- * target's, with a tick at the origin and an open chevron at the target. A
- * knight's move is two ruled segments with a right-angle corner.
+ * The signature straightedge (canvas ChessBoard arrow): a ruled ink line from
+ * the origin's centre, a dot of 0.06 cell at the origin, and an open chevron
+ * whose point sits 0.22 cell before the target's centre. A knight's move is two
+ * ruled segments with a right-angle corner; the head follows the last segment.
  */
 private fun DrawScope.drawStraightedge(
     geometry: BoardGeometry,
@@ -432,39 +463,44 @@ private fun DrawScope.drawStraightedge(
     reducedMotion: Boolean,
 ) {
     val start = geometry.cellCenter(move.from)
-    val end = geometry.cellCenter(move.to)
+    val target = geometry.cellCenter(move.to)
     val dc = abs(geometry.column(move.to) - geometry.column(move.from))
     val dr = abs(geometry.row(move.to) - geometry.row(move.from))
     val knight = (dc == 2 && dr == 1) || (dc == 1 && dr == 2)
     val corner = when {
-        !knight -> end
-        dc == 2 -> Offset(end.x, start.y)
-        else -> Offset(start.x, end.y)
+        !knight -> target
+        dc == 2 -> Offset(target.x, start.y)
+        else -> Offset(start.x, target.y)
     }
+    val lastFrom = if (knight) corner else start
+    val u = direction(lastFrom, target)
+    val tip = target - u * cache.headGap
     // In reduced motion the line is not drawn in; it fades with the piece instead.
     val t = if (reducedMotion) 1f else progress.coerceIn(0f, 1f)
     val alpha = if (reducedMotion) progress.coerceIn(0f, 1f) else 1f
     val ink = color.copy(alpha = color.alpha * alpha)
     val effect = if (dashed) cache.hintEffect else null
-    val first = distance(start, corner)
-    val second = distance(corner, end)
+    val first = if (knight) distance(start, corner) else distance(start, tip)
+    val second = if (knight) distance(corner, tip) else 0f
     val total = (first + second).coerceAtLeast(1f)
     val drawn = total * t
+    val bend = if (knight) corner else tip
     if (drawn <= first) {
-        drawLine(ink, start, lerp(start, corner, drawn / first.coerceAtLeast(1f)), cache.line, StrokeCap.Round, effect)
+        drawLine(ink, start, lerp(start, bend, drawn / first.coerceAtLeast(1f)), cache.line, StrokeCap.Round, effect)
     } else {
         drawLine(ink, start, corner, cache.line, StrokeCap.Round, effect)
-        drawLine(ink, corner, lerp(corner, end, (drawn - first) / second.coerceAtLeast(1f)), cache.line, StrokeCap.Round, effect)
+        drawLine(ink, corner, lerp(corner, tip, (drawn - first) / second.coerceAtLeast(1f)), cache.line, StrokeCap.Round, effect)
     }
-    // Tick at the origin, perpendicular to the first segment.
-    val dir = direction(start, corner)
-    val normal = Offset(-dir.y, dir.x) * (cache.tickLength / 2f)
-    drawLine(ink, start - normal, start + normal, cache.line, StrokeCap.Round)
+    drawCircle(ink, cache.originDot, start)
     if (t >= 1f) {
-        val back = direction(end, if (knight) corner else start) * cache.chevron
-        val side = Offset(-back.y, back.x) * 0.6f
-        drawLine(ink, end, end + back + side, cache.line, StrokeCap.Round)
-        drawLine(ink, end, end + back - side, cache.line, StrokeCap.Round)
+        val h = cache.headSize
+        val n = Offset(-u.y, u.x)
+        val head = Path().apply {
+            moveTo(tip.x - u.x * h - n.x * h, tip.y - u.y * h - n.y * h)
+            lineTo(tip.x, tip.y)
+            lineTo(tip.x - u.x * h + n.x * h, tip.y - u.y * h + n.y * h)
+        }
+        drawPath(head, ink, style = Stroke(width = cache.line, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 }
 
@@ -481,6 +517,9 @@ private fun direction(from: Offset, to: Offset): Offset {
 
 private const val DOT_FRACTION = 0.28f
 private const val SELECT_SCALE = 1.06f
+
+/** The lift raises the piece by 4% of its 88% box: about 3.7% of the cell. */
+private const val SELECT_RISE = 0.037f
 private const val DRAG_SCALE = 1.15f
 private const val DRAG_LIFT_DP = 56f
 private const val CASTLE_STAGGER_MILLIS = 60L

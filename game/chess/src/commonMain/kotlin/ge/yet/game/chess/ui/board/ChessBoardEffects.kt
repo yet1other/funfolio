@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import ge.yet.game.chess.ui.common.ChessChromeColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
@@ -25,7 +29,6 @@ import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ge.yet.game.chess.component.game.ChessVisualEvent
 import ge.yet.game.chess.domain.model.ChessEnd
@@ -38,7 +41,6 @@ import ge.yet.game.uikit.game.popup.PopupPlacer
 import ge.yet.game.uikit.game.popup.PopupTier
 import ge.yet.game.uikit.motion.MaxReducedFadeMillis
 import ge.yet.game.uikit.motion.MotionTokens
-import ge.yet.game.uikit.theme.AnthropicSans
 import ge.yet.game.uikit.theme.AnthropicSerif
 import kotlin.math.sin
 
@@ -61,6 +63,7 @@ internal fun ChessBoardEffects(
     event: ChessVisualEvent?,
     geometry: BoardGeometry,
     labels: EffectLabels,
+    chrome: ChessChromeColors,
     reducedMotion: Boolean,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
@@ -90,7 +93,16 @@ internal fun ChessBoardEffects(
         val kingAnchor = moved.checkedKing?.let(geometry::cellCenter) ?: to
         when {
             end is ChessEnd.ByRule && end.outcome is ChessOutcome.Checkmate -> {
-                popups += BoardPopup(moved.id * 4 + 1, labels.checkmate, PopupTier.XL, kingAnchor, PopupBias.Center)
+                // Canvas `mate`: centred across the board on the row next to the king, so the king stays visible.
+                val king = moved.checkedKing?.let(geometry::cellRect)
+                val topHalf = king == null || king.center.y < geometry.boardSize / 2f
+                val y = when {
+                    king == null -> geometry.boardRect.center.y
+                    topHalf -> king.bottom
+                    else -> king.top
+                }
+                val bias = if (topHalf) PopupBias.Below else PopupBias.Above
+                popups += BoardPopup(moved.id * 4 + 1, labels.checkmate, PopupTier.XL, Offset(geometry.boardRect.center.x, y), bias)
                 if (!reducedMotion) {
                     withFrameMillis { now -> flecks.emit(kingAnchor, PopupTier.XL.particles, flecksColors, now, speedPx = geometry.cell * 5f) }
                     punch.snapTo(0f)
@@ -120,7 +132,7 @@ internal fun ChessBoardEffects(
             for (popup in popups) {
                 key(popup.id) {
                     Box(Modifier.layoutId(popup.key)) {
-                        PopupText(popup, reducedMotion) {
+                        PopupText(popup, geometry.cell, chrome, reducedMotion) {
                             placer.release(popup.key)
                             popups.remove(popup)
                         }
@@ -131,8 +143,13 @@ internal fun ChessBoardEffects(
     }
 }
 
+/**
+ * The canvas popup chip: a serif label on an Ivory (dark #252523) chip. S and
+ * M read in ink at the tier size; XL ("Checkmate") is Terracotta at 0.62 of a
+ * cell with a 3 dp Terracotta underline, as the canvas `mate` label.
+ */
 @Composable
-private fun PopupText(popup: BoardPopup, reducedMotion: Boolean, onFinished: () -> Unit) {
+private fun PopupText(popup: BoardPopup, cellPx: Float, chrome: ChessChromeColors, reducedMotion: Boolean, onFinished: () -> Unit) {
     val progress = remember { Animatable(0f) }
     val density = LocalDensity.current
     val risePx = with(density) { popup.tier.rise.toPx() }
@@ -141,17 +158,15 @@ private fun PopupText(popup: BoardPopup, reducedMotion: Boolean, onFinished: () 
         progress.animateTo(1f, tween(duration, easing = LinearEasing))
         onFinished()
     }
-    val scheme = MaterialTheme.colorScheme
-    val style = when (popup.tier) {
-        PopupTier.S -> TextStyle(fontFamily = AnthropicSans, fontWeight = FontWeight.SemiBold, fontSize = popup.tier.fontSize, color = scheme.onSurface)
-        PopupTier.M -> TextStyle(fontFamily = AnthropicSerif, fontSize = popup.tier.fontSize, color = scheme.onSurface)
-        PopupTier.L -> TextStyle(fontFamily = AnthropicSerif, fontSize = popup.tier.fontSize, color = scheme.primary)
-        PopupTier.XL -> TextStyle(fontFamily = AnthropicSerif, fontSize = popup.tier.fontSize, color = scheme.onSurface)
-    }
-    val background = if (popup.tier == PopupTier.S) scheme.surfaceContainerHigh else scheme.surface.copy(alpha = 0.86f)
+    val xl = popup.tier == PopupTier.XL || popup.tier == PopupTier.L
+    val fontSize = if (xl) with(density) { (cellPx * XL_CELL_FRACTION).toSp() } else popup.tier.fontSize
+    val style = TextStyle(fontFamily = AnthropicSerif, fontSize = fontSize, lineHeight = fontSize * 1.1f, color = if (xl) chrome.accent else chrome.ink)
+    val shape = RoundedCornerShape(if (xl) 14.dp else 10.dp)
+    val underline = with(density) { 3.dp.toPx() }
     Text(
         text = popup.text,
         style = style,
+        maxLines = 1,
         modifier = Modifier
             .clearAndSetSemantics { }
             .graphicsLayer {
@@ -165,10 +180,18 @@ private fun PopupText(popup: BoardPopup, reducedMotion: Boolean, onFinished: () 
                     scaleY = s
                 }
             }
-            .background(background, RoundedCornerShape(10.dp))
-            .padding(horizontal = 10.dp, vertical = 2.dp),
+            .clip(shape)
+            .background(chrome.chip)
+            .drawBehind {
+                if (xl) drawRect(chrome.accent, topLeft = Offset(0f, size.height - underline), size = Size(size.width, underline))
+            }
+            .padding(horizontal = if (xl) 14.dp else 10.dp, vertical = if (xl) 4.dp else 2.dp)
+            .padding(bottom = if (xl) 3.dp else 0.dp),
     )
 }
 
 /** Geometry rect helpers for callers that place overlays relative to cells. */
 internal fun BoardGeometry.cellRects(squares: List<Int>): List<Rect> = squares.map(::cellRect)
+
+/** The canvas mate label: font size 0.62 of a cell. */
+private const val XL_CELL_FRACTION = 0.62f
