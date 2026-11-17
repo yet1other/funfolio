@@ -258,6 +258,20 @@ class CheckersStoreTest {
     }
 
     @Test
+    fun the_next_tap_clears_the_hint() = runTest(dispatcher) {
+        val store = createCheckersStore(ai = FakeCheckersAi())
+        start(store, CheckersDraft(mode = CheckersMode.AI, level = CheckersAiLevel.NOVICE))
+        store.accept(Intent.Hint)
+        runCurrent()
+        assertNotNull(store.state.hint)
+        store.accept(Intent.TapSquare(sq("c3")))
+        runCurrent()
+        assertNull(store.state.hint)
+        assertEquals(sq("c3"), store.state.selected, "the tap still selects")
+        store.dispose()
+    }
+
+    @Test
     fun the_tutorial_runs_step_capture_and_double_jump() = runTest(dispatcher) {
         val repository = FakeCheckersRepository(tutorialSeen = false)
         val store = createCheckersStore(repository = repository)

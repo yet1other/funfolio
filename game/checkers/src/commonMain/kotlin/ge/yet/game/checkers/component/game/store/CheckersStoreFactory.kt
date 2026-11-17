@@ -167,6 +167,11 @@ internal class CheckersStoreFactory(
         }
 
         private fun onTap(square: Int) {
+            // The hint is shown until the next tap.
+            if (state().hint != null) {
+                hintJob?.cancel()
+                update { copy(hint = null) }
+            }
             val state = state()
             val position = state.position ?: return
             if (position.isOver) return

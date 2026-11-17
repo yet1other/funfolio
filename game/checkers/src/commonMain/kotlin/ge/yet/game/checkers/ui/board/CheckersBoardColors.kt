@@ -70,15 +70,10 @@ internal data class CheckersBoardColors(
     val dot: Color,
     val capture: Color,
     val check: Color,
-    val whiteStraightedge: Color,
-    val blackStraightedge: Color,
-    val stateOverlay: Color,
     /** The last move's from and to cells, light and dark squares. */
     val lastMoveLightCell: Color,
     val lastMoveDarkCell: Color,
     val bevelShade: Color,
-    /** Faint dashed lines to the next landings: StoneGray, WarmSilver in dark mode. */
-    val faintThread: Color,
 )
 
 @Composable
@@ -101,13 +96,9 @@ internal val LightBoardColors = CheckersBoardColors(
     dot = AnthropicNearBlack.copy(alpha = 0.6f),
     capture = AnthropicNearBlack.copy(alpha = 0.6f),
     check = CheckLight,
-    whiteStraightedge = TerracottaBrand.copy(alpha = 0.7f),
-    blackStraightedge = StoneGray,
-    stateOverlay = AnthropicNearBlack.copy(alpha = 0.08f),
     lastMoveLightCell = lastMoveTint(BoardLightCell, darkSquare = false),
     lastMoveDarkCell = lastMoveTint(BoardDarkCell, darkSquare = true),
     bevelShade = AnthropicNearBlack.copy(alpha = 0.18f),
-    faintThread = StoneGray,
 )
 
 internal val DarkBoardColors = CheckersBoardColors(
@@ -124,12 +115,8 @@ internal val DarkBoardColors = CheckersBoardColors(
     dot = Ivory.copy(alpha = 0.5f),
     capture = Ivory.copy(alpha = 0.5f),
     check = CheckDark,
-    whiteStraightedge = TerracottaBrand.copy(alpha = 0.7f),
-    blackStraightedge = StoneGray,
-    stateOverlay = Ivory.copy(alpha = 0.08f),
     lastMoveLightCell = lastMoveTint(BoardLightCellDark, darkSquare = false),
     lastMoveDarkCell = lastMoveTint(BoardDarkCellDark, darkSquare = true),
     // No shadows on true black: depth comes from lightness steps only.
     bevelShade = Color.Transparent,
-    faintThread = WarmSilver,
 )

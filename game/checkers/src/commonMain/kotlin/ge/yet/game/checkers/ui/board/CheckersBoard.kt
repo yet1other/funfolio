@@ -226,7 +226,7 @@ internal fun CheckersBoard(
 
         if (animating && ply != null) drawCaptureRun(geometry, ply, t, colors, disc, cache)
 
-        // Must-capture (canvas `mustR`): a dashed Terracotta ring of 18.5 units around each disc; it pulses ×1.1 once when a step is refused.
+        // Must-capture: a thin solid ring of 18.5 units around each disc; it pulses ×1.1 once, only when a step is refused.
         val ringScale = if (pulse.value < 1f) 1f + 0.1f * sin(pulse.value * PI.toFloat()) else 1f
         // While a path is built the rings give way to the stitch (canvas `path`).
         for (square in model.mustCapture.takeIf { model.path.isEmpty() }.orEmpty()) {
@@ -240,22 +240,19 @@ internal fun CheckersBoard(
             drawLine(colors.check, geometry.cellCenter(event.from), geometry.cellCenter(toward), cache.refused.width, StrokeCap.Round, cache.refused.pathEffect)
         }
 
-        // Legal steps: dots, 28% of the cell.
+        // Legal steps: a small solid dot, 18% of the cell. No motion.
         for (step in model.steps) {
-            drawCircle(colors.dot, geometry.cell * 0.14f, geometry.cellCenter(step.to))
+            drawCircle(colors.dot, geometry.cell * DOT_FRACTION / 2f, geometry.cellCenter(step.to))
         }
-        // The stitch path being built, then the next possible landings.
+        // The stitch path being built, then a knot outline on each possible next landing (no lines to them).
         if (model.path.size > 1) drawStitch(geometry, model.path, model.pieces, colors.selection, cache)
-        model.path.lastOrNull()?.takeIf { model.landings.isNotEmpty() }?.let { from ->
-            val origin = geometry.cellCenter(from)
-            for (landing in model.landings) {
-                drawLine(colors.faintThread, origin, geometry.cellCenter(landing), cache.faint.width, StrokeCap.Round, cache.faint.pathEffect)
-            }
+        if (model.path.isNotEmpty()) {
             for (landing in model.landings) {
                 drawCircle(colors.selection, cache.nextKnot, geometry.cellCenter(landing), style = cache.knotOutline)
             }
         }
-        model.hint?.let { drawStitch(geometry, it.path, model.pieces, colors.selection, cache) }
+        // Hint: the only line with an arrowhead, one thin dashed thread; the next tap clears it.
+        model.hint?.let { drawHint(geometry, it.path, colors.selection, cache) }
 
         if (dragFrom >= 0) {
             model.pieces[dragFrom]?.let { piece ->
@@ -288,12 +285,14 @@ internal class StitchCache(cell: Float, density: Float) {
     /** A reached landing: a filled knot of 0.14 cell. */
     val knot = cell * 0.14f
 
-    /** A possible next landing: a dashed knot ring of 0.2 cell, 2.4 dp, dashed 4/3. */
+    /** A possible next landing: a thin solid knot ring of 0.2 cell, 1.5 dp. */
     val nextKnot = cell * 0.2f
-    val knotOutline = Stroke(width = 2.4f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 3f * density)))
+    val knotOutline = Stroke(width = 1.5f * density)
 
-    /** Faint dashed lines to the next landings: 2 dp, dashed 4/6. */
-    val faint = Stroke(width = 2f * density, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 6f * density)))
+    /** The hint: one 1.5 dp thread dashed 6/4, an open head 0.22 cell short of the last landing. */
+    val hint = Stroke(width = 1.5f * density, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f * density, 4f * density)))
+    val headGap = cell * 0.22f
+    val headSize = cell * 0.16f
 
     /** A refused step: 2.4 dp, dashed 2/4. */
     val refused = Stroke(width = 2.4f * density, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f * density, 4f * density)))
@@ -452,6 +451,26 @@ private fun DrawScope.drawCaptureRun(
     }
 }
 
+/** The hint: a thin dashed thread through [path] with an open chevron before the last landing. */
+private fun DrawScope.drawHint(geometry: BoardGeometry, path: List<Int>, color: Color, cache: StitchCache) {
+    if (path.size < 2) return
+    val target = geometry.cellCenter(path.last())
+    val u = direction(geometry.cellCenter(path[path.lastIndex - 1]), target)
+    val tip = target - u * cache.headGap
+    for (i in 1 until path.size) {
+        val end = if (i == path.lastIndex) tip else geometry.cellCenter(path[i])
+        drawLine(color, geometry.cellCenter(path[i - 1]), end, cache.hint.width, StrokeCap.Round, cache.hint.pathEffect)
+    }
+    val h = cache.headSize
+    val n = Offset(-u.y, u.x)
+    val head = Path().apply {
+        moveTo(tip.x - u.x * h - n.x * h, tip.y - u.y * h - n.y * h)
+        lineTo(tip.x, tip.y)
+        lineTo(tip.x - u.x * h + n.x * h, tip.y - u.y * h + n.y * h)
+    }
+    drawPath(head, color, style = Stroke(width = cache.hint.width, cap = StrokeCap.Round, join = StrokeJoin.Round))
+}
+
 private fun direction(from: Offset, to: Offset): Offset {
     val dx = to.x - from.x
     val dy = to.y - from.y
@@ -459,6 +478,8 @@ private fun direction(from: Offset, to: Offset): Offset {
     return if (d == 0f) Offset.Zero else Offset(dx / d, dy / d)
 }
 
+/** A legal step: a solid dot 18% of the cell across. */
+private const val DOT_FRACTION = 0.18f
 private const val LIFT_SCALE = 1.06f
 private const val DRAG_SCALE = 1.15f
 private const val NUDGE_MILLIS = 240

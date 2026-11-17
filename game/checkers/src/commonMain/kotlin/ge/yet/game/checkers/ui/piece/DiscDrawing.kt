@@ -1,7 +1,6 @@
 package ge.yet.game.checkers.ui.piece
 
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -38,9 +37,9 @@ internal class DiscStyle(cell: Float, density: Float, colors: CheckersBoardColor
 
     val bevel = 1f * density
 
-    /** The must-capture ring: radius 18.5 units, 2.4 wide, dashed 4/3 units. */
+    /** The must-capture ring: radius 18.5 units, a thin solid 1.5 dp line. */
     val mustRadius = 18.5f * unit
-    val mustRing = Stroke(width = 2.4f * unit, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * unit, 3f * unit)))
+    val mustRing = Stroke(width = 1.5f * density)
 
     val outlineInk = colors.whiteOutline
 }
