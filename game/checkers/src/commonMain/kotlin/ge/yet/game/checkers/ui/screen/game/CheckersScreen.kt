@@ -57,6 +57,7 @@ import ge.yet.game.checkers.ui.board.EffectLabels
 import ge.yet.game.checkers.ui.board.rememberCheckersBoardColors
 import ge.yet.game.checkers.ui.common.colorRes
 import ge.yet.game.checkers.ui.common.levelRes
+import ge.yet.game.checkers.ui.tutorial.CheckersTutorialOverlay
 import ge.yet.game.uikit.motion.rememberReducedMotion
 
 internal object CheckersScreenTags {
@@ -206,6 +207,9 @@ private fun BoardArea(state: CheckersStore.State, position: CheckersPosition, fl
                     modifier = Modifier.fillMaxSize(),
                 )
                 CheckersBoardSemantics(model, geometry) { onIntent(Intent.TapSquare(it)) }
+            }
+            state.tutorial?.let { step ->
+                CheckersTutorialOverlay(step = step, state = state, geometry = geometry, onSkip = { onIntent(Intent.SkipTutorial) })
             }
             CheckersAnnouncer(position.lastPly, state.path, state.landings)
         }
