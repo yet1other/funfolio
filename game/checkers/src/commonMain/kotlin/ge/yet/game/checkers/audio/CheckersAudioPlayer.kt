@@ -17,4 +17,7 @@ internal interface CheckersAudioPlayer {
     fun onLoss()
     fun onDraw()
     fun onNewBest()
+
+    /** The board's tension in 0..1 (see [CheckersTension]); called when the position changes. */
+    fun setTension(level: Float)
 }

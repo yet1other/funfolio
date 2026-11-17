@@ -51,6 +51,9 @@ internal class FakeCheckersAi(var script: (CheckersRules) -> CheckersMove? = { i
 
 internal class RecordingCheckersAudio : CheckersAudioPlayer {
     val events = mutableListOf<String>()
+    /** Tension levels, kept apart from [events] so event-order assertions stay unchanged. */
+    val tensions = mutableListOf<Float>()
+    override fun setTension(level: Float) { tensions += level }
     override fun start() { events += "start" }
     override fun onSelect() { events += "select" }
     override fun onStep() { events += "step" }

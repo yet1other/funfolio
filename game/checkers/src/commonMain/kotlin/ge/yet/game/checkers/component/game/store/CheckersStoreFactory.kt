@@ -9,6 +9,7 @@ import dev.zacsweers.metro.Inject
 import ge.yet.game.checkers.ai.CheckersAiLevel
 import ge.yet.game.checkers.ai.CheckersAiRunner
 import ge.yet.game.checkers.audio.CheckersAudioPlayer
+import ge.yet.game.checkers.audio.CheckersTension
 import ge.yet.game.checkers.component.game.CheckersVisualEvent
 import ge.yet.game.checkers.component.game.store.CheckersStore.CheckersDraft
 import ge.yet.game.checkers.component.game.store.CheckersStore.Intent
@@ -84,7 +85,17 @@ internal class CheckersStoreFactory(
         private var nextEventId = 1L
         private var nextThinkId = 1L
 
-        private fun update(transform: State.() -> State) = dispatch(Msg(transform))
+        private var tensionPosition: CheckersPosition? = null
+
+        private fun update(transform: State.() -> State) {
+            dispatch(Msg(transform))
+            // The music's intensity follows the position, and only when a new position is shown.
+            val position = state().position
+            if (position != null && position !== tensionPosition) {
+                tensionPosition = position
+                audio.setTension(CheckersTension.of(position))
+            }
+        }
 
         override fun executeAction(action: Action) {
             when (action) {

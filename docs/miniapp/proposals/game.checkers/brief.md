@@ -159,14 +159,18 @@ Skip is available.
 
 | Role | Trigger | Source |
 |---|---|---|
-| Ambience | open | `SoftRain` at low density (distinct from Chess's `ForestNight`) |
-| select | select | `PlacementClick` |
-| step | step | `WoodenPlacementThock`, higher and shorter than Chess |
-| landing | each knot added | game declaration: a plucked string, +2 semitones per landing |
-| hop | each jump during playback | short thock |
-| blocked | illegal / must capture | the blocked tone (shared voice family with Chess, different contour) |
-| king | promotion | `PowerUp` |
-| win | win | `SuccessSweep` |
+| Music | open | Original "summer porch" in G Mixolydian, 88 BPM: a game-owned wooden marimba over a walking bass, swung eighths, no kick drum |
+| Intensity | position change | `intensity` control from `CheckersTension`: calm on a full board, higher with few discs, a lift while a capture waits. It fades in off-beat plucked stabs, then a soft wood tick |
+| select | select | game declaration: a barely audible touch on a disc's rim |
+| step | step | game declaration: a flat wooden disc set down, brighter and flatter than Chess, five seeded variants that never repeat back to back |
+| landing | each knot added | game declaration: a wooden mallet note, F4 then +2 semitones per landing |
+| hop | each jump during playback | the step's family, lighter and higher |
+| blocked | illegal / must capture | game declaration: a dull, very short muted knock |
+| king | promotion | game declaration: G4 struck, D5 blooming in |
+| win | win | game declaration: a G4–A4–B4–D5–G5 mallet cadence |
+| loss | loss | game declaration: a calm D5–C5–A4–G4 mallet cadence |
+| draw | draw | game declaration: two suspended chords (F–G–C, G–A–D) |
+| stamp | new best | game declaration: a paper stamp on a desk |
 
 ## Accessibility
 

@@ -4,6 +4,7 @@ import ge.yet.game.checkers.FakeCheckersAi
 import ge.yet.game.checkers.FakeCheckersRepository
 import ge.yet.game.checkers.RecordingCheckersAudio
 import ge.yet.game.checkers.ai.CheckersAiLevel
+import ge.yet.game.checkers.audio.CheckersTension
 import ge.yet.game.checkers.component.game.CheckersVisualEvent
 import ge.yet.game.checkers.component.game.store.CheckersStore.CheckersDraft
 import ge.yet.game.checkers.component.game.store.CheckersStore.Intent
@@ -101,6 +102,17 @@ class CheckersStoreTest {
         runCurrent()
         assertEquals("c3:e5", store.state.position?.plies?.single()?.move?.notation)
         assertTrue("landing_1" in audio.events && "hop" in audio.events)
+        store.dispose()
+    }
+
+    @Test
+    fun the_music_tension_follows_the_shown_position() = runTest(dispatcher) {
+        val audio = RecordingCheckersAudio()
+        val store = createCheckersStore(repository = twoPlayers("w:c3,g3:d4,b8"), audio = audio)
+        advanceUntilIdle()
+        val position = requireNotNull(store.state.position)
+        assertEquals(CheckersTension.of(position), audio.tensions.last())
+        assertTrue(audio.tensions.last() > CheckersTension.OPENING, "a waiting capture on a thin board is tense")
         store.dispose()
     }
 
