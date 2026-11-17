@@ -17,7 +17,7 @@ import kotlin.math.min
  * viewport is taller than wide, both stacked in a column beside the board when
  * it is wider than tall. Same components, same order; nothing else adapts.
  * The board is centred in the space left. It never shrinks below
- * [minBoardSide] (8 × 36 dp cells plus the coordinate margin) for large type:
+ * [minBoardSide] (8 × 36 dp cells plus the 22 dp coordinate margin) for large type:
  * the strip below scrolls instead.
  */
 @Composable
@@ -29,7 +29,7 @@ internal fun CheckersFitLayout(
     gap: Dp = 8.dp,
     sideColumnMin: Dp = 220.dp,
     sideColumnMax: Dp = 360.dp,
-    minBoardSide: Dp = 302.dp,
+    minBoardSide: Dp = 310.dp,
 ) {
     Layout(
         contents = listOf(top, board, bottom),
