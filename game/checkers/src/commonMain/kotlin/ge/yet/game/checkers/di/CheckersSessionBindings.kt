@@ -18,13 +18,13 @@ import ge.yet.game.checkers.component.result.CheckersResultComponent
 import ge.yet.game.checkers.component.result.DefaultCheckersResultComponentFactory
 import ge.yet.game.checkers.component.root.DefaultRootComponentFactory
 import ge.yet.game.checkers.component.root.RootComponent
-import ge.yet.game.checkers.data.InMemoryCheckersRepository
+import ge.yet.game.checkers.data.CheckersPersistence
 import ge.yet.game.checkers.domain.repository.CheckersRepository
 import ge.yet.game.miniapp.metro.MiniAppSessionScope
 
 @BindingContainer
 abstract class CheckersSessionBindings {
-    @Binds internal abstract fun bindRepository(impl: InMemoryCheckersRepository): CheckersRepository
+    @Binds internal abstract fun bindRepository(impl: CheckersPersistence): CheckersRepository
     @Binds internal abstract fun bindAudio(impl: SilentCheckersAudioPlayer): CheckersAudioPlayer
     @Binds internal abstract fun bindAi(impl: DefaultCheckersAiRunner): CheckersAiRunner
     @Binds internal abstract fun bindCoin(impl: DefaultCheckersCoin): CheckersCoin
