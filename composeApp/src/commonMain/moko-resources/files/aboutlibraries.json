@@ -3595,6 +3595,28 @@
             ]
         },
         {
+            "uniqueId": "io.github.cvb941:kchesslib",
+            "artifactVersion": "06e1740 (ported source)",
+            "name": "kchesslib",
+            "description": "Chess rules core (board, legal move generation, SAN and FEN) ported into the Chess game from kchesslib, a Kotlin Multiplatform fork of bhlangonijr/chesslib. Modified: package, visibility, removed pgn/game/unicode.",
+            "website": "https://github.com/cvb941/kchesslib",
+            "developers": [
+                {
+                    "name": "Lukas Kusik"
+                },
+                {
+                    "name": "Ben-Hur Carlos Vieira Langoni Junior"
+                }
+            ],
+            "scm": {
+                "url": "https://github.com/cvb941/kchesslib"
+            },
+            "licenses": [
+                "Apache-2.0"
+            ],
+            "funding": []
+        },
+        {
             "uniqueId": "javax.inject:javax.inject",
             "artifactVersion": "1",
             "name": "javax.inject",
