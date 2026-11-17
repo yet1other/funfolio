@@ -52,7 +52,8 @@ internal class DefaultRootComponent(
     override val frameMode: Value<MiniAppFrameMode> = stack.map { children ->
         when (children.active.instance) {
             is RootComponent.Child.Playing -> MiniAppFrameMode.Standard
-            is RootComponent.Child.Result -> MiniAppFrameMode.ContentOnly
+            // The canvas keeps the host bar (Back, level tab, Settings) over the result panel.
+            is RootComponent.Child.Result -> MiniAppFrameMode.Standard
         }
     }
 

@@ -80,10 +80,4 @@
     <string name="checkers_level_beaten">Level %1$d beaten</string>
 
     <string name="checkers_tutorial_skip">Skip</string>
-    <string name="checkers_level_label">Level %1$d · %2$s</string>
-    <string name="checkers_result_score">%1$s</string>
-    <string name="checkers_result_draw_score">Draw</string>
-    <string name="checkers_result_detail">%1$s. %2$s</string>
-    <string name="checkers_reason_no_pieces">%1$s has no pieces left.</string>
-    <string name="checkers_reason_no_moves">%1$s has no legal move.</string>
 </resources>

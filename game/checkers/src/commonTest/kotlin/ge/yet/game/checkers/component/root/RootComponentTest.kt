@@ -75,7 +75,7 @@ class RootComponentTest {
         val result = assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component
         assertEquals(CheckersResultKind.NO_PIECES, result.snapshot.kind)
         assertEquals(true, result.snapshot.whiteWon)
-        assertEquals(MiniAppFrameMode.ContentOnly, root.frameMode.value)
+        assertEquals(MiniAppFrameMode.Standard, root.frameMode.value, "the host bar stays over the result panel")
         assertFalse(root.handleBack())
     }
 
