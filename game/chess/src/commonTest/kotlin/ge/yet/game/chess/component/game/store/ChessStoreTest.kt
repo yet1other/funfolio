@@ -5,6 +5,7 @@ import ge.yet.game.chess.FakeChessAi
 import ge.yet.game.chess.FakeChessRepository
 import ge.yet.game.chess.RecordingChessAudio
 import ge.yet.game.chess.ai.ChessAiLevel
+import ge.yet.game.chess.audio.ChessTension
 import ge.yet.game.chess.component.game.ChessVisualEvent
 import ge.yet.game.chess.component.game.store.ChessStore.ChessDraft
 import ge.yet.game.chess.component.game.store.ChessStore.Intent
@@ -211,6 +212,19 @@ class ChessStoreTest {
         store.accept(Intent.Drop(sq("g1"), sq("f3")))
         runCurrent()
         assertEquals("Nf3", store.state.position?.plies?.first()?.san)
+        store.dispose()
+    }
+
+    @Test
+    fun the_music_tension_follows_the_shown_position() = runTest(dispatcher) {
+        val audio = RecordingChessAudio()
+        val store = createChessStore(audio = audio)
+        start(store)
+        assertEquals(ChessTension.OPENING, audio.tensions.last(), "a full board is the calm opening level")
+        val calls = audio.tensions.size
+        store.accept(Intent.Drop(sq("e2"), sq("e4")))
+        runCurrent()
+        assertTrue(audio.tensions.size > calls, "a new position reports its tension")
         store.dispose()
     }
 

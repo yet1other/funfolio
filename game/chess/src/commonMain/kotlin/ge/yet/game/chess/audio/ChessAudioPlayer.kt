@@ -14,4 +14,7 @@ internal interface ChessAudioPlayer {
     fun onCheckmate()
     fun onDraw()
     fun onNewBest()
+
+    /** The board's tension in 0..1 (see [ChessTension]); called when the position changes. */
+    fun setTension(level: Float)
 }

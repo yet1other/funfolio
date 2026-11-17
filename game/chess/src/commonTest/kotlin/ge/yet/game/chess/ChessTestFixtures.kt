@@ -54,6 +54,9 @@ internal class FakeChessAi(var script: (ChessRules) -> ChessMove? = { it.legalMo
 
 internal class RecordingChessAudio : ChessAudioPlayer {
     val events = mutableListOf<String>()
+    /** Tension levels, kept apart from [events] so event-order assertions stay unchanged. */
+    val tensions = mutableListOf<Float>()
+    override fun setTension(level: Float) { tensions += level }
     override fun start() { events += "start" }
     override fun onSelect() { events += "select" }
     override fun onMove(capture: Boolean, castle: Boolean) { events += if (castle) "castle" else if (capture) "capture" else "move" }

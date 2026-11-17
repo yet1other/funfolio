@@ -213,15 +213,18 @@ On launch, an unfinished game resumes at the same ply, with the last move line s
 
 | Role | Trigger | Source |
 |---|---|---|
-| Ambience | game open | `ForestNight` at low density (quiet room); music off by default |
-| select | select a piece | `PlacementClick` short |
-| move | any move | `WoodenPlacementThock` |
-| capture | capture | `WoodenPlacementThock` + a noise slap (game declaration) |
-| check | check | `GlassBell` single note, mid register |
-| blocked | illegal drop | a low two-step muted tone (game declaration; not the same voice as check) |
-| promote | promotion | `PowerUp` tuned softer |
-| mate | checkmate | `SuccessSweep` + `GlassBell` cadence |
-| draw | draw | `SoftPad` two chords |
+| Music | game open | Original "study at night" in D Dorian, 66 BPM: a game-owned felt-struck piano over swelling open-fifth pad dyads; no drums. The host's Music setting decides whether it plays |
+| Intensity | position change | `intensity` control from `ChessTension`: low in the opening, higher as material leaves the board, a lift in check. It fades in a low felt pulse, then a high glint line |
+| select | select a piece | game declaration: a barely audible felt touch |
+| move | any move | game declaration: a weighted wooden piece set down (body thump, woody tock, small click), five seeded variants that never repeat back to back |
+| capture | capture | game declaration: a second, lighter and higher wooden knock layered on the move |
+| castle | castle | the move's family, lower, layered on the king's move |
+| check | check | game declaration: a soft low bell on A3 with a sub-octave |
+| blocked | illegal drop | game declaration: a dull, muted knock, quieter than a move |
+| promote | promotion | game declaration: D4 struck, A4 blooming in |
+| mate | checkmate | game declaration: a G4–A4–B4–D5 cadence over a low D bell |
+| draw | draw | game declaration: two suspended chords (C–F–G, D–G–A) |
+| stamp | new best | game declaration: a paper stamp on a desk |
 
 ## Accessibility
 
