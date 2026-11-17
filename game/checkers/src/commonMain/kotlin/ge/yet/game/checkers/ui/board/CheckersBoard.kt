@@ -127,8 +127,14 @@ internal fun CheckersBoard(
     var nudgeFrom by remember { mutableIntStateOf(-1) }
     var nudgeToward by remember { mutableIntStateOf(-1) }
     val event = model.event
+    val played = rememberPlayedEvent()
 
     LaunchedEffect(event?.id, reducedMotion) {
+        // A recreated board shows the settled position instead of replaying the last event.
+        if (event == null || !played.claim(event.id)) {
+            run.snapTo(Float.MAX_VALUE)
+            return@LaunchedEffect
+        }
         when (event) {
             is CheckersVisualEvent.Moved -> {
                 val total = StitchTimeline.total(event.ply)
@@ -197,10 +203,8 @@ internal fun CheckersBoard(
         val t = run.value
         val animating = moved != null && t < StitchTimeline.total(moved.ply)
 
-        // The last move stays sewn at 40% until the next one.
-        model.lastPly?.takeIf { !animating }?.let { ply ->
-            drawThread(geometry, ply.move.path, colors.selection.copy(alpha = 0.4f), cache.thread)
-        }
+        // The last move: its from and to cells tinted, also while it animates (the run draws over them).
+        model.lastPly?.let { ply -> drawLastMove(geometry, ply.move, colors) }
         model.selected?.let { drawSelection(geometry, it, colors.selection, cache) }
 
         // Discs.
@@ -313,6 +317,13 @@ private fun DrawScope.drawCells(geometry: BoardGeometry, colors: CheckersBoardCo
             val color = if (CheckersSquare.isDark(square)) colors.darkCell else colors.lightCell
             drawRect(color, geometry.cellTopLeft(square), Size(geometry.cell, geometry.cell))
         }
+    }
+}
+
+/** The last ply's from and to cells, tinted flat (no outline, thread or knot). Play is on dark squares only. */
+private fun DrawScope.drawLastMove(geometry: BoardGeometry, move: CheckersMove, colors: CheckersBoardColors) {
+    for (square in intArrayOf(move.from, move.to)) {
+        drawRect(colors.lastMoveDarkCell, geometry.cellTopLeft(square), Size(geometry.cell, geometry.cell))
     }
 }
 

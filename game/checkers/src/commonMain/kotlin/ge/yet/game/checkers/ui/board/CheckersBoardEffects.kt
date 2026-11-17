@@ -74,8 +74,12 @@ internal fun CheckersBoardEffects(
     val punchPx = with(LocalDensity.current) { PopupTier.XL.punch.toPx() }
     val fleckColors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.tertiary)
 
+    val played = rememberPlayedEvent()
+
     LaunchedEffect(event?.id) {
         val moved = event as? CheckersVisualEvent.Moved ?: return@LaunchedEffect
+        // A recreated board does not replay the last move's popups, flecks or punch.
+        if (!played.claim(moved.id)) return@LaunchedEffect
         val ply = moved.ply
         val to = geometry.cellCenter(ply.move.to)
         val n = ply.move.captured.size
