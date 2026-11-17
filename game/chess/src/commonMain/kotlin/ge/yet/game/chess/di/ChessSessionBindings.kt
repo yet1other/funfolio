@@ -18,13 +18,13 @@ import ge.yet.game.chess.component.result.ChessResultComponent
 import ge.yet.game.chess.component.result.DefaultChessResultComponentFactory
 import ge.yet.game.chess.component.root.DefaultRootComponentFactory
 import ge.yet.game.chess.component.root.RootComponent
-import ge.yet.game.chess.data.InMemoryChessRepository
+import ge.yet.game.chess.data.ChessPersistence
 import ge.yet.game.chess.domain.repository.ChessRepository
 import ge.yet.game.miniapp.metro.MiniAppSessionScope
 
 @BindingContainer
 abstract class ChessSessionBindings {
-    @Binds internal abstract fun bindRepository(impl: InMemoryChessRepository): ChessRepository
+    @Binds internal abstract fun bindRepository(impl: ChessPersistence): ChessRepository
     @Binds internal abstract fun bindAudio(impl: SilentChessAudioPlayer): ChessAudioPlayer
     @Binds internal abstract fun bindAi(impl: DefaultChessAiRunner): ChessAiRunner
     @Binds internal abstract fun bindCoin(impl: DefaultChessCoin): ChessCoin
