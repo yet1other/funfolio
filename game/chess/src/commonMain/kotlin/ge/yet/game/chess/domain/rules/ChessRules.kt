@@ -29,7 +29,7 @@ import ge.yet.game.chess.engine.chesslib.move.MoveList
 internal class ChessRules private constructor(
     private val board: Board,
     /** Zobrist keys of every position of the game so far, the current one last. */
-    private val keys: MutableList<Long>,
+    private val keys: LongList,
     private val played: MutableList<ChessMove>,
 ) {
     val sideToMove: ChessColor get() = board.sideToMove.toColor()
@@ -45,10 +45,24 @@ internal class ChessRules private constructor(
     /** FEN full-move number. */
     val fullMoveNumber: Int get() = board.moveCounter
 
-    /** The port's Zobrist key of the current position. */
-    val zobristKey: Long get() = board.zobristKey
+    /**
+     * The port's Zobrist key of the current position, as the port keeps it up to
+     * date move by move (pieces, side to move, castling rights and an en-passant
+     * square only when a capture there is possible).
+     */
+    val zobristKey: Long get() = board.incrementalHashKey
 
     fun pieceAt(square: Int): ChessPiece? = board.getPiece(Square.squareAt(square)).toChessPiece()
+
+    /**
+     * Fills [into] (64 entries) with `ChessPiece.ordinal + 1` per square, 0 for empty.
+     * A fast snapshot for evaluation.
+     */
+    fun pieceCodes(into: IntArray) {
+        for (square in 0 until ChessSquare.COUNT) {
+            into[square] = board.getPiece(squares[square]).toChessPiece()?.let { it.ordinal + 1 } ?: 0
+        }
+    }
 
     /** Every legal move for the side to move. */
     fun legalMoves(): List<ChessMove> = board.legalMoves().map { it.toChessMove() }
@@ -56,8 +70,8 @@ internal class ChessRules private constructor(
     fun legalMovesFrom(square: Int): List<ChessMove> = legalMoves().filter { it.from == square }
 
     /** Legal captures (including en passant and capturing promotions), for quiescence search. */
-    fun legalCaptures(): List<ChessMove> = board.legalMoves()
-        .filter { isCaptureRaw(it) }
+    fun legalCaptures(): List<ChessMove> = board.pseudoLegalCaptures()
+        .filter { isCaptureRaw(it) && board.isMoveLegal(it, false) }
         .map { it.toChessMove() }
 
     fun isLegal(move: ChessMove): Boolean = legalMoves().contains(move)
@@ -95,7 +109,7 @@ internal class ChessRules private constructor(
      */
     fun playUnchecked(move: ChessMove) {
         board.doMove(move.toRaw(), false)
-        keys += board.zobristKey
+        keys.add(board.incrementalHashKey)
         played += move
     }
 
@@ -103,7 +117,7 @@ internal class ChessRules private constructor(
     fun undoMove(): ChessMove? {
         if (played.isEmpty()) return null
         board.undoMove()
-        keys.removeAt(keys.lastIndex)
+        keys.removeLast()
         return played.removeAt(played.lastIndex)
     }
 
@@ -116,8 +130,17 @@ internal class ChessRules private constructor(
 
     /** How many times the current position has occurred in this game, including now. */
     fun repetitionCount(): Int {
-        val current = keys.last()
-        return keys.count { it == current }
+        // Only positions since the last capture or pawn move can repeat, with the same side to move.
+        val last = keys.size - 1
+        val current = keys[last]
+        val earliest = (last - board.halfMoveCounter).coerceAtLeast(0)
+        var count = 1
+        var index = last - 2
+        while (index >= earliest) {
+            if (keys[index] == current) count++
+            index -= 2
+        }
+        return count
     }
 
     /** 100 plies without a capture or a pawn move. */
@@ -177,7 +200,7 @@ internal class ChessRules private constructor(
     }
 
     /** An independent copy with the same position and repetition history. */
-    fun copy(): ChessRules = ChessRules(board.clone(), keys.toMutableList(), played.toMutableList())
+    fun copy(): ChessRules = ChessRules(board.clone(), keys.copy(), played.toMutableList())
 
     private fun isCaptureRaw(move: Move): Boolean {
         if (board.getPiece(move.to) != Piece.NONE) return true
@@ -186,27 +209,20 @@ internal class ChessRules private constructor(
     }
 
     private fun insufficientMaterial(): Boolean {
-        val minors = ArrayList<Pair<ChessPiece, Int>>(4)
-        for (square in 0 until ChessSquare.COUNT) {
-            val piece = pieceAt(square) ?: continue
-            when (piece.type) {
-                ChessPieceType.KING -> Unit
-                ChessPieceType.BISHOP, ChessPieceType.KNIGHT -> {
-                    minors += piece to square
-                    if (minors.size > 2) return false
-                }
-                else -> return false
-            }
-        }
-        return when (minors.size) {
-            0 -> true
-            1 -> true
-            2 -> {
-                val (a, sa) = minors[0]
-                val (b, sb) = minors[1]
-                a.type == ChessPieceType.BISHOP && b.type == ChessPieceType.BISHOP &&
-                    a.color != b.color && ChessSquare.isLight(sa) == ChessSquare.isLight(sb)
-            }
+        val heavy = board.getBitboard(Piece.WHITE_PAWN) or board.getBitboard(Piece.BLACK_PAWN) or
+            board.getBitboard(Piece.WHITE_ROOK) or board.getBitboard(Piece.BLACK_ROOK) or
+            board.getBitboard(Piece.WHITE_QUEEN) or board.getBitboard(Piece.BLACK_QUEEN)
+        if (heavy != 0L) return false
+        val whiteBishops = board.getBitboard(Piece.WHITE_BISHOP)
+        val blackBishops = board.getBitboard(Piece.BLACK_BISHOP)
+        val knights = board.getBitboard(Piece.WHITE_KNIGHT) or board.getBitboard(Piece.BLACK_KNIGHT)
+        val minors = (whiteBishops or blackBishops or knights).countOneBits()
+        return when (minors) {
+            0, 1 -> true // K v K, K+B v K, K+N v K
+            2 -> knights == 0L &&
+                whiteBishops.countOneBits() == 1 && blackBishops.countOneBits() == 1 &&
+                ChessSquare.isLight(whiteBishops.countTrailingZeroBits()) ==
+                ChessSquare.isLight(blackBishops.countTrailingZeroBits())
             else -> false
         }
     }
@@ -226,7 +242,7 @@ internal class ChessRules private constructor(
             }
             require(board.getBitboard(Piece.WHITE_KING).countOneBits() == 1 &&
                 board.getBitboard(Piece.BLACK_KING).countOneBits() == 1) { "bad FEN: $fen" }
-            return ChessRules(board, mutableListOf(board.zobristKey), mutableListOf())
+            return ChessRules(board, LongList().apply { add(board.incrementalHashKey) }, mutableListOf())
         }
 
         /**
@@ -244,6 +260,31 @@ internal class ChessRules private constructor(
         }
     }
 }
+
+/** A growable list of primitive longs, so repetition keys are not boxed. */
+internal class LongList(capacity: Int = 128) {
+    private var data = LongArray(capacity)
+    var size: Int = 0
+        private set
+
+    operator fun get(index: Int): Long = data[index]
+
+    fun add(value: Long) {
+        if (size == data.size) data = data.copyOf(data.size * 2)
+        data[size++] = value
+    }
+
+    fun removeLast() {
+        check(size > 0)
+        size--
+    }
+
+    fun copy(): LongList = LongList(data.size).also { copy ->
+        for (i in 0 until size) copy.add(data[i])
+    }
+}
+
+private val squares: Array<Square> = Array(ChessSquare.COUNT) { Square.squareAt(it) }
 
 private val pieceTable: Array<ChessPiece?> = Piece.entries.map { piece ->
     val side = piece.pieceSide
@@ -285,11 +326,11 @@ private fun Move.toChessMove(): ChessMove = ChessMove(
 )
 
 private fun ChessMove.toRaw(): Move {
-    val toSquare = Square.squareAt(to)
+    val toSquare = squares[to]
     val promo = promotion?.let { type ->
         // A pawn promotes on rank 8 for White and rank 1 for Black.
         val side = if (ChessSquare.rank(to) == 7) Side.WHITE else Side.BLACK
         Piece.make(side, type.toPortType())
     } ?: Piece.NONE
-    return Move(Square.squareAt(from), toSquare, promo)
+    return Move(squares[from], toSquare, promo)
 }
