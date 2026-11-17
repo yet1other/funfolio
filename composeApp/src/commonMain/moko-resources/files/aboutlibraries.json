@@ -2594,6 +2594,25 @@
             ]
         },
         {
+            "uniqueId": "com.github.czlonkowski:polish-draughts-java",
+            "artifactVersion": "fa18e8c (ported source)",
+            "name": "polish-draughts-java",
+            "description": "Draughts rules and computer opponent ported to Kotlin into the Checkers game from polish-draughts-java (Russian rules used). Modified: translated to Kotlin, package, visibility.",
+            "website": "https://github.com/czlonkowski/polish-draughts-java",
+            "developers": [
+                {
+                    "name": "Romuald Członkowski, AiAdvisors"
+                }
+            ],
+            "scm": {
+                "url": "https://github.com/czlonkowski/polish-draughts-java"
+            },
+            "licenses": [
+                "MIT"
+            ],
+            "funding": []
+        },
+        {
             "uniqueId": "com.google.android.datatransport:transport-api",
             "artifactVersion": "5.0.0",
             "name": "com.google.android.datatransport:transport-api",
