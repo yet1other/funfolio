@@ -1,37 +1,117 @@
 package ge.yet.game.checkers.component.root
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.value.MutableValue
+import com.arkivanov.decompose.router.stack.ChildStack
+import com.arkivanov.decompose.router.stack.StackNavigation
+import com.arkivanov.decompose.router.stack.childStack
+import com.arkivanov.decompose.router.stack.navigate
+import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.update
-import com.arkivanov.essenty.lifecycle.doOnDestroy
-import ge.yet.game.checkers.CheckersGameAction
-import ge.yet.game.checkers.CheckersGameEngine
-import ge.yet.game.checkers.CheckersGameState
-import ge.yet.game.checkers.DefaultCheckersGameEngine
+import com.arkivanov.decompose.value.operator.map
+import dev.zacsweers.metro.Inject
+import ge.yet.game.checkers.component.game.CheckersComponent
+import ge.yet.game.checkers.component.game.store.CheckersStore
+import ge.yet.game.checkers.component.result.CheckersResultComponent
+import ge.yet.game.checkers.component.result.CheckersResultSnapshot
+import ge.yet.game.miniapp.compose.MiniAppFrameMode
+import kotlinx.serialization.Serializable
 
-interface RootComponent {
-    val model: Value<Model>
+/** The session-owned root: Playing, with Result pushed on top when a game ends. */
+internal interface RootComponent {
+    val stack: Value<ChildStack<*, Child>>
+    val frameMode: Value<MiniAppFrameMode>
 
-    fun dispatch(action: CheckersGameAction)
+    /** False hands Back to the host, which leaves the MiniApp. */
+    fun handleBack(): Boolean
 
-    data class Model(
-        val state: CheckersGameState = CheckersGameState(),
-    )
+    sealed interface Child {
+        class Playing(val component: CheckersComponent) : Child
+        class Result(val component: CheckersResultComponent) : Child
+    }
+
+    fun interface Factory {
+        fun create(componentContext: ComponentContext): RootComponent
+    }
 }
 
 internal class DefaultRootComponent(
     componentContext: ComponentContext,
-    private val engine: CheckersGameEngine = DefaultCheckersGameEngine,
+    private val gameFactory: CheckersComponent.Factory,
+    private val resultFactory: CheckersResultComponent.Factory,
 ) : RootComponent, ComponentContext by componentContext {
-    private val mutableModel = MutableValue(RootComponent.Model())
-    override val model: Value<RootComponent.Model> = mutableModel
+    private val navigation = StackNavigation<Config>()
 
-    init { componentContext.lifecycle.doOnDestroy { } }
+    override val stack: Value<ChildStack<*, RootComponent.Child>> = childStack(
+        source = navigation,
+        serializer = Config.serializer(),
+        initialConfiguration = Config.Playing,
+        handleBackButton = false,
+        childFactory = ::createChild,
+    )
 
-    override fun dispatch(action: CheckersGameAction) {
-        mutableModel.update { current ->
-            current.copy(state = engine.reduce(current.state, action))
+    override val frameMode: Value<MiniAppFrameMode> = stack.map { children ->
+        when (children.active.instance) {
+            is RootComponent.Child.Playing -> MiniAppFrameMode.Standard
+            is RootComponent.Child.Result -> MiniAppFrameMode.ContentOnly
         }
     }
+
+    /** On Result, Back belongs to the host; on Playing, only an open picker or sheet consumes it. */
+    override fun handleBack(): Boolean = when (val active = stack.value.active.instance) {
+        is RootComponent.Child.Playing -> active.component.handleBack()
+        is RootComponent.Child.Result -> false
+    }
+
+    private fun createChild(config: Config, context: ComponentContext): RootComponent.Child = when (config) {
+        Config.Playing -> RootComponent.Child.Playing(
+            gameFactory.create(context, onGameEnded = ::showResult),
+        )
+        is Config.Result -> RootComponent.Child.Result(
+            component = resultFactory.create(
+                componentContext = context,
+                snapshot = config.snapshot,
+                onNewGame = {
+                    closeResult(config)
+                    playing()?.accept(CheckersStore.Intent.OpenNewGame)
+                },
+                onReview = { closeResult(config) },
+            ),
+        )
+    }
+
+    private fun showResult(gameId: Long) {
+        val playing = playing() ?: return
+        val state = playing.model.value
+        val position = state.position ?: return
+        if (position.record.gameId != gameId || !position.isOver) return
+        val snapshot = CheckersResultSnapshot.from(position, state.newBestLevel) ?: return
+        navigation.navigate { configurations ->
+            if (configurations.lastOrNull() is Config.Result) configurations else configurations + Config.Result(snapshot)
+        }
+    }
+
+    private fun closeResult(config: Config.Result) {
+        if (stack.value.active.configuration == config) navigation.pop()
+    }
+
+    private fun playing(): CheckersComponent? = stack.value.items
+        .firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Playing)?.component }
+}
+
+@Inject
+internal class DefaultRootComponentFactory(
+    private val gameFactory: CheckersComponent.Factory,
+    private val resultFactory: CheckersResultComponent.Factory,
+) : RootComponent.Factory {
+    override fun create(componentContext: ComponentContext): RootComponent =
+        DefaultRootComponent(componentContext, gameFactory, resultFactory)
+}
+
+@Serializable
+private sealed interface Config {
+    @Serializable
+    data object Playing : Config
+
+    @Serializable
+    data class Result(val snapshot: CheckersResultSnapshot) : Config
 }

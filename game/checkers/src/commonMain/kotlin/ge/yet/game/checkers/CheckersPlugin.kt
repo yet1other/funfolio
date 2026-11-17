@@ -14,6 +14,7 @@ import ge.yet.game.checkers.generated.resources.MR
 import ge.yet.game.checkers.generated.resources.checkers_miniapp_description
 import ge.yet.game.checkers.generated.resources.checkers_miniapp_icon
 import ge.yet.game.checkers.generated.resources.checkers_miniapp_title
+import ge.yet.game.checkers.di.CheckersSessionGraph
 
 @Inject
 @ContributesIntoSet(AppScope::class)

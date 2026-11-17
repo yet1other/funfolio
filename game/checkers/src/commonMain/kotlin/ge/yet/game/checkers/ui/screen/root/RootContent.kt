@@ -9,3 +9,6 @@ import ge.yet.game.checkers.component.root.RootComponent
 internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier) {
     Box(modifier = modifier)
 }
+
+@Composable
+internal fun RootTopBarContent(component: RootComponent) = Unit
