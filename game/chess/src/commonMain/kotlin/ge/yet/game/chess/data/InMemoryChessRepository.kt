@@ -10,7 +10,8 @@ import ge.yet.game.miniapp.metro.MiniAppSessionScope
 
 /** Session-only storage until the persistent repository lands. */
 @SingleIn(MiniAppSessionScope::class)
-internal class InMemoryChessRepository @Inject constructor() : ChessRepository {
+@Inject
+internal class InMemoryChessRepository : ChessRepository {
     private var record: ChessRecord? = null
     private var level: ChessAiLevel? = null
     private var beaten: Set<Int> = emptySet()

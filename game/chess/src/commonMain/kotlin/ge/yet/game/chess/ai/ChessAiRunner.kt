@@ -16,7 +16,8 @@ internal fun interface ChessAiRunner {
 }
 
 /** Runs [ChessSearch] on [Dispatchers.Default], checking the coroutine's job every 2048 nodes. */
-internal class DefaultChessAiRunner @Inject constructor() : ChessAiRunner {
+@Inject
+internal class DefaultChessAiRunner : ChessAiRunner {
     private val random = Random.Default
 
     override suspend fun think(position: ChessRules, level: ChessAiLevel, withNoise: Boolean): ChessMove? {

@@ -3,7 +3,8 @@ package ge.yet.game.chess.audio
 import dev.zacsweers.metro.Inject
 
 /** No sound until the procedural program lands. */
-internal class SilentChessAudioPlayer @Inject constructor() : ChessAudioPlayer {
+@Inject
+internal class SilentChessAudioPlayer : ChessAudioPlayer {
     override fun start() = Unit
     override fun onSelect() = Unit
     override fun onMove(capture: Boolean, castle: Boolean) = Unit

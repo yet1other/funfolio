@@ -1,5 +1,7 @@
 package ge.yet.game.chess.component.result
 
+import dev.zacsweers.metro.Inject
+
 import com.arkivanov.decompose.ComponentContext
 
 /** The Result child: the result panel over the final board. */
@@ -43,7 +45,8 @@ internal class DefaultChessResultComponent(
     }
 }
 
-internal class DefaultChessResultComponentFactory @dev.zacsweers.metro.Inject constructor() : ChessResultComponent.Factory {
+@Inject
+internal class DefaultChessResultComponentFactory : ChessResultComponent.Factory {
     override fun create(
         componentContext: ComponentContext,
         snapshot: ChessResultSnapshot,

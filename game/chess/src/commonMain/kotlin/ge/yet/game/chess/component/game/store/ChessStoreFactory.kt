@@ -44,7 +44,8 @@ internal fun interface ChessCoin {
     fun flip(): ChessColor
 }
 
-internal class DefaultChessCoin @Inject constructor() : ChessCoin {
+@Inject
+internal class DefaultChessCoin : ChessCoin {
     override fun flip(): ChessColor = if (Random.nextBoolean()) ChessColor.WHITE else ChessColor.BLACK
 }
 
