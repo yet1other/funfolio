@@ -186,7 +186,7 @@ Each step ends on the real action. A skip button is available (`TutorialSkipButt
 - **Pause:** not needed. A host hide keeps the position, and the AI search is cancelled and restarts when the game is visible again.
 - **Result:** `ResultPanel` with:
   - headline "Checkmate", "Stalemate", "Draw" or "Resigned";
-  - score text such as "White wins · 34 moves";
+  - score text such as "White wins", with "34 moves." leading the reason line (the display style cannot fit "White wins · 34 moves" on a phone);
   - primary "New game", secondary "Review", which closes the panel and shows the final board with the move list (read only);
   - supporting: the reason line and the hints used. *(Override: no "Take back"; undo is disabled after the game ends.)*
 - **Error:** a corrupt save (bad FEN or SAN) falls back to a new game. A one-line non-blocking note shows in the move list area: "Saved game could not be read."

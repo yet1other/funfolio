@@ -41,6 +41,7 @@ import ge.yet.game.chess.generated.resources.chess_reason_resigned
 import ge.yet.game.chess.generated.resources.chess_reason_stalemate
 import ge.yet.game.chess.generated.resources.chess_result_checkmate
 import ge.yet.game.chess.generated.resources.chess_result_draw
+import ge.yet.game.chess.generated.resources.chess_result_detail
 import ge.yet.game.chess.generated.resources.chess_result_draw_score
 import ge.yet.game.chess.generated.resources.chess_result_hints
 import ge.yet.game.chess.generated.resources.chess_result_resigned
@@ -101,9 +102,11 @@ internal fun ChessResultPanel(
         },
     )
     val moves = pluralStringResource(MR.plurals.chess_moves_count, snapshot.moves, snapshot.moves)
+    // The display line stays short ("White wins", "Draw"); the move count joins the reason below,
+    // so the brief's "White wins · 34 moves" never truncates at display size.
     val score = when (val white = snapshot.whiteWon) {
-        null -> stringResource(MR.strings.chess_result_draw_score, moves)
-        else -> stringResource(MR.strings.chess_result_wins, stringResource(colorRes(if (white) ChessColor.WHITE else ChessColor.BLACK)), moves)
+        null -> stringResource(MR.strings.chess_result_draw_score)
+        else -> stringResource(MR.strings.chess_result_wins, stringResource(colorRes(if (white) ChessColor.WHITE else ChessColor.BLACK)))
     }
     val reason = when (snapshot.kind) {
         ChessResultKind.CHECKMATE -> stringResource(MR.strings.chess_reason_checkmate)
@@ -129,7 +132,7 @@ internal fun ChessResultPanel(
         modifier = modifier,
         supporting = {
             Text(
-                text = reason,
+                text = stringResource(MR.strings.chess_result_detail, moves, reason),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
