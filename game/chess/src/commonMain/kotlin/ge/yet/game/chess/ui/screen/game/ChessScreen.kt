@@ -53,6 +53,7 @@ import ge.yet.game.chess.ui.board.MoveAnnouncer
 import ge.yet.game.chess.ui.board.rememberChessBoardColors
 import ge.yet.game.chess.ui.common.colorRes
 import ge.yet.game.chess.ui.common.levelRes
+import ge.yet.game.chess.ui.tutorial.ChessTutorialOverlay
 import ge.yet.game.uikit.motion.rememberReducedMotion
 
 internal object ChessScreenTags {
@@ -214,6 +215,9 @@ private fun BoardArea(state: ChessStore.State, position: ChessPosition, flipped:
                     colors = colors,
                     onPick = { onIntent(Intent.Promote(it)) },
                 )
+            }
+            state.tutorial?.let { step ->
+                ChessTutorialOverlay(step = step, state = state, geometry = geometry, onSkip = { onIntent(Intent.SkipTutorial) })
             }
             MoveAnnouncer(position.lastPly)
         }
