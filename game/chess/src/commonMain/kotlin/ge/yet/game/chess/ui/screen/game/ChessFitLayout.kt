@@ -16,7 +16,9 @@ import kotlin.math.min
  * viewport's long side: [top] above and [bottom] below the board when the
  * viewport is taller than wide, both stacked in a column beside the board when
  * it is wider than tall. Same components, same order; nothing else adapts.
- * The board is centred in the space left.
+ * The board is centred in the space left. It never shrinks below
+ * [minBoardSide] (8 × 36 dp cells plus the coordinate margin) for large type:
+ * the strip below scrolls instead.
  */
 @Composable
 internal fun ChessFitLayout(
@@ -27,6 +29,7 @@ internal fun ChessFitLayout(
     gap: Dp = 8.dp,
     sideColumnMin: Dp = 220.dp,
     sideColumnMax: Dp = 360.dp,
+    minBoardSide: Dp = 302.dp,
 ) {
     Layout(
         contents = listOf(top, board, bottom),
@@ -39,9 +42,15 @@ internal fun ChessFitLayout(
         if (portrait) {
             val loose = Constraints(maxWidth = width, maxHeight = height)
             val tops = topMeasurables.map { it.measure(loose) }
-            val bottoms = bottomMeasurables.map { it.measure(loose) }
-            val stripHeight = tops.sumOf { it.height } + bottoms.sumOf { it.height } + gapPx * 2
-            val side = max(0, min(width, height - stripHeight))
+            val topHeight = tops.sumOf { it.height }
+            val wanted = bottomMeasurables.sumOf { it.maxIntrinsicHeight(width) }
+            // The board never drops below its minimum because of large type:
+            // the bottom strip scrolls instead.
+            val minBoard = min(width, minBoardSide.roundToPx())
+            val side = max(0, min(width, max(minBoard, height - topHeight - wanted - gapPx * 2)))
+            val bottomRoom = max(0, height - topHeight - side - gapPx * 2)
+            val bottoms = bottomMeasurables.map { it.measure(Constraints(maxWidth = width, maxHeight = bottomRoom)) }
+            val stripHeight = topHeight + bottoms.sumOf { it.height } + gapPx * 2
             val boards = boardMeasurables.map { it.measure(Constraints.fixed(side, side)) }
             layout(width, height) {
                 val content = stripHeight + side

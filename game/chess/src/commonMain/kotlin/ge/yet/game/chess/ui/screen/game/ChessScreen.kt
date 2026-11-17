@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -88,7 +90,10 @@ internal fun ChessScreen(state: ChessStore.State, onIntent: (Intent) -> Unit, mo
             board = { BoardArea(state, position, flipped = bottom == ChessColor.BLACK, onIntent = onIntent) },
             bottom = {
                 Column(
-                    modifier = Modifier.widthIn(max = 640.dp).semantics { traversalIndex = 3f },
+                    modifier = Modifier
+                        .widthIn(max = 640.dp)
+                        .verticalScroll(rememberScrollState())
+                        .semantics { traversalIndex = 3f },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     PlayerRowFor(state, position, bottom, Modifier.fillMaxWidth())
