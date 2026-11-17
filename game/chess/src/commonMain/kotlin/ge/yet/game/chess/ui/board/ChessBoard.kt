@@ -111,8 +111,14 @@ internal fun ChessBoard(
     var shakeSquare by remember { mutableIntStateOf(-1) }
     var dropPoint by remember { mutableStateOf(Offset.Unspecified) }
     val event = model.event
+    val played = rememberPlayedEvent()
 
     LaunchedEffect(event?.id, reducedMotion) {
+        // A recreated board shows the settled position instead of replaying the last event.
+        if (event == null || !played.claim(event.id)) {
+            slide.snapTo(1f); rookSlide.snapTo(1f); capture.snapTo(1f); turn.snapTo(1f)
+            return@LaunchedEffect
+        }
         when (event) {
             is ChessVisualEvent.Moved -> {
                 val castle = event.ply.castleRook != null
@@ -195,11 +201,8 @@ internal fun ChessBoard(
         drawCells(geometry, colors, cache)
         drawCoordinates(geometry, labels, cache)
         val moved = event as? ChessVisualEvent.Moved
-        // Last move: a state overlay on its two cells, then the straightedge for the last two plies.
-        model.lastPlies.lastOrNull()?.let { ply ->
-            drawRect(colors.stateOverlay, geometry.cellTopLeft(ply.move.from), Size(geometry.cell, geometry.cell))
-            drawRect(colors.stateOverlay, geometry.cellTopLeft(ply.move.to), Size(geometry.cell, geometry.cell))
-        }
+        // Last move: Terracotta mixed into its from and to cells, in both themes.
+        model.lastPlies.lastOrNull()?.let { ply -> drawLastMove(geometry, ply.move, colors) }
         model.checkedKing?.let { drawCheck(geometry, it, colors, cache) }
         model.selected?.let { drawSelection(geometry, it, colors, cache) }
 
@@ -363,6 +366,14 @@ private fun DrawScope.drawCells(geometry: BoardGeometry, colors: ChessBoardColor
             val color = if (ChessSquare.isLight(square)) colors.lightCell else colors.darkCell
             drawRect(color, geometry.cellTopLeft(square), Size(cell, cell))
         }
+    }
+}
+
+/** The newest ply's from and to cells, tinted flat (no outline, arrowhead or dot). */
+private fun DrawScope.drawLastMove(geometry: BoardGeometry, move: ChessMove, colors: ChessBoardColors) {
+    for (square in intArrayOf(move.from, move.to)) {
+        val tint = if (ChessSquare.isLight(square)) colors.lastMoveLightCell else colors.lastMoveDarkCell
+        drawRect(tint, geometry.cellTopLeft(square), Size(geometry.cell, geometry.cell))
     }
 }
 

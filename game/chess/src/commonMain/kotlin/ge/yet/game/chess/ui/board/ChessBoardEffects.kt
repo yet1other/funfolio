@@ -80,8 +80,12 @@ internal fun ChessBoardEffects(
         MaterialTheme.colorScheme.tertiary,
     )
 
+    val played = rememberPlayedEvent()
+
     LaunchedEffect(event?.id) {
         val moved = event as? ChessVisualEvent.Moved ?: return@LaunchedEffect
+        // A recreated board does not replay the last move's popups, flecks or punch.
+        if (!played.claim(moved.id)) return@LaunchedEffect
         val to = geometry.cellCenter(moved.ply.move.to)
         if (moved.ply.captured != null && !reducedMotion) {
             withFrameMillis { now -> flecks.emit(to, PopupTier.M.particles, flecksColors, now, speedPx = geometry.cell * 4f) }
