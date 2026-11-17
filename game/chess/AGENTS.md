@@ -9,7 +9,7 @@
     This project is discovered on the next Gradle invocation, but is not shipped until a maintainer adds it to the production allowlist.
     Verify it with `./gradlew :game:chess:verifyMiniApp`.
     The session-owned Decompose component lives in `component/root/RootComponent.kt` (`RootComponent` + `DefaultRootComponent`); session UI lives in `ui/screen/root/RootContent.kt`.
-    
+
 
 This profile includes a pure state/action/engine seam. Keep rules in `ChessGameEngine`, keep state immutable, and keep UI side-effect free. It is a small starting point, not a universal game engine.
 
