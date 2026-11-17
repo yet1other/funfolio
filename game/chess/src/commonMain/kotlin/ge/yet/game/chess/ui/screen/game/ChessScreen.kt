@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import dev.icerock.moko.resources.compose.stringResource
 import ge.yet.game.chess.component.game.ChessComponent
+import ge.yet.game.chess.component.game.ChessVisualEvent
 import ge.yet.game.chess.component.game.store.ChessStore
 import ge.yet.game.chess.component.game.store.ChessStore.Intent
 import ge.yet.game.chess.domain.model.ChessMode
@@ -155,6 +156,9 @@ private fun PlayerRowFor(state: ChessStore.State, position: ChessPosition, color
         materialLead = lead,
         colors = rememberChessBoardColors(),
         modifier = modifier,
+        gain = (state.event as? ChessVisualEvent.Moved)
+            ?.takeIf { it.ply.color == color && it.materialGain > 0 }
+            ?.let { it.id to it.materialGain },
     )
 }
 

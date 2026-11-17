@@ -26,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -55,6 +56,7 @@ import ge.yet.game.chess.ui.piece.drawChessPiece
 import ge.yet.game.uikit.components.modifier.focusRing
 import ge.yet.game.uikit.components.modifier.pressIn
 import ge.yet.game.uikit.components.result.cappedScoreStyle
+import ge.yet.game.uikit.game.popup.PopupTier
 import ge.yet.game.uikit.motion.rememberReducedMotion
 import ge.yet.game.uikit.theme.LocalFunfolioColors
 import ge.yet.game.uikit.theme.TabularFigures
@@ -70,6 +72,8 @@ internal fun PlayerRow(
     materialLead: Int,
     colors: ChessBoardColors,
     modifier: Modifier = Modifier,
+    /** The last capture by this side: (event id, pawns gained) for the tier S "+n" popup by the tray. */
+    gain: Pair<Long, Int>? = null,
 ) {
     Row(
         modifier = modifier.fillMaxWidth().defaultMinSize(minHeight = 44.dp),
@@ -78,6 +82,7 @@ internal fun PlayerRow(
     ) {
         TurnTab(name = name, toMove = toMove, thinkingId = thinkingId, thinkingMillis = thinkingMillis)
         CapturedTray(owner = name, captured = captured, colors = colors, modifier = Modifier.weight(1f))
+        if (gain != null) MaterialGainPopup(id = gain.first, pawns = gain.second)
         if (materialLead > 0) {
             Text(
                 text = stringResource(MR.strings.chess_material_lead, materialLead),
@@ -265,4 +270,31 @@ private fun ActionTile(label: String, enabled: Boolean, onClick: () -> Unit, mod
             maxLines = 2,
         )
     }
+}
+
+/** The tier S "+n" material popup next to the tray, never on the board. It rises and fades once. */
+@Composable
+private fun MaterialGainPopup(id: Long, pawns: Int) {
+    val reduced = rememberReducedMotion()
+    val progress = remember(id) { Animatable(0f) }
+    LaunchedEffect(id) {
+        progress.animateTo(1f, tween(PopupTier.S.durationMillis, easing = LinearEasing))
+    }
+    if (progress.value >= 1f) return
+    val density = LocalDensity.current
+    val rise = with(density) { PopupTier.S.rise.toPx() }
+    Text(
+        text = "+$pawns",
+        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = PopupTier.S.fontSize),
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier
+            .clearAndSetSemantics { }
+            .graphicsLayer {
+                val t = progress.value
+                alpha = if (t > 0.6f) (1f - t) / 0.4f else 1f
+                if (!reduced) translationY = -rise * t
+            }
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(10.dp))
+            .padding(horizontal = 8.dp, vertical = 1.dp),
+    )
 }
