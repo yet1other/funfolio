@@ -32,7 +32,9 @@ Statuses: passed, failed, blocked-by-environment, not-run.
 | AI reply waits 250 ms; hide cancels; half-built path not kept | `CheckersStoreTest.tap_tap_steps_and_the_ai_replies_after_250_ms`, `hiding_cancels_the_ai_and_drops_a_half_built_path` | passed |
 | Persistence and corrupt-save note | `CheckersPersistenceTest` (3), `CheckersStoreTest.saved_games_resume_and_corrupt_saves_fall_back` | passed |
 | Tutorial (three steps, first game only) | `CheckersStoreTest.the_tutorial_runs_step_capture_and_double_jump`, `CheckersTutorialOverlayTest` | passed |
-| One layout, fit rule | `CheckersScreenTest.portrait_…`, `landscape_…` | passed |
+| One layout: canvas stack from the top with the actions at the bottom in portrait, side panel in landscape | `CheckersScreenTest.portrait_stacks_from_the_top_and_pins_the_actions_to_the_bottom`, `landscape_puts_the_strip_beside_the_board`; screenshots | passed |
+| Canvas presentation: turn tabs and counts, note line, context action, overflow | `CheckersScreenTest.rows_show_the_turn_tabs_and_piece_counts`, `at_levels_four_and_five_new_game_is_the_context_action`, `a_due_capture_names_the_side_and_explains_itself`, `building_a_path_offers_clear_path`; side-by-side renders against the canvas at 300 × 620 dp | passed |
+| Canvas result panel | Bottom-anchored over the final board with the host bar and the XL label visible. The shared `ResultPanel` always draws a display-size score (filled with "1–0", "0–1" or "½–½") and `NewBestSequence` always draws its count and a filled stamp, so the canvas panel needs a `:core:uikit` change | blocked (shared component) |
 | Accessibility | `CheckersScreenTest.cells_…`, `landings_are_numbered_…`; `CheckersAccessibilityTest` (2) | passed |
 | Discs meet 3:1 on both cells in both modes | `CheckersBoardColorsTest` | passed |
 | Sound through a semantic seam; declarations rendered | `CheckersAudioTest` (7) | passed (numeric only) |
@@ -40,7 +42,7 @@ Statuses: passed, failed, blocked-by-environment, not-run.
 
 ## Playable experience
 
-- **Screens:** rendered in the iOS simulator test runtime (Compose UI test captured to PNG) at phone portrait, phone landscape and tablet, light and dark: new-game sheet, a selection with legal steps, must-capture rings with the margin chevron, the stitch path being built at a branch, kings, AI thinking and the result. Not taken in the full app: no Android AVD exists on this machine and the game is not allowlisted.
+- **Screens:** rendered in the iOS simulator test runtime (Compose UI test captured to PNG) at phone portrait, phone landscape and tablet, light and dark: new-game sheet, a selection with legal steps, must-capture rings, the stitch path being built at a branch, kings, AI thinking and the result. Not taken in the full app: no Android AVD exists on this machine and the game is not allowlisted.
 - **Full games:** through `CheckersRules` and the AI runner, with a Strong-level player as White: against level 1, White won (no pieces left) in 43 plies; against level 5, level 5 (Black) won (no pieces left) in 64 plies. Every AI move stayed within its limit (level 5 max 1508 ms of 2500; it stops at its node cap first).
 - **Not verified:** a 60 fps profile; audio by ear; a real device; Settings → Licences on screen; motion recordings of the capture run.
 

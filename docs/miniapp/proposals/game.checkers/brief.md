@@ -10,9 +10,10 @@
 
 These decisions override the sections below where they disagree.
 
-1. **One full-screen board, no adaptive layout** (the same rule as Chess): the board is the largest square that fits after the compact info strip (turn tabs, captured discs and the piece lead, the move strip, the action row Undo, Hint, New game). The strip sits above and below the board in portrait and beside it in landscape. Cell size is `floor(boardSide / 8)`. No tablet, foldable, tabletop, hinge or face-to-face layouts; nothing rotates in two-player mode. The move list opens in a `ClaudeBottomSheet` from a one-line strip of the last 6 plies.
+1. **One full-screen board, no adaptive layout** (the same rule as Chess). Portrait follows the canvas phones: the opponent's row, the board (the full width less 6 dp a side), the player's row, the note line and the move strip from the top, with the action row pinned to the bottom. Landscape puts the same tabs, the note, the full move list and the actions in a panel beside the board. Cell size is `floor(boardSide / 8)`. No tablet, foldable, tabletop, hinge or face-to-face layouts; nothing rotates in two-player mode. The move strip shows the last move pairs; "All moves" opens the full list in a `ClaudeBottomSheet`.
 2. **Rules and AI are ported, not written.** All nine classes of [polish-draughts-java](https://github.com/czlonkowski/polish-draughts-java) at `fa18e8c5132a2abdc71a620e5647af5aa4a142c9` (MIT) are translated one to one into Kotlin with its six test classes, behind one adapter, `CheckersRules`. Its `Engine` (alpha-beta, iterative deepening, time limit, cancellation) is the AI; no second AI is written.
 3. **v1 product decisions:** Russian rules only, no rule-set picker (`Rules.BRAZILIAN` stays in the port, unused); a capture is confirmed automatically when only one completion is possible; the draw counts are the ported library's (threefold repetition; 15 moves each with only kings and no capture); 5 AI levels from the ported `Engine`; undo is two plies against the AI and one between two players, unlimited, and disabled after the game ends (no "Take back"); no revive; the cell tokens are local named mixes in `:game:checkers`; display name Checkers.
+4. **Presentation follows the canvas (2026-11-17).** `canvas/Checkers.dc.html` and `canvas/CheckersBoard.dc.html` are the presentation spec: turn tabs with piece counts, the note line, 44 dp actions (Undo and one context action: Clear path while a path is built, Hint at levels 1–3, otherwise New game, with a ⋯ overflow for New game and Resign when the context action is not New game), the level as the host bar's centre tab, the two-layer king, the stitch path, the must-capture ring (no margin chevron; the margin is 16 dp) and the result panel anchored under the final board. Where the shared `ResultPanel` and `NewBestSequence` cannot draw the canvas panel, the shared components win (see `acceptance.md`).
 
 ## Product
 
@@ -125,7 +126,7 @@ It is new because the multi-jump is drawn first and played second. It is differe
 
 ## Layout
 
-*(Owner override 1 replaces this section.)* One layout on every device, the same fit rule as Chess: the board is the largest square left after the info strip, which sits above and below the board in portrait and beside it in landscape. Cell size is `floor(boardSide / 8)`. The coordinate margin is 22 dp so the must-capture chevron sits beside the rank number; the board never drops below 8 × 36 dp cells for large type (the strip scrolls instead). 10 × 10 is not offered.
+*(Owner override 1 replaces this section.)* One layout on every device, the same fit rule as Chess: the board is the largest square left after the info strip, which sits above and below the board in portrait and beside it in landscape. Cell size is `floor(boardSide / 8)`. The coordinate margin is 16 dp (owner override 4 removed the must-capture chevron); the board never drops below 8 × 36 dp cells for large type (the strip scrolls instead). 10 × 10 is not offered.
 
 ## Tutorial (wordless)
 
