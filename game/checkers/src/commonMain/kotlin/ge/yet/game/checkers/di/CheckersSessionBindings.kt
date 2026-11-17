@@ -9,7 +9,7 @@ import ge.yet.game.checkers.CheckersSession
 import ge.yet.game.checkers.ai.CheckersAiRunner
 import ge.yet.game.checkers.ai.DefaultCheckersAiRunner
 import ge.yet.game.checkers.audio.CheckersAudioPlayer
-import ge.yet.game.checkers.audio.SilentCheckersAudioPlayer
+import ge.yet.game.checkers.audio.CheckersAudioAdapter
 import ge.yet.game.checkers.component.game.CheckersComponent
 import ge.yet.game.checkers.component.game.DefaultCheckersComponentFactory
 import ge.yet.game.checkers.component.game.store.CheckersCoin
@@ -25,7 +25,7 @@ import ge.yet.game.miniapp.metro.MiniAppSessionScope
 @BindingContainer
 abstract class CheckersSessionBindings {
     @Binds internal abstract fun bindRepository(impl: CheckersPersistence): CheckersRepository
-    @Binds internal abstract fun bindAudio(impl: SilentCheckersAudioPlayer): CheckersAudioPlayer
+    @Binds internal abstract fun bindAudio(impl: CheckersAudioAdapter): CheckersAudioPlayer
     @Binds internal abstract fun bindAi(impl: DefaultCheckersAiRunner): CheckersAiRunner
     @Binds internal abstract fun bindCoin(impl: DefaultCheckersCoin): CheckersCoin
     @Binds internal abstract fun bindGameFactory(impl: DefaultCheckersComponentFactory): CheckersComponent.Factory
