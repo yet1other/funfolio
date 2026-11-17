@@ -5,7 +5,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -42,14 +45,12 @@ import ge.yet.game.chess.generated.resources.chess_mode_two_players
 import ge.yet.game.chess.generated.resources.chess_moves_empty
 import ge.yet.game.chess.generated.resources.chess_moves_title
 import ge.yet.game.chess.generated.resources.chess_new_game
-import ge.yet.game.chess.generated.resources.chess_resign
 import ge.yet.game.chess.generated.resources.chess_side_random
 import ge.yet.game.chess.generated.resources.chess_side_title
 import ge.yet.game.chess.generated.resources.chess_start
 import ge.yet.game.chess.generated.resources.chess_white
 import ge.yet.game.chess.ui.common.levelRes
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
-import ge.yet.game.uikit.components.button.SecondaryWarmSandButton
 import ge.yet.game.uikit.components.sheet.ClaudeBottomSheet
 import ge.yet.game.uikit.theme.TabularFigures
 
@@ -59,14 +60,12 @@ internal object ChessSheetTags {
     const val Moves = "chess_moves_sheet"
 }
 
-/** Mode, level and side, then Start. Resign appears while an AI game is in progress. */
+/** Mode, level and side, then Start. Resign lives in the game's ⋯ menu. */
 @Composable
 internal fun NewGameSheet(
     draft: ChessDraft,
-    canResign: Boolean,
     onDraft: (ChessDraft) -> Unit,
     onStart: () -> Unit,
-    onResign: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     ClaudeBottomSheet(onDismiss = onDismiss) {
@@ -95,10 +94,10 @@ internal fun NewGameSheet(
             }
             if (draft.mode == ChessMode.AI) {
                 Section(stringResource(MR.strings.chess_level_title)) {
-                    ChoiceRow(
+                    ChoiceFlow(
                         options = ChessAiLevel.entries,
                         selected = draft.level,
-                        label = { "${it.number}\n${stringResource(levelRes(it))}" },
+                        label = { "${it.number} ${stringResource(levelRes(it))}" },
                         onSelect = { onDraft(draft.copy(level = it)) },
                     )
                 }
@@ -124,13 +123,6 @@ internal fun NewGameSheet(
                 onClick = onStart,
                 modifier = Modifier.fillMaxWidth().testTag(ChessSheetTags.Start),
             )
-            if (canResign) {
-                SecondaryWarmSandButton(
-                    text = stringResource(MR.strings.chess_resign),
-                    onClick = onResign,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
         }
     }
 }
@@ -148,7 +140,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     }
 }
 
-/** A row of single-choice paper tiles; each is at least 48 dp and announces its selection. */
+/** A row of single-choice paper tiles sharing the width evenly; each is at least 48 dp and announces its selection. */
 @Composable
 private fun <T> ChoiceRow(options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit) {
     Row(
@@ -156,27 +148,49 @@ private fun <T> ChoiceRow(options: List<T>, selected: T, label: @Composable (T) 
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         options.forEach { option ->
-            val isSelected = option == selected
-            val scheme = MaterialTheme.colorScheme
-            val shape = RoundedCornerShape(14.dp)
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .background(if (isSelected) scheme.primaryContainer else scheme.surfaceVariant, shape)
-                    .border(if (isSelected) 2.dp else 0.dp, if (isSelected) scheme.primary else scheme.surfaceVariant, shape)
-                    .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(option) })
-                    .padding(horizontal = 4.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label(option),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-            }
+            ChoiceTile(label(option), option == selected, { onSelect(option) }, Modifier.weight(1f))
         }
+    }
+}
+
+/**
+ * Single-choice tiles at their own one-line width that wrap onto the next line
+ * instead of squeezing a label onto two lines ("1 Novice" stays whole).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> ChoiceFlow(options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        options.forEach { option ->
+            ChoiceTile(label(option), option == selected, { onSelect(option) }, Modifier.widthIn(min = 48.dp))
+        }
+    }
+}
+
+@Composable
+private fun ChoiceTile(text: String, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .background(if (isSelected) scheme.primaryContainer else scheme.surfaceVariant, shape)
+            .border(if (isSelected) 2.dp else 0.dp, if (isSelected) scheme.primary else scheme.surfaceVariant, shape)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
     }
 }
 
