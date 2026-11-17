@@ -4,4 +4,8 @@
         <item quantity="one">%d move</item>
         <item quantity="other">%d moves</item>
     </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">%d piece left</item>
+        <item quantity="other">%d pieces left</item>
+    </plural>
 </resources>

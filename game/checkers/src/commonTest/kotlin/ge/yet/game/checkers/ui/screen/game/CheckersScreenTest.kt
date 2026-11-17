@@ -8,7 +8,11 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -28,7 +32,7 @@ class CheckersScreenTest {
     private val two = CheckersSetup(mode = CheckersMode.TWO_PLAYERS)
 
     @Test
-    fun portrait_puts_the_strip_below_a_square_board() = runComposeUiTest {
+    fun portrait_stacks_from_the_top_and_pins_the_actions_to_the_bottom() = runComposeUiTest {
         setContent {
             FunfolioTheme(darkTheme = false) {
                 Box(Modifier.size(390.dp, 760.dp).testTag("host")) { CheckersScreen(state = checkersState(), onIntent = {}) }
@@ -36,8 +40,80 @@ class CheckersScreenTest {
         }
         val board = onNodeWithTag(CheckersScreenTags.Board).getUnclippedBoundsInRoot()
         val strip = onNodeWithTag(CheckersScreenTags.MoveStrip).getUnclippedBoundsInRoot()
+        val root = onNodeWithTag("host").getUnclippedBoundsInRoot()
+        val undo = onNodeWithText("Undo").getUnclippedBoundsInRoot()
         assertEquals((board.right - board.left).value, (board.bottom - board.top).value, absoluteTolerance = 0.5f)
         assertTrue(strip.top >= board.bottom)
+        // Canvas: the board uses the width less 6 dp a side under the opponent row; the actions sit at the bottom.
+        assertEquals((root.right - root.left).value - 12f, (board.right - board.left).value, absoluteTolerance = 8f)
+        assertTrue((board.top - root.top).value < 60f, "the board sits under the opponent row")
+        assertTrue((root.bottom - undo.bottom).value < 40f, "the action row is pinned to the bottom")
+    }
+
+    @Test
+    fun rows_show_the_turn_tabs_and_piece_counts() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) { CheckersScreen(state = checkersState(), onIntent = {}) }
+            }
+        }
+        onNodeWithText("You · White").assertIsSelected()
+        onNodeWithText("Black").assertIsNotSelected()
+        onNodeWithContentDescription("White: 12 pieces left").assertExists()
+        onNodeWithContentDescription("Black: 12 pieces left").assertExists()
+        // Levels 1–3 offer Hint; New game moves to the overflow.
+        onNodeWithText("Hint").assertExists()
+        onNodeWithContentDescription("More").assertExists()
+    }
+
+    @Test
+    fun at_levels_four_and_five_new_game_is_the_context_action() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = true) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    CheckersScreen(
+                        state = checkersState(setup = CheckersSetup(mode = CheckersMode.AI, level = ge.yet.game.checkers.ai.CheckersAiLevel.EXPERT)),
+                        onIntent = {},
+                    )
+                }
+            }
+        }
+        onNodeWithText("Hint").assertDoesNotExist()
+        onNodeWithText("New game").assertExists()
+        onNodeWithContentDescription("More").assertDoesNotExist()
+    }
+
+    @Test
+    fun a_due_capture_names_the_side_and_explains_itself() = runComposeUiTest {
+        setContent {
+            FunfolioTheme(darkTheme = true) {
+                Box(Modifier.size(390.dp, 760.dp)) { CheckersScreen(state = checkersState(fen = "w:c3,g3:d4,b8", setup = two), onIntent = {}) }
+            }
+        }
+        onNodeWithText("White · must capture").assertIsSelected()
+        onNodeWithText("White must capture: tap a ringed disc.").assertExists()
+    }
+
+    @Test
+    fun building_a_path_offers_clear_path() = runComposeUiTest {
+        val intents = mutableListOf<CheckersStore.Intent>()
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    CheckersScreen(
+                        state = checkersState(fen = "w:a1,h2:b2,b4,d4,h8", setup = two) { r ->
+                            val path = listOf(sq("a1"), sq("c3"))
+                            copy(selected = sq("a1"), path = path, landings = r.nextLandings(path))
+                        },
+                        onIntent = { intents += it },
+                    )
+                }
+            }
+        }
+        onNodeWithText("White · capture").assertIsSelected()
+        onNodeWithText("Landing 1 · tap a knot to continue.").assertExists()
+        onNodeWithText("Clear path").performClick()
+        assertEquals(CheckersStore.Intent.TapSquare(sq("a1")), intents.last())
     }
 
     @Test

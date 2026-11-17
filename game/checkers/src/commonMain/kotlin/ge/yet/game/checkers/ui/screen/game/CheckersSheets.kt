@@ -5,7 +5,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -95,10 +98,10 @@ internal fun NewGameSheet(
             }
             if (draft.mode == CheckersMode.AI) {
                 Section(stringResource(MR.strings.checkers_level_title)) {
-                    ChoiceRow(
+                    ChoiceFlow(
                         options = CheckersAiLevel.entries,
                         selected = draft.level,
-                        label = { "${it.number}\n${stringResource(levelRes(it))}" },
+                        label = { "${it.number} ${stringResource(levelRes(it))}" },
                         onSelect = { onDraft(draft.copy(level = it)) },
                     )
                 }
@@ -148,7 +151,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     }
 }
 
-/** A row of single-choice paper tiles; each is at least 48 dp and announces its selection. */
+/** A row of single-choice paper tiles sharing the width evenly; each is at least 48 dp and announces its selection. */
 @Composable
 private fun <T> ChoiceRow(options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit) {
     Row(
@@ -156,27 +159,49 @@ private fun <T> ChoiceRow(options: List<T>, selected: T, label: @Composable (T) 
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         options.forEach { option ->
-            val isSelected = option == selected
-            val scheme = MaterialTheme.colorScheme
-            val shape = RoundedCornerShape(14.dp)
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .background(if (isSelected) scheme.primaryContainer else scheme.surfaceVariant, shape)
-                    .border(if (isSelected) 2.dp else 0.dp, if (isSelected) scheme.primary else scheme.surfaceVariant, shape)
-                    .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(option) })
-                    .padding(horizontal = 4.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label(option),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-            }
+            ChoiceTile(label(option), option == selected, { onSelect(option) }, Modifier.weight(1f))
         }
+    }
+}
+
+/**
+ * Single-choice tiles at their own one-line width that wrap onto the next line
+ * instead of squeezing a label onto two lines ("1 Novice" stays whole).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> ChoiceFlow(options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        options.forEach { option ->
+            ChoiceTile(label(option), option == selected, { onSelect(option) }, Modifier.widthIn(min = 48.dp))
+        }
+    }
+}
+
+@Composable
+private fun ChoiceTile(text: String, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .background(if (isSelected) scheme.primaryContainer else scheme.surfaceVariant, shape)
+            .border(if (isSelected) 2.dp else 0.dp, if (isSelected) scheme.primary else scheme.surfaceVariant, shape)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
     }
 }
 

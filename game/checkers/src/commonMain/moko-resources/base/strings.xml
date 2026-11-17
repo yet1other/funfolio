@@ -8,14 +8,23 @@
     <string name="checkers_man">man</string>
     <string name="checkers_king">king</string>
 
+    <string name="checkers_tab_you">You · %1$s</string>
+    <string name="checkers_tab_to_move">%1$s · to move</string>
+    <string name="checkers_tab_thinking">%1$s · Thinking</string>
+    <string name="checkers_tab_capture">%1$s · capture</string>
+    <string name="checkers_tab_must_capture">%1$s · must capture</string>
     <string name="checkers_you">You</string>
-    <string name="checkers_ai_name">Computer · %1$s</string>
-    <string name="checkers_thinking">Thinking</string>
     <string name="checkers_to_move">%1$s to move</string>
-    <string name="checkers_material_lead">+%1$d</string>
-    <string name="checkers_captured_description">%1$s has captured %2$d pieces</string>
+    <string name="checkers_count_description">%1$s: %2$s</string>
     <string name="checkers_moves_strip_description">Move list, last moves %1$s. Opens the full list.</string>
     <string name="checkers_moves_empty">No moves yet</string>
+    <string name="checkers_all_moves">All moves</string>
+    <string name="checkers_note_landing">Landing %1$d · tap a knot to continue.</string>
+    <string name="checkers_note_first_landing">Tap a knot to start the capture.</string>
+    <string name="checkers_note_must_capture">%1$s must capture: tap a ringed disc.</string>
+    <string name="checkers_note_blocked_step">A step was tried from %1$s; the disc nudged back.</string>
+    <string name="checkers_note_blocked_piece">%1$s cannot move: another disc must capture.</string>
+    <string name="checkers_note_king">%1$s is now a king.</string>
     <string name="checkers_moves_title">Moves</string>
     <string name="checkers_saved_game_unreadable">Saved game could not be read.</string>
 
@@ -24,13 +33,15 @@
     <string name="checkers_new_game">New game</string>
     <string name="checkers_resign">Resign</string>
     <string name="checkers_start">Start</string>
+    <string name="checkers_more">More</string>
+    <string name="checkers_clear_path">Clear path</string>
 
     <string name="checkers_level_1">Novice</string>
     <string name="checkers_level_2">Casual</string>
     <string name="checkers_level_3">Club</string>
     <string name="checkers_level_4">Strong</string>
     <string name="checkers_level_5">Expert</string>
-    <string name="checkers_level_label">Level %1$d · %2$s</string>
+    <string name="checkers_level_tab">%1$s · level %2$d</string>
 
     <string name="checkers_mode_title">Opponent</string>
     <string name="checkers_mode_ai">Computer</string>
@@ -59,11 +70,8 @@
     <string name="checkers_result_win">Win</string>
     <string name="checkers_result_loss">Loss</string>
     <string name="checkers_result_draw">Draw</string>
-    <string name="checkers_result_score">%1$s</string>
-    <string name="checkers_result_draw_score">Draw</string>
-    <string name="checkers_result_detail">%1$s. %2$s</string>
-    <string name="checkers_reason_no_pieces">%1$s has no pieces left.</string>
-    <string name="checkers_reason_no_moves">%1$s has no legal move.</string>
+    <string name="checkers_result_wins">%1$s wins</string>
+    <string name="checkers_result_line">%1$s · %2$s</string>
     <string name="checkers_reason_repetition">The same position came up three times.</string>
     <string name="checkers_reason_king_moves">Fifteen moves each with only kings and no capture.</string>
     <string name="checkers_reason_resigned">%1$s resigned.</string>
@@ -72,4 +80,10 @@
     <string name="checkers_level_beaten">Level %1$d beaten</string>
 
     <string name="checkers_tutorial_skip">Skip</string>
+    <string name="checkers_level_label">Level %1$d · %2$s</string>
+    <string name="checkers_result_score">%1$s</string>
+    <string name="checkers_result_draw_score">Draw</string>
+    <string name="checkers_result_detail">%1$s. %2$s</string>
+    <string name="checkers_reason_no_pieces">%1$s has no pieces left.</string>
+    <string name="checkers_reason_no_moves">%1$s has no legal move.</string>
 </resources>

@@ -1,17 +1,19 @@
 package ge.yet.game.checkers.ui.screen.game
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,13 +21,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import dev.icerock.moko.resources.compose.pluralStringResource
 import dev.icerock.moko.resources.compose.stringResource
 import ge.yet.game.checkers.component.game.CheckersComponent
 import ge.yet.game.checkers.component.game.CheckersVisualEvent
@@ -34,16 +41,32 @@ import ge.yet.game.checkers.component.game.store.CheckersStore.Intent
 import ge.yet.game.checkers.domain.model.CheckersMode
 import ge.yet.game.checkers.domain.model.CheckersPosition
 import ge.yet.game.checkers.domain.rules.CheckersColor
+import ge.yet.game.checkers.domain.rules.CheckersSquare
 import ge.yet.game.checkers.generated.resources.MR
-import ge.yet.game.checkers.generated.resources.checkers_ai_name
 import ge.yet.game.checkers.generated.resources.checkers_board_description
+import ge.yet.game.checkers.generated.resources.checkers_clear_path
+import ge.yet.game.checkers.generated.resources.checkers_count_description
 import ge.yet.game.checkers.generated.resources.checkers_hint
+import ge.yet.game.checkers.generated.resources.checkers_more
 import ge.yet.game.checkers.generated.resources.checkers_new_game
+import ge.yet.game.checkers.generated.resources.checkers_note_blocked_piece
+import ge.yet.game.checkers.generated.resources.checkers_note_blocked_step
+import ge.yet.game.checkers.generated.resources.checkers_note_first_landing
+import ge.yet.game.checkers.generated.resources.checkers_note_king
+import ge.yet.game.checkers.generated.resources.checkers_note_landing
+import ge.yet.game.checkers.generated.resources.checkers_note_must_capture
+import ge.yet.game.checkers.generated.resources.checkers_pieces_left
 import ge.yet.game.checkers.generated.resources.checkers_popup_draw
 import ge.yet.game.checkers.generated.resources.checkers_popup_king
 import ge.yet.game.checkers.generated.resources.checkers_popup_multi
 import ge.yet.game.checkers.generated.resources.checkers_popup_win
+import ge.yet.game.checkers.generated.resources.checkers_resign
 import ge.yet.game.checkers.generated.resources.checkers_saved_game_unreadable
+import ge.yet.game.checkers.generated.resources.checkers_tab_capture
+import ge.yet.game.checkers.generated.resources.checkers_tab_must_capture
+import ge.yet.game.checkers.generated.resources.checkers_tab_thinking
+import ge.yet.game.checkers.generated.resources.checkers_tab_to_move
+import ge.yet.game.checkers.generated.resources.checkers_tab_you
 import ge.yet.game.checkers.generated.resources.checkers_to_move
 import ge.yet.game.checkers.generated.resources.checkers_undo
 import ge.yet.game.checkers.generated.resources.checkers_you
@@ -55,108 +78,277 @@ import ge.yet.game.checkers.ui.board.CheckersBoardModel
 import ge.yet.game.checkers.ui.board.CheckersBoardSemantics
 import ge.yet.game.checkers.ui.board.EffectLabels
 import ge.yet.game.checkers.ui.board.rememberCheckersBoardColors
+import ge.yet.game.checkers.ui.common.CheckersChromeColors
 import ge.yet.game.checkers.ui.common.colorRes
-import ge.yet.game.checkers.ui.common.levelRes
 import ge.yet.game.checkers.ui.common.rememberCheckersChromeColors
 import ge.yet.game.checkers.ui.tutorial.CheckersTutorialOverlay
+import ge.yet.game.uikit.components.icon.Undo
 import ge.yet.game.uikit.motion.rememberReducedMotion
 
 internal object CheckersScreenTags {
     const val Board = "checkers_board"
     const val MoveStrip = "checkers_move_strip"
+    const val Note = "checkers_note"
 }
 
 @Composable
-internal fun CheckersScreen(component: CheckersComponent, modifier: Modifier = Modifier) {
+internal fun CheckersScreen(
+    component: CheckersComponent,
+    modifier: Modifier = Modifier,
+    chromeVisible: Boolean = true,
+    interactive: Boolean = true,
+) {
     val state by component.model.subscribeAsState()
-    CheckersScreen(state = state, onIntent = component::accept, modifier = modifier)
+    CheckersScreen(
+        state = state,
+        onIntent = if (interactive) component::accept else { _ -> },
+        modifier = modifier,
+        chromeVisible = chromeVisible,
+    )
 }
 
+/**
+ * The playing screen (canvas Checkers phones). [chromeVisible] false keeps the
+ * board where it is and fades the rows, note, strip and actions out, for the
+ * final board under the result panel.
+ */
 @Composable
-internal fun CheckersScreen(state: CheckersStore.State, onIntent: (Intent) -> Unit, modifier: Modifier = Modifier) {
+internal fun CheckersScreen(
+    state: CheckersStore.State,
+    onIntent: (Intent) -> Unit,
+    modifier: Modifier = Modifier,
+    chromeVisible: Boolean = true,
+) {
     val position = state.position
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        if (state.loading || position == null) {
-            CircularProgressIndicator()
-            return@Box
-        }
-        var movesOpen by remember { mutableStateOf(false) }
-        val setup = position.setup
-        val bottom = if (setup.mode == CheckersMode.AI) setup.humanColor else CheckersColor.WHITE
-        CheckersFitLayout(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
-            top = { PlayerRowFor(state, position, bottom.opposite, Modifier.widthIn(max = 640.dp).semantics { traversalIndex = 1f }) },
-            board = { BoardArea(state, position, flipped = bottom == CheckersColor.BLACK, onIntent = onIntent) },
-            bottom = {
-                Column(
-                    modifier = Modifier.widthIn(max = 640.dp).verticalScroll(rememberScrollState()).semantics { traversalIndex = 3f },
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    PlayerRowFor(state, position, bottom, Modifier.fillMaxWidth())
-                    MoveStrip(
-                        plies = position.plies,
-                        note = if (state.corruptSave) stringResource(MR.strings.checkers_saved_game_unreadable) else null,
-                        onOpen = { movesOpen = true },
-                        modifier = Modifier.testTag(CheckersScreenTags.MoveStrip),
-                    )
-                    ActionRow(
-                        undoLabel = stringResource(MR.strings.checkers_undo),
-                        hintLabel = stringResource(MR.strings.checkers_hint),
-                        newGameLabel = stringResource(MR.strings.checkers_new_game),
-                        undoEnabled = state.undoAvailable,
-                        hintVisible = state.tutorial == null && setup.mode == CheckersMode.AI && setup.level.offersHint,
-                        hintEnabled = state.hintAvailable,
-                        onUndo = { onIntent(Intent.Undo) },
-                        onHint = { onIntent(Intent.Hint) },
-                        onNewGame = { onIntent(Intent.OpenNewGame) },
-                    )
-                }
-            },
-        )
-        if (movesOpen) {
-            MoveListSheet(plies = position.plies, largeType = LocalDensity.current.fontScale >= 1.5f, onDismiss = { movesOpen = false })
-        }
-        if (state.sheetOpen && state.tutorial == null) {
-            NewGameSheet(
-                draft = state.draft,
-                canResign = setup.mode == CheckersMode.AI && !position.isOver && position.plies.isNotEmpty(),
-                onDraft = { onIntent(Intent.EditDraft(it)) },
-                onStart = { onIntent(Intent.StartGame) },
-                onResign = { onIntent(Intent.Resign) },
-                onDismiss = { onIntent(Intent.DismissNewGame) },
+    if (state.loading || position == null) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        return
+    }
+    var movesOpen by remember { mutableStateOf(false) }
+    val setup = position.setup
+    val bottom = if (setup.mode == CheckersMode.AI) setup.humanColor else CheckersColor.WHITE
+    val top = bottom.opposite
+    val chrome = rememberCheckersChromeColors()
+    val chromeAlpha by animateFloatAsState(if (chromeVisible) 1f else 0f, label = "checkersChrome")
+    val chromeModifier = Modifier
+        .graphicsLayer { alpha = chromeAlpha }
+        .then(if (chromeVisible) Modifier else Modifier.clearAndSetSemantics { })
+    val corrupt = if (state.corruptSave) stringResource(MR.strings.checkers_saved_game_unreadable) else null
+    val note = noteFor(state, position)
+    val board = @Composable {
+        BoardArea(state, position, flipped = bottom == CheckersColor.BLACK, onIntent = onIntent)
+    }
+    val actions = @Composable { padding: PaddingValues ->
+        CheckersActions(state, position, chrome, onIntent, contentPadding = padding)
+    }
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        if (maxHeight >= maxWidth) {
+            CheckersPortraitLayout(
+                modifier = Modifier.fillMaxSize(),
+                top = { PlayerRowFor(state, position, top, chrome, chromeModifier.semantics { traversalIndex = 1f }) },
+                board = board,
+                bottom = {
+                    Column(chromeModifier.verticalScroll(rememberScrollState()).semantics { traversalIndex = 3f }) {
+                        PlayerRowFor(state, position, bottom, chrome, Modifier)
+                        if (note != null) {
+                            NoteLine(note, chrome, Modifier.padding(horizontal = 14.dp, vertical = 6.dp).testTag(CheckersScreenTags.Note))
+                        }
+                        MoveStrip(
+                            plies = position.plies,
+                            note = corrupt,
+                            chrome = chrome,
+                            onOpen = { movesOpen = true },
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp).testTag(CheckersScreenTags.MoveStrip),
+                        )
+                    }
+                },
+                // Canvas: the action row sits at the bottom, 6 dp above and 12 dp below.
+                footer = { Box(chromeModifier.semantics { traversalIndex = 4f }) { actions(PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 18.dp)) } },
+            )
+        } else {
+            CheckersLandscapeLayout(
+                modifier = Modifier.fillMaxSize(),
+                board = board,
+                panel = {
+                    Column(
+                        modifier = chromeModifier.semantics { traversalIndex = 3f },
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        PlayerRowFor(state, position, top, chrome, Modifier, PaddingValues(0.dp))
+                        PlayerRowFor(state, position, bottom, chrome, Modifier, PaddingValues(0.dp))
+                        if (note != null) NoteLine(note, chrome, Modifier.testTag(CheckersScreenTags.Note))
+                        if (corrupt != null) {
+                            Text(
+                                text = corrupt,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                            )
+                        }
+                        MoveListBox(
+                            plies = position.plies,
+                            chrome = chrome,
+                            onOpen = { movesOpen = true },
+                            modifier = Modifier.weight(1f).testTag(CheckersScreenTags.MoveStrip),
+                        )
+                        actions(PaddingValues(0.dp))
+                    }
+                },
             )
         }
     }
+    if (movesOpen) {
+        MoveListSheet(plies = position.plies, largeType = LocalDensity.current.fontScale >= 1.5f, onDismiss = { movesOpen = false })
+    }
+    if (state.sheetOpen && state.tutorial == null) {
+        NewGameSheet(
+            draft = state.draft,
+            canResign = setup.mode == CheckersMode.AI && !position.isOver && position.plies.isNotEmpty(),
+            onDraft = { onIntent(Intent.EditDraft(it)) },
+            onStart = { onIntent(Intent.StartGame) },
+            onResign = { onIntent(Intent.Resign) },
+            onDismiss = { onIntent(Intent.DismissNewGame) },
+        )
+    }
 }
 
+/**
+ * Undo plus one context action: Clear path while a capture path is being
+ * built, Hint at levels 1–3, otherwise New game. When the context action is
+ * not New game, a ⋯ overflow keeps New game (and Resign vs the AI) reachable.
+ */
 @Composable
-private fun PlayerRowFor(state: CheckersStore.State, position: CheckersPosition, color: CheckersColor, modifier: Modifier) {
+private fun CheckersActions(
+    state: CheckersStore.State,
+    position: CheckersPosition,
+    chrome: CheckersChromeColors,
+    onIntent: (Intent) -> Unit,
+    contentPadding: PaddingValues,
+) {
     val setup = position.setup
-    val name = when {
-        setup.mode == CheckersMode.AI && color == setup.humanColor -> stringResource(MR.strings.checkers_you)
-        setup.mode == CheckersMode.AI -> stringResource(MR.strings.checkers_ai_name, stringResource(levelRes(setup.level)))
-        else -> stringResource(colorRes(color))
+    val building = state.path.size > 1
+    val hint = !building && state.tutorial == null && setup.mode == CheckersMode.AI && setup.level.offersHint
+    ActionRow(contentPadding = contentPadding) {
+        CheckersActionButton(
+            label = stringResource(MR.strings.checkers_undo),
+            icon = Undo,
+            enabled = state.undoAvailable,
+            onClick = { onIntent(Intent.Undo) },
+            chrome = chrome,
+            modifier = Modifier.weight(1f),
+        )
+        when {
+            // Tapping the path's origin again drops its landings and keeps the disc selected.
+            building -> CheckersActionButton(
+                label = stringResource(MR.strings.checkers_clear_path),
+                onClick = { onIntent(Intent.TapSquare(state.path.first())) },
+                chrome = chrome,
+                modifier = Modifier.weight(1f),
+            )
+            hint -> CheckersActionButton(
+                label = stringResource(MR.strings.checkers_hint),
+                enabled = state.hintAvailable,
+                onClick = { onIntent(Intent.Hint) },
+                chrome = chrome,
+                modifier = Modifier.weight(1f),
+            )
+            else -> CheckersActionButton(
+                label = stringResource(MR.strings.checkers_new_game),
+                onClick = { onIntent(Intent.OpenNewGame) },
+                chrome = chrome,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (building || hint) {
+            val canResign = setup.mode == CheckersMode.AI && !position.isOver && position.plies.isNotEmpty() && state.tutorial == null
+            val items = listOfNotNull(
+                OverflowItem(stringResource(MR.strings.checkers_new_game)) { onIntent(Intent.OpenNewGame) },
+                OverflowItem(stringResource(MR.strings.checkers_resign)) { onIntent(Intent.Resign) }.takeIf { canResign },
+            )
+            OverflowActionButton(stringResource(MR.strings.checkers_more), items, chrome)
+        }
     }
+}
+
+/**
+ * The canvas note under your row: where a capture path stands, why a step
+ * was refused, that a capture is due, or that a disc was crowned.
+ */
+@Composable
+private fun noteFor(state: CheckersStore.State, position: CheckersPosition): String? {
+    if (position.isOver || state.tutorial != null) return null
+    val setup = position.setup
+    val event = state.event
+    return when {
+        state.path.size > 1 -> stringResource(MR.strings.checkers_note_landing, state.path.size - 1)
+        state.path.size == 1 && state.landings.isNotEmpty() -> stringResource(MR.strings.checkers_note_first_landing)
+        event is CheckersVisualEvent.Blocked && event.toward != null ->
+            stringResource(MR.strings.checkers_note_blocked_step, CheckersSquare.name(event.from))
+        event is CheckersVisualEvent.Blocked ->
+            stringResource(MR.strings.checkers_note_blocked_piece, CheckersSquare.name(event.from))
+        position.humanToMove && state.thinking == null && position.mustCapture.isNotEmpty() && state.selected == null -> {
+            val who = if (setup.mode == CheckersMode.AI) stringResource(MR.strings.checkers_you) else stringResource(colorRes(position.sideToMove))
+            stringResource(MR.strings.checkers_note_must_capture, who)
+        }
+        event is CheckersVisualEvent.Moved && event.ply.move.promotes ->
+            stringResource(MR.strings.checkers_note_king, CheckersSquare.name(event.ply.move.to))
+        else -> null
+    }
+}
+
+/**
+ * One side's row. Vs AI: "You · White" for the player ("You · capture" while
+ * a path is built, "You · must capture" when a capture is due), the colour
+ * for the computer ("Black · Thinking" while it searches). Two players: the
+ * colour, with "· to move", "· capture" or "· must capture" on the side to move.
+ */
+@Composable
+private fun PlayerRowFor(
+    state: CheckersStore.State,
+    position: CheckersPosition,
+    color: CheckersColor,
+    chrome: CheckersChromeColors,
+    modifier: Modifier,
+    contentPadding: PaddingValues = PlayerRowPadding,
+) {
+    val setup = position.setup
+    val colorName = stringResource(colorRes(color))
+    val toMove = !position.isOver && position.sideToMove == color
     val thinking = state.thinking?.takeIf { setup.aiColor == color }
-    val captured = position.plies.filter { it.color == color }.flatMap { it.jumped }
-    val lead = position.count(color) - position.count(color.opposite)
-    val gain = (state.event as? CheckersVisualEvent.Moved)?.ply?.takeIf { it.color == color && it.jumped.isNotEmpty() }
+    val human = setup.isHuman(color)
+    val building = toMove && human && state.path.isNotEmpty()
+    val must = toMove && human && thinking == null && position.mustCapture.isNotEmpty()
+    val who = if (setup.mode == CheckersMode.AI) stringResource(MR.strings.checkers_you) else colorName
+    val label = when {
+        thinking != null -> stringResource(MR.strings.checkers_tab_thinking, colorName)
+        building -> stringResource(MR.strings.checkers_tab_capture, who)
+        must -> stringResource(MR.strings.checkers_tab_must_capture, who)
+        setup.mode == CheckersMode.AI && human -> stringResource(MR.strings.checkers_tab_you, colorName)
+        setup.mode == CheckersMode.TWO_PLAYERS && toMove -> stringResource(MR.strings.checkers_tab_to_move, colorName)
+        else -> colorName
+    }
+    val count = position.count(color)
     PlayerRow(
-        name = name,
-        toMove = !position.isOver && position.sideToMove == color,
+        label = label,
+        active = toMove,
         thinkingId = thinking?.id,
         thinkingMillis = thinking?.maxMillis ?: 0L,
-        captured = captured,
-        materialLead = lead,
-        colors = rememberCheckersBoardColors(),
+        count = count,
+        countDescription = stringResource(
+            MR.strings.checkers_count_description,
+            colorName,
+            pluralStringResource(MR.plurals.checkers_pieces_left, count, count),
+        ),
+        chrome = chrome,
         modifier = modifier,
-        gain = gain?.let { (state.event as CheckersVisualEvent.Moved).id to it.jumped.size },
+        contentPadding = contentPadding,
     )
 }
 
 @Composable
 private fun BoardArea(state: CheckersStore.State, position: CheckersPosition, flipped: Boolean, onIntent: (Intent) -> Unit) {
     val colors = rememberCheckersBoardColors()
+    val chrome = rememberCheckersChromeColors()
     val reduced = rememberReducedMotion()
     val density = LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -185,7 +377,7 @@ private fun BoardArea(state: CheckersStore.State, position: CheckersPosition, fl
         )
         Box(
             Modifier
-                .align(Alignment.Center)
+                .align(Alignment.TopCenter)
                 .size(sizeDp)
                 .semantics {
                     contentDescription = description
@@ -193,7 +385,7 @@ private fun BoardArea(state: CheckersStore.State, position: CheckersPosition, fl
                 }
                 .testTag(CheckersScreenTags.Board),
         ) {
-            CheckersBoardEffects(event = state.event, geometry = geometry, labels = labels, chrome = rememberCheckersChromeColors(), reducedMotion = reduced) {
+            CheckersBoardEffects(event = state.event, geometry = geometry, labels = labels, chrome = chrome, reducedMotion = reduced) {
                 CheckersBoard(
                     model = model,
                     geometry = geometry,
