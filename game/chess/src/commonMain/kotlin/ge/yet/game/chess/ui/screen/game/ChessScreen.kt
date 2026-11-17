@@ -187,8 +187,7 @@ internal fun ChessScreen(
         }
     }
     if (movesOpen) {
-        val largeType = LocalDensity.current.fontScale >= LARGE_TYPE_SCALE
-        MoveListSheet(plies = position.plies, largeType = largeType, onDismiss = { movesOpen = false })
+        MoveListSheet(plies = position.plies, onDismiss = { movesOpen = false })
     }
     if (state.sheetOpen && state.tutorial == null) {
         NewGameSheet(
@@ -367,4 +366,3 @@ private fun BoardArea(state: ChessStore.State, position: ChessPosition, flipped:
     }
 }
 
-private const val LARGE_TYPE_SCALE = 1.5f

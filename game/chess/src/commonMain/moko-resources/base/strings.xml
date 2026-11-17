@@ -26,6 +26,9 @@
     <string name="chess_moves_empty">No moves yet</string>
     <string name="chess_all_moves">All moves</string>
     <string name="chess_moves_title">Moves</string>
+    <string name="chess_moves_row">Move %1$d, White %2$s, Black %3$s</string>
+    <string name="chess_moves_row_white">Move %1$d, White %2$s</string>
+    <string name="chess_moves_row_black">Move %1$d, Black %2$s</string>
     <string name="chess_saved_game_unreadable">Saved game could not be read.</string>
 
     <!-- Actions -->
