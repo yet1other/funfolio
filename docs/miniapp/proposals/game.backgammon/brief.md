@@ -5,6 +5,40 @@
 **Shipping status:** NOT ALLOWLISTED
 **Next decision:** The owner confirms the v1 scope: no doubling cube and no match play.
 
+## Owner overrides (2026-11-18)
+
+These decisions override the sections below where they disagree. The full
+evidence is in [`engine-decision.md`](engine-decision.md).
+
+1. **Rules are ported, not written.** The rules engine is ported from
+   [wildbg](https://github.com/carsten-wenderdel/wildbg) at
+   `d000b0e3c9b143640636882a657f27e67c89361f` into
+   `ge.yet.game.backgammon.engine.wildbg`, together with its upstream tests.
+   wildbg is dual-licensed Apache-2.0 OR MIT, and Funfolio uses it under
+   **Apache-2.0**, as for Chess. Original code wraps the port in
+   `BackgammonRules`: per-die legality, the opening roll, turn flow and the
+   dice RNG.
+2. **Levels 4–5 use the wildbg networks.** The networks are the CC0 contact
+   net #21 and race net #22 from
+   [wildbg-training](https://github.com/carsten-wenderdel/wildbg-training)
+   at `3c9f2655bd7ca26e4991af24732004a2a425a061`. They run on an original
+   Kotlin forward pass (`MlpEvaluator`); the ONNX runtime is not used.
+3. **Level mapping:**
+   - levels 1–3 are original Kotlin, as in the AI table below;
+   - level 4 is the network rating of every full play;
+   - level 5 is level 4 plus the opponent's reply averaged over the 21
+     rolls for the top plays;
+   - the race network replaces the "race table".
+
+   The mapping is final only after the think-time benchmark passes
+   (`engine-decision.md`, R3).
+4. **Weights are stored as float16** (about 0.74 MB in total), provided
+   the golden test against upstream wildbg holds an equity tolerance of
+   ≤ 0.005. If it does not, they are stored as float32.
+5. The sections "Evidence and provenance", "Rules → Engine help" and "AI"
+   below no longer say that no permissive engine fits, or that the whole
+   AI is original.
+
 The owner rules from Chess and Checkers apply here:
 - one full-screen table, stacked from the top;
 - a flat last-move tint;
@@ -24,7 +58,7 @@ The canvas files `Backgammon.dc.html` and `BackgammonBoard.dc.html` are the pres
 
 ## Evidence and provenance
 
-No external research ran in this session. The rules come from public sources, listed under Rules. All art is original geometry drawn in Compose. Nothing copies the look of a commercial backgammon app (no wood-grain board, no felt, no casino trim).
+The engine research is in `engine-decision.md`: 15 candidates were screened, and wildbg was chosen for the rules and for the level 4–5 AI. The rules come from public sources, listed under Rules. All art is original geometry drawn in Compose. Nothing copies the look of a commercial backgammon app (no wood-grain board, no felt, no casino trim).
 
 ## Signature element: the folded points
 
@@ -43,7 +77,7 @@ Points alternate `BgPointA` and `BgPointB`. Nothing animates.
 - the rules page of the US Backgammon Federation (usbgf.org, "How to play");
 - the rules at bkgm.com (`/rules.html`).
 
-**Engine help:** no open-source engine with a permissive licence is known to fit. Write the move generator and the AI as original Kotlin in `:game:backgammon`. Do not read or port GPL backgammon code.
+**Engine help:** *(Owner override 1.)* Port the wildbg rules engine, as `engine-decision.md` describes. Do not read or port GPL backgammon code; GNU Backgammon is GPL.
 
 **Setup:**
 - 24 points; each side has 15 checkers.
@@ -101,7 +135,9 @@ The points are shown on the result. Without match play they do not add up.
 
 ## AI (original Kotlin)
 
-The AI is an evaluation over the features below:
+*(Owner overrides 2 and 3: levels 1–3 use the original evaluation below; levels 4–5 use the ported wildbg evaluator and its CC0 networks.)*
+
+The AI for levels 1–3 is an evaluation over the features below:
 - pip count;
 - blots in reach (counted over the 36 rolls);
 - made points;

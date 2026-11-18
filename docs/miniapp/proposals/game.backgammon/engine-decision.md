@@ -1,7 +1,7 @@
 # Backgammon Engine Decision
 
 **Date:** 2026-11-18
-**Status:** Research decision; owner review pending
+**Status:** Accepted by the owner on 2026-11-18. All six open questions use the recommendations: port wildbg's rules under Apache-2.0; use the CC0 nets #21 and #22 for levels 4–5; use the level mapping below, subject to the R3 benchmark; store the weights as float16 if the golden test holds.
 **Scope:** Rules engine and AI for `:game:backgammon` (`game.backgammon`)
 **Reads with:** [`brief.md`](brief.md), sections "Rules", "AI" and "Engine tests to write"
 
