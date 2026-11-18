@@ -28,7 +28,7 @@ import ge.yet.game.backgammon.generated.resources.MR
 import ge.yet.game.backgammon.generated.resources.backgammon_level_tab
 import ge.yet.game.backgammon.generated.resources.backgammon_mode_two_players
 import ge.yet.game.backgammon.ui.common.levelName
-import ge.yet.game.backgammon.ui.placeholder.PlaceholderResultScreen
+import ge.yet.game.backgammon.ui.screen.result.BackgammonResultContent
 import ge.yet.game.backgammon.ui.screen.game.BackgammonScreen
 import ge.yet.game.uikit.theme.AnthropicNearBlack
 import ge.yet.game.uikit.theme.Ivory
@@ -52,7 +52,7 @@ internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier
         Children(stack = component.stack, modifier = Modifier.fillMaxSize(), animation = stackAnimation(fade())) { child ->
             when (val instance = child.instance) {
                 is RootComponent.Child.Game -> Unit
-                is RootComponent.Child.Result -> PlaceholderResultScreen(instance.component, Modifier.fillMaxSize())
+                is RootComponent.Child.Result -> BackgammonResultContent(instance.component, Modifier.fillMaxSize())
             }
         }
     }

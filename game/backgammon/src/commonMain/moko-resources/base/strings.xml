@@ -34,4 +34,24 @@
     <string name="backgammon_popup_gammon">Gammon</string>
     <string name="backgammon_popup_backgammon">Backgammon</string>
     <string name="backgammon_tutorial_skip">Skip</string>
+    <string name="backgammon_mode_title">Mode</string>
+    <string name="backgammon_mode_ai">vs AI</string>
+    <string name="backgammon_level_title">Level · %1$s</string>
+    <string name="backgammon_level_chip">Level %1$d, %2$s</string>
+    <string name="backgammon_side_title">Your colour</string>
+    <string name="backgammon_side_random">Random</string>
+    <string name="backgammon_start">Start</string>
+    <string name="backgammon_result_you_win">You win</string>
+    <string name="backgammon_result_wins">%1$s wins</string>
+    <string name="backgammon_kind_single">Single game</string>
+    <string name="backgammon_kind_gammon">Gammon</string>
+    <string name="backgammon_kind_backgammon">Backgammon</string>
+    <string name="backgammon_result_detail">%1$s · %2$s</string>
+    <string name="backgammon_result_resigned">%1$s resigned</string>
+    <string name="backgammon_change_level">Change level</string>
+    <string name="backgammon_review">Review</string>
+    <string name="backgammon_level_beaten">Level %1$d beaten</string>
+    <string name="backgammon_resign_title">Resign this game?</string>
+    <string name="backgammon_resign_text">%1$s wins a single game.</string>
+    <string name="backgammon_keep_playing">Keep playing</string>
 </resources>

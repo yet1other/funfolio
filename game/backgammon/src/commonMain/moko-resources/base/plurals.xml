@@ -1,0 +1,6 @@
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plural>
+</resources>

@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.saveable.rememberSaveable
+import ge.yet.game.backgammon.ui.common.sideName
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
@@ -110,6 +112,7 @@ internal fun BackgammonScreen(
         .then(if (chromeVisible) Modifier else Modifier.clearAndSetSemantics { })
 
     val anchors = remember { TableAnchors() }
+    var resigning by rememberSaveable { mutableStateOf(false) }
     val tutorial = if (chromeVisible) tutorialStep(state) else null
     // The tutorial ends on the real action: the first checker move.
     LaunchedEffect(state.tutorialSeen, record.game.turnMoves.isNotEmpty()) {
@@ -127,6 +130,7 @@ internal fun BackgammonScreen(
         val actions = @Composable { m: Modifier ->
             ActionRow(
                 state, record, onIntent, m.testTag(BackgammonScreenTags.Actions),
+                onResign = { resigning = true },
                 primaryModifier = if (tutorial != null) Modifier.onGloballyPositioned { anchors.primary = it.boundsInRoot() } else Modifier,
             )
         }
@@ -179,7 +183,31 @@ internal fun BackgammonScreen(
             )
         }
     }
+    if (state.sheetOpen && chromeVisible) {
+        NewGameSheet(
+            draft = state.draft,
+            colors = colors,
+            onDraft = { onIntent(Intent.EditDraft(it)) },
+            onStart = { onIntent(Intent.NewGame) },
+            // On the first open there is no game to return to: putting the sheet away starts the drafted one.
+            onDismiss = { onIntent(if (record.started()) Intent.DismissNewGame else Intent.NewGame) },
+        )
+    }
+    if (resigning && chromeVisible && !record.game.isOver) {
+        val loser = if (record.setup.mode == BackgammonMode.AI) record.setup.humanSide else record.game.sideToMove
+        ResignDialog(
+            winner = stringResource(sideName(loser.opponent)),
+            onConfirm = {
+                resigning = false
+                onIntent(Intent.Resign)
+            },
+            onDismiss = { resigning = false },
+        )
+    }
 }
+
+/** A game counts as started once a checker moved or it ended; until then the new-game sheet cannot be put away. */
+private fun BackgammonRecord.started(): Boolean = game.isOver || game.turnMoves.isNotEmpty() || lastTurn.isNotEmpty()
 
 /** Where the board and the primary button sit, for the tutorial's spotlights (root pixels). */
 @Stable

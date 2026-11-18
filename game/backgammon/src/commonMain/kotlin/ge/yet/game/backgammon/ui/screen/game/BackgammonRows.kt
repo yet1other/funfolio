@@ -195,8 +195,8 @@ internal fun ActionRow(
     record: BackgammonRecord,
     onIntent: (Intent) -> Unit,
     modifier: Modifier = Modifier,
+    onResign: () -> Unit,
     primaryModifier: Modifier = Modifier,
-    onResign: () -> Unit = { onIntent(Intent.Resign) },
 ) {
     val game = record.game
     val over = game.isOver || state.reviewing
