@@ -66,6 +66,8 @@ internal data class BackgammonBoardModel(
     val hint: CheckerMove? = null,
     /** The side to move may pick up a checker now (drag and the bar's 44 dp hit area). */
     val interactive: Boolean = false,
+    /** The side to move rolled and cannot play: its waiting bar checker is ringed in the refused colour. */
+    val noLegalMove: Boolean = false,
 ) {
     val trayTarget: Boolean get() = targets.any { it.bearsOff }
     val barActive: Boolean get() = interactive && board.bar(sideToMove) > 0
@@ -160,13 +162,6 @@ internal fun BackgammonBoardCanvas(
                 returning = null
                 refusedAt = null
             }
-            is BackgammonVisualEvent.NoLegalMove -> {
-                val m = latestModel
-                refusedAt = if (m.board.bar(event.side) > 0) Rect(geometry.barSlot(event.side, 0), geometry.barChecker / 2f + 3f * geometry.density) else null
-                refusal.snapTo(0f)
-                refusal.animateTo(1f, MotionTokens.Merge.spec(reducedMotion))
-                refusedAt = null
-            }
             else -> Unit
         }
     }
@@ -226,6 +221,10 @@ internal fun BackgammonBoardCanvas(
         drawBarCheckers(geometry, model, colors, cache, hideBlotOf = if (flying && current.blot != null) current.side.opponent else null, dragFrom = dragFrom)
         model.selected?.let { drawSelection(geometry, model, it, colors, cache, lift.value) }
         drawTargets(geometry, model, colors, cache)
+        if (model.noLegalMove && model.board.bar(model.sideToMove) > 0) {
+            val top = geometry.barSlot(model.sideToMove, minOf(model.board.bar(model.sideToMove), geometry.barPerSide) - 1)
+            drawCircle(colors.refused, geometry.barChecker / 2f + 3f * geometry.density, top, style = cache.refusedRing)
+        }
         model.hint?.let { drawHint(geometry, model, it, colors.mark, cache) }
 
         // Refused: the target pulses once (scale 1.04) inside a refused ring.
