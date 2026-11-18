@@ -1,0 +1,28 @@
+Backgammon rules engine and evaluator (this directory)
+
+Ported from wildbg, https://github.com/carsten-wenderdel/wildbg
+at commit d000b0e3c9b143640636882a657f27e67c89361f.
+Copyright (c) 2023 Carsten Wenderdel and the wildbg contributors.
+wildbg is dual-licensed under the Apache License, Version 2.0 or the MIT
+License, at the licensee's option. Funfolio uses it under the Apache License,
+Version 2.0 (see LICENSE in this directory).
+
+Modified for Funfolio (Apache-2.0 section 4(b)):
+- translated from Rust to common Kotlin; package ge.yet.game.backgammon.engine.wildbg;
+- every top-level declaration made `internal`, so the engine stays inside
+  the :game:backgammon module;
+- the pos! test macro became a Kotlin test helper; the base64 crate was
+  replaced by kotlin.io.encoding.Base64;
+- not ported: dice_gen.rs, onnx.rs (the tract runtime; replaced by an original
+  Kotlin forward pass), logic/cube.rs, wildbg_api.rs, and the web, ubgi,
+  wildbg-c, wildbg-wasm, coach and benchmarks crates.
+No move-generation, scoring, input-encoding or search algorithm was changed.
+
+Neural-network weights (resource files backgammon_contact.bin and
+backgammon_race.bin) were converted from data/0021/contact.onnx and
+data/0022/race.onnx of https://github.com/carsten-wenderdel/wildbg-training
+at commit 3c9f2655bd7ca26e4991af24732004a2a425a061, dedicated to the public
+domain under CC0 1.0 Universal by Carsten Wenderdel.
+SHA-256 of the source files:
+  contact.onnx 571ec42718fb8292a1839488b5c725c3e14d181d5ff7095b83f196c77ef2235a
+  race.onnx    38cd62273dd4815641daf88c3e3bec5cc23dacf8e2f2706faf3860dbf2af7ab1
