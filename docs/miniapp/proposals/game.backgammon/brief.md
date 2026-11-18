@@ -275,17 +275,26 @@ On resume, the same position and dice come back. A recreated board shows the set
 
 ## Sound moments
 
-All sounds are procedural. Start from `:miniapp:audio-presets`; the Chess `woodenPiece` builder is the model.
+All sounds are procedural and original: `audio/BackgammonProgram.kt`, behind the unchanged `BackgammonAudioPlayer` seam. No preset fitted (the engine cuts a music note at its slot, so `SoftPad` and `GlassBell` click), so every voice is game-owned and fades to silence inside its slot.
 
-- **Table music:** "Courtyard dusk". A quiet original piano-and-pad phrase (`SoftPad` with `GlassBell` glints) at 64 BPM in D Dorian, 8 bars, with no drums. Its gain is 0.18, and its density drops while the AI thinks.
-- **Dice roll:** two or three dry wooden clicks on felt, a soft shake, then a thock.
-- **Checker move:** a wooden disc set onto paper; a short low thock, with two seeded variants.
-- **Hit:** a slightly brighter knock plus a paper slap.
-- **Bear off:** a soft card slide.
-- **Illegal:** a muted two-step low tone, not a buzzer.
-- **No legal move:** a single low felt tap.
-- **Win:** a rolled three-note wooden marimba cadence.
-- **Gammon:** the same cadence plus a bell.
+- **Table music:** "A courtyard at dusk". A Phrygian dominant (A B♭ C♯ D E F G) at 76 BPM, no drum kit and no kick.
+  - A plucked, fretless-lute voice plays four original four-bar phrases: a call, an answer that falls B♭ to A, a low reflection and a sparse coda. The 42-bar arrangement repeats them with seeded degradation, late-only humanized timing and silent bars.
+  - A slow A–E drone swells and fades every two bars (18-bar cycle; one pair moves to B♭–F, D–A or G–D).
+  - The `tension` control (`BackgammonTension`: a checker on the bar, blots in reach, a close race) adds a soft frame-drum tap (16-bar cycle, gain `t² × 0.5`) and then a high hammered-dulcimer line (20-bar cycle, gain `t³ × 0.26`). The pluck and drone also rise a little. The four cycles line up only after hours.
+  - **Not built:** "density drops while the AI thinks". The seam has no thinking event and the Store may not change; a seam method such as `onAiThinking(Boolean)` would allow it.
+- **Dice roll:** eight seeded variants, never the same twice in a row. A cup rattle of seeded partials for about 0.2 s, then two dice (two partial combs with delayed attacks) click on the felt three to five times, closer and softer as they settle.
+- **Checker move:** a wooden disc slid onto paper and set down, a low thock (116 → 94 Hz body, paper noise); five seeded variants, never the same twice in a row. Lower and rounder than the Checkers step.
+- **Select:** a very quiet felt touch.
+- **Hit:** a brighter, harder knock, then a short paper slap.
+- **Enter:** the move, 15% higher.
+- **Bear off:** a soft slide into the tray, rising 150 → 205 Hz.
+- **Illegal:** a dull, very short muted knock, well under a move.
+- **No legal move:** one low felt tap.
+- **Win:** the pluck voice rolls C♯4, E4, A4. A **gammon** rolls A3 to A4, then a bell on E5; a **backgammon** rolls E3 to A4, then a larger bell on A5 with its lower octave.
+- **Loss:** the same voice falls D4, C♯4, B♭3, A3.
+- **New best:** a felt-and-paper stamp.
+
+The mix keeps a move at least 8 dB over the loudest music, and every SFX peak under 0.6 (the SFX limiter is at 0.9). `BackgammonAudioTest` checks these acoustically; `BackgammonAudioPreviewTest` writes listening WAVs when `FUNFOLIO_AUDIO_PREVIEW_DIR` is set.
 
 ## Accessibility
 

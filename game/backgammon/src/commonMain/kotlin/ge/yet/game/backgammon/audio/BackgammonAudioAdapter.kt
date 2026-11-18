@@ -11,31 +11,31 @@ import ge.yet.game.miniapp.metro.MiniAppSessionScope
 
 /**
  * Maps the store's semantic events to [BackgammonProgram] through the session-bound
- * [MiniAppAudio]. Rejected commands are dropped; host visibility, settings and teardown
- * own suppression.
+ * [MiniAppAudio]. Rolls and moves walk through their seeded variants; rejected commands
+ * are dropped; host visibility, settings and teardown own suppression.
  */
 @Inject
 @SingleIn(MiniAppSessionScope::class)
 internal class BackgammonAudioAdapter(private val audio: MiniAppAudio) : BackgammonAudioPlayer {
     private val session = SessionAudioProgram(audio, BackgammonProgram)
+    private var rolls = 0
+    private var moves = 0
     private var tension = Float.NaN
 
     override fun start() = session.start()
-    override fun onRoll() = play(BackgammonAudio.Roll)
+    override fun onRoll() = play(BackgammonAudio.rollVariant(rolls++))
     override fun onSelect() = play(BackgammonAudio.Select)
-    override fun onMove() = play(BackgammonAudio.Move)
+    override fun onMove() = play(BackgammonAudio.moveVariant(moves++))
     override fun onHit() = play(BackgammonAudio.Hit)
     override fun onEnter() = play(BackgammonAudio.Enter)
     override fun onBearOff() = play(BackgammonAudio.BearOff)
     override fun onIllegal() = play(BackgammonAudio.Illegal)
     override fun onNoMove() = play(BackgammonAudio.NoMove)
-
-    /** The placeholder program has one win sound; the composer may tell the kinds apart. */
-    override fun onWin(kind: BackgammonWinKind) = play(BackgammonAudio.Win)
+    override fun onWin(kind: BackgammonWinKind) = BackgammonAudio.win(kind).forEach(::play)
     override fun onLoss() = play(BackgammonAudio.Loss)
     override fun onNewBest() = play(BackgammonAudio.NewBest)
 
-    /** Sends only a changed level; a rejected one is sent again on the next change. */
+    /** Sends only a changed level; a rejected one (music suppressed) is sent again on the next change. */
     override fun setTension(level: Float) {
         val value = level.coerceIn(0f, 1f)
         if (value == tension) return
