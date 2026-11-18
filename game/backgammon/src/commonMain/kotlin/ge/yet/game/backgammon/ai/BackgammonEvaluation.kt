@@ -110,14 +110,18 @@ internal class BackgammonFeatures(board: BackgammonBoard, side: BackgammonSide) 
     }
 }
 
-/** Original weights of the level-3 evaluation; higher is better for the side evaluated. */
+/**
+ * Original weights of the level-3 evaluation; higher is better for the side evaluated.
+ * Tuned against level 4 in seeded self-play duels (R7; figures in acceptance.md): the
+ * point-building set won 19.6% of 1,000 games, the first draft 18.3% of 400.
+ */
 internal data class BackgammonWeights(
     val pip: Float = 1.0f,
     val expectedLoss: Float = 1.3f,
     val shot: Float = 0.25f,
-    val madePoint: Float = 1.5f,
-    val homePoint: Float = 2.5f,
-    val prime: Float = 1.2f,
+    val madePoint: Float = 2.5f,
+    val homePoint: Float = 3.5f,
+    val prime: Float = 1.8f,
     val anchor: Float = 3.0f,
     val opponentOnBar: Float = 6.0f,
     val ownOnBar: Float = 7.0f,

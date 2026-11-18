@@ -15,6 +15,9 @@ import ge.yet.game.backgammon.engine.BackgammonNetwork
 internal class BackgammonNetworkPlayer(
     private val network: BackgammonNetwork,
     private val topPlays: Int = TOP_PLAYS,
+    /** R7: uniform noise (± this many equity points) added to level 4's ratings; 0 plays the network straight. */
+    private val levelFourNoise: Float = 0f,
+    private val random: kotlin.random.Random = kotlin.random.Random.Default,
 ) : NetworkPlayer {
     override fun choose(
         game: BackgammonGame,
@@ -24,7 +27,11 @@ internal class BackgammonNetworkPlayer(
     ): BackgammonPlay? {
         val ranked = network.rank(network.candidates(plays, game.sideToMove))
         val levelFour = ranked.firstOrNull()?.first ?: return null
-        if (level != BackgammonAiLevel.EXPERT || ranked.first().second == Float.NEGATIVE_INFINITY) return levelFour.play
+        if (ranked.first().second == Float.NEGATIVE_INFINITY) return levelFour.play
+        if (level != BackgammonAiLevel.EXPERT) {
+            if (levelFourNoise == 0f) return levelFour.play
+            return ranked.minBy { (_, equity) -> equity + (random.nextFloat() * 2f - 1f) * levelFourNoise }.first.play
+        }
         var best = levelFour
         var bestEquity = Float.POSITIVE_INFINITY
         for ((candidate, _) in ranked.take(topPlays)) {
