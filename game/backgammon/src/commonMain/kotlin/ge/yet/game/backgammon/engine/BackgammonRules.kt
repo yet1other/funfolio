@@ -100,6 +100,34 @@ internal object BackgammonRules {
         }
     }
 
+    /**
+     * The ways to finish the current turn from where it stands (after the moves already
+     * played): one play per distinct final board, each with its remaining moves in order.
+     * Empty when the turn is complete or the dice are not rolled.
+     */
+    fun remainingPlays(game: BackgammonGame): List<BackgammonPlay> {
+        val dice = game.dice ?: return emptyList()
+        if (game.isOver) return emptyList()
+        val side = game.sideToMove
+        val analysis = TurnAnalysis(toPosition(game.turnStart, side), dice)
+        val plays = LinkedHashMap<Position, List<CheckerMove>>()
+        val visited = HashSet<Pair<Position, List<Int>>>()
+        fun explore(position: Position, remaining: List<Int>, moves: List<CheckerMove>) {
+            if (!visited.add(position to remaining)) return
+            val steps = analysis.legalSteps(position, remaining)
+            if (steps.isEmpty()) {
+                if (moves.isNotEmpty()) plays.getOrPut(position) { moves }
+                return
+            }
+            for (step in steps) {
+                val rest = remaining.toMutableList().also { it.remove(step.die) }
+                explore(step.after, rest, moves + step.toMove(side, position))
+            }
+        }
+        explore(toPosition(game.board, side), game.remainingDice.sorted(), emptyList())
+        return plays.map { (final, moves) -> BackgammonPlay(moves, toBoard(final, side)) }
+    }
+
     /** The legal next single checker moves of the side to move ("which die, which checker"). */
     fun legalMoves(game: BackgammonGame): List<CheckerMove> {
         val dice = game.dice ?: return emptyList()
