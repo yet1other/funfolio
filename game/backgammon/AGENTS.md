@@ -11,5 +11,23 @@
     The session-owned Decompose component lives in `component/root/RootComponent.kt` (`RootComponent` + `DefaultRootComponent`); session UI lives in `ui/screen/root/RootContent.kt`.
     
 
-This profile includes a pure state/action/engine seam. Keep rules in `BackgammonGameEngine`, keep state immutable, and keep UI side-effect free. It is a small starting point, not a universal game engine.
+## Backgammon specifics
+
+- `engine/wildbg/` (rules) and `engine/wildbg/eval/` (evaluator) are a port of wildbg
+  (Apache-2.0; see its `LICENSE`, `NOTICE` and file headers). Do not change their move
+  generation, scoring, input encoding or search; add missing rules in the adapter. A bug
+  fix there needs a test and a line in `NOTICE`.
+- Everything else reaches the engine only through `engine/BackgammonRules` (absolute
+  board, per-die legality, opening roll, turn flow, seeded dice) and the plain types in
+  `domain/model/`. `engine/MlpEvaluator` (original forward pass) and
+  `engine/BackgammonNetwork` wrap the evaluator layer for the AI.
+- The network weights are moko file resources (`files/backgammon_*.bin`, float16)
+  converted by `tools/convert_wildbg_nets.py`; never commit the `.onnx` sources. Android
+  reads them through the app `Context` (`androidMain` `BackgammonPlatformBindings`).
+- The AI (`ai/`) runs on `Dispatchers.Default` with a deadline; tests check the deadline
+  and cancellation with a test clock, never raw speed. `BackgammonBenchmark` measures.
+- `ui/placeholder/` is a temporary, unstyled screen. Delete it when the design lands.
+- Sound goes only through `audio/BackgammonAudioPlayer`; the program behind it is a
+  placeholder for the composer.
+- Status and evidence: `docs/miniapp/proposals/game.backgammon/acceptance.md`.
 
