@@ -35,7 +35,13 @@ internal data class TableMetrics(
     /** Portrait field height: 12 rows and the bar. */
     val fieldHeightDp: Float get() = 12f * rowDp + BAR_DP
 
-    val landscapeBoardHeightDp: Float get() = max(0f, heightDp - 12f)
+    /**
+     * `H − 12`, unless that would leave the panel narrower than [PANEL_MIN_DP]
+     * (a wide-and-short viewport such as an open foldable); then the board
+     * shrinks to keep the panel's buttons usable.
+     */
+    val landscapeBoardHeightDp: Float
+        get() = max(0f, min(heightDp - 12f, floor((widthDp - PANEL_MIN_DP - PANEL_GAP_DP - SIDE_DP - 12f) / 1.25f)))
     val landscapeBoardWidthDp: Float get() = (landscapeBoardHeightDp * 1.25f).roundToInt().toFloat()
 
     companion object {
@@ -48,6 +54,10 @@ internal data class TableMetrics(
         /** The tray hit area grows 12 dp outward, into the row beside it (44 dp in all). */
         const val OVERHANG_DP = 12f
         const val SIDE_DP = 6f
+
+        /** The landscape panel never gets narrower than this, and sits [PANEL_GAP_DP] from the board. */
+        const val PANEL_MIN_DP = 220f
+        const val PANEL_GAP_DP = 6f
 
         fun of(widthDp: Float, heightDp: Float): TableMetrics =
             TableMetrics(landscape = widthDp > heightDp, widthDp = widthDp, heightDp = heightDp)

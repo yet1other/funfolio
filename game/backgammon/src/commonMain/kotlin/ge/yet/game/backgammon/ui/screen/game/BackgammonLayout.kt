@@ -60,7 +60,7 @@ internal fun BackgammonLandscapeLayout(
         val width = constraints.maxWidth
         val height = constraints.maxHeight
         val boardWidth = metrics.boardWidthDp.dp.roundToPx().coerceAtMost(width)
-        val gap = PANEL_GAP_DP.dp.roundToPx()
+        val gap = TableMetrics.PANEL_GAP_DP.dp.roundToPx()
         val side = TableMetrics.SIDE_DP.dp.roundToPx()
         val boards = boardM.map { it.measure(Constraints.fixed(boardWidth, height)) }
         val panelWidth = max(0, width - boardWidth - gap - side)
@@ -75,4 +75,3 @@ internal fun BackgammonLandscapeLayout(
 internal const val OPPONENT_ROW_DP = 34f
 internal const val PLAYER_ROW_DP = 52f
 internal const val ACTION_ROW_DP = 52f
-private const val PANEL_GAP_DP = 6f
