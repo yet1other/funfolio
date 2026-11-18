@@ -8,6 +8,7 @@ import com.arkivanov.mvikotlin.extensions.coroutines.CoroutineExecutor
 import dev.zacsweers.metro.Inject
 import ge.yet.game.backgammon.ai.BackgammonAiRunner
 import ge.yet.game.backgammon.audio.BackgammonAudioPlayer
+import ge.yet.game.backgammon.audio.BackgammonTension
 import ge.yet.game.backgammon.component.game.BackgammonTarget
 import ge.yet.game.backgammon.component.game.BackgammonVisualEvent
 import ge.yet.game.backgammon.component.game.store.BackgammonStore.BackgammonDraft
@@ -79,6 +80,7 @@ internal class BackgammonStoreFactory(
         private var passJob: Job? = null
         private var nextEventId = 1L
         private var lastGameId = 0L
+        private var tensionGame: BackgammonGame? = null
 
         private fun update(transform: State.() -> State) {
             dispatch(Msg(transform))
@@ -480,6 +482,11 @@ internal class BackgammonStoreFactory(
                     loading = loading ?: this.loading,
                     sheetOpen = sheetOpen ?: this.sheetOpen,
                 )
+            }
+            // The music's tension follows the table, and only when a new position is shown.
+            if (record.game !== tensionGame) {
+                tensionGame = record.game
+                audio.setTension(BackgammonTension.of(record.game))
             }
         }
 

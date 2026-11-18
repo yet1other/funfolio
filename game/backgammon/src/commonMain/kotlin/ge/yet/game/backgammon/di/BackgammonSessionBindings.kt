@@ -10,7 +10,7 @@ import ge.yet.game.backgammon.ai.BackgammonAiRunner
 import ge.yet.game.backgammon.ai.BackgammonNetworkPlayer
 import ge.yet.game.backgammon.ai.DefaultBackgammonAiRunner
 import ge.yet.game.backgammon.audio.BackgammonAudioPlayer
-import ge.yet.game.backgammon.audio.SilentBackgammonAudio
+import ge.yet.game.backgammon.audio.BackgammonAudioAdapter
 import ge.yet.game.backgammon.component.game.BackgammonComponent
 import ge.yet.game.backgammon.component.game.DefaultBackgammonComponentFactory
 import ge.yet.game.backgammon.component.game.store.BackgammonSeeds
@@ -28,7 +28,7 @@ import ge.yet.game.miniapp.metro.MiniAppSessionScope
 @BindingContainer
 abstract class BackgammonSessionBindings {
     @Binds internal abstract fun bindRepository(impl: BackgammonPersistence): BackgammonRepository
-    @Binds internal abstract fun bindAudio(impl: SilentBackgammonAudio): BackgammonAudioPlayer
+    @Binds internal abstract fun bindAudio(impl: BackgammonAudioAdapter): BackgammonAudioPlayer
     @Binds internal abstract fun bindSeeds(impl: DefaultBackgammonSeeds): BackgammonSeeds
     @Binds internal abstract fun bindGameFactory(impl: DefaultBackgammonComponentFactory): BackgammonComponent.Factory
     @Binds internal abstract fun bindResultFactory(impl: DefaultBackgammonResultComponentFactory): BackgammonResultComponent.Factory

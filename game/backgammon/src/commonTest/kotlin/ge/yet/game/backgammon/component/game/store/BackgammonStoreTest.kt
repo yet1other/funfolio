@@ -101,6 +101,7 @@ class BackgammonStoreTest {
         assertEquals(BLACK, store.state.game?.sideToMove)
         assertEquals(moves, store.state.record?.lastTurn?.size, "the finished turn is kept for the last-move tint")
         assertTrue("roll" in audio.events)
+        assertTrue(audio.tensions.isNotEmpty(), "the store reports the table's tension")
         store.dispose()
     }
 
