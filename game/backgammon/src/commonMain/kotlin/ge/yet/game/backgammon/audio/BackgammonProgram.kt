@@ -10,7 +10,6 @@ import ge.yet.game.miniapp.audio.audioProgram
 import ge.yet.game.miniapp.audio.hz
 import ge.yet.game.miniapp.audio.ms
 import ge.yet.game.miniapp.audio.noteFrequency
-import ge.yet.game.miniapp.audio.smoothNoise
 import ge.yet.game.miniapp.audio.times
 import ge.yet.game.pattern.CycleTime
 import ge.yet.game.pattern.Pattern
@@ -60,16 +59,17 @@ internal val BackgammonProgram = audioProgram {
         partial(3f, gain = 0.12f) { envelope(attack = 1.ms, decay = 260.ms, sustain = 0f, release = 10.ms) }
         partial(4.01f, gain = 0.07f) { envelope(attack = 1.ms, decay = 150.ms, sustain = 0f, release = 5.ms) }
         partial(5.02f, gain = 0.045f) { envelope(attack = 1.ms, decay = 90.ms, sustain = 0f, release = 5.ms) }
-        partial(6.04f, gain = 0.028f) { envelope(attack = 0.ms, decay = 55.ms, sustain = 0f, release = 5.ms) }
-        partial(8.1f, gain = 0.014f) { envelope(attack = 0.ms, decay = 22.ms, sustain = 0f, release = 3.ms) }
+        partial(6.04f, gain = 0.032f) { envelope(attack = 0.ms, decay = 45.ms, sustain = 0f, release = 5.ms) }
         envelope(attack = 3.ms, decay = 1_400.ms, sustain = 0f, release = 20.ms)
         lowPass(noteFrequency(ratio = 6f, offsetHz = 300f))
     }
     instrument(DRONE) {
-        oscillator(OscillatorShape.TRIANGLE, gain = 0.28f, detuneCents = -4f)
-        oscillator(OscillatorShape.SINE, gain = 0.30f, detuneCents = 3f)
+        // Two sines 3.6 cents apart give the slow beat that detuned oscillators and a vibrato
+        // would, without a per-sample pitch computation; the third partial stands in for a triangle.
+        oscillator(OscillatorShape.SINE, gain = 0.30f)
+        partial(1.0021f, gain = 0.28f)
+        partial(3f, gain = 0.03f)
         envelope(attack = 1_800.ms, decay = 4_200.ms, sustain = 0f, release = 60.ms)
-        vibrato(rate = 0.15.hz, depthCents = 2.5f)
         lowPass(600.hz, resonance = 0.05f)
     }
     instrument(FRAME_DRUM) {
@@ -82,8 +82,9 @@ internal val BackgammonProgram = audioProgram {
         lowPass(1_800.hz)
     }
     instrument(DULCIMER) {
-        oscillator(OscillatorShape.SINE, gain = 0.16f, detuneCents = -5f)
-        oscillator(OscillatorShape.SINE, gain = 0.16f, detuneCents = 5f)
+        // The double course: a second string 10 cents sharp, as a partial (no per-sample detune).
+        oscillator(OscillatorShape.SINE, gain = 0.16f)
+        partial(1.0058f, gain = 0.16f)
         partial(2f, gain = 0.08f) { envelope(attack = 1.ms, decay = 400.ms, sustain = 0f, release = 10.ms) }
         partial(3.01f, gain = 0.04f) { envelope(attack = 1.ms, decay = 180.ms, sustain = 0f, release = 5.ms) }
         partial(4.1f, gain = 0.02f) { envelope(attack = 0.ms, decay = 60.ms, sustain = 0f, release = 5.ms) }
@@ -95,7 +96,7 @@ internal val BackgammonProgram = audioProgram {
     musicTrack("backgammon_pluck") {
         instrument(PLUCK)
         gain(tension.map(0.30f, 0.34f) * presence.map(0.6f, 1f))
-        pan(smoothNoise(seed = 0xB6A6_0A11L, rate = 0.06.hz, range = -0.15f..0.15f))
+        pan(-0.05f)
         reverb(send = 0.22f)
         arrangement {
             section(cycles = 4, notes = BackgammonScore.pluck(BackgammonScore.Call))
@@ -140,7 +141,7 @@ internal val BackgammonProgram = audioProgram {
         // Only near the top of the range: a close race, or a crowded, dangerous board.
         // The drum and the dulcimer drop out while the AI thinks; the drone carries on.
         gain(tension.map(0f, 1f) * tension.map(0f, 1f) * tension.map(0f, 0.26f) * presence.map(0f, 1f))
-        pan(smoothNoise(seed = 0xB6A6_0C11L, rate = 0.09.hz, range = -0.35f..0.35f))
+        pan(0.25f)
         reverb(send = 0.30f)
         arrangement {
             val line = BackgammonScore.phrase(bars = 4, stepsPerBar = 8, notes = BackgammonScore.Dulcimer)
@@ -260,7 +261,7 @@ private fun AudioProgramBuilder.diceRoll(name: String, index: Int) {
     fun unit(salt: Long) = backgammonSeededUnit(ROLL_SEED + salt, index)
     val baseHz = 9.2f * (1f + 0.06f * unit(1))
     val endHz = baseHz * (1.45f + 0.10f * unit(2))
-    val holdMs = 720 + (40 * unit(3)).toInt()
+    val holdMs = 600 + (30 * unit(3)).toInt()
     sfx(name) {
         repeat(SHAKE_PARTIALS) { partialIndex ->
             val hz = 1_350f + 650f * backgammonSeededUnit(ROLL_SEED + 10 + index, partialIndex)
@@ -278,7 +279,7 @@ private fun AudioProgramBuilder.diceRoll(name: String, index: Int) {
         )
         noise(NoiseColor.BROWN, seed = ROLL_SEED + 100 + index, gain = 0.02f)
         pitch(baseHz.toDouble().hz, endHz.toDouble().hz, holdMs.ms)
-        envelope(attack = 1.ms, decay = 900.ms, sustain = 0f, release = 100.ms)
+        envelope(attack = 1.ms, decay = 900.ms, sustain = 0f, release = 60.ms)
         highPass(180.hz)
         lowPass(4_500.hz)
     }
@@ -381,8 +382,8 @@ private const val DULCIMER = "backgammon_dulcimer"
 private const val ROLL_SEED = 0xB6A6_1000L
 private const val MOVE_PITCH_SEED = 0xB6A6_1101L
 private const val MOVE_LEVEL_SEED = 0xB6A6_1102L
-private const val SHAKE_PARTIALS = 8
-private const val COMB_PARTIALS = 12
+private const val SHAKE_PARTIALS = 6
+private const val COMB_PARTIALS = 10
 private const val MOVE_BODY_HZ = 116f
 private const val MOVE_END_HZ = 94f
 private const val ENTER_LIFT = 1.15f
@@ -416,27 +417,28 @@ internal object BackgammonScore {
 
     private fun p(step: Int, length: Int, midi: Int, velocity: Float) = Placed(step, length, midi, velocity)
 
-    // Pluck phrases on an eighth-note grid (8 steps a bar, 4 bars). A note rings for half a bar or more.
+    // Pluck phrases on an eighth-note grid (8 steps a bar, 4 bars). Each note holds a half-bar slot,
+    // just longer than the pluck's 1.4 s decay, so no voice runs on in silence.
     val Call = listOf(
-        p(0, 8, 45, 0.38f), p(0, 4, 64, 0.56f), p(2, 4, 65, 0.44f), p(3, 4, 64, 0.40f), p(4, 4, 62, 0.50f), p(6, 4, 61, 0.52f),
-        p(8, 4, 62, 0.48f), p(10, 4, 64, 0.52f), p(12, 8, 57, 0.50f),
-        p(16, 8, 50, 0.36f), p(16, 4, 61, 0.48f), p(17, 4, 62, 0.40f), p(18, 4, 64, 0.50f), p(20, 4, 67, 0.54f), p(22, 4, 65, 0.46f),
-        p(24, 8, 64, 0.52f),
+        p(0, 4, 45, 0.38f), p(0, 4, 64, 0.56f), p(2, 4, 65, 0.44f), p(3, 4, 64, 0.40f), p(4, 4, 62, 0.50f), p(6, 4, 61, 0.52f),
+        p(8, 4, 62, 0.48f), p(10, 4, 64, 0.52f), p(12, 4, 57, 0.50f),
+        p(16, 4, 50, 0.36f), p(16, 4, 61, 0.48f), p(17, 4, 62, 0.40f), p(18, 4, 64, 0.50f), p(20, 4, 67, 0.54f), p(22, 4, 65, 0.46f),
+        p(24, 4, 64, 0.52f),
     )
     val Answer = listOf(
-        p(0, 8, 53, 0.34f), p(0, 4, 69, 0.54f), p(2, 4, 67, 0.44f), p(4, 4, 65, 0.50f), p(5, 4, 67, 0.38f), p(6, 4, 65, 0.44f),
-        p(8, 8, 64, 0.52f), p(12, 4, 62, 0.46f),
-        p(16, 8, 50, 0.34f), p(16, 4, 65, 0.50f), p(18, 4, 64, 0.44f), p(19, 4, 65, 0.38f), p(20, 4, 62, 0.48f), p(22, 4, 61, 0.50f),
+        p(0, 4, 53, 0.34f), p(0, 4, 69, 0.54f), p(2, 4, 67, 0.44f), p(4, 4, 65, 0.50f), p(5, 4, 67, 0.38f), p(6, 4, 65, 0.44f),
+        p(8, 4, 64, 0.52f), p(12, 4, 62, 0.46f),
+        p(16, 4, 50, 0.34f), p(16, 4, 65, 0.50f), p(18, 4, 64, 0.44f), p(19, 4, 65, 0.38f), p(20, 4, 62, 0.48f), p(22, 4, 61, 0.50f),
         p(24, 4, 58, 0.52f), p(26, 4, 57, 0.50f), p(28, 4, 45, 0.40f),
     )
     val Reflection = listOf(
         p(0, 4, 57, 0.50f), p(3, 4, 61, 0.44f), p(4, 4, 62, 0.48f), p(6, 4, 64, 0.50f),
-        p(8, 8, 65, 0.52f), p(12, 4, 64, 0.44f),
+        p(8, 4, 65, 0.52f), p(12, 4, 64, 0.44f),
         p(16, 4, 62, 0.48f), p(18, 4, 61, 0.46f), p(20, 4, 58, 0.44f), p(22, 4, 61, 0.42f),
-        p(24, 8, 57, 0.50f), p(24, 8, 45, 0.36f),
+        p(24, 4, 57, 0.50f), p(24, 4, 45, 0.36f),
     )
     val Coda = listOf(
-        p(0, 8, 64, 0.46f), p(6, 4, 62, 0.38f), p(12, 4, 61, 0.42f), p(16, 8, 58, 0.40f), p(24, 8, 57, 0.44f), p(24, 8, 45, 0.34f),
+        p(0, 4, 64, 0.46f), p(6, 4, 62, 0.38f), p(12, 4, 61, 0.42f), p(16, 4, 58, 0.40f), p(24, 4, 57, 0.44f), p(24, 4, 45, 0.34f),
     )
 
     // Drone dyads, two bars each (1 step a bar, 8 bars).
@@ -451,8 +453,8 @@ internal object BackgammonScore {
 
     // Frame-drum taps: a low centre stroke and lighter rim taps (8 steps a bar, 2 bars).
     val Taps = listOf(
-        p(0, 2, 40, 0.70f), p(3, 2, 57, 0.34f), p(5, 2, 57, 0.30f),
-        p(8, 2, 40, 0.60f), p(11, 2, 57, 0.34f), p(13, 2, 52, 0.28f), p(14, 2, 57, 0.26f),
+        p(0, 1, 40, 0.70f), p(3, 1, 57, 0.34f), p(5, 1, 57, 0.30f),
+        p(8, 1, 40, 0.60f), p(11, 1, 57, 0.34f), p(13, 1, 52, 0.28f), p(14, 1, 57, 0.26f),
     )
 
     // The hammered-dulcimer line (8 steps a bar, 4 bars).
@@ -472,18 +474,36 @@ internal object BackgammonScore {
         return varied.humanize(maxOffset = HUMANIZE, seed = 0xB6A6_0A01L).shift(HUMANIZE)
     }
 
-    /** Stacks each [Placed] note as its own one-note sequence, so notes of different lengths can overlap. */
+    /**
+     * Packs the [Placed] notes into as few lanes as possible and stacks the lanes, so notes of
+     * different lengths can overlap. A lane is one sequence of equal cells, so it holds notes of
+     * one length whose steps agree modulo that length; a clash opens another lane. Fewer lanes
+     * keep the scheduler's per-block pattern query cheap.
+     */
     fun phrase(bars: Int, stepsPerBar: Int, notes: List<Placed>): Pattern<AudioNote> {
         val total = bars * stepsPerBar
-        val layers = notes.map { note ->
+        notes.forEach { note ->
             require(note.step in 0 until total && total % note.length == 0 && note.step + note.length <= total) {
                 "Note does not fit the grid"
             }
-            val cells = List<AudioNote>(total / note.length) { slot ->
-                if (slot == 0) AudioNote.Pitched(MidiNote.of(note.midi), note.velocity) else AudioNote.Rest
+        }
+        val lanes = mutableListOf<Lane>()
+        notes.forEach { note ->
+            val lane = lanes.firstOrNull { it.accepts(note) }
+                ?: Lane(note.length, note.step % note.length, arrayOfNulls(total / note.length)).also { lanes += it }
+            lane.cells[note.step / note.length] = note
+        }
+        val layers = lanes.map { lane ->
+            val cells = lane.cells.map { note ->
+                note?.let { AudioNote.Pitched(MidiNote.of(it.midi), it.velocity) } ?: AudioNote.Rest
             }
-            sequence(cells).shift(CycleTime.of(note.step.toLong(), total.toLong()))
+            sequence(cells).shift(CycleTime.of(lane.offset.toLong(), total.toLong()))
         }
         return stack(*layers.toTypedArray()).slow(bars)
+    }
+
+    private class Lane(val length: Int, val offset: Int, val cells: Array<Placed?>) {
+        fun accepts(note: Placed): Boolean =
+            note.length == length && note.step % length == offset && cells[note.step / length] == null
     }
 }

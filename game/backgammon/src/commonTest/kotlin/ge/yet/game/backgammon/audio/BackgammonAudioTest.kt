@@ -198,6 +198,38 @@ class BackgammonAudioTest {
     // ---- music ----
 
     @Test
+    fun music_voices_stay_cheap_to_render() {
+        val bar = 240.0 / BackgammonScore.BPM
+        BackgammonProgram.instruments.forEach { instrument ->
+            val label = instrument.name.value
+            assertTrue(instrument.vibrato == null && instrument.frequencyModulation == null, "$label: no per-sample pitch work")
+            assertTrue(instrument.oscillators.all { it.detuneCents == 0f }, "$label: no per-sample detune")
+            assertTrue(instrument.oscillators.size + instrument.partials.size <= 7, "$label: at most seven sines a voice")
+        }
+        // A voice lives for its whole slot, so every slot is only a little longer than its envelope.
+        fun voiceSeconds(name: String): Double {
+            val envelope = BackgammonProgram.instruments.single { it.name.value == name }.envelope!!
+            return envelope.attack.seconds + envelope.decay.seconds + envelope.release.seconds
+        }
+        listOf(
+            Triple("backgammon_pluck", BackgammonScore.Call + BackgammonScore.Answer + BackgammonScore.Reflection + BackgammonScore.Coda, bar / 8),
+            Triple("backgammon_drone", BackgammonScore.DroneOne + BackgammonScore.DroneTwo, bar),
+            Triple("backgammon_frame_drum", BackgammonScore.Taps, bar / 8),
+            Triple("backgammon_dulcimer", BackgammonScore.Dulcimer, bar / 8),
+        ).forEach { (name, notes, step) ->
+            val voice = voiceSeconds(name)
+            notes.forEach { note ->
+                val slot = note.length * step
+                assertTrue(slot >= voice - 0.03, "$name: a ${slot}s slot cuts a ${voice}s note")
+                assertTrue(slot <= voice * 1.6, "$name: a ${slot}s slot keeps a ${voice}s voice running in silence")
+            }
+        }
+        BackgammonProgram.soundEffects.forEach { sfx ->
+            assertTrue(sfx.partials.size <= 26, "${sfx.name.value}: ${sfx.partials.size} partials")
+        }
+    }
+
+    @Test
     fun music_is_deterministic_quiet_click_free_and_grows_with_tension() {
         assertEquals(renderMusic(0.5f, seconds = 4.0).quantizedPcmHash, renderMusic(0.5f, seconds = 4.0).quantizedPcmHash)
         val levels = listOf(0f, 0.5f, 1f).map { tension ->
