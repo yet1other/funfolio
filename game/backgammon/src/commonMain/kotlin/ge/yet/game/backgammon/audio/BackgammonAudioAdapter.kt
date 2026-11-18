@@ -8,6 +8,7 @@ import ge.yet.game.miniapp.audio.MiniAppAudio
 import ge.yet.game.miniapp.audio.SfxName
 import ge.yet.game.miniapp.audio.presets.SessionAudioProgram
 import ge.yet.game.miniapp.metro.MiniAppSessionScope
+import kotlinx.coroutines.delay
 
 /**
  * Maps the store's semantic events to [BackgammonProgram] through the session-bound
@@ -42,5 +43,29 @@ internal class BackgammonAudioAdapter(private val audio: MiniAppAudio) : Backgam
         if (audio.setControl(BackgammonAudio.Tension, value) == AudioCommandResult.Accepted) tension = value
     }
 
+    /**
+     * Fades [BackgammonAudio.Presence] in [PRESENCE_STEPS] steps: the engine applies a control
+     * at once, so one jump would click on a sounding note. A rejected step (music suppressed)
+     * stops the fade; the store sends the state again when the session is shown.
+     */
+    override suspend fun onAiThinking(thinking: Boolean) {
+        val target = if (thinking) 0f else 1f
+        val from = presence
+        if (from == target) return
+        for (step in 1..PRESENCE_STEPS) {
+            if (step > 1) delay(PRESENCE_STEP_MILLIS)
+            val value = from + (target - from) * step / PRESENCE_STEPS
+            if (audio.setControl(BackgammonAudio.Presence, value) != AudioCommandResult.Accepted) return
+            presence = value
+        }
+    }
+
     private fun play(name: SfxName) = session.playSfx(name)
+
+    private var presence = 1f
+
+    private companion object {
+        const val PRESENCE_STEPS = 8
+        const val PRESENCE_STEP_MILLIS = 30L
+    }
 }

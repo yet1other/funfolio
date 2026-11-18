@@ -281,7 +281,7 @@ All sounds are procedural and original: `audio/BackgammonProgram.kt`, behind the
   - A plucked, fretless-lute voice plays four original four-bar phrases: a call, an answer that falls B♭ to A, a low reflection and a sparse coda. The 42-bar arrangement repeats them with seeded degradation, late-only humanized timing and silent bars.
   - A slow A–E drone swells and fades every two bars (18-bar cycle; one pair moves to B♭–F, D–A or G–D).
   - The `tension` control (`BackgammonTension`: a checker on the bar, blots in reach, a close race) adds a soft frame-drum tap (16-bar cycle, gain `t² × 0.5`) and then a high hammered-dulcimer line (20-bar cycle, gain `t³ × 0.26`). The pluck and drone also rise a little. The four cycles line up only after hours.
-  - **Not built:** "density drops while the AI thinks". The seam has no thinking event and the Store may not change; a seam method such as `onAiThinking(Boolean)` would allow it.
+  - **While the AI thinks** (`onAiThinking`), the `presence` control fades in eight 30 ms steps: the frame drum and the dulcimer drop out, the pluck softens to 60 % and the drone carries on. The store restores it when the AI stops, is cancelled, or the session is shown again.
 - **Dice roll:** eight seeded variants, never the same twice in a row. A cup rattle of seeded partials for about 0.2 s, then two dice (two partial combs with delayed attacks) click on the felt three to five times, closer and softer as they settle.
 - **Checker move:** a wooden disc slid onto paper and set down, a low thock (116 → 94 Hz body, paper noise); five seeded variants, never the same twice in a row. Lower and rounder than the Checkers step.
 - **Select:** a very quiet felt touch.

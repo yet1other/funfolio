@@ -34,7 +34,9 @@ import kotlin.math.pow
  * with seeded degradations, humanized timing and silent bars; the drone runs 18 bars,
  * the frame drum 16 and the dulcimer 20, so the four only line up again after hours.
  * The `tension` control brings in a soft frame-drum tap (a checker on the bar, blots
- * in reach) and then a high hammered-dulcimer line (a close race).
+ * in reach) and then a high hammered-dulcimer line (a close race). The `presence`
+ * control thins the music while the AI thinks: those two layers drop out and the pluck
+ * softens to 60 %; the drone carries on.
  *
  * Every voice is game-owned and decays to silence inside its slot, because the
  * engine ends a music note at its slot without a release. The SFX are wood, felt and
@@ -49,6 +51,8 @@ import kotlin.math.pow
 internal val BackgammonProgram = audioProgram {
     tempo(BackgammonScore.BPM)
     val tension = control(BackgammonAudio.Tension.value, default = BackgammonTension.OPENING, range = 0f..1f)
+    // 1 while the player acts; the adapter fades it to 0 while the AI thinks.
+    val presence = control(BackgammonAudio.Presence.value, default = 1f, range = 0f..1f)
 
     instrument(PLUCK) {
         oscillator(OscillatorShape.SINE, gain = 0.26f)
@@ -90,7 +94,7 @@ internal val BackgammonProgram = audioProgram {
 
     musicTrack("backgammon_pluck") {
         instrument(PLUCK)
-        gain(tension.map(0.30f, 0.34f))
+        gain(tension.map(0.30f, 0.34f) * presence.map(0.6f, 1f))
         pan(smoothNoise(seed = 0xB6A6_0A11L, rate = 0.06.hz, range = -0.15f..0.15f))
         reverb(send = 0.22f)
         arrangement {
@@ -121,7 +125,7 @@ internal val BackgammonProgram = audioProgram {
     musicTrack("backgammon_frame_drum") {
         instrument(FRAME_DRUM)
         // Nearly silent at the opening level, a soft tap with a checker on the bar or blots in reach.
-        gain(tension.map(0f, 1f) * tension.map(0f, 0.5f))
+        gain(tension.map(0f, 1f) * tension.map(0f, 0.5f) * presence.map(0f, 1f))
         pan(-0.12f)
         reverb(send = 0.10f)
         arrangement {
@@ -134,7 +138,8 @@ internal val BackgammonProgram = audioProgram {
     musicTrack("backgammon_dulcimer") {
         instrument(DULCIMER)
         // Only near the top of the range: a close race, or a crowded, dangerous board.
-        gain(tension.map(0f, 1f) * tension.map(0f, 1f) * tension.map(0f, 0.26f))
+        // The drum and the dulcimer drop out while the AI thinks; the drone carries on.
+        gain(tension.map(0f, 1f) * tension.map(0f, 1f) * tension.map(0f, 0.26f) * presence.map(0f, 1f))
         pan(smoothNoise(seed = 0xB6A6_0C11L, rate = 0.09.hz, range = -0.35f..0.35f))
         reverb(send = 0.30f)
         arrangement {

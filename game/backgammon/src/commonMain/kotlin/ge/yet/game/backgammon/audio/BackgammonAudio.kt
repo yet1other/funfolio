@@ -9,6 +9,9 @@ internal object BackgammonAudio {
     /** The table's tension (0..1, see [BackgammonTension]): the music's one adaptive control. */
     val Tension = AudioControlName("tension")
 
+    /** 1 while the player acts, 0 while the AI thinks: the drum and dulcimer drop out and the pluck softens. */
+    val Presence = AudioControlName("presence")
+
     val Select = SfxName("backgammon_select")
     val Hit = SfxName("backgammon_hit")
     val Enter = SfxName("backgammon_enter")

@@ -29,11 +29,14 @@ internal object BackgammonAudioAnalysis {
         ),
     )
 
-    fun renderMusic(tension: Float, seconds: Double, sampleRate: Int = SAMPLE_RATE): AudioTestPcm = render(
+    fun renderMusic(tension: Float, seconds: Double, sampleRate: Int = SAMPLE_RATE, presence: Float = 1f): AudioTestPcm = render(
         AudioTestRenderRequest(
             sampleRate = sampleRate,
             frameCount = (sampleRate * seconds).toInt(),
-            controls = listOf(AudioTestControlValue(BackgammonAudio.Tension, tension)),
+            controls = listOf(
+                AudioTestControlValue(BackgammonAudio.Tension, tension),
+                AudioTestControlValue(BackgammonAudio.Presence, presence),
+            ),
         ),
     )
 

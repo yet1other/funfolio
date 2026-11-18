@@ -46,4 +46,11 @@ internal interface BackgammonAudioPlayer {
 
     /** The table's tension in 0..1 (see `BackgammonTension`); called when the position changes. */
     fun setTension(level: Float)
+
+    /**
+     * The AI started ([thinking] true) or stopped thinking. The music thins out while it
+     * thinks. The call suspends while the change fades in; the caller runs it in its own
+     * scope and cancels it when a newer call replaces it.
+     */
+    suspend fun onAiThinking(thinking: Boolean)
 }

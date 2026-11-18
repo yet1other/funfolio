@@ -78,6 +78,7 @@ internal class BackgammonStoreFactory(
         private var aiJob: Job? = null
         private var hintJob: Job? = null
         private var passJob: Job? = null
+        private var thinkingAudioJob: Job? = null
         private var nextEventId = 1L
         private var lastGameId = 0L
         private var tensionGame: BackgammonGame? = null
@@ -331,17 +332,20 @@ internal class BackgammonStoreFactory(
                     return@launch
                 }
                 update { copy(thinking = true) }
+                thinkingAudio(true)
                 val thinking = scope.launch { delay(AI_ROLL_PAUSE_MILLIS) }
                 val play = try {
                     ai.choose(game, level)
                 } catch (cancellation: CancellationException) {
                     update { copy(thinking = false) }
+                    thinkingAudio(false)
                     throw cancellation
                 } catch (_: Exception) {
                     fallbackPlay(game)
                 }
                 thinking.join()
                 update { copy(thinking = false) }
+                thinkingAudio(false)
                 for ((index, move) in play.moves.withIndex()) {
                     if (index > 0) delay(AI_MOVE_MILLIS)
                     val current = record() ?: return@launch
@@ -363,7 +367,16 @@ internal class BackgammonStoreFactory(
         private fun cancelAi() {
             aiJob?.cancel()
             aiJob = null
-            if (state().thinking) update { copy(thinking = false) }
+            if (state().thinking) {
+                update { copy(thinking = false) }
+                thinkingAudio(false)
+            }
+        }
+
+        /** The music thins while the AI thinks; a newer call replaces a fade still running. */
+        private fun thinkingAudio(thinking: Boolean) {
+            thinkingAudioJob?.cancel()
+            thinkingAudioJob = scope.launch { audio.onAiThinking(thinking) }
         }
 
         // ---- hint ----
@@ -495,6 +508,8 @@ internal class BackgammonStoreFactory(
             if (active == state().active) return
             update { copy(active = active) }
             if (active) {
+                // A fade sent while hidden was rejected; restore the full music first.
+                thinkingAudio(false)
                 continueTurn()
             } else {
                 cancelAi()
@@ -523,6 +538,7 @@ internal class BackgammonStoreFactory(
         }
 
         override fun dispose() {
+            thinkingAudioJob?.cancel()
             aiJob?.cancel()
             hintJob?.cancel()
             passJob?.cancel()

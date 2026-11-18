@@ -76,6 +76,8 @@ internal class RecordingBackgammonAudio : BackgammonAudioPlayer {
     override fun onLoss() { events += "loss" }
     override fun onNewBest() { events += "new_best" }
     override fun setTension(level: Float) { tensions += level }
+    val thinking = mutableListOf<Boolean>()
+    override suspend fun onAiThinking(thinking: Boolean) { this.thinking += thinking }
 }
 
 internal fun createBackgammonStore(

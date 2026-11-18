@@ -314,6 +314,41 @@ class BackgammonStoreTest {
     }
 
     @Test
+    fun theMusicThinsWhileTheAiThinksAndComesBackForTheMoves() = runTest(dispatcher) {
+        val audio = RecordingBackgammonAudio()
+        val store = createBackgammonStore(FakeBackgammonRepository(savedRecord(side = BLACK)), audio = audio)
+        runCurrent()
+        assertTrue(store.state.thinking)
+        assertEquals(true, audio.thinking.last())
+        advanceTimeBy(400)
+        runCurrent()
+        assertFalse(store.state.thinking)
+        assertEquals(false, audio.thinking.last())
+        store.dispose()
+    }
+
+    @Test
+    fun hidingTheAiRestoresTheMusicAndShowingThinsItAgain() = runTest(dispatcher) {
+        val audio = RecordingBackgammonAudio()
+        val visibility = MutableMiniAppVisibilitySource(MiniAppVisibility.ACTIVE)
+        val store = createBackgammonStore(
+            FakeBackgammonRepository(savedRecord(side = BLACK)),
+            ai = FakeBackgammonAi().apply { suspendForever = true },
+            audio = audio,
+            visibility = visibility,
+        )
+        runCurrent()
+        assertEquals(true, audio.thinking.last())
+        visibility.set(MiniAppVisibility.BACKGROUND)
+        runCurrent()
+        assertEquals(false, audio.thinking.last())
+        visibility.set(MiniAppVisibility.ACTIVE)
+        runCurrent()
+        assertEquals(listOf(false, true), audio.thinking.takeLast(2), "restored on show, then the AI thinks again")
+        store.dispose()
+    }
+
+    @Test
     fun hidingCancelsTheAiAndShowingStartsItAgain() = runTest(dispatcher) {
         val ai = FakeBackgammonAi().apply { suspendForever = true }
         val visibility = MutableMiniAppVisibilitySource(MiniAppVisibility.ACTIVE)

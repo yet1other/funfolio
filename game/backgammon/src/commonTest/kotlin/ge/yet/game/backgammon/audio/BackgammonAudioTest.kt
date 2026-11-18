@@ -29,6 +29,7 @@ import ge.yet.game.miniapp.audio.testing.AudioTestSfxTrigger
 import ge.yet.game.miniapp.audio.testing.ExperimentalMiniAppAudioTestingApi
 import kotlin.math.abs
 import kotlin.math.round
+import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -39,15 +40,16 @@ class BackgammonAudioTest {
     // ---- declaration ----
 
     @Test
-    fun program_declares_the_typed_sfx_four_music_layers_and_one_tension_control() {
+    fun program_declares_the_typed_sfx_four_music_layers_and_the_tension_and_presence_controls() {
         assertEquals(BackgammonAudio.allSfx.map { it.value }.toSet(), BackgammonProgram.soundEffects.map { it.name.value }.toSet())
         assertEquals(BackgammonAudio.allSfx.size, BackgammonAudio.allSfx.toSet().size)
         assertEquals(
             setOf("backgammon_pluck", "backgammon_drone", "backgammon_frame_drum", "backgammon_dulcimer"),
             BackgammonProgram.musicTracks.map { it.name.value }.toSet(),
         )
-        assertEquals(listOf(BackgammonAudio.Tension), BackgammonProgram.controls.map { it.name })
-        assertEquals(BackgammonTension.OPENING, BackgammonProgram.controls.single().default)
+        assertEquals(listOf(BackgammonAudio.Tension, BackgammonAudio.Presence), BackgammonProgram.controls.map { it.name })
+        assertEquals(BackgammonTension.OPENING, BackgammonProgram.controls[0].default)
+        assertEquals(1f, BackgammonProgram.controls[1].default, "full music until the AI thinks")
         assertEquals(BackgammonScore.BPM, BackgammonProgram.tempo.bpm)
         assertTrue(BackgammonScore.BPM in 70f..84f)
         assertEquals(8, BackgammonAudio.RollVariants.size)
@@ -213,7 +215,39 @@ class BackgammonAudioTest {
         }
     }
 
+    @Test
+    fun the_music_thins_while_the_ai_thinks_and_stays_click_free() {
+        val full = mono(renderMusic(1f, seconds = 30.0))
+        val thinking = mono(renderMusic(1f, seconds = 30.0, presence = 0f))
+        val calm = mono(renderMusic(0f, seconds = 30.0, presence = 0f))
+        assertTrue(maxStep(thinking) < 0.05f, "no hard-cut note while thinking: ${maxStep(thinking)}")
+        assertTrue(rms(thinking) < rms(full) * 0.8, "thinner while thinking: ${rms(thinking)} vs ${rms(full)}")
+        assertTrue(rms(thinking) > rms(calm) * 0.9, "the drone and the soft pluck carry on: ${rms(thinking)}")
+    }
+
     // ---- adapter and tension ----
+
+    @Test
+    fun ai_thinking_fades_presence_in_steps_and_a_repeated_state_sends_nothing() = runTest {
+        val audio = RecordingAudio()
+        val adapter = BackgammonAudioAdapter(audio)
+        adapter.onAiThinking(false)
+        assertTrue(audio.controls.isEmpty(), "already full")
+        adapter.onAiThinking(true)
+        assertEquals(8, audio.controls.size)
+        assertTrue(audio.controlNames.all { it == BackgammonAudio.Presence })
+        assertEquals(0f, audio.controls.last())
+        assertTrue(audio.controls.zipWithNext().all { (a, b) -> b < a && a - b <= 0.13f }, "small steps: ${audio.controls}")
+        adapter.onAiThinking(true)
+        assertEquals(8, audio.controls.size)
+        adapter.onAiThinking(false)
+        assertEquals(1f, audio.controls.last())
+
+        val muted = RecordingAudio(AudioCommandResult.Rejected(AudioCommandRejection.PLAYBACK_SUPPRESSED, emptyList()))
+        val quiet = BackgammonAudioAdapter(muted)
+        quiet.onAiThinking(true)
+        assertEquals(1, muted.controls.size, "a rejected step stops the fade")
+    }
 
     @Test
     fun the_adapter_maps_every_semantic_event_and_starts_music_once() {
