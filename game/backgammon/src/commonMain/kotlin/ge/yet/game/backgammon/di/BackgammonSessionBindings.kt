@@ -20,14 +20,14 @@ import ge.yet.game.backgammon.component.result.DefaultBackgammonResultComponentF
 import ge.yet.game.backgammon.component.root.DefaultRootComponentFactory
 import ge.yet.game.backgammon.component.root.RootComponent
 import ge.yet.game.backgammon.data.BackgammonNetworks
-import ge.yet.game.backgammon.data.InMemoryBackgammonRepository
+import ge.yet.game.backgammon.data.BackgammonPersistence
 import ge.yet.game.backgammon.domain.repository.BackgammonRepository
 import ge.yet.game.backgammon.engine.BackgammonNetwork
 import ge.yet.game.miniapp.metro.MiniAppSessionScope
 
 @BindingContainer
 abstract class BackgammonSessionBindings {
-    @Binds internal abstract fun bindRepository(impl: InMemoryBackgammonRepository): BackgammonRepository
+    @Binds internal abstract fun bindRepository(impl: BackgammonPersistence): BackgammonRepository
     @Binds internal abstract fun bindAudio(impl: SilentBackgammonAudio): BackgammonAudioPlayer
     @Binds internal abstract fun bindSeeds(impl: DefaultBackgammonSeeds): BackgammonSeeds
     @Binds internal abstract fun bindGameFactory(impl: DefaultBackgammonComponentFactory): BackgammonComponent.Factory
