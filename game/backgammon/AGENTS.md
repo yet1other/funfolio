@@ -26,7 +26,20 @@
   reads them through the app `Context` (`androidMain` `BackgammonPlatformBindings`).
 - The AI (`ai/`) runs on `Dispatchers.Default` with a deadline; tests check the deadline
   and cancellation with a test clock, never raw speed. `BackgammonBenchmark` measures.
-- `ui/placeholder/` is a temporary, unstyled screen. Delete it when the design lands.
+- The presentation spec is the canvas copy in
+  `docs/miniapp/proposals/game.backgammon/canvas/` with the brief's "Screens and layout"
+  and "Visual language and tokens". `ui/board/` draws the whole table in one Canvas
+  (`BackgammonBoardCanvas`; paths and strokes cached per `BoardGeometry`, which holds the
+  brief's size formulas, hit areas and nearest-point resolution), the dice in their own
+  small Canvas, the popups/flecks/punch in `BackgammonBoardEffects` and one semantics node
+  per point, the bar and each tray in `BackgammonBoardSemantics`. Every colour is a named
+  token in `BackgammonColors.kt`; a mix is stored as its sRGB hex and checked against its
+  recipe in `BackgammonColorsTest` (Compose's `lerp` mixes in Oklab).
+- `ui/screen/game/` stacks the rows from the top (`BackgammonPortraitLayout`); landscape is
+  the fit rule (`BackgammonLandscapeLayout`), not a second design. Do not use
+  `AdaptiveGameScaffold`. The mode and level show only in the host-bar tab.
+- One-shot events play once through `rememberFreshEvent` (saveable) and the store's
+  `EventPlayed`; `BackgammonBoardReplayTest` guards it.
 - Sound goes only through `audio/BackgammonAudioPlayer`; the program behind it is a
   placeholder for the composer.
 - Status and evidence: `docs/miniapp/proposals/game.backgammon/acceptance.md`.
