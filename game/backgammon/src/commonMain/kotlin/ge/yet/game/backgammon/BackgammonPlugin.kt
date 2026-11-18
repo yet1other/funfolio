@@ -14,6 +14,7 @@ import ge.yet.game.backgammon.generated.resources.MR
 import ge.yet.game.backgammon.generated.resources.backgammon_miniapp_description
 import ge.yet.game.backgammon.generated.resources.backgammon_miniapp_icon
 import ge.yet.game.backgammon.generated.resources.backgammon_miniapp_title
+import ge.yet.game.backgammon.di.BackgammonSessionGraph
 
 @Inject
 @ContributesIntoSet(AppScope::class)
