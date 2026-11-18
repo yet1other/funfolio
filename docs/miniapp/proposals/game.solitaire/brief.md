@@ -134,9 +134,10 @@ There are no opponents. The solver drives Hint and validates deals.
 ## Screens and layout
 
 **Card size:**
-- At viewport width W: `w = floor((W − 12 − 6 × 4) / 7)` and `h = round(w × 1.4)`.
-- **Minimum size:** 37 × 52 dp at W = 300.
+- At viewport width W: `w = floor((W − 12 − 6 × 3) / 7)` (3 dp gaps) and `h = round(w × 1.4)`. The seven columns are centred, with whatever is left split between the two 6 dp margins.
+- **Minimum size:** 38 × 53 dp at W = 300.
 - **Normal size:** 54 × 76 dp at W = 414.
+- **Full face from 46 dp wide:** at 46 dp and wider a card draws the full face (Visual language). Below 46 dp it draws the compact face.
 
 **Portrait.** The rows are stacked from the top. The action row is pinned to the bottom, as in Checkers.
 
@@ -150,7 +151,7 @@ There are no opponents. The solver drives Hint and validates deals.
 **Tableau overlap:**
 - A face-down card shows 8 dp and a face-up card shows 18 dp. The 18 dp strip holds the 12 sp rank and the 10 dp suit index.
 - If a column would pass the tableau bottom, its face-up offset shrinks to 14 dp, then its face-down offset to 4 dp, and only then do the face-up offsets shrink further to 12 dp. At a 12 dp offset the index rank draws at 11 sp, so it stays inside the visible strip.
-- The longest possible column is 6 face-down + 13 face-up cards: `6 × 4 + 12 × 12 + 52 = 220` dp, which fits the 322 dp tableau at H = 568.
+- The longest possible column is 6 face-down + 13 face-up cards: `6 × 4 + 12 × 12 + 53 = 221` dp, which fits the 321 dp tableau at H = 568.
 
 **Touch:**
 - A card's hit area is its visible strip (18 dp at least) across the card's width, and the whole card for the top card.
@@ -171,11 +172,13 @@ There are no opponents. The solver drives Hint and validates deals.
 | Body | Ivory #FAF9F5 in both themes (the card is paper); corners `round(w × 0.11)` dp (4 at 37, 6 at 54); `NotchShape` chamfer `round(w × 0.16)` at the top end |
 | Outline | Light: 1 dp OliveGray, so the card holds 3:1 on WarmSand. Dark: none. |
 | Index | Rank in sans SemiBold `round(w × 0.32)` sp (12 at 37, 17 at 54) at x 3, y 2 dp; the suit glyph `round(w × 0.27)` dp (10 / 15) right after the rank, top 3 dp |
-| Bottom index | The same, rotated 180° at the bottom end, only when h ≥ 70 dp |
-| Number cards | One suit glyph `round(w × 0.5)` dp, centred at 50% / 60% |
-| Aces | One suit glyph `round(w × 0.62)` dp |
-| J / Q / K | A panel inset `round(w × 0.16)` from the sides, 50% of h tall, at 58%. It has a 1 dp suit-ink outline and holds 1 / 2 / 3 stacked chevron folds (2 dp strokes, suit ink): the fold emblem. A small suit glyph sits under the folds. |
-| Back | Terracotta fill; a 1.5 dp Ivory rule inset `round(w × 0.1)`; three diagonal 1 dp creases in Ivory 30%; the notch |
+| Full face (w ≥ 46 dp) | Indices in two corners: the bottom-end index is rotated 180°. |
+| Number cards, full face | The traditional pip layouts for 2–10, with pips `round(w × 0.18)` dp. They sit in a pip field from 32% to 68% of the width and 30% to 70% of the height, which stays clear of both indices. Pips in the lower half are rotated 180°. |
+| Aces, full face | One suit glyph `round(w × 0.5)` dp, centred at 50% / 50% inside a 1 dp suit-ink medallion ring 8 dp wider |
+| J / Q / K, full face | A court panel inset `round(w × 0.16)` from the sides and `round(h × 0.27)` from the top and bottom, so it clears both indices. It has a 1 dp outer frame and a 0.75 dp inner frame in suit ink, and a 5–6% wash of the suit ink. Inside: the suit glyph (`round(panel h × 0.26)`) at the top and again rotated 180° at the bottom, and 1 / 2 / 3 stacked chevron folds (1.6 dp strokes) across the middle: the fold emblem. |
+| Compact face (w < 46 dp) | Number cards and aces: one suit glyph `round(w × 0.46)` dp, centred horizontally at 58% of the height (below the index). Courts: the serif letter J, Q or K at `round(w × 0.46)` sp in the same place, with 1 / 2 / 3 small folds under it. |
+| Back | The Ivory card body with a `max(2, round(w × 0.07))` dp margin around a Terracotta field. The field has a crease lattice (1 dp diagonal lines, Ivory 22%, every `max(5, w × 0.17)` dp), a 1.2 dp Ivory inner rule inset 3 dp, and a centred diamond medallion (40% of the field width, a 1.5 dp Ivory outline with an Ivory core). The notch is on both the body and the field. |
+| Depth | Light: a 1 dp NearBlack 12% bottom edge; a lifted card gets the lifted shadow. Dark: none (true black). |
 | Suits (two-colour) | Hearts and Diamonds Crimson #B53333; Spades and Clubs NearBlack |
 | Suits (four-colour) | Spades NearBlack; Hearts Crimson; Diamonds `SuitBlue4` = 45% NearBlack into FocusBlue, #285D8A; Clubs `SuitGreen4` = 30% NearBlack into Olive, #535D48 |
 | Last move | The card(s) moved last are tinted with 20% Terracotta into the face, `CardLast` #F0DBD1 |
@@ -204,7 +207,7 @@ Each suit always has its own shape: heart, diamond, spade and club are distinct 
 | Crimson on Ivory / on `CardLast` | 5.72 / 4.52 |
 | `SuitBlue4` on Ivory / `CardLast` | 6.59 / 5.21 |
 | `SuitGreen4` on Ivory / `CardLast` | 6.59 / 5.21 |
-| Back: Terracotta on WarmSand / Dark150 | 3.12 / 4.28 |
+| Back body Ivory: with its OliveGray outline on WarmSand · on Dark150 | 5.27 · 15.85 |
 | Back rule: Ivory on Terracotta | 3.70 |
 | Slot outline: OliveGray on WarmSand · WarmSilver on Dark150 | 5.27 · 7.51 |
 | Marks: `MarkInkLight` on WarmSand / Ivory / `CardLast` | 5.99 / 7.12 / 5.63 |
@@ -293,7 +296,7 @@ On resume, the same deal comes back. No replay on recreation.
 3. Every contrast pair passes in `SolitaireColorsTest` and `CardFaceColorsTest`.
 4. The longest column fits at 300 × 568.
 5. Undo restores the state and the score.
-6. The card face matches `Cards.dc.html` at 37 × 52 and 54 × 76 dp, and Poker renders the same face.
+6. The card face matches `Cards.dc.html` at 38 × 53 and 54 × 76 dp, and Poker renders the same face.
 
 ## Open questions (with recommendations)
 

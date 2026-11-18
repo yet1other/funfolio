@@ -163,9 +163,9 @@ The think time is drawn from the range with a seeded RNG. The work runs on `Disp
 
 | Row | Height | Content |
 |---|---|---|
-| Table mat | 234 dp | Seat row A (68 dp: up to 3 plates of 84 × 68), 6 dp gap, row B (68 dp: left plate · pot ledger 92 × 68 · right plate), 8 dp gap, the community cards (64 dp), 8 dp padding |
+| Table mat | 234 dp | Seat row A (68 dp: up to 3 plates of 84 × 68), 6 dp gap, row B (68 dp: left plate · pot ledger 92 × 68 · right plate), 4 dp gap, the community cards (70 dp, centred), 4 dp padding |
 | Gap | 10 dp | |
-| Your zone | 84 dp | Your hole cards at 54 × 76 (6 dp gap), your plate (stack, position tag, dealer button), and the live hand name ("Pair of sevens", `titleSmall`) |
+| Your zone | 84 dp | Your hole cards at 60 × 84 (6 dp gap) and your plate (146 × 84 dp: stack, position tag, dealer button, the live hand name "Pair of sevens" in `titleSmall`), centred together in the row |
 | Note line | 24 dp | "Kip raises to 120" (`bodySmall`) |
 | Raise panel | 120 dp, only while open | Value, slider, presets, confirm (below) |
 | Action row | 52 dp | Fold · Check / Call 40 · Raise: three 44 dp buttons sharing the width less the ⋯ button, with 6 dp gaps; Raise is primary and the others secondary. ⋯ (44 × 44, Leave table) is the last button in the row, because the host bar is host-owned. |
@@ -185,7 +185,7 @@ The think time is drawn from the range with a seeded RNG. The work runs on `Disp
 
 At showdown the plate shows two face-up cards at the minimum card size 37 × 52 dp, with the name and hand name in one 14 dp line under them.
 
-**Community cards:** `w = min(54, floor((B − 58) / 5))` (46 at W = 300), `h = round(w × 1.4)`. Undealt cards show as empty slots (1 dp outline).
+**Community cards:** `w = min(58, floor((B − 16 − 4 × 4) / 5))` (50 × 70 at W = 300; the formula gives 51, rounded down to an even 50), `h = round(w × 1.4)`, with 4 dp gaps, centred in the mat. Undealt cards show as empty slots (1 dp outline). From 46 dp wide, community and hole cards draw the full face (pips, court panels, two indices; Solitaire brief, Visual language).
 
 **Dealer button:** an 18 dp Ivory disc with a 1.5 dp NearBlack outline and "D" (10 sp bold NearBlack). It sits at the plate's top-end corner, overlapping 4 dp.
 
