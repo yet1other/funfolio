@@ -54,4 +54,15 @@
     <string name="backgammon_resign_title">Resign this game?</string>
     <string name="backgammon_resign_text">%1$s wins a single game.</string>
     <string name="backgammon_keep_playing">Keep playing</string>
+    <string name="backgammon_point_empty">Point %1$d, empty</string>
+    <string name="backgammon_point_node">Point %1$d, %2$s</string>
+    <string name="backgammon_bar_node">Bar, %1$s</string>
+    <string name="backgammon_bar_empty">Bar, empty</string>
+    <string name="backgammon_tray_node">%1$s borne off, %2$d</string>
+    <string name="backgammon_state_last">last move</string>
+    <string name="backgammon_state_target">legal target</string>
+    <string name="backgammon_state_selected">selected</string>
+    <string name="backgammon_announce">%1$s %2$s to %3$s</string>
+    <string name="backgammon_announce_hit">%1$s %2$s to %3$s, hit</string>
+    <string name="backgammon_announce_off">%1$s %2$s off</string>
 </resources>

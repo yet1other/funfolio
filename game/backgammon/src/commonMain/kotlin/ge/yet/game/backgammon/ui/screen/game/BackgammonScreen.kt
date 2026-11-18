@@ -28,6 +28,8 @@ import ge.yet.game.backgammon.generated.resources.backgammon_popup_gammon
 import ge.yet.game.backgammon.generated.resources.backgammon_popup_hit
 import ge.yet.game.backgammon.generated.resources.backgammon_popup_win
 import ge.yet.game.backgammon.ui.board.BackgammonBoardEffects
+import ge.yet.game.backgammon.ui.board.BackgammonBoardSemantics
+import ge.yet.game.backgammon.ui.board.MoveAnnouncer
 import ge.yet.game.backgammon.ui.board.EffectLabels
 import ge.yet.game.backgammon.ui.tutorial.BackgammonTutorialOverlay
 import ge.yet.game.backgammon.ui.tutorial.tutorialStep
@@ -272,5 +274,7 @@ private fun BoardArea(
             onDrop = { from, to -> onIntent(Intent.Drop(from, to)) },
             modifier = Modifier.fillMaxSize(),
         )
+        if (chromeVisible) BackgammonBoardSemantics(model, geometry) { onIntent(Intent.Tap(it)) }
+        MoveAnnouncer(game.turnMoves.lastOrNull() ?: record.lastTurn.lastOrNull(), geometry.bottom)
     }
 }

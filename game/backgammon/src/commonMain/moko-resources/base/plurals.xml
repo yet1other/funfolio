@@ -3,4 +3,8 @@
         <item quantity="one">%d point</item>
         <item quantity="other">%d points</item>
     </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">%1$d %2$s checker</item>
+        <item quantity="other">%1$d %2$s checkers</item>
+    </plural>
 </resources>
