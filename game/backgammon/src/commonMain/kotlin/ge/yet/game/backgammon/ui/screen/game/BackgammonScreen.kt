@@ -13,6 +13,22 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import dev.icerock.moko.resources.compose.stringResource
+import ge.yet.game.backgammon.generated.resources.MR
+import ge.yet.game.backgammon.generated.resources.backgammon_popup_backgammon
+import ge.yet.game.backgammon.generated.resources.backgammon_popup_gammon
+import ge.yet.game.backgammon.generated.resources.backgammon_popup_hit
+import ge.yet.game.backgammon.generated.resources.backgammon_popup_win
+import ge.yet.game.backgammon.ui.board.BackgammonBoardEffects
+import ge.yet.game.backgammon.ui.board.EffectLabels
+import ge.yet.game.backgammon.ui.tutorial.BackgammonTutorialOverlay
+import ge.yet.game.backgammon.ui.tutorial.tutorialStep
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -93,7 +109,14 @@ internal fun BackgammonScreen(
         .graphicsLayer { alpha = chromeAlpha }
         .then(if (chromeVisible) Modifier else Modifier.clearAndSetSemantics { })
 
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    val anchors = remember { TableAnchors() }
+    val tutorial = if (chromeVisible) tutorialStep(state) else null
+    // The tutorial ends on the real action: the first checker move.
+    LaunchedEffect(state.tutorialSeen, record.game.turnMoves.isNotEmpty()) {
+        if (!state.tutorialSeen && state.humanToMove && record.game.turnMoves.isNotEmpty()) onIntent(Intent.CompleteTutorial)
+    }
+
+    BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { anchors.root = it.boundsInRoot() }) {
         val metrics = TableMetrics.of(maxWidth.value, maxHeight.value)
         val opponentRow = @Composable { m: Modifier ->
             SideRow(state, record, bottom.opponent, colors, dice = false, fresh = fresh, reduced = reduced, modifier = m.testTag(BackgammonScreenTags.OpponentRow))
@@ -101,9 +124,19 @@ internal fun BackgammonScreen(
         val playerRow = @Composable { m: Modifier ->
             SideRow(state, record, bottom, colors, dice = true, fresh = fresh, reduced = reduced, modifier = m.testTag(BackgammonScreenTags.PlayerRow))
         }
-        val actions = @Composable { m: Modifier -> ActionRow(state, record, onIntent, m.testTag(BackgammonScreenTags.Actions)) }
+        val actions = @Composable { m: Modifier ->
+            ActionRow(
+                state, record, onIntent, m.testTag(BackgammonScreenTags.Actions),
+                primaryModifier = if (tutorial != null) Modifier.onGloballyPositioned { anchors.primary = it.boundsInRoot() } else Modifier,
+            )
+        }
+        val density = LocalDensity.current
+        val geometry = remember(metrics, density.density, bottom) { BoardGeometry(metrics, density.density, bottom) }
         val board = @Composable {
-            BoardArea(state, record, metrics, bottom, colors, fresh, reduced, onIntent, chromeVisible)
+            BoardArea(
+                state, record, metrics, geometry, colors, fresh, reduced, onIntent, chromeVisible,
+                Modifier.onGloballyPositioned { if (tutorial != null) anchors.board = it.boundsInRoot() },
+            )
         }
         if (!metrics.landscape) {
             BackgammonPortraitLayout(
@@ -135,7 +168,25 @@ internal fun BackgammonScreen(
                 },
             )
         }
+        if (tutorial != null && anchors.board != Rect.Zero) {
+            BackgammonTutorialOverlay(
+                step = tutorial,
+                state = state,
+                geometry = geometry,
+                boardOrigin = anchors.board.topLeft - anchors.root.topLeft,
+                primary = anchors.primary.translate(-anchors.root.topLeft),
+                onSkip = { onIntent(Intent.CompleteTutorial) },
+            )
+        }
     }
+}
+
+/** Where the board and the primary button sit, for the tutorial's spotlights (root pixels). */
+@Stable
+private class TableAnchors {
+    var root by mutableStateOf(Rect.Zero)
+    var board by mutableStateOf(Rect.Zero)
+    var primary by mutableStateOf(Rect.Zero)
 }
 
 /** The side whose home board is at the bottom right: the player against the AI, White between two players. */
@@ -147,15 +198,14 @@ private fun BoardArea(
     state: BackgammonStore.State,
     record: BackgammonRecord,
     metrics: TableMetrics,
-    bottom: BackgammonSide,
+    geometry: BoardGeometry,
     colors: BackgammonColors,
     fresh: BackgammonVisualEvent?,
     reduced: Boolean,
     onIntent: (Intent) -> Unit,
     chromeVisible: Boolean,
+    modifier: Modifier = Modifier,
 ) {
-    val density = LocalDensity.current
-    val geometry = remember(metrics, density.density, bottom) { BoardGeometry(metrics, density.density, bottom) }
     val game = record.game
     val model = BackgammonBoardModel(
         board = game.board,
@@ -167,8 +217,19 @@ private fun BoardArea(
         interactive = state.interactive && chromeVisible,
         noLegalMove = state.noLegalMove && !game.isOver,
     )
-    Box(
-        Modifier
+    val labels = EffectLabels(
+        hit = stringResource(MR.strings.backgammon_popup_hit),
+        win = stringResource(MR.strings.backgammon_popup_win),
+        gammon = stringResource(MR.strings.backgammon_popup_gammon),
+        backgammon = stringResource(MR.strings.backgammon_popup_backgammon),
+    )
+    BackgammonBoardEffects(
+        event = fresh,
+        geometry = geometry,
+        labels = labels,
+        colors = colors,
+        reducedMotion = reduced,
+        modifier = modifier
             .size(metrics.boardWidthDp.dp, metrics.boardHeightDp.dp)
             .semantics { traversalIndex = 2f }
             .testTag(BackgammonScreenTags.Board),

@@ -29,4 +29,9 @@
     <string name="backgammon_hint">Hint</string>
     <string name="backgammon_new_game">New game</string>
     <string name="backgammon_resign">Resign</string>
+    <string name="backgammon_popup_hit">Hit</string>
+    <string name="backgammon_popup_win">Win</string>
+    <string name="backgammon_popup_gammon">Gammon</string>
+    <string name="backgammon_popup_backgammon">Backgammon</string>
+    <string name="backgammon_tutorial_skip">Skip</string>
 </resources>

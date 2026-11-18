@@ -195,6 +195,7 @@ internal fun ActionRow(
     record: BackgammonRecord,
     onIntent: (Intent) -> Unit,
     modifier: Modifier = Modifier,
+    primaryModifier: Modifier = Modifier,
     onResign: () -> Unit = { onIntent(Intent.Resign) },
 ) {
     val game = record.game
@@ -223,7 +224,7 @@ internal fun ActionRow(
             text = label,
             onClick = { onIntent(intent) },
             enabled = enabled,
-            modifier = Modifier.weight(1f).height(ActionSize).testTag(BackgammonScreenTags.Primary),
+            modifier = Modifier.weight(1f).height(ActionSize).then(primaryModifier).testTag(BackgammonScreenTags.Primary),
         )
         Overflow(state, record, onIntent, onResign)
     }
