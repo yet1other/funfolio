@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backgammon board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="position:relative;width:{{W}}px;height:{{H}}px;overflow:hidden;background:{{page}};font-family:system-ui,-apple-system,Roboto,sans-serif">
+<sc-for list="{{prims}}" as="p" hint-placeholder-count="40">
+<div style="position:absolute;left:{{p.x}}px;top:{{p.y}}px;width:{{p.w}}px;height:{{p.h}}px;background:{{p.bg}};border:{{p.bd}};border-radius:{{p.r}};color:{{p.c}};font-size:{{p.fs}}px;font-weight:{{p.fw}};font-family:{{p.ff}};display:flex;align-items:{{p.ai}};justify-content:{{p.jc}};transform:{{p.tf}};opacity:{{p.op}};box-shadow:{{p.sh}};clip-path:{{p.clip}};padding:{{p.pd}};box-sizing:border-box;line-height:{{p.lh}};letter-spacing:{{p.ls}};font-variant-numeric:tabular-nums;white-space:nowrap">{{p.t}}<svg style="position:absolute;left:0;top:0;overflow:visible" width="{{p.w}}" height="{{p.h}}" viewBox="{{p.vb}}" preserveAspectRatio="none" aria-hidden="true"><path d="{{p.d}}" fill="{{p.fill}}" stroke="{{p.st}}" stroke-width="{{p.sw}}" stroke-dasharray="{{p.dash}}" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["tutorial","sheet","turn","select","last","special","blocked","rewards","result","landscape"],"default":"select"},"dark":{"editor":"boolean","default":false},"$preview":{"width":300,"height":568}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const state = this.props.state ?? 'select';
+    const dark = !!(this.props.dark ?? false);
+    const land = state === 'landscape';
+    const W = land ? 620 : 300, H = land ? 248 : 568;
+    const SANS = 'system-ui,-apple-system,Roboto,sans-serif', SERIF = 'ui-serif,Georgia,serif';
+    const th = dark
+      ? { dark: true, page: '#000000', ink: '#FAF9F5', sub: '#B0AEA5', btn: '#252523', pill: '#3A3A38', popBg: '#1E1E1C', sheet: '#1E1E1C', handle: '#3A3A38', selBg: '#D07A5D', selInk: '#141413', primaryText: '#C96442', tabOn: '#D07A5D', tabOnInk: '#141413', tabOff: '#3A3A38', tabOffInk: '#FAF9F5', refused: '#CA6E6D', mark: '#DDA08A' }
+      : { dark: false, page: '#F5F4ED', ink: '#141413', sub: '#5E5D59', btn: '#E8E6DC', pill: '#E8E6DC', popBg: '#FAF9F5', sheet: '#FAF9F5', handle: '#D1CFC5', selBg: '#81442F', selInk: '#FAF9F5', primaryText: '#C96442', tabOn: '#81442F', tabOnInk: '#FAF9F5', tabOff: '#E8E6DC', tabOffInk: '#141413', refused: '#852A29', mark: '#81442F' };
+    const P = [];
+    const add = (o) => { const p = Object.assign({ x: 0, y: 0, w: 0, h: 0, bg: 'transparent', bd: 'none', r: '0px', c: th.ink, fs: 12, fw: 400, ff: SANS, ai: 'center', jc: 'center', tf: 'none', op: 1, sh: 'none', clip: 'none', pd: '0px', lh: '1.2', ls: '0px', t: '', d: '', fill: 'none', st: 'none', sw: 0, dash: 'none' }, o); p.vb = o.vb || ('0 0 ' + Math.max(1, p.w) + ' ' + Math.max(1, p.h)); P.push(p); return p; };
+    const txt = (x, y, w, h, t, o) => add(Object.assign({ x, y, w, h, t, jc: 'flex-start' }, o || {}));
+    const disc = (cx, cy, d, o) => add(Object.assign({ x: cx - d / 2, y: cy - d / 2, w: d, h: d, r: '50%' }, o));
+    const tab = (x, y, t, on) => { const w = Math.round(t.length * 6.2) + 18; add({ x, y, w, h: 22, t, r: '8px', fs: 11, fw: 600, bg: on ? th.tabOn : th.tabOff, c: on ? th.tabOnInk : th.tabOffInk }); return w; };
+    const btn = (x, y, w, h, t, primary, o) => add(Object.assign({ x, y, w, h, t, r: '14px', fs: 13, fw: 600, bg: primary ? '#C96442' : th.btn, c: primary ? '#FFFFFF' : th.ink }, o || {}));
+    const ticks = (x, y, w, h, col) => add({ x: x - 3, y: y - 3, w: w + 6, h: h + 6, d: `M1 8V1H8M${w - 2} 1H${w + 5}V8M${w + 5} ${h - 2}V${h + 5}H${w - 2}M8 ${h + 5}H1V${h - 2}`, st: col, sw: 2 });
+    const popup = (cx, cy, tier, t) => {
+      const S = { S: { fs: 14, ff: SANS, fw: 600 }, M: { fs: 22, ff: SERIF, fw: 400 }, L: { fs: 32, ff: SERIF, fw: 400 }, XL: { fs: 44, ff: SERIF, fw: 400 } }[tier];
+      const w = Math.round(t.length * S.fs * 0.56) + (tier === 'S' ? 22 : 16), h = Math.round(S.fs * 1.3) + (tier === 'S' ? 8 : 4);
+      add({ x: cx - w / 2, y: cy - h / 2, w, h, t, fs: S.fs, ff: S.ff, fw: S.fw, r: tier === 'S' ? (h / 2) + 'px' : '10px', bg: tier === 'S' ? th.pill : th.popBg, c: tier === 'L' || tier === 'XL' ? th.primaryText : th.ink });
+      if (tier === 'XL') add({ x: cx - 26, y: cy + h / 2 + 2, w: 52, h: 12, d: 'M4 1V11M14 1V11M24 1V11M34 1V11M0 10L42 2', st: th.primaryText, sw: 2 });
+    };
+    const tutorial = (s, f1, f2) => {
+      add({ x: s.x, y: s.y, w: s.w, h: s.h, r: (s.r || 14) + 'px', bd: '2px solid #FAF9F5', sh: '0 0 0 1400px ' + (dark ? 'rgba(0,0,0,.72)' : 'rgba(20,20,19,.58)') });
+      if (f2) { const x0 = Math.min(f1[0], f2[0]) - 2, y0 = Math.min(f1[1], f2[1]) - 2; add({ x: x0, y: y0, w: Math.abs(f2[0] - f1[0]) + 4, h: Math.abs(f2[1] - f1[1]) + 4, d: `M${f1[0] - x0} ${f1[1] - y0}L${f2[0] - x0} ${f2[1] - y0}`, st: '#FAF9F5', sw: 2, dash: '5 5' }); }
+      disc(f1[0], f1[1], 40, { bd: '2px solid #FAF9F5', bg: 'rgba(250,249,245,.22)' }); disc(f1[0], f1[1], 16, { bg: '#FAF9F5' });
+      add({ x: W - 78, y: H - 58, w: 66, h: 44, t: 'Skip', r: '14px', bd: '1px solid rgba(250,249,245,.7)', c: '#FAF9F5', fs: 13, fw: 600 });
+    };
+    const sheet = (title, rows, primary) => {
+      add({ x: 0, y: 0, w: W, h: H, bg: dark ? 'rgba(0,0,0,.62)' : 'rgba(20,20,19,.32)' });
+      const ph = 92 + rows.length * 74 + 66, y0 = H - ph;
+      add({ x: 0, y: y0, w: W, h: ph + 30, bg: th.sheet, r: '28px 28px 0 0' });
+      if (dark) add({ x: 28, y: y0, w: W - 56, h: 1, bg: 'rgba(250,249,245,.06)' });
+      add({ x: W / 2 - 16, y: y0 + 10, w: 32, h: 4, r: '2px', bg: th.handle });
+      txt(20, y0 + 28, W - 40, 30, title, { ff: SERIF, fs: 22 });
+      let y = y0 + 70;
+      rows.forEach((rw) => {
+        txt(20, y, W - 40, 16, rw.label, { fs: 11, fw: 600, c: th.sub, ls: '0.6px' });
+        const n = rw.opts.length, gap = 6, ow = (W - 40 - gap * (n - 1)) / n;
+        rw.opts.forEach((o, i) => { const sel = i === rw.sel; add({ x: 20 + i * (ow + gap), y: y + 22, w: ow, h: 44, t: o, r: '12px', fs: 12, fw: 600, bg: sel ? th.selBg : th.btn, c: sel ? th.selInk : th.ink }); });
+        y += 74;
+      });
+      btn(20, y + 6, W - 40, 52, primary, true, { fs: 15 });
+    };
+    const result = (o) => {
+      const ph = 60 + (o.score ? 48 : 0) + (o.detail ? 22 : 0) + (o.stamp ? 36 : 0) + 62 + (o.sec ? 52 : 0) + 6;
+      const y0 = o.y !== undefined ? o.y : H - ph - 8;
+      add({ x: 10, y: y0, w: W - 20, h: ph, bg: th.sheet, r: '22px', bd: dark ? 'none' : '1px solid #F0EEE6' });
+      if (dark) add({ x: 32, y: y0, w: W - 64, h: 1, bg: 'rgba(250,249,245,.06)' });
+      let y = y0 + 18;
+      add({ x: 10, y, w: W - 20, h: 30, t: o.headline, ff: SERIF, fs: 24 }); y += 34;
+      if (o.score) { add({ x: 10, y, w: W - 20, h: 44, t: o.score, ff: SERIF, fs: 40 }); y += 48; }
+      if (o.detail) { add({ x: 10, y, w: W - 20, h: 18, t: o.detail, fs: 13, c: th.sub }); y += 22; }
+      if (o.stamp) { const sw = o.stamp.length * 8 + 26; add({ x: W / 2 - sw / 2, y: y + 5, w: sw, h: 24, t: o.stamp.toUpperCase(), fs: 11, fw: 700, ls: '1.3px', c: th.primaryText, bd: '2px solid ' + th.primaryText, r: '4px', tf: 'rotate(-3deg)' }); y += 36; }
+      btn(24, y + 4, W - 48, 52, o.primary, true, { fs: 15 }); y += 62;
+      if (o.sec) { const n = o.sec.length, gw = (W - 48 - 8 * (n - 1)) / n; o.sec.forEach((s, i) => btn(24 + i * (gw + 8), y, gw, 44, s, false)); }
+    };
+
+    /* ---------- backgammon ---------- */
+    const C = dark
+      ? { field: '#1E1E1C', A: '#30302E', B: '#3A3A38', At: '#5E4034', Bt: '#65473B', Ft: '#513327', shade: 'rgba(250,249,245,.06)', crease: 'rgba(250,249,245,.12)', tray: '#1E1E1C', trayBd: '1px solid #30302E', blackFill: '#A09E96', blackRing: '#141413' }
+      : { field: '#FAF9F5', A: '#E8E6DC', B: '#BCBBB2', At: '#E1C9BA', Bt: '#BFA899', Ft: '#EFD8CE', shade: 'rgba(20,20,19,.18)', crease: 'rgba(20,20,19,.3)', tray: '#FAF9F5', trayBd: '1px solid #C2C0B6', blackFill: '#141413', blackRing: 'rgba(250,249,245,.55)' };
+    const checker = (cx, cy, d, white, count) => {
+      if (white) { disc(cx, cy, d, { bg: '#FAF9F5', bd: (dark ? 1.5 : 2) + 'px solid #141413' }); disc(cx, cy, d * 0.22, { bg: 'rgba(20,20,19,.6)' }); }
+      else { disc(cx, cy, d, { bg: C.blackFill }); disc(cx, cy, d * 0.72, { bd: '1.5px solid ' + C.blackRing }); }
+      if (count) disc(cx, cy, d * 0.62, { t: String(count), fs: Math.round(d * 0.46), fw: 700, bg: white ? '#FAF9F5' : C.blackFill, c: white ? '#141413' : (dark ? '#141413' : '#FAF9F5') });
+    };
+    const PIPS = { 1: [[.5, .5]], 2: [[.28, .28], [.72, .72]], 3: [[.28, .28], [.5, .5], [.72, .72]], 4: [[.28, .28], [.72, .28], [.28, .72], [.72, .72]], 5: [[.28, .28], [.72, .28], [.5, .5], [.28, .72], [.72, .72]], 6: [[.28, .25], [.72, .25], [.28, .5], [.72, .5], [.28, .75], [.72, .75]] };
+    const die = (x, y, s, v, used, refused) => {
+      add({ x, y, w: s, h: s, bg: used ? '#D1CFC5' : '#FAF9F5', r: '8px', bd: refused ? '2px solid ' + th.refused : (dark ? 'none' : '1px solid #5E5D59') });
+      PIPS[v].forEach((p) => disc(x + s * p[0], y + s * p[1], s / 6, { bg: '#141413' }));
+      if (used) add({ x, y, w: s, h: s, d: `M${s * 0.22} ${s * 0.78}L${s * 0.78} ${s * 0.22}`, st: '#141413', sw: 2 });
+    };
+    const POS = {
+      start: { w: { 24: 2, 13: 5, 8: 3, 6: 5 }, b: { 1: 2, 12: 5, 17: 3, 19: 5 } },
+      mid: { w: { 24: 1, 13: 3, 8: 1, 6: 7, 5: 2, 4: 1 }, b: { 1: 2, 12: 4, 17: 3, 19: 4, 20: 2 } },
+      moved: { w: { 24: 1, 13: 2, 8: 2, 6: 7, 5: 2, 4: 1 }, b: { 1: 2, 12: 4, 17: 3, 19: 4, 20: 2 } },
+      bear: { w: { 6: 3, 5: 3, 4: 2, 3: 2, 2: 1, 1: 1 }, b: { 12: 3, 17: 4, 19: 3, 20: 2, 22: 2 }, bb: 1, wo: 3 },
+      blocked: { w: { 13: 4, 8: 3, 6: 5, 5: 2 }, wb: 1, b: { 19: 2, 20: 2, 21: 2, 22: 2, 23: 2, 24: 3, 12: 2 } },
+      end: { w: { 1: 1 }, wo: 14, b: { 19: 5, 20: 4, 21: 3, 13: 2 }, bb: 1 },
+      done: { w: {}, wo: 15, b: { 19: 5, 20: 4, 21: 3, 13: 3 } },
+    };
+    const cfg = {
+      tutorial: { pos: 'start', dice: null, primary: 'Roll', tint: [], you: true },
+      sheet: { pos: 'start', dice: null, primary: 'Roll', tint: [], you: true },
+      turn: { pos: 'moved', dice: [5, 3], used: [true, false], primary: 'Done', primaryOff: true, tint: [], you: true },
+      select: { pos: 'mid', dice: [5, 3], used: [false, false], primary: 'Done', primaryOff: true, tint: [12, 17, 20], sel: 13, rings: [8, 10, 5], you: true },
+      last: { pos: 'mid', dice: null, primary: 'Roll', tint: [12, 17, 20], you: true, note: 'Black 12–17, 12–20' },
+      special: { pos: 'bear', dice: [6, 4], used: [false, false], primary: 'Done', primaryOff: true, tint: [], sel: 6, rings: [2], trayRing: true, you: true },
+      blocked: { pos: 'blocked', dice: [4, 2], used: [true, true], refusedDice: true, primary: 'Done', tint: [24, 19], you: true, note: 'No legal move' },
+      rewards: { pos: 'end', dice: [1, 3], used: [true, true], primary: 'Done', tint: [], you: true },
+      result: { pos: 'done', dice: null, primary: 'New game', tint: [], you: true },
+      landscape: { pos: 'mid', dice: [5, 3], used: [false, false], primary: 'Done', primaryOff: true, tint: [12, 17, 20], sel: 13, rings: [8, 10, 5], you: true },
+    }[state];
+    const pos = POS[cfg.pos];
+    const count = (side, p) => (pos[side][p] || 0);
+    const pips = (side) => { let s = 0; for (let p = 1; p <= 24; p++) s += count(side, p) * (side === 'w' ? p : 25 - p); return s + (side === 'w' ? (pos.wb || 0) : (pos.bb || 0)) * 25; };
+
+    if (!land) {
+      const bx = 6, B = 288, by = 54, pr = 30, bar = 28, col = 144, d = 28;
+      const rowY = (row) => by + (row < 6 ? row * pr : 6 * pr + bar + (row - 6) * pr);
+      const place = (p) => p >= 13 && p <= 18 ? ['L', p - 13] : p >= 19 ? ['L', 6 + p - 19] : p >= 7 ? ['R', 12 - p] : ['R', 6 + 6 - p];
+      const slot = (p, k) => { const [c, row] = place(p); return [c === 'L' ? bx + 14 + k * d : bx + B - 14 - k * d, rowY(row) + 15]; };
+      // opponent row + Black tray
+      tab(6, 6, 'Black · AI', false);
+      txt(150, 6, 144, 22, 'Pips ' + pips('b') + ' · Off 0', { jc: 'flex-end', fs: 12, c: th.sub });
+      add({ x: bx, y: 34, w: B, h: 18, bg: C.tray, bd: C.trayBd, r: '6px' });
+      // board field
+      add({ x: bx, y: by, w: B, h: 12 * pr + bar, bg: C.field, r: '4px' });
+      for (let p = 1; p <= 24; p++) {
+        const [c, row] = place(p); const y = rowY(row); const alt = (row + (c === 'L' ? 0 : 1)) % 2 === 0;
+        const tinted = cfg.tint.indexOf(p) >= 0;
+        const fill = tinted ? (alt ? C.At : C.Bt) : (alt ? C.A : C.B);
+        if (c === 'L') {
+          add({ x: bx, y, w: col, h: pr, d: 'M0 0L140 15L0 30Z', fill, vb: '0 0 144 30' });
+          add({ x: bx, y, w: col, h: pr, d: 'M0 15L140 15L0 30Z', fill: C.shade, vb: '0 0 144 30' });
+          add({ x: bx, y, w: col, h: pr, d: 'M0 15L140 15', st: C.crease, sw: 1, vb: '0 0 144 30' });
+        } else {
+          add({ x: bx + col, y, w: col, h: pr, d: 'M144 0L4 15L144 30Z', fill, vb: '0 0 144 30' });
+          add({ x: bx + col, y, w: col, h: pr, d: 'M144 15L4 15L144 30Z', fill: C.shade, vb: '0 0 144 30' });
+          add({ x: bx + col, y, w: col, h: pr, d: 'M144 15L4 15', st: C.crease, sw: 1, vb: '0 0 144 30' });
+        }
+      }
+      add({ x: bx, y: by + 6 * pr, w: B, h: bar, bg: C.B });
+      add({ x: bx + B / 2 - 0.5, y: by, w: 1, h: 12 * pr + bar, bg: C.crease });
+      // checkers
+      ['w', 'b'].forEach((side) => { for (let p = 1; p <= 24; p++) { const n = count(side, p); for (let k = 0; k < Math.min(n, 5); k++) { const [cx, cy] = slot(p, k); const isSel = cfg.sel === p && side === 'w' && k === Math.min(n, 5) - 1; const sx = isSel ? cx : cx; checker(sx, cy, isSel ? d * 1.06 : d, side === 'w', n > 5 && k === 4 ? n : 0); if (isSel) ticks(cx - d / 2, cy - d / 2, d, d, th.mark); } } });
+      // bar checkers
+      for (let k = 0; k < (pos.wb || 0); k++) checker(164 + k * 28, by + 6 * pr + 14, 26, true, 0);
+      for (let k = 0; k < (pos.bb || 0); k++) checker(136 - k * 28, by + 6 * pr + 14, 26, false, 0);
+      if (state === 'blocked') disc(164, by + 6 * pr + 14, 32, { bd: '2px solid ' + th.refused });
+      // rings
+      (cfg.rings || []).forEach((p) => { const k = Math.min(count('w', p), 4); const [cx, cy] = slot(p, k); disc(cx, cy, d, { bd: '1.5px solid ' + th.mark }); });
+      // trays
+      const wy = by + 12 * pr + bar + 2;
+      add({ x: bx, y: wy, w: B, h: 18, bg: C.tray, bd: C.trayBd, r: '6px' });
+      for (let i = 0; i < (pos.wo || 0); i++) add({ x: bx + 6 + i * 9, y: wy + 1, w: 6, h: 16, r: '2px', bg: '#FAF9F5', bd: '1.5px solid #141413' });
+      if (cfg.trayRing) add({ x: bx - 2, y: wy - 2, w: B + 4, h: 22, r: '8px', bd: '1.5px solid ' + th.mark });
+      // player row
+      const py = 462;
+      tab(6, py + 15, 'You · White', true);
+      if (cfg.dice) { die(118, py + 8, 36, cfg.dice[0], cfg.used[0], cfg.refusedDice); die(160, py + 8, 36, cfg.dice[1], cfg.used[1], cfg.refusedDice); }
+      txt(200, py + 8, 94, 36, cfg.note ? cfg.note : 'Pips ' + pips('w'), { jc: 'flex-end', fs: 12, c: cfg.note === 'No legal move' ? th.refused : th.sub, fw: cfg.note === 'No legal move' ? 600 : 400, pd: '0 0 0 4px' });
+      // action row
+      const ay = 518;
+      btn(6, ay, 72, 44, 'Undo', false, { op: state === 'turn' ? 1 : 0.38 });
+      btn(84, ay, 160, 44, cfg.primary, true, { op: cfg.primaryOff ? 0.38 : 1 });
+      btn(250, ay, 44, 44, '⋯', false, { fs: 18 });
+      // states
+      if (state === 'tutorial') tutorial({ x: 80, y: ay - 4, w: 168, h: 52 }, [164, ay + 22]);
+      if (state === 'sheet') sheet('New game', [{ label: 'MODE', opts: ['vs AI', 'Two players'], sel: 0 }, { label: 'LEVEL · CLUB', opts: ['1', '2', '3', '4', '5'], sel: 2 }, { label: 'YOUR COLOUR', opts: ['White', 'Black', 'Random'], sel: 0 }], 'Start');
+      if (state === 'rewards') { popup(150, by + 6 * pr + 14, 'S', 'Hit'); popup(150, wy - 24, 'L', 'Win'); popup(150, by + 96, 'XL', 'Gammon'); }
+      if (state === 'result') result({ headline: 'You win', detail: 'Gammon · 2 points', stamp: 'Level 3 beaten', primary: 'New game', sec: ['Change level', 'Review'] });
+    } else {
+      // landscape: standard horizontal board 300 × 236, panel beside
+      const bx = 6, by = 6, BW = 300, BH = 236, barW = 20, trayW = 20, pw = (BW - barW - trayW) / 12, d = 19, tri = BH / 2 - 8;
+      add({ x: bx, y: by, w: BW, h: BH, bg: C.field, r: '4px' });
+      const colX = (i) => bx + (i < 6 ? i * pw : 6 * pw + barW + (i - 6) * pw);
+      const top = (p) => p >= 13; const idx = (p) => top(p) ? p - 13 : 12 - p;
+      for (let p = 1; p <= 24; p++) {
+        const i = idx(p), x = colX(i), alt = (i + (top(p) ? 0 : 1)) % 2 === 0, tinted = cfg.tint.indexOf(p) >= 0;
+        const fill = tinted ? (alt ? C.At : C.Bt) : (alt ? C.A : C.B);
+        if (top(p)) { add({ x, y: by, w: pw, h: tri, d: `M0 0L${pw / 2} ${tri}L${pw} 0Z`, fill }); add({ x, y: by, w: pw, h: tri, d: `M${pw / 2} 0L${pw / 2} ${tri}L${pw} 0Z`, fill: C.shade }); }
+        else { add({ x, y: by + BH - tri, w: pw, h: tri, d: `M0 ${tri}L${pw / 2} 0L${pw} ${tri}Z`, fill }); add({ x, y: by + BH - tri, w: pw, h: tri, d: `M${pw / 2} ${tri}L${pw / 2} 0L${pw} ${tri}Z`, fill: C.shade }); }
+      }
+      add({ x: bx + 6 * pw, y: by, w: barW, h: BH, bg: C.B });
+      add({ x: bx + BW - trayW, y: by, w: trayW, h: BH, bg: C.tray, bd: C.trayBd });
+      const slot = (p, k) => { const x = colX(idx(p)) + pw / 2; return [x, top(p) ? by + d / 2 + 1 + k * d : by + BH - d / 2 - 1 - k * d]; };
+      ['w', 'b'].forEach((side) => { for (let p = 1; p <= 24; p++) { const n = count(side, p); for (let k = 0; k < Math.min(n, 5); k++) { const [cx, cy] = slot(p, k); checker(cx, cy, d, side === 'w', n > 5 && k === 4 ? n : 0); if (cfg.sel === p && side === 'w' && k === Math.min(n, 5) - 1) ticks(cx - d / 2, cy - d / 2, d, d, th.mark); } } });
+      (cfg.rings || []).forEach((p) => { const [cx, cy] = slot(p, Math.min(count('w', p), 4)); disc(cx, cy, d, { bd: '1.5px solid ' + th.mark }); });
+      const px = 318;
+      tab(px, 10, 'Black · AI', false); txt(px + 110, 10, 180, 22, 'Pips ' + pips('b') + ' · Off 0', { jc: 'flex-end', fs: 12, c: th.sub });
+      tab(px, 92, 'You · White', true);
+      die(px + 110, 84, 36, 5, false, false); die(px + 152, 84, 36, 3, false, false);
+      txt(px + 196, 92, 94, 22, 'Pips ' + pips('w'), { jc: 'flex-end', fs: 12, c: th.sub });
+      btn(px, 190, 72, 44, 'Undo', false, { op: 0.38 }); btn(px + 78, 190, 162, 44, 'Done', true, { op: 0.38 }); btn(px + 246, 190, 44, 44, '⋯', false, { fs: 18 });
+    }
+    return { prims: P, W, H, page: th.page };
+  }
+}
+</script>
+</body>
+</html>

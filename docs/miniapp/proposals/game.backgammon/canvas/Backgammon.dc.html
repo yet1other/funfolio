@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backgammon design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0} p,h1{margin:0}</style>
+</helmet>
+<div style="width:3400px;height:2500px;box-sizing:border-box;padding:72px 80px;background:#F5F4ED;color:#141413;font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;gap:64px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:10px;width:1400px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">game.backgammon · backgammon_ · brief: docs/miniapp/proposals/game.backgammon/brief.md</p>
+<h1 style="font-family:ui-serif,Georgia,serif;font-weight:400;font-size:60px;line-height:64px">Backgammon</h1>
+<p style="font-size:17px;line-height:27px;color:#3D3D3A">The standard board turned upright for portrait: points 13–24 down the left column, 12–1 down the right, the bar across the middle and the trays above and below. Point rows are 30 dp, checkers 28 dp; stacks over five show the count on the fifth checker. White = Ivory with a Dot, Black = NearBlack (dark: #A09E96) with a Ring.</p>
+</div>
+<div style="width:900px;background:#FAF9F5;border:1px solid #F0EEE6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#81442F">Signature · the folded points</p>
+<p style="font-size:14px;line-height:22px">Every point is a paper triangle with a 1 dp crease from base to apex; the lower half carries the BevelShade (NearBlack 18%) in light and edgeLight (Ivory 6%) in dark. Points alternate WarmSand and #BCBBB2 (dark: DarkSurface and Dark400). Nothing animates; the fold is the whole idea, kin to the Fruit Merge crease.</p>
+</div>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Light · 300 × 620 phones · host bar 52 px</p>
+<div style="display:flex;gap:24px;align-items:flex-start">
+<sc-for list="{{light}}" as="p" hint-placeholder-count="10">
+<div style="width:300px;display:flex;flex-direction:column;gap:10px">
+<div style="width:300px;height:620px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box;background:{{p.page}}">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+</div>
+<dc-import name="BackgammonBoard" state="{{p.state}}" dark="{{p.dark}}" hint-size="300px,568px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:#3D3D3A"><b>{{p.n}}</b> {{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Dark · the same states on true black</p>
+<div style="display:flex;gap:24px;align-items:flex-start;background:#000000;border-radius:28px;padding:20px;margin:0 -20px">
+<sc-for list="{{darkList}}" as="p" hint-placeholder-count="10">
+<div style="width:300px;display:flex;flex-direction:column;gap:10px">
+<div style="width:300px;height:620px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box;background:{{p.page}}">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+</div>
+<dc-import name="BackgammonBoard" state="{{p.state}}" dark="{{p.dark}}" hint-size="300px,568px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:#B0AEA5"><b style="color:#FAF9F5">{{p.n}}</b> {{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">10 · Landscape · fit rule (light and dark)</p>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<sc-for list="{{lands}}" as="p" hint-placeholder-count="2">
+<div style="width:620px;display:flex;flex-direction:column;gap:10px;padding:{{p.pad}};background:{{p.wrap}};border-radius:28px">
+<div style="width:620px;height:300px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}}"></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}}"></button>
+</div>
+<dc-import name="BackgammonBoard" state="landscape" dark="{{p.dark}}" hint-size="620px,248px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:{{p.capInk}}">{{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3400,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [
+      ['tutorial', 'First open + tutorial', 'Club · level 3', 'Spotlight on Roll (168 × 52), finger tap loop 1.2 s (the tutorial hint, stops when hidden), 44 dp Skip. Reduced motion: a still finger. Sound: none until the first roll.', 'Dark scrim: black at 72%; spotlight ring Ivory 2 dp; finger Ivory on black 19.93:1.'],
+      ['sheet', 'New-game sheet', 'Club · level 3', 'ClaudeBottomSheet (sheet 320 ms, system fallback): Mode, Level 1–5 (44 dp chips, label names the level), Colour, Start 52 dp. Sound: a soft paper slide.', 'Sheet Dark150 with edgeLight; selected chip #D07A5D with NearBlack text 5.81:1.'],
+      ['turn', 'A normal turn', 'Club · level 3', 'White played 13–8 with the 5: that die is RingWarm with a Slash; the 3 is left; Undo is live. Move: snap 160 per point + drop 180 (fade 120). Sound: wooden thock.', 'Used die stays Ivory pips on RingWarm (11.80:1); checkers Ivory 1.5 dp outline.'],
+      ['select', 'Selected + legal targets', 'Club · level 3', 'Top checker on 13 lifts 1.06 with 2 dp #81442F ticks; 1.5 dp rings on 8, 10 and 5 (no animation). Black’s last turn stays tinted. Sound: light tick.', 'Rings and ticks #DDA08A: 3.76:1 even on a tinted Dark400 point.'],
+      ['last', 'Last move shown', 'Club · level 3', 'Black played 12–17 and 12–20: those points are tinted flat (22% Terracotta light); no arrows. The note names it; Roll is primary. Clears at your first move.', 'Tint 30% into DarkSurface/Dark400; #A09E96 checkers 3.11:1 on the darkest tinted point.'],
+      ['special', 'Bar and bear-off', 'Club · level 3', 'All White checkers home: the 6 bears off (ring around the White tray), the 4 plays 6–2. A Black checker waits on the bar. Bear-off: drop 180 to a 6 × 16 dp slab. Sound: soft card slide.', 'Tray Dark150 with a DarkSurface hairline; slabs keep their outline.'],
+      ['blocked', 'No legal move', 'Club · level 3', 'White is on the bar against a closed board: both dice slash, the dice and the bar checker pulse once in #852A29 (merge 220, instant when reduced). Auto-pass after 1500 ms. Sound: one low felt tap.', 'Refused #CA6E6D: 3.24:1 on Dark400, 4.74:1 on the field.'],
+      ['rewards', 'Reward popups', 'Club · level 3', 'S "Hit" on the bar, L "Win" on the tray (combo 600), XL "Gammon" with tally strokes, 24 flecks, 6 dp board punch (combo 900). PopupPlacer keeps them apart. Sound: knock, marimba cadence, cadence + bell.', 'Popups on Dark150 plates; L/XL Terracotta 4.28:1 at 32–44 sp.'],
+      ['result', 'Result + stamp', 'Club · level 3', 'ResultPanel OverBoard, score = null, detail "Gammon · 2 points", stamp-only NewBestSequence Outlined "Level 3 beaten", primary New game, secondaries Change level and Review. No Take back.', 'Panel Dark150 (sheet colour) with edgeLight.'],
+    ];
+    const mk = (dark) => S.map((s, i) => ({ state: s[0], n: (i + 1) + ' · ' + s[1] + (dark ? ' (dark).' : '.'), tab: s[2], cap: dark ? s[4] : s[3], dark, page: dark ? '#000000' : '#F5F4ED', frame: dark ? '#30302E' : '#D1CFC5', btn: dark ? '#252523' : '#E8E6DC', ink: dark ? '#FAF9F5' : '#141413' }));
+    const lands = [
+      { dark: false, tab: 'Club · level 3', page: '#F5F4ED', frame: '#D1CFC5', btn: '#E8E6DC', ink: '#141413', wrap: 'transparent', pad: '0', capInk: '#3D3D3A', cap: 'Landscape, light: the standard horizontal board at H − 12 = 236 dp tall and 300 dp wide (points 21 dp, checkers 19 dp); the same tabs, dice and actions in the panel beside it. Selection and rings as in portrait.' },
+      { dark: true, tab: 'Club · level 3', page: '#000000', frame: '#30302E', btn: '#252523', ink: '#FAF9F5', wrap: '#000000', pad: '20px', capInk: '#B0AEA5', cap: 'Landscape, dark: the same fit rule; no new layout. Undo and Done at 38% until a die is played (disabled state of the shared buttons).' },
+    ];
+    return { light: mk(false), darkList: mk(true), lands };
+  }
+}
+</script>
+</body>
+</html>
