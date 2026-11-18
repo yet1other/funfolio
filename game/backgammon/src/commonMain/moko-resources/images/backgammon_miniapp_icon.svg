@@ -1,1 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3,3h18v18h-18z" fill="#6750A4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+    <!-- Rounded square frame in WarmSand -->
+    <rect x="2" y="2" width="96" height="96" rx="22" fill="#E8E6DC" stroke="#BCBBB2"
+        stroke-width="3" />
+
+    <!-- Flat shadows (0.10 opacity NearBlack, offset +3,+3 so all edges are >= 3 units) -->
+    <g fill="#141413" fill-opacity="0.10">
+        <polygon points="26,21 14,87 38,87" />
+        <polygon points="53,21 41,87 65,87" />
+        <circle cx="26" cy="77" r="11.5" />
+        <circle cx="53" cy="77" r="11.5" />
+        <rect x="68" y="51" width="24" height="24" rx="4" />
+    </g>
+
+    <!-- Folded paper point 1 (dark): StoneGray lit half, DarkSurface shaded half -->
+    <g>
+        <polygon points="23,18 11,84 23,84" fill="#87867F" />
+        <polygon points="23,18 23,84 35,84" fill="#30302E" />
+    </g>
+
+    <!-- Folded paper point 2 (light): Ivory lit half, StoneGray mix shaded half -->
+    <g>
+        <polygon points="50,18 38,84 50,84" fill="#FAF9F5" />
+        <polygon points="50,18 50,84 62,84" fill="#BCBBB2" />
+    </g>
+
+    <!-- Paper checker 1: Terracotta accent (used in one place only) -->
+    <g>
+        <circle cx="23" cy="74" r="11.5" fill="#C96442" />
+        <circle cx="23" cy="74" r="5.5" fill="none" stroke="#FAF9F5" stroke-width="3"
+            stroke-opacity="0.35" />
+    </g>
+
+    <!-- Paper checker 2: DarkSurface -->
+    <g>
+        <circle cx="50" cy="74" r="11.5" fill="#30302E" />
+        <circle cx="50" cy="74" r="5.5" fill="none" stroke="#FAF9F5" stroke-width="3"
+            stroke-opacity="0.25" />
+    </g>
+
+    <!-- Small paper die with 3 pips (all features >= 3 units wide) -->
+    <g>
+        <rect x="65" y="48" width="24" height="24" rx="4" fill="#FAF9F5" stroke="#BCBBB2"
+            stroke-width="3" />
+        <circle cx="71.5" cy="54.5" r="1.8" fill="#141413" />
+        <circle cx="77" cy="60" r="1.8" fill="#141413" />
+        <circle cx="82.5" cy="65.5" r="1.8" fill="#141413" />
+    </g>
+</svg>
