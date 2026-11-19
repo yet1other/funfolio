@@ -1,0 +1,23 @@
+# Release 2.5.0: the agent prompts
+
+Release 2.5.0 ships these changes since v2.1.0:
+
+- four new games: Chess, Checkers, Backgammon and Dominoes;
+- the Pressed Paper redesign of the app and every game;
+- support for iPhone Duo and Android foldables (book and tabletop
+  postures).
+
+Give each prompt to a different agent, in this order:
+
+| Step | Prompt | Output | Starts after |
+|---|---|---|---|
+| 1 | [01-translation.md](01-translation.md) | Branch `feat/release-2.5.0-l10n`: in-app strings, store text, the 2.5.0 release notes and a glossary | — |
+| 2 | [02-store-screenshots.md](02-store-screenshots.md) | Branch `feat/release-2.5.0-store-art`: new screenshots (iPhone, iPad, iPhone Duo, Android phone, Android foldable), the App Store header and featuring art, and the Play feature graphic | Step 1 merged, and the owner's work in progress in `store-assets/` committed |
+
+## Before step 2
+
+The owner has uncommitted work in `store-assets/screenshot-editor/` and
+`tools/store_screenshots/` (the iPhone Duo decks, the Duo bezels, the
+export contract and the listing tools). Three of these files are staged.
+An agent in a worktree sees only committed files. Commit this work first,
+so that the designer builds on it and does not make it again.
