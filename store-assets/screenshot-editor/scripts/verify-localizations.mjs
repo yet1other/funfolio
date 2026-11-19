@@ -21,10 +21,14 @@ const expectedLocales = applicationLocales.filter(
 
 const resourceRoots = [
   "composeApp/src/commonMain/moko-resources",
-  "feature/catalog/src/commonMain/moko-resources",
   "game/blockblast/src/commonMain/moko-resources",
   "game/twentyfortyeight/src/commonMain/moko-resources",
   "game/fruitmerge/src/commonMain/moko-resources",
+  "game/fallingblocks/src/commonMain/moko-resources",
+  "game/chess/src/commonMain/moko-resources",
+  "game/checkers/src/commonMain/moko-resources",
+  "game/backgammon/src/commonMain/moko-resources",
+  "game/dominoes/src/commonMain/moko-resources",
 ];
 
 function assert(condition, message) {
