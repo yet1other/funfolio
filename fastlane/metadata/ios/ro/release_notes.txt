@@ -1,1 +1,1 @@
-Bun venit în Funfolio: Offline Games. Falling Blocks intră în colecție cu controale prin gesturi, tutorial ghidat, progres salvat, efecte mai bogate și audio procedural original. Am îmbunătățit și resetarea datelor de joc, comportamentul audio din reclame și experiența generală.
+Patru jocuri clasice intră în colecție: Șah, Dame, Table și Domino, fiecare cu cinci niveluri de IA. Un nou design calm, de hârtie, în toată aplicația și în fiecare joc. Aranjări mai bune pe iPhone Duo și pe pliabilele Android. Plus corecturi mai mici.

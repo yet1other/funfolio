@@ -1,0 +1,1 @@
+Négy klasszikus játék érkezik: Sakk, Dáma, Ostábla és Dominó, mindegyik öt MI-szinttel. Új, nyugodt papírdizájn az egész alkalmazásban és minden játékban. Jobb elrendezés iPhone Duón és összehajtható Android-eszközökön. Emellett kisebb javítások.

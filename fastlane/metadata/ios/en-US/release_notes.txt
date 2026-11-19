@@ -1,1 +1,1 @@
-Welcome to Funfolio: Offline Games. Falling Blocks joins the collection with gesture controls, a guided tutorial, persistent progress, richer effects, and original procedural audio. We also improved game-data reset reliability, ad audio behavior, and the overall experience.
+Four classic games join the collection: Chess, Checkers, Backgammon and Dominoes, each with five AI levels. A new calm paper design runs across the app and every game. Layouts are better on iPhone Duo and Android foldables. Plus smaller fixes.

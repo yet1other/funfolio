@@ -1,0 +1,1 @@
+Fyra klassiker ansluter till samlingen: Schack, Dam, Backgammon och Domino, alla med fem AI-nivåer. En ny, lugn pappersdesign i hela appen och i varje spel. Bättre layout på iPhone Duo och vikbara Android-enheter. Plus mindre korrigeringar.
