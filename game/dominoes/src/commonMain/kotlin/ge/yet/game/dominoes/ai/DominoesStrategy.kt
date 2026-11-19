@@ -20,7 +20,7 @@ internal object DominoesStrategy {
             DominoesAiLevel.CASUAL -> plays.maxWith(heaviest)
             DominoesAiLevel.CLUB -> best(plays) { DominoesHeuristics.club(view, it) }
             DominoesAiLevel.STRONG -> best(plays) { DominoesHeuristics.strong(view, it) }
-            DominoesAiLevel.EXPERT -> best(plays) { DominoesHeuristics.strong(view, it) } // Monte Carlo follows
+            DominoesAiLevel.EXPERT -> DominoesMonteCarlo.search(view, random, budget).play
         }
     }
 
