@@ -200,7 +200,8 @@ internal fun CheckersScreen(
     if (movesOpen) {
         MoveListSheet(plies = position.plies, onDismiss = { movesOpen = false })
     }
-    if (state.sheetOpen && state.tutorial == null) {
+    // Never under the result panel: there input is off, so a modal sheet could not be closed.
+    if (state.sheetOpen && state.tutorial == null && chromeVisible) {
         NewGameSheet(
             draft = state.draft,
             canResign = setup.mode == CheckersMode.AI && !position.isOver && position.plies.isNotEmpty(),

@@ -136,7 +136,9 @@ internal class CheckersStoreFactory(
                     rules = replayed
                     record = saved
                     val position = CheckersPosition.of(record, rules)
-                    update { copy(loading = false, position = position, sheetOpen = position.isOver) }
+                    // A finished game reopens on its result panel, whose New game opens the sheet.
+                    // An open sheet under the panel would be a modal that no input can close.
+                    update { copy(loading = false, position = position, sheetOpen = false) }
                     if (position.isOver) publish(Label.GameEnded(record.gameId)) else maybeStartAi()
                     return
                 }

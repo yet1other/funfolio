@@ -116,6 +116,32 @@ class RootComponentTest {
     }
 
     @Test
+    fun aFinishedSavedMatchReopensOnItsResultWithoutTheSheet() = runTest(dispatcher) {
+        val repository = FakeDominoesRepository(savedRecord(lastTile, scores = listOf(95, 0)))
+        val first = MiniAppLifecycleHarness()
+        val played = root(first, repository)
+        first.resume()
+        advanceUntilIdle()
+        played.game().accept(Intent.Drop(t(3, 1), LEFT))
+        advanceUntilIdle()
+        assertIs<RootComponent.Child.MatchResult>(played.stack.value.active.instance)
+        first.destroy()
+
+        // Leave and come back: the saved match is over.
+        val lifecycle = MiniAppLifecycleHarness()
+        val root = root(lifecycle, repository)
+        lifecycle.resume()
+        advanceUntilIdle()
+        val result = assertIs<RootComponent.Child.MatchResult>(root.stack.value.active.instance)
+        assertFalse(root.game().model.value.sheetOpen, "no new-match sheet under the result panel")
+        assertFalse(root.handleBack(), "Back on the reopened result goes to the host")
+        result.component.onNewMatch()
+        advanceUntilIdle()
+        assertTrue(root.game().model.value.sheetOpen)
+        lifecycle.destroy()
+    }
+
+    @Test
     fun theMatchResultOpensTheNewMatchSheet() = runTest(dispatcher) {
         val lifecycle = MiniAppLifecycleHarness()
         val root = root(lifecycle, FakeDominoesRepository(savedRecord(lastTile, scores = listOf(95, 0))))

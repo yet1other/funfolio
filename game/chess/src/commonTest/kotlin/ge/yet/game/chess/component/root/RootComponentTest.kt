@@ -110,6 +110,10 @@ class RootComponentTest {
         val root = root(repository)
         advanceUntilIdle()
         val result = assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component
+        val board = root.stack.value.items.firstNotNullOf { (it.instance as? RootComponent.Child.Playing)?.component }
+        // An open sheet under the panel is a modal that no input can close (owner bug report).
+        assertFalse(board.model.value.sheetOpen, "no new-game sheet under the result panel")
+        assertFalse(root.handleBack(), "Back on the reopened result goes to the host")
         result.onNewGame()
         val playing = assertIs<RootComponent.Child.Playing>(root.stack.value.active.instance).component
         assertTrue(playing.model.value.sheetOpen)

@@ -123,7 +123,8 @@ internal class DominoesStoreFactory(
             audio.start()
             if (saved != null) {
                 lastMatchId = saved.matchId
-                show(saved, loading = false, sheetOpen = saved.match.isOver)
+                // A finished match reopens on its result panel, whose New match opens the sheet.
+                show(saved, loading = false, sheetOpen = false)
                 // A finished round goes straight to its result; an AI's turn starts again.
                 continueTurn()
                 return

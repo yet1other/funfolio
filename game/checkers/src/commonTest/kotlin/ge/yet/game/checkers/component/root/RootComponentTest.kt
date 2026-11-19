@@ -80,6 +80,29 @@ class RootComponentTest {
     }
 
     @Test
+    fun a_finished_saved_game_reopens_on_its_result_without_the_sheet() = runTest(dispatcher) {
+        val repository = lastPiece()
+        val first = root(repository)
+        advanceUntilIdle()
+        val playing = assertIs<RootComponent.Child.Playing>(first.stack.value.active.instance).component
+        playing.accept(Intent.TapSquare(sq("c3")))
+        playing.accept(Intent.TapSquare(sq("e5")))
+        advanceUntilIdle()
+        assertIs<RootComponent.Child.Result>(first.stack.value.active.instance)
+
+        // Leave and come back: the saved game is over.
+        val root = root(repository)
+        advanceUntilIdle()
+        val result = assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component
+        val board = root.stack.value.items.firstNotNullOf { (it.instance as? RootComponent.Child.Playing)?.component }
+        // An open sheet under the panel is a modal that no input can close (owner bug report).
+        assertFalse(board.model.value.sheetOpen, "no new-game sheet under the result panel")
+        assertFalse(root.handleBack(), "Back on the reopened result goes to the host")
+        result.onNewGame()
+        assertTrue(board.model.value.sheetOpen)
+    }
+
+    @Test
     fun review_and_new_game_return_to_the_board() = runTest(dispatcher) {
         val root = root(lastPiece())
         advanceUntilIdle()

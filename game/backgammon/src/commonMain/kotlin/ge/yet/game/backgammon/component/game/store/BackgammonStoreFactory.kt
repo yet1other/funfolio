@@ -114,7 +114,8 @@ internal class BackgammonStoreFactory(
             audio.start()
             if (saved != null) {
                 lastGameId = saved.gameId
-                show(saved, loading = false, sheetOpen = saved.game.isOver)
+                // A finished game reopens on its result panel, whose New game opens the sheet.
+                show(saved, loading = false, sheetOpen = false)
                 if (saved.game.isOver) publish(Label.GameEnded(saved.gameId)) else continueTurn()
                 return
             }

@@ -78,6 +78,33 @@ class RootComponentTest {
     }
 
     @Test
+    fun aFinishedSavedGameReopensOnItsResultWithoutTheSheet() = runTest(dispatcher) {
+        val repository = FakeBackgammonRepository(savedRecord())
+        val first = MiniAppLifecycleHarness()
+        val played = root(first, repository)
+        first.resume()
+        advanceUntilIdle()
+        assertIs<RootComponent.Child.Game>(played.stack.value.active.instance).component.accept(Intent.Resign)
+        advanceUntilIdle()
+        assertIs<RootComponent.Child.Result>(played.stack.value.active.instance)
+        first.destroy()
+
+        // Leave and come back: the saved game is over.
+        val lifecycle = MiniAppLifecycleHarness()
+        val root = root(lifecycle, repository)
+        lifecycle.resume()
+        advanceUntilIdle()
+        val result = assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component
+        val game = root.stack.value.items.firstNotNullOf { (it.instance as? RootComponent.Child.Game)?.component }
+        assertFalse(game.model.value.sheetOpen, "no new-game sheet under the result panel")
+        assertFalse(root.handleBack(), "Back on the reopened result goes to the host")
+        result.onNewGame()
+        advanceUntilIdle()
+        assertTrue(game.model.value.sheetOpen)
+        lifecycle.destroy()
+    }
+
+    @Test
     fun newGameFromTheResultOpensTheSheet() = runTest(dispatcher) {
         val lifecycle = MiniAppLifecycleHarness()
         val root = root(lifecycle, FakeBackgammonRepository(savedRecord()))
