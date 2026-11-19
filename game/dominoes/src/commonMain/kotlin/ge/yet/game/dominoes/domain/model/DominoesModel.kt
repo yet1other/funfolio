@@ -135,7 +135,8 @@ internal data class RoundResult(
 /**
  * One round: each seat's [hands], the [boneyard] in draw order (the first tile is drawn next),
  * the [line], the seat [toAct], and what the table knows about each seat ([voids]: the suits a
- * seat showed it could not play, kept until it next draws an unseen tile).
+ * seat showed it could not play, kept until it next draws an unseen tile). A seat that draws a
+ * playable tile holds it, against its voids, only until it plays it on the same turn.
  */
 internal data class DominoesRound(
     val number: Int,
