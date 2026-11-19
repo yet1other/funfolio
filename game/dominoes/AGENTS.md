@@ -52,6 +52,12 @@ live behind `engine/DominoesRules`, as in Backgammon.
 - **Sound** goes only through `audio/DominoesAudioPlayer`; `DominoesProgram` is a placeholder
   built from three presets for the composer to replace. The `tension` and `presence` controls
   and the SFX names in `DominoesAudio` are the seam.
-- **UI.** `ui/placeholder/` is a temporary unstyled screen; the UI port deletes it. The mode
-  tab ("3 opponents · level 2") is `ui/screen/root/RootTopBarContent`.
+- **UI.** `ui/table/` holds the mat Canvas (`DominoesMat`), the pure lane layout
+  (`DominoesLineLayout`, tested by `DominoesLineLayoutTest`), tile drawing with cached pip paths, the
+  tally rail, the effects layer (flights, popups, flecks) and the table's accessibility nodes; every
+  colour is a named token in `DominoesColors.kt`. `ui/screen/game/` stacks the rows from the top
+  (portrait) or beside the mat (landscape, a 280 dp panel); no `AdaptiveGameScaffold`. One-shot
+  events go through `rememberFreshEvent`, so a recreated table never replays the last one. The mode
+  tab ("3 opponents · level 2") is `ui/screen/root/RootTopBarContent`, the only place the opponent
+  count and level show.
 - Status and evidence: `docs/miniapp/proposals/game.dominoes/acceptance.md`.
