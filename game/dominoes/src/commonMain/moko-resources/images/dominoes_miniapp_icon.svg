@@ -1,1 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3,3h18v18h-18z" fill="#6750A4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+    <!-- Rounded square frame -->
+    <rect x="2" y="2" width="96" height="96" rx="22" fill="#E8E6DC" stroke="#BCBBB2" stroke-width="3"/>
+
+    <!-- Flat shadows (0.10 opacity NearBlack, +3,+3 offset) -->
+    <g fill="#141413" fill-opacity="0.10">
+        <rect x="18" y="14" width="20" height="43" rx="3"/>
+        <rect x="42" y="25" width="43" height="20" rx="3"/>
+        <rect x="65" y="49" width="20" height="43" rx="3"/>
+    </g>
+
+    <!-- Tile 1: Crosswise double 2|2 in Ivory -->
+    <g>
+        <rect x="15" y="11" width="20" height="43" rx="3" fill="#FAF9F5"/>
+        <rect x="18" y="31" width="14" height="3" fill="#87867F"/>
+        <circle cx="21" cy="17" r="2.1" fill="#141413"/>
+        <circle cx="29" cy="25" r="2.1" fill="#141413"/>
+        <circle cx="21" cy="40" r="2.1" fill="#141413"/>
+        <circle cx="29" cy="48" r="2.1" fill="#141413"/>
+    </g>
+
+    <!-- Tile 2: Connecting 2|1 in Ivory -->
+    <g>
+        <rect x="39" y="22" width="43" height="20" rx="3" fill="#FAF9F5"/>
+        <rect x="59" y="25" width="3" height="14" fill="#87867F"/>
+        <circle cx="45" cy="28" r="2.1" fill="#141413"/>
+        <circle cx="53" cy="36" r="2.1" fill="#141413"/>
+        <circle cx="72" cy="32" r="2.4" fill="#141413"/>
+    </g>
+
+    <!-- Tile 3: Last tile 1|4 with Terracotta accent -->
+    <g>
+        <rect x="62" y="46" width="20" height="43" rx="3" fill="#C96442"/>
+        <rect x="65" y="66" width="14" height="3" fill="#FAF9F5"/>
+        <circle cx="72" cy="56" r="2.4" fill="#FAF9F5"/>
+        <circle cx="67.5" cy="74.5" r="2.0" fill="#FAF9F5"/>
+        <circle cx="76.5" cy="74.5" r="2.0" fill="#FAF9F5"/>
+        <circle cx="67.5" cy="83.5" r="2.0" fill="#FAF9F5"/>
+        <circle cx="76.5" cy="83.5" r="2.0" fill="#FAF9F5"/>
+    </g>
+
+    <!-- Quiet tally rail (3 ticks) -->
+    <g fill="#87867F">
+        <rect x="18" y="80" width="30" height="3"/>
+        <rect x="22" y="71" width="3" height="9"/>
+        <rect x="31.5" y="71" width="3" height="9"/>
+        <rect x="41" y="71" width="3" height="9"/>
+    </g>
+</svg>
