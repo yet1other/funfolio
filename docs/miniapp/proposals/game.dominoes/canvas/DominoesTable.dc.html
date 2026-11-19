@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dominoes table</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="position:relative;width:{{W}}px;height:{{H}}px;overflow:hidden;background:{{page}};font-family:system-ui,-apple-system,Roboto,sans-serif">
+<sc-for list="{{prims}}" as="p" hint-placeholder-count="40">
+<div style="position:absolute;left:{{p.x}}px;top:{{p.y}}px;width:{{p.w}}px;height:{{p.h}}px;background:{{p.bg}};border:{{p.bd}};border-radius:{{p.r}};color:{{p.c}};font-size:{{p.fs}}px;font-weight:{{p.fw}};font-family:{{p.ff}};display:flex;align-items:{{p.ai}};justify-content:{{p.jc}};transform:{{p.tf}};opacity:{{p.op}};box-shadow:{{p.sh}};clip-path:{{p.clip}};padding:{{p.pd}};box-sizing:border-box;line-height:{{p.lh}};letter-spacing:{{p.ls}};font-variant-numeric:tabular-nums;white-space:nowrap">{{p.t}}<svg style="position:absolute;left:0;top:0;overflow:visible" width="{{p.w}}" height="{{p.h}}" viewBox="{{p.vb}}" preserveAspectRatio="none" aria-hidden="true"><path d="{{p.d}}" fill="{{p.fill}}" stroke="{{p.st}}" stroke-width="{{p.sw}}" stroke-dasharray="{{p.dash}}" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["tutorial","sheet","turn","select","last","special","blocked","rewards","result","landscape"],"default":"select"},"dark":{"editor":"boolean","default":false},"$preview":{"width":300,"height":568}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const state = this.props.state ?? 'select';
+    const dark = !!(this.props.dark ?? false);
+    const land = state === 'landscape';
+    const W = land ? 620 : 300, H = land ? 248 : 568;
+    const SANS = 'system-ui,-apple-system,Roboto,sans-serif', SERIF = 'ui-serif,Georgia,serif';
+    const th = dark
+      ? { dark: true, page: '#000000', ink: '#FAF9F5', sub: '#B0AEA5', btn: '#252523', pill: '#3A3A38', popBg: '#1E1E1C', sheet: '#1E1E1C', handle: '#3A3A38', selBg: '#D07A5D', selInk: '#141413', primaryText: '#C96442', refused: '#CA6E6D', mark: '#D07A5D', mat: '#1E1E1C', plate: '#30302E', plateBd: 'none', down: '#87867F', downInk: '#141413' }
+      : { dark: false, page: '#F5F4ED', ink: '#141413', sub: '#5E5D59', btn: '#E8E6DC', pill: '#E8E6DC', popBg: '#FAF9F5', sheet: '#FAF9F5', handle: '#D1CFC5', selBg: '#81442F', selInk: '#FAF9F5', primaryText: '#C96442', refused: '#852A29', mark: '#81442F', mat: '#E8E6DC', plate: '#FAF9F5', plateBd: '1px solid #5E5D59', down: '#5E5D59', downInk: '#FAF9F5' };
+    const P = [];
+    const add = (o) => { const p = Object.assign({ x: 0, y: 0, w: 0, h: 0, bg: 'transparent', bd: 'none', r: '0px', c: th.ink, fs: 12, fw: 400, ff: SANS, ai: 'center', jc: 'center', tf: 'none', op: 1, sh: 'none', clip: 'none', pd: '0px', lh: '1.2', ls: '0px', t: '', d: '', fill: 'none', st: 'none', sw: 0, dash: 'none' }, o); p.vb = o.vb || ('0 0 ' + Math.max(1, p.w) + ' ' + Math.max(1, p.h)); P.push(p); return p; };
+    const txt = (x, y, w, h, t, o) => add(Object.assign({ x, y, w, h, t, jc: 'flex-start' }, o || {}));
+    const disc = (cx, cy, d, o) => add(Object.assign({ x: cx - d / 2, y: cy - d / 2, w: d, h: d, r: '50%' }, o));
+    const btn = (x, y, w, h, t, primary, o) => add(Object.assign({ x, y, w, h, t, r: '14px', fs: 13, fw: 600, bg: primary ? '#C96442' : th.btn, c: primary ? '#FFFFFF' : th.ink }, o || {}));
+    const ticks = (x, y, w, h, col) => add({ x: x - 3, y: y - 3, w: w + 6, h: h + 6, d: `M1 8V1H8M${w - 2} 1H${w + 5}V8M${w + 5} ${h - 2}V${h + 5}H${w - 2}M8 ${h + 5}H1V${h - 2}`, st: col, sw: 2 });
+    const popup = (cx, cy, tier, t) => {
+      const S = { S: { fs: 14, ff: SANS, fw: 600 }, M: { fs: 22, ff: SERIF, fw: 400 }, L: { fs: 32, ff: SERIF, fw: 400 }, XL: { fs: 44, ff: SERIF, fw: 400 } }[tier];
+      const w = Math.round(t.length * S.fs * 0.56) + (tier === 'S' ? 22 : 16), h = Math.round(S.fs * 1.3) + (tier === 'S' ? 8 : 4);
+      add({ x: cx - w / 2, y: cy - h / 2, w, h, t, fs: S.fs, ff: S.ff, fw: S.fw, r: tier === 'S' ? (h / 2) + 'px' : '10px', bg: tier === 'S' ? th.pill : th.popBg, c: tier === 'L' || tier === 'XL' ? th.primaryText : th.ink });
+      if (tier === 'XL') add({ x: cx - 26, y: cy + h / 2 + 2, w: 52, h: 12, d: 'M4 1V11M14 1V11M24 1V11M34 1V11M0 10L42 2', st: th.primaryText, sw: 2 });
+    };
+    const tutorial = (s, f1, f2) => {
+      add({ x: s.x, y: s.y, w: s.w, h: s.h, r: (s.r || 14) + 'px', bd: '2px solid #FAF9F5', sh: '0 0 0 1400px ' + (dark ? 'rgba(0,0,0,.72)' : 'rgba(20,20,19,.58)') });
+      if (f2) { const x0 = Math.min(f1[0], f2[0]) - 2, y0 = Math.min(f1[1], f2[1]) - 2; add({ x: x0, y: y0, w: Math.abs(f2[0] - f1[0]) + 4, h: Math.abs(f2[1] - f1[1]) + 4, d: `M${f1[0] - x0} ${f1[1] - y0}L${f2[0] - x0} ${f2[1] - y0}`, st: '#FAF9F5', sw: 2, dash: '5 5' }); }
+      disc(f1[0], f1[1], 40, { bd: '2px solid #FAF9F5', bg: 'rgba(250,249,245,.22)' }); disc(f1[0], f1[1], 16, { bg: '#FAF9F5' });
+      add({ x: W - 78, y: H - 58, w: 66, h: 44, t: 'Skip', r: '14px', bd: '1px solid rgba(250,249,245,.7)', c: '#FAF9F5', fs: 13, fw: 600 });
+    };
+    const sheet = (title, rows, primary, note) => {
+      add({ x: 0, y: 0, w: W, h: H, bg: dark ? 'rgba(0,0,0,.62)' : 'rgba(20,20,19,.32)' });
+      const ph = 92 + rows.length * 74 + 66 + (note ? 26 : 0), y0 = H - ph;
+      add({ x: 0, y: y0, w: W, h: ph + 30, bg: th.sheet, r: '28px 28px 0 0' });
+      if (dark) add({ x: 28, y: y0, w: W - 56, h: 1, bg: 'rgba(250,249,245,.06)' });
+      add({ x: W / 2 - 16, y: y0 + 10, w: 32, h: 4, r: '2px', bg: th.handle });
+      txt(20, y0 + 28, W - 40, 30, title, { ff: SERIF, fs: 22 });
+      let y = y0 + 70;
+      rows.forEach((rw) => {
+        txt(20, y, W - 40, 16, rw.label, { fs: 11, fw: 600, c: th.sub, ls: '0.6px' });
+        const n = rw.opts.length, gap = 6, ow = (W - 40 - gap * (n - 1)) / n;
+        rw.opts.forEach((o, i) => { const sel = i === rw.sel; add({ x: 20 + i * (ow + gap), y: y + 22, w: ow, h: 44, t: o, r: '12px', fs: 12, fw: 600, bg: sel ? th.selBg : th.btn, c: sel ? th.selInk : th.ink }); });
+        y += 74;
+      });
+      if (note) { txt(20, y, W - 40, 18, note, { fs: 13, c: th.sub }); y += 26; }
+      btn(20, y + 6, W - 40, 52, primary, true, { fs: 15 });
+    };
+    const result = (o) => {
+      const ph = 60 + (o.score ? 48 : 0) + (o.detail ? 22 : 0) + (o.stamp ? 36 : 0) + 62 + (o.sec ? 52 : 0) + 6;
+      const y0 = o.y !== undefined ? o.y : H - ph - 8;
+      add({ x: 10, y: y0, w: W - 20, h: ph, bg: th.sheet, r: '22px', bd: dark ? 'none' : '1px solid #F0EEE6' });
+      if (dark) add({ x: 32, y: y0, w: W - 64, h: 1, bg: 'rgba(250,249,245,.06)' });
+      let y = y0 + 18;
+      add({ x: 10, y, w: W - 20, h: 30, t: o.headline, ff: SERIF, fs: 24 }); y += 34;
+      if (o.score) { add({ x: 10, y, w: W - 20, h: 44, t: o.score, ff: SERIF, fs: 40 }); y += 48; }
+      if (o.detail) { add({ x: 10, y, w: W - 20, h: 18, t: o.detail, fs: 13, c: th.sub }); y += 22; }
+      if (o.stamp) { const sw = o.stamp.length * 8 + 26; add({ x: W / 2 - sw / 2, y: y + 5, w: sw, h: 24, t: o.stamp.toUpperCase(), fs: 11, fw: 700, ls: '1.3px', c: th.primaryText, bd: '2px solid ' + th.primaryText, r: '4px', tf: 'rotate(-3deg)' }); y += 36; }
+      btn(24, y + 4, W - 48, 52, o.primary, true, { fs: 15 }); y += 62;
+      if (o.sec) { const n = o.sec.length, gw = (W - 48 - 8 * (n - 1)) / n; o.sec.forEach((s, i) => btn(24 + i * (gw + 8), y, gw, 44, s, false)); }
+    };
+
+    /* ---------- dominoes ---------- */
+    const MARK = { dot: 'M4.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z', bar: 'M3 6H11V8H3Z', ring: 'M3 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', cross: 'M3 7H11M7 3V11', chevron: 'M3 9L7 5L11 9', square: 'M3.5 3.5H10.5V10.5H3.5Z' };
+    const FILLED = { dot: true, bar: true, square: true };
+    const mark = (x, y, m, col) => add({ x, y, w: 14, h: 14, d: MARK[m], fill: FILLED[m] ? col : 'none', st: FILLED[m] ? 'none' : col, sw: FILLED[m] ? 0 : 1.8, vb: '0 0 14 14' });
+    const GRID = { 0: [], 1: [[.5, .5]], 2: [[.24, .24], [.76, .76]], 3: [[.24, .24], [.5, .5], [.76, .76]], 4: [[.24, .24], [.76, .24], [.24, .76], [.76, .76]], 5: [[.24, .24], [.76, .24], [.5, .5], [.24, .76], [.76, .76]], 6: [[.24, .24], [.76, .24], [.24, .5], [.76, .5], [.24, .76], [.76, .76]] };
+    const half = (x, y, s, v) => GRID[v].forEach((g) => disc(x + s * g[0], y + s * g[1], Math.max(3.6, s * 0.18), { bg: '#141413' }));
+    const tile = (x, y, s, a, b, vert, o) => {
+      o = o || {};
+      const w = vert ? s : 2 * s, h = vert ? 2 * s : s;
+      add({ x, y, w, h, r: '4px', bg: o.last ? (dark ? '#EBCCBF' : '#EFD8CE') : '#FAF9F5', bd: dark ? 'none' : '1.5px solid #3D3D3A', sh: dark ? 'none' : 'inset 0 2px 0 rgba(250,249,245,.3), inset 0 -2px 0 rgba(20,20,19,.18)' });
+      if (vert) { add({ x: x + 3, y: y + s - 0.5, w: s - 6, h: 1, bg: 'rgba(61,61,58,.7)' }); half(x, y, s, a); half(x, y + s, s, b); }
+      else { add({ x: x + s - 0.5, y: y + 3, w: 1, h: s - 6, bg: 'rgba(61,61,58,.7)' }); half(x, y, s, a); half(x + s, y, s, b); }
+      if (o.sel) ticks(x, y, w, h, th.mark);
+      return [w, h];
+    };
+    const down = (x, y, w, h) => { add({ x, y, w, h, r: '2px', bg: th.down }); add({ x, y, w, h, d: `M${w * 0.25} ${h * 0.8}L${w * 0.75} ${h * 0.2}`, st: th.downInk, sw: 1.2 }); };
+    const seats = [{ n: 'Kip', m: 'bar', s: 71, t: 4 }, { n: 'Mo', m: 'ring', s: 58, t: 3 }, { n: 'Ada', m: 'cross', s: 40, t: 5 }];
+    const you = 64;
+    const cfg = {
+      tutorial: { line: 'short', hand: [[6, 3], [5, 1], [4, 4], [2, 0], [6, 5]], note: '', act: 'kip' },
+      sheet: { line: 'short', hand: [[6, 3], [5, 1], [4, 4], [2, 0], [6, 5]], note: '' },
+      turn: { line: 'long', hand: [[6, 3], [5, 1], [4, 4], [2, 0], [6, 5]], note: 'Your turn', you: true },
+      select: { line: 'long', hand: [[6, 3], [5, 1], [3, 1], [2, 0], [6, 5]], sel: 2, target: 'R', note: 'Your turn', you: true },
+      last: { line: 'long', lastR: true, hand: [[6, 3], [5, 1], [4, 4], [2, 0], [6, 5]], note: 'Kip plays 3 and 3 on the right end', you: true },
+      special: { line: 'long', hand: [[6, 6], [5, 5], [1, 1], [2, 2]], drawing: true, note: 'No match: draw from the boneyard', you: true, primary: 'Draw', bone: 11 },
+      blocked: { line: 'long', hand: [[6, 6], [5, 5], [1, 1], [2, 2]], refusedTile: 1, note: 'No match: draw', refused: true, you: true, primary: 'Draw', bone: 12 },
+      rewards: { line: 'long', hand: [], note: 'Domino', you: true },
+      result: { line: 'long', hand: [], note: '' },
+      landscape: { line: 'long', hand: [[6, 3], [5, 1], [3, 1], [2, 0], [6, 5]], sel: 2, target: 'R', note: 'Your turn', you: true },
+    }[state];
+    const LONG = { start: [6, 6], right: [[6, 4], [4, 1], [1, 1], [1, 5], [5, 2], [2, 3], [3, 3]], left: [[6, 2], [2, 2], [2, 4]] };
+    const SHORT = { start: [6, 6], right: [[6, 4]], left: [[6, 2]] };
+    const line = cfg.line === 'long' ? LONG : SHORT;
+
+    const layLine = (mx, my, mw, mh, s) => {
+      const laneH = 2 * s, gap = 4, inL = mx + 8, inR = mx + mw - 8;
+      const lanes = Math.floor((mh - 16 + gap) / (laneH + gap));
+      const laneY = (k) => my + 8 + k * (laneH + gap);
+      const mid = Math.floor((lanes - 1) / 2);
+      const startX = mx + mw / 2 - s / 2;
+      tile(startX, laneY(mid), s, line.start[0], line.start[1], true, {});
+      const ends = {};
+      const run = (tiles, dir, isRight) => {
+        let lane = mid, x = dir > 0 ? startX + s : startX, goingRight = dir > 0, endPt = null;
+        tiles.forEach((t, i) => {
+          const dbl = t[0] === t[1];
+          const tw = dbl ? s : 2 * s;
+          const last = isRight && cfg.lastR && i === tiles.length - 1;
+          if (goingRight ? x + tw > inR : x - tw < inL) {
+            lane += isRight ? 1 : -1;
+            const tx = goingRight ? inR - s : inL;
+            if (isRight) tile(tx, laneY(lane) - s, s, t[0], t[1], true, { last }); else tile(tx, laneY(lane) + s + 2, s, t[1], t[0], true, { last });
+            x = goingRight ? tx : tx + s; goingRight = !goingRight;
+            endPt = [goingRight ? x + s + 2 : x - 2, laneY(lane) + s / 2, goingRight];
+            if (goingRight) x = tx + s; else x = tx;
+            return;
+          }
+          const tx = goingRight ? x : x - tw;
+          const ty = dbl ? laneY(lane) : laneY(lane) + s / 2;
+          if (goingRight) tile(tx, ty, s, t[0], t[1], dbl, { last }); else tile(tx, ty, s, t[1], t[0], dbl, { last });
+          x = goingRight ? x + tw : x - tw;
+          endPt = [goingRight ? x + 2 : x - 2, laneY(lane) + s, goingRight];
+        });
+        if (!endPt) endPt = [dir > 0 ? startX + s + 2 : startX - 2, laneY(mid) + s, dir > 0];
+        return endPt;
+      };
+      ends.R = run(line.right, 1, true);
+      ends.L = run(line.left, -1, false);
+      return { ends, s };
+    };
+
+    if (!land) {
+      const bx = 6, B = 288;
+      // opponent row
+      const pw = (B - 12) / 3;
+      seats.forEach((st, i) => {
+        const x = bx + i * (pw + 6), acting = cfg.act === 'kip' && i === 0;
+        add({ x, y: 3, w: pw, h: 42, bg: th.plate, r: '14px', bd: acting ? '2px solid ' + th.mark : th.plateBd });
+        if (dark) add({ x: x + 10, y: 3, w: pw - 20, h: 1, bg: 'rgba(250,249,245,.06)' });
+        mark(x + 7, 8, st.m, th.ink);
+        txt(x + 24, 6, pw - 54, 18, st.n, { fs: 12, fw: 600 });
+        txt(x + pw - 32, 6, 26, 18, String(st.s), { fs: 12, jc: 'flex-end', c: th.sub });
+        for (let k = 0; k < st.t; k++) down(x + 8 + k * 8, 28, 5, 10);
+        txt(x + pw - 26, 26, 20, 14, String(st.t), { fs: 11, fw: 600, jc: 'flex-end' });
+      });
+      // tally rail (signature)
+      const ry = 48, rx0 = 14, rw = 272;
+      add({ x: rx0, y: ry + 17, w: rw, h: 1, bg: th.sub });
+      for (let v = 0; v <= 100; v += 5) { const x = rx0 + v * rw / 100, big = v % 25 === 0; add({ x: x - 0.5, y: ry + 17 - (big ? 9 : 5), w: 1, h: big ? 9 : 5, bg: th.sub }); if (big && v > 0 && v < 100) txt(x - 10, ry + 19, 20, 10, String(v), { fs: 9, jc: 'center', c: th.sub }); }
+      add({ x: rx0 + rw - 3, y: ry + 6, w: 1, h: 12, bg: th.sub });
+      const rail = [{ v: you, m: 'dot' }].concat(seats.map((s) => ({ v: s.s, m: s.m })));
+      rail.forEach((r) => { const x = rx0 + r.v * rw / 100; disc(x, ry + 9, 16, { bg: th.page, bd: '1.5px solid ' + th.ink }); mark(x - 7, ry + 2, r.m, th.ink); });
+      // mat
+      const my = 78, mh = 320;
+      add({ x: bx, y: my, w: B, h: mh, bg: th.mat, r: '22px' });
+      if (dark) add({ x: bx + 20, y: my, w: B - 40, h: 1, bg: 'rgba(250,249,245,.06)' });
+      const L = layLine(bx, my, B, mh, 22);
+      ['L', 'R'].forEach((k) => { const e = L.ends[k]; disc(e[0] + (e[2] ? 4 : -4), e[1], 6, { bg: cfg.refused ? th.refused : th.mark, bd: cfg.refused ? '0px' : 'none' }); if (cfg.refused) disc(e[0] + (e[2] ? 4 : -4), e[1], 16, { bd: '1.5px solid ' + th.refused }); });
+      if (cfg.target) { const e = L.ends[cfg.target]; const tw = 44, x = e[2] ? e[0] + 2 : e[0] - 2 - tw; add({ x, y: e[1] - 11, w: tw, h: 22, r: '8px', bd: '1.5px solid ' + th.mark }); }
+      // note + hand
+      txt(bx, 400, B, 22, cfg.note, { fs: 12, c: cfg.refused ? th.refused : th.sub, fw: cfg.refused ? 600 : 400 });
+      const n = cfg.hand.length, hx0 = bx + (B - (n * 36 + (n - 1) * 6)) / 2;
+      cfg.hand.forEach((t, i) => { const lift = cfg.sel === i ? -8 : (cfg.refusedTile === i ? -4 : 0); tile(hx0 + i * 42, 432 + lift, 36, t[0], t[1], true, { sel: cfg.sel === i }); });
+      if (cfg.refusedTile !== undefined) { const x = hx0 + cfg.refusedTile * 42; add({ x: x - 3, y: 425, w: 42, h: 78, r: '7px', bd: '2px solid ' + th.refused }); }
+      if (cfg.drawing) { down(hx0 + n * 42 + 6, 470, 18, 36); add({ x: 40, y: 488, w: hx0 + n * 42 - 30, h: 20, d: `M0 18Q${(hx0 + n * 42 - 30) / 2} -10 ${hx0 + n * 42 - 34} 2`, st: th.sub, sw: 1, dash: '2 4' }); }
+      // actions
+      const ay = 518;
+      add({ x: bx, y: ay, w: 96, h: 44, r: '14px', bg: th.btn });
+      down(bx + 12, ay + 12, 10, 20); txt(bx + 30, ay, 64, 44, (cfg.bone !== undefined ? cfg.bone : 12) + ' left', { fs: 12, fw: 600 });
+      btn(bx + 102, ay, 136, 44, cfg.primary || 'Pass', !!cfg.primary, { op: cfg.primary ? 1 : 0.38 });
+      btn(bx + 244, ay, 44, 44, '⋯', false, { fs: 18 });
+      if (state === 'tutorial') { const e = L.ends.R; tutorial({ x: hx0 - 4, y: 426, w: 44, h: 80 }, [hx0 + 18, 466], [e[0] + 20, e[1]]); }
+      if (state === 'sheet') sheet('New match', [{ label: 'OPPONENTS', opts: ['1', '2', '3'], sel: 2 }, { label: 'LEVEL · CASUAL', opts: ['1', '2', '3', '4', '5'], sel: 1 }], 'Deal', 'Play to 100 · draw from the boneyard');
+      if (state === 'rewards') { popup(150, 470, 'M', 'Domino'); popup(150, 112, 'L', '+23'); popup(150, 230, 'XL', 'Match'); }
+      if (state === 'result') result({ headline: 'Match won', detail: 'You 104 · Kip 71 · Mo 58 · Ada 40', stamp: 'Level 2 beaten', primary: 'New match', sec: ['Change level', 'Review table'] });
+    } else {
+      const mw = 320, mh = 236;
+      add({ x: 6, y: 6, w: mw, h: mh, bg: th.mat, r: '22px' });
+      const L = layLine(6, 6, mw, mh, 20);
+      const e = L.ends.R; add({ x: e[2] ? e[0] + 2 : e[0] - 42, y: e[1] - 10, w: 40, h: 20, r: '8px', bd: '1.5px solid ' + th.mark });
+      ['L', 'R'].forEach((k) => { const q = L.ends[k]; disc(q[0] + (q[2] ? 4 : -4), q[1], 6, { bg: th.mark }); });
+      const px = 336, pw2 = 278;
+      seats.forEach((st, i) => { const x = px + i * 94; add({ x, y: 4, w: 88, h: 34, bg: th.plate, r: '12px', bd: th.plateBd }); mark(x + 6, 6, st.m, th.ink); txt(x + 22, 4, 40, 18, st.n, { fs: 11, fw: 600 }); txt(x + 58, 4, 26, 18, String(st.s), { fs: 11, jc: 'flex-end', c: th.sub }); for (let k = 0; k < st.t; k++) down(x + 8 + k * 7, 24, 4, 8); });
+      add({ x: px, y: 54, w: pw2, h: 1, bg: th.sub });
+      for (let v = 0; v <= 100; v += 25) add({ x: px + v * pw2 / 100 - 0.5, y: 46, w: 1, h: 8, bg: th.sub });
+      [{ v: you, m: 'dot' }].concat(seats.map((s) => ({ v: s.s, m: s.m }))).forEach((r) => { const x = px + r.v * pw2 / 100; disc(x, 46, 14, { bg: th.page, bd: '1.5px solid ' + th.ink }); });
+      txt(px, 62, pw2, 18, 'Your turn', { fs: 12, c: th.sub });
+      cfg.hand.forEach((t, i) => tile(px + i * 42, 86 - (cfg.sel === i ? 8 : 0), 18, t[0], t[1], true, { sel: cfg.sel === i }));
+      btn(px, 190, 96, 44, '12 left', false); btn(px + 102, 190, 128, 44, 'Pass', false, { op: 0.38 }); btn(px + 236, 190, 42, 44, '⋯', false, { fs: 18 });
+    }
+    return { prims: P, W, H, page: th.page };
+  }
+}
+</script>
+</body>
+</html>

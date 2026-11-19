@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Table games index</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+h1,h2,h3,p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:18px}
+td,th{border-bottom:1px solid #E8E6DC;padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:#5E5D59;font-size:11.5px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#3D3D3A}
+</style>
+</helmet>
+<div style="width:1440px;height:1200px;box-sizing:border-box;padding:64px 80px;background:#F5F4ED;color:#141413;font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Pressed Paper · owner rules from Chess and Checkers</p>
+<h1 style="font-family:ui-serif,Georgia,serif;font-weight:400;font-size:56px;line-height:60px">Four table games</h1>
+<p style="font-size:16px;line-height:25px;color:#3D3D3A;max-width:1180px">Mocks are 300 × 620 phones with a 52 px host bar; 1 px = 1 dp at the smallest viewport (300 dp). Each game board shows ten states in light and dark, drawn by its table component. One full-screen table, stacked from the top, 6 dp side margin; a flat Terracotta tint for the last move; rings and dots for targets; an arrow only for a hint.</p>
+</div>
+<table>
+<tr><th style="width:150px">Game</th><th style="width:220px">ID · prefix</th><th style="width:230px">Signature element</th><th>Why it belongs to the family</th><th style="width:320px">Brief</th></tr>
+<sc-for list="{{games}}" as="g" hint-placeholder-count="4"><tr><td style="font-family:ui-serif,Georgia,serif;font-size:18px">{{g.n}}</td><td><code>{{g.id}}</code></td><td style="font-weight:600">{{g.s}}</td><td>{{g.w}}</td><td><code>{{g.b}}</code></td></tr></sc-for>
+</table>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Named mixes used by all four (no new hue)</p>
+<table>
+<tr><th style="width:150px">Name</th><th style="width:80px">Swatch</th><th>Recipe</th></tr>
+<sc-for list="{{mixes}}" as="m" hint-placeholder-count="10"><tr><td><code>{{m.n}}</code></td><td><span style="display:inline-block;width:48px;height:18px;border-radius:4px;border:1px solid #D1CFC5;background:{{m.h}}"></span></td><td>{{m.r}}</td></tr></sc-for>
+</table>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Section 6 · checks</p>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="10">
+<div style="display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid #E8E6DC;padding:7px 0"><span style="width:20px;height:20px;border-radius:6px;background:{{c.bg}};color:#FFFFFF;font-size:13px;line-height:20px;text-align:center;flex:none;font-weight:700">{{c.mark}}</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12.5px;font-weight:600">{{c.t}}</span><span style="font-size:11.5px;line-height:17px;color:#5E5D59">{{c.n}}</span></div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const games = [
+      { n: 'Backgammon', id: 'game.backgammon · backgammon_', s: 'The folded points', w: 'Each point is a creased paper triangle, one half lit and one in shade, like the Fruit Merge crease. The checkers are the Chess and Checkers paper discs.', b: 'docs/miniapp/proposals/game.backgammon/brief.md' },
+      { n: 'Dominoes', id: 'game.dominoes · dominoes_', s: 'The tally rail', w: 'The race to 100 is a ruled margin with each player’s PieceMark on it, like the Block Blast rulers and the metronome margin.', b: 'docs/miniapp/proposals/game.dominoes/brief.md' },
+      { n: 'Solitaire', id: 'game.solitaire · solitaire_', s: 'The notched card', w: 'Every card carries the folio NotchShape, so a fanned column shows a cut folio edge.', b: 'docs/miniapp/proposals/game.solitaire/brief.md' },
+      { n: 'Poker', id: 'game.poker · poker_', s: 'The pot ledger', w: 'The pot is a ruled ledger, street by street, instead of chip art. It pairs with the Chess and Checkers score sheets.', b: 'docs/miniapp/proposals/game.poker/brief.md' },
+    ];
+    const M = (n, h, r) => ({ n, h, r });
+    const mixes = [
+      M('BoardDarkCell', '#BCBBB2', '45% StoneGray into WarmSand (Backgammon point B and bar, as in Chess)'),
+      M('MarkInkLight', '#81442F', '40% NearBlack into Terracotta: rings, ticks, hint, active tab (light)'),
+      M('MarkInkDark', '#D07A5D', '15% Ivory into Terracotta: marks on dark mats'),
+      M('BgMarkDark', '#DDA08A', '40% Ivory into Terracotta: Backgammon dark marks (3:1 on a tinted Dark400 point)'),
+      M('BgBlackDark', '#A09E96', '60% WarmSilver into StoneGray: Backgammon Black checker, dark'),
+      M('RefusedLight', '#852A29', '30% NearBlack into Crimson: refused pulse, light'),
+      M('RefusedDark', '#CA6E6D', '30% Ivory into Crimson: refused pulse, dark'),
+      M('CardLast', '#F0DBD1', '20% Terracotta into Ivory: last-moved card (Crimson still 4.52:1)'),
+      M('TileLast / TileLastDark', '#EFD8CE', '22% / 30% Terracotta into Ivory: last domino tile'),
+      M('SuitBlue4 · SuitGreen4', '#285D8A', '45% NearBlack into FocusBlue · 30% NearBlack into Olive (#535D48): the four-colour deck'),
+    ];
+    const K = (t, n, ok) => ({ t, n, mark: ok ? '✓' : '!', bg: ok ? '#6E7C5E' : '#81442F' });
+    const checks = [
+      K('Each state in light and dark', 'Every game board has a light row and a dark row of the same ten states, plus a landscape phone in each mode.', true),
+      K('No content centred vertically in portrait', 'Every table component stacks rows from the top; leftover height stays at the bottom. Solitaire pins its action row to the bottom, as Checkers does.', true),
+      K('No level or mode text in the viewport', 'Level and mode live in the host bar’s centre tab. The new-game sheet is the only place they are chosen.', true),
+      K('No arrows for the last move', 'The last move is a flat tint (22% light, 30% dark; 20% on cards). Only the hint has an arrowhead.', true),
+      K('No mark relies on colour only', 'Sides: Dot/Ring. Seats: PieceMarks. Suits: four distinct shapes. Used dice: Slash. Folded seats: the Fold pill and Slash.', true),
+      K('Each contrast pair written and passing', 'Every brief has a contrast table computed with the shared WCAG formula; the lowest mark pair is 3.01:1.', true),
+      K('Shared components, or the reason why not', 'ResultPanel (OverBoard), NewBestSequence, TutorialOverlayScaffold, ClaudeBottomSheet, PaperDialog, PopupPlacer and PopupTier. New local pieces: board, tiles, cards, rail, ledger.', true),
+      K('No shop, purchase or real currency in Poker', 'Play chips with a ring glyph; bust offers a free new table; a lint test over poker_ strings.', true),
+      K('Solitaire and Poker share one card face', 'Cards board, built by the same code in both tables. Where it lives is open question 1.', true),
+      K('Shared PrimaryTerracottaButton label contrast', 'White on Terracotta is 4.2:1, under 4.5 for 13–15 sp labels. It is shared and unchanged here; it is reported to the owner, not redesigned.', false),
+    ];
+    return { games, mixes, checks };
+  }
+}
+</script>
+</body>
+</html>

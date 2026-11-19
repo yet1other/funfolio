@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dominoes design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0} p,h1{margin:0}</style>
+</helmet>
+<div style="width:3400px;height:2500px;box-sizing:border-box;padding:72px 80px;background:#F5F4ED;color:#141413;font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;gap:64px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:10px;width:1400px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">game.dominoes · dominoes_ · brief: docs/miniapp/proposals/game.dominoes/brief.md</p>
+<h1 style="font-family:ui-serif,Georgia,serif;font-weight:400;font-size:60px;line-height:64px">Dominoes</h1>
+<p style="font-size:17px;line-height:27px;color:#3D3D3A">The Draw game with the double-six set, to 100, against 1–3 AI players. Ivory paper tiles (drawMarkedPiece tile style) with pressed NearBlack pips; table tiles 44 × 22 dp (minimum 40 × 20, pip 3.6 dp), hand tiles 36 × 72 dp. The line snakes in 44 dp lanes and turns upright at the mat’s 8 dp margin.</p>
+</div>
+<div style="width:900px;background:#FAF9F5;border:1px solid #F0EEE6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#81442F">Signature · the tally rail</p>
+<p style="font-size:14px;line-height:22px">A 28 dp ruled margin under the seats: a tick every 5 points, a numbered tick every 25, a doubled tick at 100. Each player rides it as a 16 dp disc with their PieceMark (you Dot, Kip Bar, Mo Ring, Ada Cross). After a round the winner’s disc travels (combo 600). The race to 100 reads at a glance, like the family’s rulers.</p>
+</div>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Light · 300 × 620 phones · host bar 52 px</p>
+<div style="display:flex;gap:24px;align-items:flex-start">
+<sc-for list="{{light}}" as="p" hint-placeholder-count="9">
+<div style="width:300px;display:flex;flex-direction:column;gap:10px">
+<div style="width:300px;height:620px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box;background:{{p.page}}">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+</div>
+<dc-import name="DominoesTable" state="{{p.state}}" dark="{{p.dark}}" hint-size="300px,568px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:#3D3D3A"><b>{{p.n}}</b> {{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Dark · the same states on true black</p>
+<div style="display:flex;gap:24px;align-items:flex-start;background:#000000;border-radius:28px;padding:20px;margin:0 -20px">
+<sc-for list="{{darkList}}" as="p" hint-placeholder-count="9">
+<div style="width:300px;display:flex;flex-direction:column;gap:10px">
+<div style="width:300px;height:620px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box;background:{{p.page}}">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+</div>
+<dc-import name="DominoesTable" state="{{p.state}}" dark="{{p.dark}}" hint-size="300px,568px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:#B0AEA5"><b style="color:#FAF9F5">{{p.n}}</b> {{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">10 · Landscape · fit rule (light and dark)</p>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<sc-for list="{{lands}}" as="p" hint-placeholder-count="2">
+<div style="width:620px;display:flex;flex-direction:column;gap:10px;padding:{{p.pad}};background:{{p.wrap}};border-radius:28px">
+<div style="width:620px;height:300px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}}"></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}}"></button>
+</div>
+<dc-import name="DominoesTable" state="landscape" dark="{{p.dark}}" hint-size="620px,248px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:{{p.capInk}}">{{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3400,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = '3 opponents · level 2';
+    const S = [
+      ['tutorial', 'First open + tutorial', T, 'Spotlight on a 36 × 72 hand tile; the finger drags it to the right end (dashed path is the tutorial hint, 1.2 s loop, stops when hidden). 44 dp Skip. Sound: none until the first play.', 'Scrim black 72%; Ivory tiles stay 15.85:1 on Dark150.'],
+      ['sheet', 'New-match sheet', T, 'ClaudeBottomSheet: Opponents 1 / 2 / 3, Level 1–5 (44 dp), "Play to 100 · draw from the boneyard", Deal 52 dp. Sheet 320 ms, system fallback. Sound: tiles shuffled on wood after Deal.', 'Selected chip #D07A5D, NearBlack text 5.81:1.'],
+      ['turn', 'A normal turn', T, 'Line of 11 tiles in three lanes; the right end turned down at the margin. Open ends carry 6 dp #81442F dots (static). Seats: name, score, face-down tiles 5 × 10 dp + count. Note: Your turn.', 'Mat Dark150 with edgeLight; face-down tiles StoneGray 4.57:1 with a NearBlack Slash.'],
+      ['select', 'Selected + legal end', T, 'Tile 3 | 1 lifts 8 dp (snap 160) with 2 dp ticks; only the right end (3) accepts it: a 1.5 dp outline 44 × 22 dp with sm corners. No animation. Sound: light lift click.', 'Outline #D07A5D on Dark150 5.27:1.'],
+      ['last', 'Last move shown', T, 'Kip’s 3 | 3 on the right end is tinted flat, 22% Terracotta into Ivory (#EFD8CE); pips stay 13.50:1. The note names the play. No arrows. Sound: firm ceramic-on-paper clack.', 'Tint 30% (#EBCCBF); pips 12.22:1.'],
+      ['special', 'Draw from the boneyard', T, 'No tile matches 4 or 3: Draw is primary; one face-down tile slides from the boneyard to the hand (drop 180 + flip tap 80; fade 120 reduced). Boneyard count 11. Sound: tile slid across felt + click.', 'Primary stays the shared Terracotta button.'],
+      ['blocked', 'Illegal play', T, 'Tapping 5 | 5: it nudges 4 dp toward the line and back (tap 80 + snap 160), its outline and both end dots pulse once in #852A29 (merge 220; instant when reduced). Sound: muted low two-step.', 'Refused #CA6E6D on Dark150 4.74:1.'],
+      ['rewards', 'Reward popups', T, 'M "Domino" at the empty hand (merge 220), L "+23" over the tally rail as the disc travels (combo 600), XL "Match" over the mat with tally strokes, 24 flecks, 6 dp punch (combo 900). Sound: three clacks, marimba arpeggio, arpeggio + pad.', 'Popups on Dark150 plates.'],
+      ['result', 'Match result + stamp', T, 'ResultPanel OverBoard, score = null, detail "You 104 · Kip 71 · Mo 58 · Ada 40", stamp-only NewBestSequence Outlined "Level 2 beaten", New match, Change level and Review table. A round result uses the same panel without the stamp.', 'Panel Dark150 with edgeLight.'],
+    ];
+    const mk = (dark) => S.map((s, i) => ({ state: s[0], n: (i + 1) + ' · ' + s[1] + (dark ? ' (dark).' : '.'), tab: s[2], cap: dark ? s[4] : s[3], dark, page: dark ? '#000000' : '#F5F4ED', frame: dark ? '#30302E' : '#D1CFC5', btn: dark ? '#252523' : '#E8E6DC', ink: dark ? '#FAF9F5' : '#141413' }));
+    const lands = [
+      { dark: false, tab: T, page: '#F5F4ED', frame: '#D1CFC5', btn: '#E8E6DC', ink: '#141413', wrap: 'transparent', pad: '0', capInk: '#3D3D3A', cap: 'Landscape, light: the mat fills the height (320 × 236 dp, tiles 40 × 20 = minimum); seats, rail, note, hand (wrapping) and actions in a 280 dp panel beside it.' },
+      { dark: true, tab: T, page: '#000000', frame: '#30302E', btn: '#252523', ink: '#FAF9F5', wrap: '#000000', pad: '20px', capInk: '#B0AEA5', cap: 'Landscape, dark: the same fit rule. The selected tile and its one legal end as in portrait.' },
+    ];
+    return { light: mk(false), darkList: mk(true), lands };
+  }
+}
+</script>
+</body>
+</html>
