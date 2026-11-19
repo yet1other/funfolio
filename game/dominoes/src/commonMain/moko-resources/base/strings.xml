@@ -2,4 +2,94 @@
     <string name="dominoes_miniapp_title">Dominoes</string>
     <string name="dominoes_miniapp_description">The Draw game to 100 against one to three AI players.</string>
     <string name="dominoes_mode_tab">%1$s · level %2$d</string>
+
+    <string name="dominoes_seat_you">You</string>
+    <string name="dominoes_seat_you_lower">you</string>
+    <string name="dominoes_seat_kip">Kip</string>
+    <string name="dominoes_seat_mo">Mo</string>
+    <string name="dominoes_seat_ada">Ada</string>
+
+    <string name="dominoes_note_your_turn">Your turn</string>
+    <string name="dominoes_note_no_match_draw">No match: draw</string>
+    <string name="dominoes_note_no_match_pass">No match: pass</string>
+    <string name="dominoes_note_thinking">%1$s is thinking</string>
+    <string name="dominoes_note_passes">%1$s passes</string>
+    <string name="dominoes_note_you_pass">You pass</string>
+    <string name="dominoes_note_plays_left">%1$s plays %2$d and %3$d on the left end</string>
+    <string name="dominoes_note_plays_right">%1$s plays %2$d and %3$d on the right end</string>
+    <string name="dominoes_note_leads">%1$s leads %2$d and %3$d</string>
+    <string name="dominoes_note_you_play_left">You play %1$d and %2$d on the left end</string>
+    <string name="dominoes_note_you_play_right">You play %1$d and %2$d on the right end</string>
+    <string name="dominoes_note_you_lead">You lead %1$d and %2$d</string>
+    <string name="dominoes_announce_draws">%1$s draws</string>
+    <string name="dominoes_announce_you_draw">You draw</string>
+    <string name="dominoes_saved_match_unreadable">The saved match could not be read</string>
+
+    <string name="dominoes_thinking">Thinking</string>
+    <string name="dominoes_pass">Pass</string>
+    <string name="dominoes_draw">Draw</string>
+    <string name="dominoes_more">More</string>
+    <string name="dominoes_new_match">New match</string>
+    <string name="dominoes_rules">Rules</string>
+    <string name="dominoes_next_round">Next round</string>
+    <string name="dominoes_more_tiles">+%1$d</string>
+
+    <string name="dominoes_hand_playable_left">Your tile %1$d and %2$d, playable on the left end</string>
+    <string name="dominoes_hand_playable_right">Your tile %1$d and %2$d, playable on the right end</string>
+    <string name="dominoes_hand_playable_both">Your tile %1$d and %2$d, playable on both ends</string>
+    <string name="dominoes_hand_playable_lead">Your tile %1$d and %2$d, playable as the lead</string>
+    <string name="dominoes_hand_not_playable">Your tile %1$d and %2$d, not playable</string>
+    <string name="dominoes_state_selected">selected</string>
+    <string name="dominoes_table_tile">Table tile %1$d and %2$d</string>
+    <string name="dominoes_table_tile_double">Table tile %1$d and %2$d, double</string>
+    <string name="dominoes_state_last">last played</string>
+    <string name="dominoes_end_left">Left end, %1$d</string>
+    <string name="dominoes_end_right">Right end, %1$d</string>
+    <string name="dominoes_end_lead">Lead</string>
+    <string name="dominoes_state_legal">legal end</string>
+    <string name="dominoes_seat_node">%1$s, %2$s, %3$s</string>
+    <string name="dominoes_state_thinking">thinking</string>
+    <string name="dominoes_state_passes">passes</string>
+    <string name="dominoes_state_to_act">to act</string>
+    <string name="dominoes_rail_node">Scores: %1$s, target %2$d</string>
+    <string name="dominoes_score_entry">%1$s %2$d</string>
+
+    <string name="dominoes_popup_domino">Domino</string>
+    <string name="dominoes_popup_blocked">Blocked</string>
+    <string name="dominoes_popup_match">Match</string>
+    <string name="dominoes_popup_points">+%1$d</string>
+
+    <string name="dominoes_opponents_title">Opponents</string>
+    <string name="dominoes_level_title">Level · %1$s</string>
+    <string name="dominoes_level_chip">Level %1$d, %2$s</string>
+    <string name="dominoes_level_novice">Novice</string>
+    <string name="dominoes_level_casual">Casual</string>
+    <string name="dominoes_level_club">Club</string>
+    <string name="dominoes_level_strong">Strong</string>
+    <string name="dominoes_level_expert">Expert</string>
+    <string name="dominoes_play_to">Play to %1$d · draw from the boneyard</string>
+    <string name="dominoes_deal">Deal</string>
+
+    <string name="dominoes_new_match_title">Start a new match?</string>
+    <string name="dominoes_new_match_text">This match will be lost.</string>
+    <string name="dominoes_keep_playing">Keep playing</string>
+
+    <string name="dominoes_rules_lead">The highest double leads the first round. Later, the round’s winner leads any tile.</string>
+    <string name="dominoes_rules_play">On your turn, play one tile whose half matches an open end. A double lies crosswise and is still one end.</string>
+    <string name="dominoes_rules_draw">If you cannot play, draw from the boneyard until you can. When it is empty, pass.</string>
+    <string name="dominoes_rules_domino">Empty your hand to score the pips left in the other hands.</string>
+    <string name="dominoes_rules_block">If no one can play, the lowest hand scores the others’ pips. A tie scores nothing.</string>
+    <string name="dominoes_rules_match">The first to %1$d points wins the match.</string>
+
+    <string name="dominoes_round_to_you">Round to you</string>
+    <string name="dominoes_round_to">Round to %1$s</string>
+    <string name="dominoes_round_blocked">Blocked · no score</string>
+    <string name="dominoes_round_points">%1$s → +%2$d</string>
+    <string name="dominoes_match_won">Match won</string>
+    <string name="dominoes_match_wins">%1$s wins the match</string>
+    <string name="dominoes_review">Review table</string>
+    <string name="dominoes_change_level">Change level</string>
+    <string name="dominoes_level_beaten">Level %1$d beaten</string>
+
+    <string name="dominoes_tutorial_skip">Skip</string>
 </resources>
