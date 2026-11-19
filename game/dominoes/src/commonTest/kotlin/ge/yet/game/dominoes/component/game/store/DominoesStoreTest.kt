@@ -307,6 +307,21 @@ class DominoesStoreTest {
     }
 
     @Test
+    fun theStoreStartsTheMusicAndReportsTheTensionOfEachNewTable() = runTest(dispatcher) {
+        val audio = RecordingDominoesAudio()
+        val store = createDominoesStore(repository = FakeDominoesRepository(savedRecord(playerToAct)), audio = audio, ai = FakeDominoesAi().apply { suspendForever = true })
+        advanceUntilIdle()
+        assertEquals("start", audio.events.first())
+        assertEquals(1, audio.tensions.size)
+        store.accept(Intent.SelectTile(t(3, 1))) // a selection is not a new table
+        assertEquals(1, audio.tensions.size)
+        store.accept(Intent.PlayOn(LEFT))
+        assertEquals(2, audio.tensions.size)
+        assertEquals("play", audio.events.last())
+        store.dispose()
+    }
+
+    @Test
     fun aPlayedEventIsNotPlayedAgainByARecreatedScreen() = runTest(dispatcher) {
         val store = createDominoesStore(repository = FakeDominoesRepository(savedRecord(playerToAct)), ai = FakeDominoesAi().apply { suspendForever = true })
         advanceUntilIdle()

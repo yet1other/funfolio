@@ -9,7 +9,7 @@ import ge.yet.game.dominoes.DominoesSession
 import ge.yet.game.dominoes.ai.DefaultDominoesAiRunner
 import ge.yet.game.dominoes.ai.DominoesAiRunner
 import ge.yet.game.dominoes.audio.DominoesAudioPlayer
-import ge.yet.game.dominoes.audio.SilentDominoesAudio
+import ge.yet.game.dominoes.audio.DominoesAudioAdapter
 import ge.yet.game.dominoes.component.game.DefaultDominoesComponentFactory
 import ge.yet.game.dominoes.component.game.DominoesComponent
 import ge.yet.game.dominoes.component.game.store.DefaultDominoesClock
@@ -30,7 +30,7 @@ import ge.yet.game.miniapp.metro.MiniAppSessionScope
 @BindingContainer
 abstract class DominoesSessionBindings {
     @Binds internal abstract fun bindRepository(impl: DominoesPersistence): DominoesRepository
-    @Binds internal abstract fun bindAudio(impl: SilentDominoesAudio): DominoesAudioPlayer
+    @Binds internal abstract fun bindAudio(impl: DominoesAudioAdapter): DominoesAudioPlayer
     @Binds internal abstract fun bindSeeds(impl: DefaultDominoesSeeds): DominoesSeeds
     @Binds internal abstract fun bindClock(impl: DefaultDominoesClock): DominoesClock
     @Binds internal abstract fun bindGameFactory(impl: DefaultDominoesComponentFactory): DominoesComponent.Factory

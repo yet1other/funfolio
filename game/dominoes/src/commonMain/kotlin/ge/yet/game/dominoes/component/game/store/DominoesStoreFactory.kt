@@ -10,12 +10,14 @@ import ge.yet.game.dominoes.ai.DominoesAiRunner
 import ge.yet.game.dominoes.ai.DominoesStrategy
 import ge.yet.game.dominoes.ai.DominoesView
 import ge.yet.game.dominoes.audio.DominoesAudioPlayer
+import ge.yet.game.dominoes.audio.DominoesTension
 import ge.yet.game.dominoes.component.game.DominoesVisualEvent
 import ge.yet.game.dominoes.component.game.store.DominoesStore.DominoesDraft
 import ge.yet.game.dominoes.component.game.store.DominoesStore.DominoesThinking
 import ge.yet.game.dominoes.component.game.store.DominoesStore.Intent
 import ge.yet.game.dominoes.component.game.store.DominoesStore.Label
 import ge.yet.game.dominoes.component.game.store.DominoesStore.State
+import ge.yet.game.dominoes.domain.model.DominoesMatch
 import ge.yet.game.dominoes.domain.model.DominoesMove
 import ge.yet.game.dominoes.domain.model.DominoesRecord
 import ge.yet.game.dominoes.domain.model.DominoesRecord.Companion.HUMAN
@@ -92,6 +94,7 @@ internal class DominoesStoreFactory(
         private var thinkingAudioJob: Job? = null
         private var nextEventId = 1L
         private var lastMatchId = 0L
+        private var tensionMatch: DominoesMatch? = null
 
         private fun update(transform: State.() -> State) {
             dispatch(Msg(transform))
@@ -477,6 +480,11 @@ internal class DominoesStoreFactory(
                     sheetOpen = sheetOpen ?: this.sheetOpen,
                     preview = previewing,
                 )
+            }
+            // The music's tension follows the table, and only when a new table is shown.
+            if (record.match !== tensionMatch) {
+                tensionMatch = record.match
+                audio.setTension(DominoesTension.of(record.match))
             }
         }
 
