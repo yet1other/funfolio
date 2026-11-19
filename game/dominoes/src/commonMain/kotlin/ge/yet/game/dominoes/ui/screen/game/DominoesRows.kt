@@ -304,11 +304,8 @@ internal fun NoteLine(text: String, emphasis: Boolean, error: Boolean, colors: D
 /** How the hand is laid: tile size, gap, rows and the row's height (brief "Hand overflow"). */
 internal data class HandGeometry(val tileWidth: Float, val tileHeight: Float, val gap: Float, val perRow: Int, val rows: Int, val height: Float) {
     companion object {
-        fun of(count: Int, widthDp: Float, landscape: Boolean): HandGeometry {
-            if (landscape) {
-                val rows = ceil(count.coerceAtLeast(1) / 4f).toInt()
-                return HandGeometry(36f, 72f, 6f, 4, rows, rows * 72f + (rows - 1) * 6f + 2 * HAND_PAD_DP)
-            }
+        fun of(count: Int, widthDp: Float, landscape: Boolean, heightDp: Float = Float.MAX_VALUE): HandGeometry {
+            if (landscape) return landscape(count, widthDp, heightDp)
             if (count <= 7) return HandGeometry(36f, 72f, 6f, count.coerceAtLeast(1), 1, HAND_ROW_DP)
             if (count <= 9) return HandGeometry(28f, 56f, 4f, count, 1, HAND_ROW_DP)
             // Ten or more: rows of 28 × 56 (narrower only if a row would not fit the board).
@@ -316,6 +313,29 @@ internal data class HandGeometry(val tileWidth: Float, val tileHeight: Float, va
             val perRow = ceil(count / rows.toFloat()).toInt()
             val width = min(28f, (widthDp - (perRow - 1) * 4f) / perRow)
             return HandGeometry(width, 56f, 4f, perRow, rows, if (rows == 2) HAND_TWO_ROWS_DP else rows * 60f + 8f)
+        }
+
+        /**
+         * Landscape follows the canvas, not the portrait overflow rule: the hand is one
+         * row that fits the panel's [widthDp] and the height the other rows leave
+         * ([heightDp]), so the actions stay on screen. Tiles are at most 36 × 72 and
+         * keep their 1 : 2 shape. A second row is used only when one row would make the
+         * tiles narrower than [MIN_LANDSCAPE_TILE_DP].
+         */
+        private fun landscape(count: Int, widthDp: Float, heightDp: Float): HandGeometry {
+            val n = count.coerceAtLeast(1)
+            val gap = 4f
+            val pad = LANDSCAPE_HAND_PAD_DP
+            fun tileWidth(rows: Int): Float {
+                val perRow = ceil(n / rows.toFloat()).toInt()
+                val byWidth = (widthDp - (perRow - 1) * gap) / perRow
+                val byHeight = ((heightDp - 2 * pad - (rows - 1) * gap) / rows) / 2f
+                return minOf(36f, byWidth, byHeight).coerceAtLeast(1f)
+            }
+            val rows = if (tileWidth(1) >= MIN_LANDSCAPE_TILE_DP || tileWidth(2) <= tileWidth(1)) 1 else 2
+            val width = tileWidth(rows)
+            val perRow = ceil(n / rows.toFloat()).toInt()
+            return HandGeometry(width, 2 * width, gap, perRow, rows, rows * 2 * width + (rows - 1) * gap + 2 * pad)
         }
     }
 }
@@ -575,6 +595,10 @@ internal const val HAND_ROW_DP = 92f
 internal const val HAND_TWO_ROWS_DP = 124f
 internal const val ACTION_ROW_DP = 52f
 private const val HAND_PAD_DP = 10f
+/** Room above a landscape hand for the 8 dp selection lift. */
+internal const val LANDSCAPE_HAND_PAD_DP = 9f
+/** Below this width a landscape hand wraps to a second row. */
+internal const val MIN_LANDSCAPE_TILE_DP = 18f
 private const val MAX_MINIS = 7
 private const val SELECT_LIFT_DP = 8f
 private const val NUDGE_DP = 4f

@@ -293,7 +293,17 @@ internal fun DominoesScreen(
             .onGloballyPositioned { root = it.boundsInRoot().topLeft },
     ) {
         val landscape = maxWidth > maxHeight
-        val handGeometry = HandGeometry.of(handTiles.size, maxWidth.value - 2 * SIDE_DP, landscape)
+        // In landscape the hand gets the panel's width and the height the other panel rows leave.
+        val handGeometry = if (landscape) {
+            HandGeometry.of(
+                handTiles.size,
+                widthDp = minOf(PANEL_DP, maxWidth.value - 2 * SIDE_DP),
+                landscape = true,
+                heightDp = maxHeight.value - LANDSCAPE_PANEL_CHROME_DP,
+            )
+        } else {
+            HandGeometry.of(handTiles.size, maxWidth.value - 2 * SIDE_DP, landscape = false)
+        }
 
         val platesRow = @Composable { m: Modifier ->
             OpponentRow(plates, colors, anchors, fresh, reduced, m.testTag(DominoesScreenTags.OpponentRow))

@@ -92,9 +92,10 @@ Statuses: passed, failed, blocked, not-run.
 - Tied rail markers at the same score (all at 0 at the start) stack 6 dp apart and reach above the
   rail into the plates' bottom margin.
 - Rail numerals are labelSmall's face at the canvas's 9 sp, so they fit under the baseline.
-- Landscape follows the brief's hand rule (rows of 4 at 36 × 72): on a 248 dp phone landscape the
-  panel scrolls and the actions sit below the fold. The canvas draws 18 × 36 hand tiles in one row.
-  Owner decision.
+- Landscape follows the canvas, by owner decision (2026-11-19): the hand is one row that fits the
+  280 dp panel and the height the other rows leave, at most 36 × 72, so the actions stay on screen
+  on a 248 dp phone. It wraps to a second row only below 18 dp tile width.
+  `DominoesLineLayoutTest` checks every hand size from 1 to 21 tiles.
 - Only the current event's popup shows (the canvas shows Domino, +23 and Match together as a demo).
 - After a block the seat plates turn their 5 × 10 tiles face up; the pips are too small to count
   there (the result panel lists each hand's pips).

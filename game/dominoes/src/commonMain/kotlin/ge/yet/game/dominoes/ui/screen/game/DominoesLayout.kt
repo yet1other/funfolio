@@ -15,6 +15,9 @@ internal const val SIDE_DP = 6f
 /** The landscape panel never gets narrower than this (brief), even on a wide open foldable. */
 internal const val PANEL_DP = 280f
 
+/** The landscape panel's rows other than the hand: top padding, plates, rail with its gap, note and actions. */
+internal const val LANDSCAPE_PANEL_CHROME_DP = 2f + OPPONENT_ROW_DP + 2f + RAIL_HEIGHT_DP + NOTE_ROW_DP + ACTION_ROW_DP
+
 /**
  * The mat's size by the brief's formulas, for the layout test: portrait
  * `(W − 12) × (H − 48 − 28 − 24 − hand − 52)` (hand 92, or 124 with ten tiles or

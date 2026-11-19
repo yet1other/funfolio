@@ -7,6 +7,9 @@ import ge.yet.game.dominoes.domain.model.LineEnd
 import ge.yet.game.dominoes.domain.model.LineOfPlay
 import ge.yet.game.dominoes.domain.model.Tile
 import ge.yet.game.dominoes.ui.screen.game.HAND_TWO_ROWS_DP
+import ge.yet.game.dominoes.ui.screen.game.HandGeometry
+import ge.yet.game.dominoes.ui.screen.game.LANDSCAPE_PANEL_CHROME_DP
+import ge.yet.game.dominoes.ui.screen.game.PANEL_DP
 import ge.yet.game.dominoes.ui.screen.game.matSize
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -39,6 +42,20 @@ class DominoesLineLayoutTest {
         assertTrue(lead.upright)
         assertEquals(144f, lead.rect.center.x, 0.01f)
         assertEquals(22f to 44f, lead.rect.width to lead.rect.height)
+    }
+
+    @Test
+    fun a_landscape_hand_and_the_actions_fit_the_phone_height_for_every_hand_size() {
+        val height = 248f
+        // 2 players hold 7 and can draw the 14-tile boneyard: at most 21 tiles.
+        for (count in 1..21) {
+            val hand = HandGeometry.of(count, PANEL_DP, landscape = true, heightDp = height - LANDSCAPE_PANEL_CHROME_DP)
+            assertTrue(LANDSCAPE_PANEL_CHROME_DP + hand.height <= height + 0.01f, "$count tiles: ${hand.height} dp hand overflows")
+            assertTrue(hand.perRow * hand.tileWidth + (hand.perRow - 1) * hand.gap <= PANEL_DP + 0.01f, "$count tiles overflow the panel width")
+            assertEquals(2f * hand.tileWidth, hand.tileHeight, "$count tiles keep the 1 : 2 shape")
+            assertTrue(hand.tileWidth <= 36f, "$count tiles: never larger than the portrait hand")
+            if (count <= 7) assertEquals(1, hand.rows, "$count tiles sit in one row, as on the canvas")
+        }
     }
 
     @Test
