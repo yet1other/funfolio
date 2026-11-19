@@ -241,15 +241,19 @@ On resume, the same table comes back. No replay on recreation.
 
 ## Sound moments
 
-- **Table music:** "Kitchen table". A quiet original `SoftPad` with plucked `GlassBell` notes at 72 BPM in F major, in sparse 2-bar phrases with no drums. Gain 0.16.
-- **Select:** a light click of a tile lifted from wood.
-- **Play:** a firm ceramic-on-paper clack, with 3 seeded variants (`WoodenPlacementThock` shortened, brighter).
-- **Draw:** a tile slid across felt (filtered noise, 140 ms) plus a soft click.
+- **Table music:** "Kitchen table". An original waltz in F major, 72 BPM in 3/4 (the program's cycle tempo is 96, one bar a cycle). A soft tine voice (a small electric piano, game-owned) plays four original four-bar phrases over a round plucked bass that walks root and fifth. The 55-bar form has two-bar vamps where the tine rests, silent bars and seeded degradations. No drum kit and no kick. Every voice fades inside its slot.
+- **Tension:** brushes on a soft snare come in first, then soft off-beat chords on beats two and three, then a high reed line (small hands, an empty boneyard, a player near 100).
+- **AI thinking:** `presence` fades to 0 in eight steps. The brushes, chords and reed drop out, the tine softens to 60 % and the bass carries on.
+- **Select:** a light ceramic click of a tile lifted.
+- **Play:** a bright, dry ceramic clack with a small body (about 330 Hz), with 5 seeded variants in a no-repeat order.
+- **Draw:** a tile slid across the mat (band-limited pink noise, about 145 ms) and a soft click as it lands, with 3 seeded variants.
 - **Pass:** a single soft knuckle knock on wood.
-- **Wrong end:** a muted low two-step.
-- **Domino:** three tiles clacked in a quick roll.
-- **Round points:** a soft rising wooden marimba arpeggio.
-- **Match:** the arpeggio plus a sustained `SoftPad` chord.
+- **Wrong end:** a muted low two-step, quieter than a play.
+- **Domino:** three quick ceramic clacks in a run.
+- **Round points:** the tine rolled up F4, A4, C5, F5. Points to an opponent: a calmer, shorter A3, C4, F4.
+- **Block:** a soft, uneven spread of clacks as the hands turn face up.
+- **Match:** the tine rolled up from C4 to F5, then a warm F major chord that swells and fades. A lost match: C5, A4, G4, F4, a calm fall.
+- **New best:** a paper stamp.
 
 ## Accessibility
 

@@ -2,21 +2,16 @@ package ge.yet.game.dominoes.audio
 
 import ge.yet.game.miniapp.audio.AudioControlName
 import ge.yet.game.miniapp.audio.SfxName
-import ge.yet.game.miniapp.audio.audioProgram
-import ge.yet.game.miniapp.audio.presets.PlacementClick
-import ge.yet.game.miniapp.audio.presets.SuccessSweep
-import ge.yet.game.miniapp.audio.presets.WoodenPlacementThock
 
-/** Typed control and SFX names of the Dominoes program; only the audio adapter uses them. */
+/** Typed control and SFX names of [DominoesProgram]; only the audio adapter uses them. */
 internal object DominoesAudio {
-    /** The table's tension (0..1, see [DominoesTension]); the composer's music will follow it. */
+    /** The table's tension (0..1, see [DominoesTension]): the music's one adaptive control. */
     val Tension = AudioControlName("tension")
 
-    /** 1 while the player acts, 0 while an AI thinks; the composer's music thins with it. */
+    /** 1 while the player acts, 0 while an AI thinks: brushes, chords and the reed drop out; the tine softens. */
     val Presence = AudioControlName("presence")
 
     val Select = SfxName("dominoes_select")
-    val Draw = SfxName("dominoes_draw")
     val Pass = SfxName("dominoes_pass")
     val Illegal = SfxName("dominoes_illegal")
     val Domino = SfxName("dominoes_domino")
@@ -27,38 +22,57 @@ internal object DominoesAudio {
     val MatchLoss = SfxName("dominoes_match_loss")
     val NewBest = SfxName("dominoes_new_best")
 
-    /** A tile set down: three variants, played in turn so no two plays in a row sound the same. */
+    /** A tile set down: seeded siblings, so no two plays in a row sound the same. */
     val PlayVariants: List<SfxName> = List(PLAY_VARIANTS) { SfxName("dominoes_play_${it + 1}") }
 
-    fun playVariant(play: Int): SfxName = PlayVariants[play.mod(PLAY_VARIANTS)]
+    /** A tile slid from the boneyard: seeded siblings. */
+    val DrawVariants: List<SfxName> = List(DRAW_VARIANTS) { SfxName("dominoes_draw_${it + 1}") }
+
+    /** The variant for the [play]th play of the session (0-based); never the same twice in a row. */
+    fun playVariant(play: Int): SfxName = PlayVariants[PLAY_ORDER[play.mod(PLAY_ORDER.size)]]
+
+    /** The variant for the [draw]th draw of the session (0-based); never the same twice in a row. */
+    fun drawVariant(draw: Int): SfxName = DrawVariants[DRAW_ORDER[draw.mod(DRAW_ORDER.size)]]
+
+    val tonalSfx: List<SfxName> = listOf(PointsToYou, PointsToAi, MatchWin, MatchLoss)
 
     val allSfx: List<SfxName> =
-        PlayVariants + listOf(Select, Draw, Pass, Illegal, Domino, PointsToYou, PointsToAi, Block, MatchWin, MatchLoss, NewBest)
+        PlayVariants + DrawVariants + listOf(Select, Pass, Illegal, Domino, Block) + tonalSfx + NewBest
 
-    const val PLAY_VARIANTS = 3
+    const val PLAY_VARIANTS = 5
+    const val DRAW_VARIANTS = 3
+    private val PLAY_ORDER: IntArray = seededOrder(seed = 0xD011_3A01L, choices = PLAY_VARIANTS, rounds = 3)
+    private val DRAW_ORDER: IntArray = seededOrder(seed = 0xD011_3A02L, choices = DRAW_VARIANTS, rounds = 4)
+}
+
+/** A stable value in -1..1 for ([seed], [index]); declaration-time only, never per frame. */
+internal fun dominoesSeededUnit(seed: Long, index: Int): Float {
+    var value = seed xor (index.toLong() * -7046029254386353131L)
+    value = (value xor (value ushr 30)) * -4658895280553007687L
+    value = (value xor (value ushr 27)) * -7723592293110705685L
+    value = value xor (value ushr 31)
+    return ((value ushr 40).toDouble() / 16_777_215.0 * 2.0 - 1.0).toFloat()
 }
 
 /**
- * A simple placeholder program built only from existing presets (WoodenPlacementThock,
- * PlacementClick, SuccessSweep), with no music tracks yet. The composer replaces it; the
- * [DominoesAudioPlayer] seam, the names above and the two controls stay stable.
+ * A deterministic play order over [choices] (at least 3) made of [rounds] seeded shuffles:
+ * every index appears once a round, and no index follows itself, including across the
+ * joins between rounds and the wrap from the last entry back to the first.
  */
-internal val DominoesProgram = audioProgram {
-    tempo(72f)
-    control(DominoesAudio.Tension.value, default = DominoesTension.DEAL, range = 0f..1f)
-    control(DominoesAudio.Presence.value, default = 1f, range = 0f..1f)
-    DominoesAudio.PlayVariants.forEachIndexed { index, name ->
-        include(WoodenPlacementThock(name = name.value, gain = 0.85f + 0.05f * index))
+private fun seededOrder(seed: Long, choices: Int, rounds: Int): IntArray {
+    val order = mutableListOf<Int>()
+    repeat(rounds) { round ->
+        val shuffle = MutableList(choices) { it }
+        for (index in choices - 1 downTo 1) {
+            val pick = ((dominoesSeededUnit(seed, round * choices + index) + 1f) * 0.5f * (index + 1)).toInt().coerceIn(0, index)
+            shuffle[index] = shuffle[pick].also { shuffle[pick] = shuffle[index] }
+        }
+        if (order.isNotEmpty() && shuffle[0] == order.last()) shuffle[0] = shuffle[1].also { shuffle[1] = shuffle[0] }
+        order += shuffle
     }
-    include(PlacementClick(name = DominoesAudio.Select.value, gain = 0.2f))
-    include(PlacementClick(name = DominoesAudio.Draw.value, gain = 0.15f))
-    include(WoodenPlacementThock(name = DominoesAudio.Pass.value, gain = 0.45f))
-    include(PlacementClick(name = DominoesAudio.Illegal.value, gain = 0.18f))
-    include(WoodenPlacementThock(name = DominoesAudio.Domino.value, gain = 1f))
-    include(SuccessSweep(name = DominoesAudio.PointsToYou.value, gain = 0.35f))
-    include(WoodenPlacementThock(name = DominoesAudio.PointsToAi.value, gain = 0.5f))
-    include(WoodenPlacementThock(name = DominoesAudio.Block.value, gain = 0.6f))
-    include(SuccessSweep(name = DominoesAudio.MatchWin.value, gain = 0.5f))
-    include(WoodenPlacementThock(name = DominoesAudio.MatchLoss.value, gain = 0.6f))
-    include(SuccessSweep(name = DominoesAudio.NewBest.value, gain = 0.4f))
+    if (order.last() == order.first()) {
+        val last = order.lastIndex
+        order[last] = order[last - 1].also { order[last - 1] = order[last] }
+    }
+    return order.toIntArray()
 }

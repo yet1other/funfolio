@@ -11,7 +11,7 @@ import kotlinx.coroutines.delay
 
 /**
  * Maps the store's semantic events to [DominoesProgram] through the session-bound
- * [MiniAppAudio]. Plays walk through their variants; rejected commands are dropped; host
+ * [MiniAppAudio]. Plays and draws walk through their seeded variants; rejected commands are dropped; host
  * visibility, settings and teardown own suppression.
  */
 @Inject
@@ -19,13 +19,14 @@ import kotlinx.coroutines.delay
 internal class DominoesAudioAdapter(private val audio: MiniAppAudio) : DominoesAudioPlayer {
     private val session = SessionAudioProgram(audio, DominoesProgram)
     private var plays = 0
+    private var draws = 0
     private var tension = Float.NaN
     private var presence = 1f
 
     override fun start() = session.start()
     override fun onSelect() = play(DominoesAudio.Select)
     override fun onPlay() = play(DominoesAudio.playVariant(plays++))
-    override fun onDraw() = play(DominoesAudio.Draw)
+    override fun onDraw() = play(DominoesAudio.drawVariant(draws++))
     override fun onPass() = play(DominoesAudio.Pass)
     override fun onIllegal() = play(DominoesAudio.Illegal)
     override fun onDomino() = play(DominoesAudio.Domino)
