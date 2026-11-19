@@ -22,14 +22,14 @@ import ge.yet.game.dominoes.component.result.DominoesMatchResultComponent
 import ge.yet.game.dominoes.component.result.DominoesRoundResultComponent
 import ge.yet.game.dominoes.component.root.DefaultRootComponentFactory
 import ge.yet.game.dominoes.component.root.RootComponent
-import ge.yet.game.dominoes.data.InMemoryDominoesRepository
+import ge.yet.game.dominoes.data.DominoesPersistence
 import ge.yet.game.dominoes.domain.repository.DominoesRepository
 import ge.yet.game.miniapp.metro.MiniAppSessionScope
 
 /** The Dominoes session bindings, included explicitly on [ge.yet.game.dominoes.DominoesSessionGraph]. */
 @BindingContainer
 abstract class DominoesSessionBindings {
-    @Binds internal abstract fun bindRepository(impl: InMemoryDominoesRepository): DominoesRepository
+    @Binds internal abstract fun bindRepository(impl: DominoesPersistence): DominoesRepository
     @Binds internal abstract fun bindAudio(impl: SilentDominoesAudio): DominoesAudioPlayer
     @Binds internal abstract fun bindSeeds(impl: DefaultDominoesSeeds): DominoesSeeds
     @Binds internal abstract fun bindClock(impl: DefaultDominoesClock): DominoesClock
