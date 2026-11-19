@@ -1,5 +1,5 @@
 <resources>
-    <string name="twentyfortyeight_miniapp_title">2048 թ</string>
+    <string name="twentyfortyeight_miniapp_title">2048</string>
     <string name="twentyfortyeight_miniapp_description">Սահեցրեք համապատասխան սալիկները և ձևավորեք տախտակը դեպի 2048 թվականը:</string>
     <string name="twentyfortyeight_score">Միավոր</string>
     <string name="twentyfortyeight_best">Լավագույնը</string>

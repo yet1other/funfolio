@@ -1,19 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plural name="twentyfortyeight_games_count">
-        <item quantity="one">d$1% ﺔﺒﻌﻟ</item>
-        <item quantity="other">%1$d ﺔﺒﻌﻟ</item>
+        <item quantity="zero">%1$d لعبة</item>
+        <item quantity="one">لعبة واحدة (%1$d)</item>
+        <item quantity="two">لعبتان (%1$d)</item>
+        <item quantity="few">%1$d ألعاب</item>
+        <item quantity="many">%1$d لعبة</item>
+        <item quantity="other">%1$d لعبة</item>
     </plural>
     <plural name="twentyfortyeight_moves_count">
-        <item quantity="one">%1$d ﺔﻛﺮﺣ</item>
-        <item quantity="other">%1$d ﺔﻛﺮﺣ</item>
+        <item quantity="zero">%1$d حركة</item>
+        <item quantity="one">حركة واحدة (%1$d)</item>
+        <item quantity="two">حركتان (%1$d)</item>
+        <item quantity="few">%1$d حركات</item>
+        <item quantity="many">%1$d حركة</item>
+        <item quantity="other">%1$d حركة</item>
     </plural>
     <plural name="twentyfortyeight_merges_count">
-        <item quantity="one">%1$d ﺞﻣﺩ</item>
-        <item quantity="other">d$1% ﺞﻣﺩ ﻢﺗ</item>
+        <item quantity="zero">%1$d عملية دمج</item>
+        <item quantity="one">عملية دمج واحدة (%1$d)</item>
+        <item quantity="two">عمليتا دمج (%1$d)</item>
+        <item quantity="few">%1$d عمليات دمج</item>
+        <item quantity="many">%1$d عملية دمج</item>
+        <item quantity="other">%1$d عملية دمج</item>
     </plural>
     <plural name="twentyfortyeight_undo_uses_count">
-        <item quantity="one">%1$d ﻡﺍﺪﺨﺘﺳﻻ﻿ﺍ ﻦﻋ ﻊﺟﺍﺮﺗ</item>
-        <item quantity="other">%1$d ﺕﺎﻣﺍﺪﺨﺘﺳﻻ﻿ﺍ ﻦﻋ ﻊﺟﺍﺮﺗ</item>
+        <item quantity="zero">%1$d استخدام للتراجع</item>
+        <item quantity="one">استخدام واحد للتراجع (%1$d)</item>
+        <item quantity="two">استخدامان للتراجع (%1$d)</item>
+        <item quantity="few">%1$d استخدامات للتراجع</item>
+        <item quantity="many">%1$d استخدامًا للتراجع</item>
+        <item quantity="other">%1$d استخدام للتراجع</item>
     </plural>
 </resources>

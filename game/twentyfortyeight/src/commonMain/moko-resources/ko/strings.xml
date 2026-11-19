@@ -1,5 +1,5 @@
 <resources>
-    <string name="twentyfortyeight_miniapp_title">2048년</string>
+    <string name="twentyfortyeight_miniapp_title">2048</string>
     <string name="twentyfortyeight_miniapp_description">일치하는 타일을 밀어서 2048을 향해 보드 모양을 만듭니다.</string>
     <string name="twentyfortyeight_score">점수</string>
     <string name="twentyfortyeight_best">최상의</string>

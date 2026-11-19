@@ -1,5 +1,5 @@
 <resources>
-    <string name="twentyfortyeight_miniapp_title">2048年</string>
+    <string name="twentyfortyeight_miniapp_title">2048</string>
     <string name="twentyfortyeight_miniapp_description">一致するタイルをスライドさせて、2048 に向かってボードの形を整えます。</string>
     <string name="twentyfortyeight_score">スコア</string>
     <string name="twentyfortyeight_best">最高</string>

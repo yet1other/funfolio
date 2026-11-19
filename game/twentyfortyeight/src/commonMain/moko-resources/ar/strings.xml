@@ -32,7 +32,7 @@
     <string name="twentyfortyeight_announcement_victory">.2048 ﻰﻟﺇ ﻝﻮﺻﻮﻟﺍ ﻢﺗ</string>
     <string name="twentyfortyeight_announcement_game_over">.ﺔﺒﻌﻠﻟﺍ ﺖﻬﺘﻧﺍ</string>
     <string name="twentyfortyeight_board_empty_cell">ﻍﺭﺎﻓ</string>
-    <string name="twentyfortyeight_board_row_summary">d: %2$s، %3$s، %4$s، %5$s$%1$s ﻒﺼﻟﺍ</string>
+    <string name="twentyfortyeight_board_row_summary">الصف %1$d: %2$s، %3$s، %4$s، %5$s</string>
     <string name="twentyfortyeight_board_summary">%4$s%1$s .ﺓﺭﻮﺒﺳ$s; %2$s; %3$s;</string>
     <string name="twentyfortyeight_move_up">ﻰﻠﻋﻸ﻿ﻟ ﻙﺮﺤﺗ</string>
     <string name="twentyfortyeight_move_down">ﻞﻔﺳﻸ﻿ﻟ ﻙﺮﺤﺗ</string>

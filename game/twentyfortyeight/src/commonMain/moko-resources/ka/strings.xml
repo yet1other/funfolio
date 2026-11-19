@@ -1,5 +1,5 @@
 <resources>
-    <string name="twentyfortyeight_miniapp_title">2048 წ</string>
+    <string name="twentyfortyeight_miniapp_title">2048</string>
     <string name="twentyfortyeight_miniapp_description">გაასრიალეთ შესაბამისი ფილები და ჩამოაყალიბეთ დაფა 2048 წლისთვის.</string>
     <string name="twentyfortyeight_score">ქულა</string>
     <string name="twentyfortyeight_best">საუკეთესო</string>

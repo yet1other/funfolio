@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plural name="twentyfortyeight_games_count">
-        <item quantity="one">% 1 $ d oýun</item>
-        <item quantity="other">% 1 $ d oýunlar</item>
+        <item quantity="one">%1$d oýun</item>
+        <item quantity="other">%1$d oýun</item>
     </plural>
     <plural name="twentyfortyeight_moves_count">
-        <item quantity="other">% 1 $ d hereket edýär</item>
-        <item quantity="one">% 1 $ d hereket</item>
+        <item quantity="one">%1$d ýöriş</item>
+        <item quantity="other">%1$d ýöriş</item>
     </plural>
     <plural name="twentyfortyeight_merges_count">
-        <item quantity="other">% 1 $ d birleşýär</item>
-        <item quantity="one">% 1 $ d birleşmek</item>
+        <item quantity="one">%1$d birleşdirme</item>
+        <item quantity="other">%1$d birleşdirme</item>
     </plural>
     <plural name="twentyfortyeight_undo_uses_count">
-        <item quantity="one">% 1 $ d Ulanyşy yzyna al</item>
-        <item quantity="other">% 1 $ d Ulanyşlary yzyna al</item>
+        <item quantity="one">%1$d gezek yzyna gaýtarmak</item>
+        <item quantity="other">%1$d gezek yzyna gaýtarmak</item>
     </plural>
 </resources>
