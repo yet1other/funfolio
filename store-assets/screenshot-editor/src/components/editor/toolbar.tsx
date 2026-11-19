@@ -129,6 +129,12 @@ export function Toolbar(props: Props) {
             <>
               <SelectItem value="iphone">{DEVICE_LABEL.iphone}</SelectItem>
               <SelectItem value="ipad">{DEVICE_LABEL.ipad}</SelectItem>
+              <SelectItem value="duo-outer">{DEVICE_LABEL["duo-outer"]}</SelectItem>
+              <SelectItem value="duo-outer-landscape">{DEVICE_LABEL["duo-outer-landscape"]}</SelectItem>
+              <SelectItem value="duo-inner">{DEVICE_LABEL["duo-inner"]}</SelectItem>
+              <SelectItem value="duo-inner-landscape">{DEVICE_LABEL["duo-inner-landscape"]}</SelectItem>
+              <SelectItem value="store-header">{DEVICE_LABEL["store-header"]}</SelectItem>
+              <SelectItem value="store-search">{DEVICE_LABEL["store-search"]}</SelectItem>
             </>
           ) : (
             <>

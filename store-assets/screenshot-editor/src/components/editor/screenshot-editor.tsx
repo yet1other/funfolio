@@ -717,8 +717,19 @@ function slugify(s: string) {
 }
 
 function slideNeedsScreenshot(device: Device, slide: Slide) {
-  if (device === "feature-graphic") return false;
-  return slide.layout !== "no-device" && slide.layout !== "feature-graphic";
+  if (
+    device === "feature-graphic" ||
+    device === "store-header" ||
+    device === "store-search"
+  ) {
+    return false;
+  }
+  return (
+    slide.layout !== "no-device" &&
+    slide.layout !== "feature-graphic" &&
+    slide.layout !== "store-header" &&
+    slide.layout !== "search-results"
+  );
 }
 
 function stamp() {

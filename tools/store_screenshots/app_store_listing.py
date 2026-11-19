@@ -52,6 +52,8 @@ class AssetSummary:
     iphone_screenshots: int
     ipad_screenshots: int
     screenshots: int
+    duo_screenshots: int
+    creative_assets: int
 
 
 SCREENSHOT_FILENAMES = (
@@ -62,6 +64,33 @@ SCREENSHOT_FILENAMES = (
     "05-device-bottom.png",
     "06-three-devices.png",
     "07-hero.png",
+)
+
+# iPhone Duo exports: one portrait sextet per display. Apple lists one size per
+# display, so One-off sizes get one deck per device.
+DUO_DEVICE_DIRS: dict[str, int] = {
+    "duo-outer": 1398,
+    "duo-inner": 2007,
+}
+
+DUO_DEVICE_HEIGHTS: dict[str, int] = {
+    "duo-outer": 2034,
+    "duo-inner": 2853,
+}
+
+DUO_FILENAMES = (
+    "01-hero.png",
+    "02-device-bottom.png",
+    "03-folded-open.png",
+)
+
+# App Store creative assets (product page header + search results). These are
+# staged outside `fastlane/screenshots`; deliver does not yet consume them, and
+# the draft listing lane must stay untouched.
+CREATIVE_DEVICE_DIRS = (
+    ("store-header", 3840, "1646", ("01-store-header.png",)),
+    ("store-search", 3840, "2560", ("01-search-results.png",)),
+    ("store-search", 1920, "1280", ("01-search-results.png",)),
 )
 
 
@@ -124,6 +153,7 @@ def stage_all_app_store_assets(
     artifacts_root: Path,
     metadata_root: Path,
     screenshots_root: Path,
+    creatives_root: Path,
 ) -> AssetSummary:
     validate_metadata(metadata_root)
     sources: dict[str, dict[str, list[Path]]] = {}
@@ -132,23 +162,45 @@ def stage_all_app_store_assets(
         if not artifact.is_dir():
             raise ValueError(f"Missing artifact for {locale}")
         decks: dict[str, list[Path]] = {}
-        for device, size in (("iphone", "1320x2868"), ("ipad", "2064x2752")):
+        for device, size in (
+            ("iphone", "1320x2868"),
+            ("ipad", "2064x2752"),
+            *(
+                (device, f"{DUO_DEVICE_DIRS[device]}x{DUO_DEVICE_HEIGHTS[device]}")
+                for device in DUO_DEVICE_DIRS
+            ),
+        ):
             files = sorted((artifact / device / size).glob("*.png"))
-            if len(files) != 7:
+            if len(files) != 7 and device in ("iphone", "ipad"):
                 raise ValueError(
                     f"Expected 7 {device} screenshots for {locale}, found {len(files)}"
                 )
-            if tuple(path.name for path in files) != SCREENSHOT_FILENAMES:
+            if len(files) != 3 and device in DUO_DEVICE_DIRS:
+                raise ValueError(
+                    f"Expected 3 {device} screenshots for {locale}, found {len(files)}"
+                )
+            if tuple(path.name for path in files) != SCREENSHOT_FILENAMES and device in ("iphone", "ipad"):
+                raise ValueError(f"Unexpected {device} screenshot names for {locale}")
+            if tuple(path.name for path in files) != DUO_FILENAMES and device in DUO_DEVICE_DIRS:
                 raise ValueError(f"Unexpected {device} screenshot names for {locale}")
             decks[device] = files
-        sources[apple_locale] = decks
+        creatives: dict[str, list[Path]] = {}
+        for device, width, height, filenames in CREATIVE_DEVICE_DIRS:
+            size = f"{width}x{height}"
+            found = sorted((artifact / device / size).glob("*.png"))
+            if not found or found[0].name != filenames[0]:
+                raise ValueError(f"Expected creative {device}/{size} for {locale}")
+            creatives[f"{device}/{size}"] = found
+        sources[apple_locale] = (decks, creatives)
 
     if screenshots_root.exists():
         shutil.rmtree(screenshots_root)
     screenshots_root.mkdir(parents=True)
     iphone_count = 0
     ipad_count = 0
-    for apple_locale, decks in sources.items():
+    duo_count = 0
+    creative_count = 0
+    for apple_locale, (decks, creatives) in sources.items():
         destination = screenshots_root / apple_locale
         destination.mkdir()
         for device, size in (("iphone", "1320x2868"), ("ipad", "2064x2752")):
@@ -160,11 +212,35 @@ def stage_all_app_store_assets(
                 else:
                     ipad_count += 1
 
+    if creatives_root.exists():
+        shutil.rmtree(creatives_root)
+    creatives_root.mkdir(parents=True)
+    for apple_locale, (decks, creatives) in sources.items():
+        destination = creatives_root / apple_locale
+        destination.mkdir()
+        for slot, files in creatives.items():
+            slot_root = destination / slot
+            slot_root.mkdir(parents=True)
+            for source in files:
+                rest = source.name.split("-", 1)[1]
+                shutil.copy2(source, slot_root / f"{apple_locale}-{rest}")
+                creative_count += 1
+        for device in DUO_DEVICE_DIRS:
+            size = f"{DUO_DEVICE_DIRS[device]}x{DUO_DEVICE_HEIGHTS[device]}"
+            slot_root = destination / device / size
+            slot_root.mkdir(parents=True)
+            for source in decks[device]:
+                rest = source.name.split("-", 1)[1]
+                shutil.copy2(source, slot_root / f"{apple_locale}-{rest}")
+                duo_count += 1
+
     return AssetSummary(
         locales=len(sources),
         iphone_screenshots=iphone_count,
         ipad_screenshots=ipad_count,
         screenshots=iphone_count + ipad_count,
+        duo_screenshots=duo_count,
+        creative_assets=creative_count,
     )
 
 
@@ -175,18 +251,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     stage_parser.add_argument("--artifacts-root", type=Path, required=True)
     stage_parser.add_argument("--metadata-root", type=Path, required=True)
     stage_parser.add_argument("--screenshots-root", type=Path, required=True)
+    stage_parser.add_argument(
+        "--creatives-root",
+        type=Path,
+        default=Path("fastlane/apple-creatives"),
+    )
     args = parser.parse_args(argv)
 
     summary = stage_all_app_store_assets(
         args.artifacts_root,
         args.metadata_root,
         args.screenshots_root,
+        args.creatives_root,
     )
     print(
         f"Staged {summary.locales} App Store locales: "
         f"{summary.iphone_screenshots} iPhone screenshots, "
         f"{summary.ipad_screenshots} iPad screenshots, "
-        f"{summary.screenshots} total."
+        f"{summary.duo_screenshots} iPhone Duo screenshots, "
+        f"{summary.creative_assets} creative assets, "
+        f"{summary.screenshots + summary.duo_screenshots} total screenshots."
     )
     return 0
 

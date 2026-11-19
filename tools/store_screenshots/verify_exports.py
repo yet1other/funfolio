@@ -13,12 +13,20 @@ EXPECTED = {
     "ipad/2064x2752": {"size": (2064, 2752), "count": 7},
     "ipad/2048x2732": {"size": (2048, 2732), "count": 7},
     "android/1080x1920": {"size": (1080, 1920), "count": 7},
+    "duo-outer/1398x2034": {"size": (1398, 2034), "count": 3},
+    "duo-inner/2007x2853": {"size": (2007, 2853), "count": 3},
+    "store-header/3840x1646": {"size": (3840, 1646), "count": 1},
+    "store-search/3840x2560": {"size": (3840, 2560), "count": 1},
+    "store-search/1920x1280": {"size": (1920, 1280), "count": 1},
     "feature-graphic/1024x500": {"size": (1024, 500), "count": 1},
 }
 PRIMARY = (
     "iphone/1320x2868",
     "ipad/2064x2752",
     "android/1080x1920",
+    "duo-outer/1398x2034",
+    "duo-inner/2007x2853",
+    "store-header/3840x1646",
     "feature-graphic/1024x500",
 )
 
@@ -82,9 +90,14 @@ def build_contact_sheet(
 ) -> Path:
     verify_exports(export_root)
     margin, gap, label_height, cell_height = 28, 10, 34, 300
+    all_files = [
+        sorted((Path(export_root) / relative).glob("*.png")) for relative in PRIMARY
+    ]
+    columns = max(len(files) for files in all_files)
     canvas = Image.new(
         "RGB",
-        (margin * 2 + 7 * thumb_width + 6 * gap, margin * 2 + 4 * cell_height),
+        (margin * 2 + columns * thumb_width + (columns - 1) * gap,
+         margin * 2 + len(PRIMARY) * cell_height),
         "#EEE9E1",
     )
     draw = ImageDraw.Draw(canvas)
@@ -92,8 +105,8 @@ def build_contact_sheet(
         font = ImageFont.load_default(size=18)
     except TypeError:
         font = ImageFont.load_default()
-    for row, relative in enumerate(PRIMARY):
-        files = sorted((Path(export_root) / relative).glob("*.png"))
+    for row, files in enumerate(all_files):
+        relative = PRIMARY[row]
         draw.text(
             (margin, margin + row * cell_height), relative, font=font, fill="#171715"
         )

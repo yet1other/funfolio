@@ -107,6 +107,56 @@ function fgStarter(): Slide[] {
   ];
 }
 
+function creativeStarter(): Slide[] {
+  return [
+    {
+      id: nid(),
+      layout: "store-header",
+      label: en("FUNFOLIO"),
+      headline: en("Every game.\nOne tiny app."),
+      screenshot: "",
+    },
+  ];
+}
+
+function duoDeckStarter(display: "duo-outer" | "duo-inner"): Slide[] {
+  const folded: Slide = {
+    id: nid(),
+    layout: "folded-open",
+    label: en("FUNFOLIO"),
+    headline: en("Small enough to carry.\nOpen to play."),
+    screenshot: "",
+    screenshotSecondary: "",
+  };
+  return [
+    {
+      id: nid(),
+      layout: "hero",
+      label: en("MEET YOUR APP"),
+      headline: en(
+        display === "duo-outer" ? "Two short lines\nfit this screen." : "Open for twice\nthe board.",
+      ),
+      screenshot: "",
+    },
+    {
+      id: nid(),
+      layout: display === "duo-inner" ? "device-top" : "device-bottom",
+      label: en("FEATURE 01"),
+      headline: display === "duo-outer" ? en("Glance and play.") : en("Large type,\nno fine detail."),
+      screenshot: "",
+      ...(display === "duo-inner" ? { inverted: true } : {}),
+    },
+    folded,
+    {
+      id: nid(),
+      layout: "no-device",
+      label: en("MORE"),
+      headline: en(display === "duo-outer" ? "Made for\nthe pocket." : "Big enough\nfor two panes."),
+      screenshot: "",
+    },
+  ];
+}
+
 export const DEFAULT_PROJECT: ProjectState = {
   schemaVersion: PROJECT_SCHEMA_VERSION,
   appName: "My App",
@@ -121,6 +171,16 @@ export const DEFAULT_PROJECT: ProjectState = {
     iphone: makeStarterSlides(),
     android: makeStarterSlides(),
     ipad: ipadStarter(),
+    "duo-outer": duoDeckStarter("duo-outer"),
+    "duo-outer-landscape": [],
+    "duo-inner": duoDeckStarter("duo-inner"),
+    "duo-inner-landscape": [],
+    "store-header": creativeStarter(),
+    "store-search": creativeStarter().map((slide, index) => ({
+      ...slide,
+      id: `${slide.id}-search-${index}`,
+      layout: "search-results" as const,
+    })),
     "android-7": tabletStarter("7"),
     "android-10": tabletStarter("10"),
     "feature-graphic": fgStarter(),
@@ -138,5 +198,17 @@ export function newSlide(layout: Slide["layout"] = "device-bottom"): Slide {
 }
 
 export function detectPlatform(device: Device): "ios" | "android" {
-  return device === "iphone" || device === "ipad" ? "ios" : "android";
+  switch (device) {
+    case "iphone":
+    case "ipad":
+    case "duo-outer":
+    case "duo-outer-landscape":
+    case "duo-inner":
+    case "duo-inner-landscape":
+    case "store-header":
+    case "store-search":
+      return "ios";
+    default:
+      return "android";
+  }
 }

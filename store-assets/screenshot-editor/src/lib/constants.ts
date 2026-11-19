@@ -4,6 +4,16 @@ import type { Device, Orientation, SlideLayout, Theme, ThemeId } from "./types";
 export const CANVAS: Record<Device, { w: number; h: number; wL?: number; hL?: number }> = {
   iphone:        { w: 1320, h: 2868 },
   ipad:          { w: 2064, h: 2752 },
+  // iPhone Duo, exactly as App Store Connect lists the displays. Each display
+  // is its own canvas: the displays are not scalings of each other.
+  "duo-outer":           { w: 1398, h: 2034 },
+  "duo-outer-landscape": { w: 2034, h: 1398 },
+  "duo-inner":           { w: 2007, h: 2853 },
+  "duo-inner-landscape": { w: 2853, h: 2007 },
+  // App Store creative assets, the size of Apple's own templates:
+  // product page header (16:6.8...) and search results (3:2).
+  "store-header":        { w: 3840, h: 1646 },
+  "store-search":        { w: 3840, h: 2560 },
   android:       { w: 1080, h: 1920 },
   "android-7":   { w: 1200, h: 1920, wL: 1920, hL: 1200 },
   "android-10":  { w: 1600, h: 2560, wL: 2560, hL: 1600 },
@@ -23,6 +33,17 @@ export const EXPORT_SIZES: Record<Device, ExportSize[]> = {
   ipad: [
     { label: '13" iPad',       w: 2064, h: 2752 },
     { label: '12.9" iPad Pro', w: 2048, h: 2732 },
+  ],
+  // App Store Connect lists exactly one size per Duo display and orientation.
+  "duo-outer":           [{ label: "Outer portrait",  w: 1398, h: 2034 }],
+  "duo-outer-landscape": [{ label: "Outer landscape", w: 2034, h: 1398 }],
+  "duo-inner":           [{ label: "Inner portrait",  w: 2007, h: 2853 }],
+  "duo-inner-landscape": [{ label: "Inner landscape", w: 2853, h: 2007 }],
+  "store-header":        [{ label: "Product page header", w: 3840, h: 1646 }],
+  // Search results accept any 3:2 size from 1920x1280 to 3840x2560.
+  "store-search":        [
+    { label: "Search (3840 x 2560)", w: 3840, h: 2560 },
+    { label: "Search (1920 x 1280)", w: 1920, h: 1280 },
   ],
   android:       [{ label: "Phone",          w: 1080, h: 1920 }],
   "android-7":   [{ label: '7" Portrait',    w: 1200, h: 1920 }],
@@ -53,6 +74,11 @@ export const TAB_P_RATIO = 0.667;        // tablet portrait
 export const TAB_L_RATIO = 1.5;          // tablet landscape
 export const IPAD_RATIO  = 0.770;        // iPad
 
+// Width that makes a frame of `aspect` take `heightFrac` of the canvas height.
+export function frameFitW(aspect: number, heightFrac: number, clamp: number) {
+  return (cW: number, cH: number) => Math.min(clamp, heightFrac * (cH / cW) * aspect);
+}
+
 // iPhone mockup screen overlay (pre-measured)
 export const PHONE_SCREEN = {
   L: (52 / 1022) * 100,
@@ -61,6 +87,39 @@ export const PHONE_SCREEN = {
   H: (1990 / 2082) * 100,
   RX: (126 / 918) * 100,
   RY: (126 / 1990) * 100,
+};
+
+// iPhone Duo bezels (Apple's own, pre-measured with scripts/measure-duo-frames.mjs):
+// bezel image size, the screen cutout rect in bezel pixels, and the cutout's
+// corner radii (outer display is square on the hinge side).
+export type BezelGeometry = {
+  file: string;
+  aspect: number; // bezel width / height
+  rect: { x: number; y: number; w: number; h: number }; // screen cutout in bezel pixels
+  screen: { L: number; T: number; W: number; H: number };
+  radii: [number, number, number, number]; // topLeft, topRight, bottomRight, bottomLeft
+};
+
+function bezel(file: string, width: number, height: number, rect: { x: number; y: number; w: number; h: number }, radii: [number, number, number, number]): BezelGeometry {
+  return {
+    file,
+    aspect: width / height,
+    rect,
+    screen: {
+      L: (rect.x / width) * 100,
+      T: (rect.y / height) * 100,
+      W: (rect.w / width) * 100,
+      H: (rect.h / height) * 100,
+    },
+    radii,
+  };
+}
+
+export const DUO_BEZELS: Record<string, BezelGeometry> = {
+  "duo-outer-portrait":   bezel("/frames/duo-outer-portrait.png",   1574, 2194, { x: 88, y: 80, w: 1398, h: 2034 }, [24, 178, 178, 24]),
+  "duo-outer-landscape":  bezel("/frames/duo-outer-landscape.png",  2194, 1574, { x: 80, y: 88, w: 2034, h: 1398 }, [178, 178, 24, 24]),
+  "duo-inner-portrait":   bezel("/frames/duo-inner-portrait.png",   2247, 3093, { x: 120, y: 120, w: 2007, h: 2853 }, [164, 160, 164, 164]),
+  "duo-inner-landscape":  bezel("/frames/duo-inner-landscape.png",  3093, 2247, { x: 120, y: 120, w: 2853, h: 2007 }, [164, 164, 160, 164]),
 };
 
 // ---------- Width formula helpers ----------
@@ -160,6 +219,12 @@ export const PROJECT_SCHEMA_VERSION = 2;
 export const DEVICE_LABEL: Record<Device, string> = {
   iphone: "iPhone",
   ipad: "iPad",
+  "duo-outer": "iPhone Duo outer",
+  "duo-outer-landscape": "iPhone Duo outer (landscape)",
+  "duo-inner": "iPhone Duo inner",
+  "duo-inner-landscape": "iPhone Duo inner (landscape)",
+  "store-header": "Store page header",
+  "store-search": "Store search results",
   android: "Android Phone",
   "android-7": 'Android 7" Tablet',
   "android-10": 'Android 10" Tablet',
@@ -175,6 +240,9 @@ export const LAYOUT_LABEL: Record<SlideLayout, string> = {
   "three-devices": "Three-device mosaic",
   "no-device": "No device",
   "split-landscape": "Split (landscape)",
+  "folded-open": "Folded + open",
+  "store-header": "Store page header",
+  "search-results": "Store search results",
   "feature-graphic": "Feature graphic",
 };
 
@@ -187,5 +255,22 @@ export const LAYOUT_HINT: Record<SlideLayout, string> = {
   "three-devices": "Three real app screens in a restrained collection mosaic",
   "no-device": "Big standalone headline",
   "split-landscape": "Caption left, device right",
+  "folded-open": "iPhone Duo — closed + open pair, second capture from the other display",
+  "store-header": "3840×1646 App Store product page header asset",
+  "search-results": "3:2 App Store search results asset",
   "feature-graphic": "1024×500 Play Store banner",
 };
+
+export function isDuoDevice(device: Device): device is DuoDevice {
+  return device.startsWith("duo-");
+}
+
+export type DuoDevice =
+  | "duo-outer"
+  | "duo-outer-landscape"
+  | "duo-inner"
+  | "duo-inner-landscape";
+
+export function isCreativeDevice(device: Device): device is "store-header" | "store-search" {
+  return device === "store-header" || device === "store-search";
+}

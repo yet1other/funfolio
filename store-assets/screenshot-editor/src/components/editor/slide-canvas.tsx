@@ -15,8 +15,10 @@ import type {
 } from "@/lib/types";
 import {
   CANVAS,
+  DUO_BEZELS,
   IPAD_RATIO,
   MK_RATIO,
+  frameFitW,
   ipadW,
   phoneW,
   phoneWSmall,
@@ -31,6 +33,10 @@ import {
   AndroidPhone,
   AndroidTabletL,
   AndroidTabletP,
+  DuoInner,
+  DuoInnerLandscape,
+  DuoOuter,
+  DuoOuterLandscape,
   IPad,
   Phone,
 } from "./device-frames";
@@ -59,10 +65,27 @@ function getFrameAspect(device: Device, orientation: Orientation) {
     case "iphone":      return MK_RATIO;
     case "android":     return 9 / 19.5;
     case "ipad":        return IPAD_RATIO;
+    case "duo-outer":           return DUO_BEZELS["duo-outer-portrait"].aspect;
+    case "duo-outer-landscape": return DUO_BEZELS["duo-outer-landscape"].aspect;
+    case "duo-inner":           return DUO_BEZELS["duo-inner-portrait"].aspect;
+    case "duo-inner-landscape": return DUO_BEZELS["duo-inner-landscape"].aspect;
     case "android-7":
     case "android-10":  return orientation === "landscape" ? 8 / 5 : 5 / 8;
     default:            return 1;
   }
+}
+
+// The other display of the same phone, for "Folded + open" slides: on the
+// outer deck the secondary element is the open inner display, and on the
+// inner deck it is the closed outer display.
+function getSecondaryFrameFor(device: Device, slide: Slide): {
+  Comp: FrameComp;
+  aspect: number;
+} | null {
+  if (slide.layout !== "folded-open") return null;
+  if (device === "duo-outer") return { Comp: DuoInner, aspect: DUO_BEZELS["duo-inner-portrait"].aspect };
+  if (device === "duo-inner") return { Comp: DuoOuter, aspect: DUO_BEZELS["duo-outer-portrait"].aspect };
+  return null;
 }
 
 export function getFrameForDevice(device: Device, orientation: Orientation): {
@@ -70,6 +93,22 @@ export function getFrameForDevice(device: Device, orientation: Orientation): {
   widthFn: (cW: number, cH: number) => number;
   smallWidthFn: (cW: number, cH: number) => number;
 } {
+  if (device === "duo-outer") {
+    const aspect = DUO_BEZELS["duo-outer-portrait"].aspect;
+    return { Comp: DuoOuter, widthFn: frameFitW(aspect, 0.72, 0.84), smallWidthFn: frameFitW(aspect, 0.52, 0.62) };
+  }
+  if (device === "duo-outer-landscape") {
+    const aspect = DUO_BEZELS["duo-outer-landscape"].aspect;
+    return { Comp: DuoOuterLandscape, widthFn: frameFitW(aspect, 0.62, 0.86), smallWidthFn: frameFitW(aspect, 0.46, 0.7) };
+  }
+  if (device === "duo-inner") {
+    const aspect = DUO_BEZELS["duo-inner-portrait"].aspect;
+    return { Comp: DuoInner, widthFn: frameFitW(aspect, 0.72, 0.84), smallWidthFn: frameFitW(aspect, 0.52, 0.62) };
+  }
+  if (device === "duo-inner-landscape") {
+    const aspect = DUO_BEZELS["duo-inner-landscape"].aspect;
+    return { Comp: DuoInnerLandscape, widthFn: frameFitW(aspect, 0.62, 0.86), smallWidthFn: frameFitW(aspect, 0.46, 0.7) };
+  }
   switch (device) {
     case "iphone":
       return { Comp: Phone, widthFn: phoneW, smallWidthFn: phoneWSmall };
@@ -368,6 +407,7 @@ function getDefaultRects(
   frameAspect: number,
   fwFrac: number,
   fwSmallFrac: number,
+  secondaryAspect?: number,
 ): LayoutRects {
   const deviceW = fwFrac * cW;
   const deviceH = deviceW / frameAspect;
@@ -474,6 +514,35 @@ function getDefaultRects(
           height: deviceH,
         },
       };
+    case "folded-open": {
+      // The closed and open phone drawn at equal height, side by side, bleeding
+      // off the bottom edge. `secondaryAspect` is the other display's frame
+      // aspect, passed by getSlideGeometry.
+      const pairH = cH * 0.74;
+      const primaryW = pairH * frameAspect;
+      const secondaryW = pairH * secondaryAspect;
+      const gap = cW * 0.02;
+      const groupW = Math.min(primaryW + secondaryW + gap, cW * 0.94);
+      const scale = groupW / (primaryW + secondaryW + gap);
+      const y = cH * 1.04 - pairH;
+      const x0 = (cW - groupW) / 2;
+      return {
+        caption: {
+          x: cW * 0.06,
+          y: cH * 0.06,
+          width: cW * 0.88,
+          height: cH * (pairH - cH * 0.06 - pairH * scale) / pairH,
+          align: "center",
+        },
+        device: {
+          x: x0 + secondaryW * scale + gap,
+          y,
+          width: primaryW * scale,
+          height: pairH * scale,
+        },
+        deviceSecondary: { x: x0, y, width: secondaryW * scale, height: pairH * scale },
+      };
+    }
     default:
       return {};
   }
@@ -501,10 +570,19 @@ function getSlideGeometry(slide: Slide, device: Device, orientation: Orientation
   const { cW, cH } = getCanvas(device, orientation);
   const { Comp: Frame, widthFn, smallWidthFn } = getFrameForDevice(device, orientation);
   const frameAspect = getFrameAspect(device, orientation);
+  const secondary = getSecondaryFrameFor(device, slide);
   const fwFrac = widthFn(cW, cH);
   const fwSmallFrac = smallWidthFn(cW, cH);
-  const defaults = getDefaultRects(slide.layout, cW, cH, frameAspect, fwFrac, fwSmallFrac);
-  return { cW, cH, Frame, frameAspect, defaults };
+  const defaults = getDefaultRects(
+    slide.layout,
+    cW,
+    cH,
+    frameAspect,
+    fwFrac,
+    fwSmallFrac,
+    secondary?.aspect,
+  );
+  return { cW, cH, Frame, frameAspect, secondary, defaults };
 }
 
 export function getElementTransform(
@@ -562,6 +640,23 @@ export function SlideCanvas({
       <FeatureGraphicCanvas
         slide={slide}
         cW={cW}
+        theme={theme}
+        locale={locale}
+        appName={appName}
+        appIcon={appIcon}
+        editable={editable}
+        edit={edit}
+      />
+    );
+  }
+
+  if (device === "store-header" || device === "store-search") {
+    return (
+      <CreativeCanvas
+        slide={slide}
+        device={device}
+        cW={cW}
+        cH={cH}
         theme={theme}
         locale={locale}
         appName={appName}
@@ -677,6 +772,43 @@ export function DeckCanvas({
             </div>
           );
         }
+        if (device === "store-header" || device === "store-search") {
+          return (
+            <div
+              key={`${slide.id}-creative`}
+              onMouseDown={(e) => {
+                if (!editable || e.defaultPrevented) return;
+                edit?.onSelectScreen?.(slide.id);
+                edit?.onSelectElement?.(null);
+              }}
+              style={{
+                position: "absolute",
+                left: screenX,
+                top: 0,
+                width: cW,
+                height: cH,
+                overflow: "hidden",
+              }}
+            >
+              <CreativeCanvas
+                slide={slide}
+                device={device}
+                cW={cW}
+                cH={cH}
+                theme={theme}
+                locale={locale}
+                appName={appName}
+                appIcon={appIcon}
+                editable={editable}
+                edit={{
+                  onLabelChange: (v) => edit?.onLabelChange?.(slide.id, v),
+                  onHeadlineChange: (v) => edit?.onHeadlineChange?.(slide.id, v),
+                }}
+              />
+              {showGuides && <ScreenGuide cW={cW} cH={cH} index={index} active={active} />}
+            </div>
+          );
+        }
         return (
           <div
             key={`${slide.id}-bg`}
@@ -702,6 +834,7 @@ export function DeckCanvas({
 
       {slides.map((slide, index) => {
         if (slide.layout === "feature-graphic" || device === "feature-graphic") return null;
+        if (device === "store-header" || device === "store-search") return null;
         const selectedElementId =
           selectedElement?.slideId === slide.id ? selectedElement.elementId : null;
         const perSlideEdit: EditHandlers | undefined = editable
@@ -922,6 +1055,217 @@ function FeatureGraphicCanvas({
   );
 }
 
+// ---------- App Store creative assets (store-header / store-search) ----------
+
+// Left/right composition helper: RTL locales mirror the layout so the brand
+// block always enters first in reading order.
+function CreativeStrip({
+  slide,
+  cW,
+  cH,
+  theme,
+  locale,
+  appName,
+  appIcon,
+  editable,
+  edit,
+  mirrored,
+  screenshots,
+}: {
+  slide: Slide;
+  cW: number;
+  cH: number;
+  theme: Theme;
+  locale: string;
+  appName?: string;
+  appIcon?: string;
+  editable?: boolean;
+  edit?: EditHandlers;
+  mirrored: boolean;
+  screenshots: string[];
+}) {
+  const inverted = !!slide.inverted;
+  const headline = pickText(slide.headline, locale);
+  const dir = directionForLocale(locale);
+  const unit = Math.min(cW, cH);
+  const icon = appIcon && img(appIcon) ? (
+    <img
+      src={img(appIcon)}
+      alt=""
+      style={{
+        width: cH * 0.34,
+        height: cH * 0.34,
+        borderRadius: cH * 0.072,
+        boxShadow: "0 6px 28px rgba(0,0,0,0.35)",
+      }}
+      draggable={false}
+    />
+  ) : (
+    <div
+      aria-hidden
+      style={{
+        width: cH * 0.34,
+        height: cH * 0.34,
+        borderRadius: cH * 0.072,
+        background: `linear-gradient(135deg, ${theme.accent}55, ${theme.accent})`,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: inverted ? theme.bg : theme.fgAlt,
+        fontWeight: 900,
+        fontSize: cH * 0.16,
+      }}
+    >
+      {(appName || "A").slice(0, 1).toUpperCase()}
+    </div>
+  );
+  const brandBlock = (
+    <div
+      dir={dir}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        gap: unit * 0.035,
+        maxWidth: cW * 0.46,
+        fontFamily: MARKETING_FONT_FAMILY,
+      }}
+    >
+      {icon}
+      <div style={{ fontSize: cH * 0.115, fontWeight: 900, lineHeight: 1, color: inverted ? theme.fgAlt : theme.fg }}>
+        {pickText(slide.label, locale) || appName || "Funfolio"}
+      </div>
+      <EditableText
+        value={headline}
+        editable={editable}
+        multiline
+        onChange={edit?.onHeadlineChange}
+        style={{
+          fontSize: cH * 0.062 * marketingHeadlineScale(headline),
+          fontWeight: 800,
+          lineHeight: 1.08,
+          letterSpacing: -unit * 0.0008,
+          color: inverted ? theme.fgAlt : theme.fg,
+        }}
+      />
+    </div>
+  );
+  // iPhone devices anchor the composition from the trailing edge and bleed
+  // off it; the bottom edge is also cropped.
+  const deviceCount = Math.max(1, screenshots.filter(Boolean).length);
+  const bleedW = deviceCount === 1 ? cW * 0.3 : cW * 0.2;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        position: "relative",
+        overflow: "hidden",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: mirrored ? "flex-end" : "flex-start",
+        padding: `0 ${cW * (mirrored ? 0.055 : 0.055)}px`,
+      }}
+    >
+      <div style={{ position: "relative", width: "100%", height: "100%" }}>
+        <Blob cW={cW} color={theme.accent} x={mirrored ? 68 : -18} y={-15} size={48} opacity={inverted ? 0.22 : 0.3} />
+        <div
+          style={{
+            position: "absolute",
+            top: cH * 0.07,
+            left: mirrored ? undefined : cW * 0.055,
+            right: mirrored ? cW * 0.055 : undefined,
+          }}
+        >
+          {brandBlock}
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            bottom: -cH * 0.06,
+            top: cH * 0.3,
+            left: mirrored ? cW * 0.05 : undefined,
+            right: mirrored ? undefined : cW * 0.05,
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: mirrored ? "flex-start" : "flex-end",
+          }}
+        >
+          {screenshots.filter(Boolean).map((shot, index) => (
+            <div
+              key={`${shot}-${index}`}
+              style={{
+                width: bleedW,
+                aspectRatio: `${MK_RATIO}`,
+                marginLeft: mirrored && index > 0 ? bleedW * 0.12 : 0,
+                marginRight: !mirrored && index > 0 ? bleedW * 0.12 : 0,
+                zIndex: 10 + index,
+              }}
+            >
+              <Phone src={shot} hideEmpty style={{ width: "100%", height: "100%" }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CreativeCanvas({
+  slide,
+  device,
+  cW,
+  cH,
+  theme,
+  locale,
+  appName,
+  appIcon,
+  editable,
+  edit,
+}: {
+  slide: Slide;
+  device: Device;
+  cW: number;
+  cH: number;
+  theme: Theme;
+  locale: string;
+  appName?: string;
+  appIcon?: string;
+  editable?: boolean;
+  edit?: EditHandlers;
+}) {
+  const screenshots = [
+    resolveScreenshot(slide.screenshot, locale),
+    resolveScreenshot(slide.screenshotSecondary, locale),
+  ];
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        position: "relative",
+        overflow: "hidden",
+        background: backgroundFor(theme, slide.inverted),
+        color: slide.inverted ? theme.fgAlt : theme.fg,
+      }}
+    >
+      <CreativeStrip
+        slide={slide}
+        cW={cW}
+        cH={cH}
+        theme={theme}
+        locale={locale}
+        appName={appName}
+        appIcon={appIcon}
+        editable={editable}
+        edit={edit}
+        mirrored={directionForLocale(locale) === "rtl"}
+        screenshots={screenshots}
+      />
+    </div>
+  );
+}
+
 function SlideElements({
   slide,
   device,
@@ -956,7 +1300,7 @@ function SlideElements({
   const screenshot = resolveScreenshot(slide.screenshot, locale);
   const screenshotSecondary = resolveScreenshot(slide.screenshotSecondary, locale);
   const screenshotTertiary = resolveScreenshot(slide.screenshotTertiary, locale);
-  const { cW, cH, Frame, frameAspect, defaults } = getSlideGeometry(slide, device, orientation);
+  const { cW, cH, Frame, frameAspect, secondary, defaults } = getSlideGeometry(slide, device, orientation);
   const inverted = !!slide.inverted;
   const captionRect = rectFor("caption", slide, defaults);
   const deviceRect = rectFor("device", slide, defaults);
@@ -1029,6 +1373,9 @@ function SlideElements({
     const saved = slide.transforms?.[id];
     const rotation = saved?.rotation ?? 0;
     const zIndex = saved?.zIndex ?? defaultElementZ(id);
+    const SecondaryFrame = id === "deviceSecondary" ? secondary?.Comp : undefined;
+    const SecondaryComp = SecondaryFrame ?? Frame;
+    const aspect = id === "deviceSecondary" && secondary ? secondary.aspect : frameAspect;
     return (
       <Movable
         rect={toGlobal(rect)}
@@ -1047,13 +1394,13 @@ function SlideElements({
             }),
           )
         }
-        lockAspectRatio={frameAspect}
+        lockAspectRatio={aspect}
         zIndex={zIndex}
         allowOverflow
         selected={selectedElementId === id}
         onSelect={() => edit?.onSelectElement?.(id)}
       >
-        <Frame
+        <SecondaryComp
           src={src}
           hideEmpty={hideEmpty}
           style={{ width: "100%", height: "100%", ...extraStyle }}

@@ -1,7 +1,9 @@
 "use client";
 import * as React from "react";
-import { PHONE_SCREEN } from "@/lib/constants";
+import { DUO_BEZELS, PHONE_SCREEN, type BezelGeometry } from "@/lib/constants";
 import { img } from "@/lib/image-cache";
+
+export type DuoDisplay = "duo-outer" | "duo-outer-landscape" | "duo-inner" | "duo-inner-landscape";
 
 type FrameProps = {
   src: string;
@@ -284,3 +286,100 @@ function EmptySlot() {
     </div>
   );
 }
+
+// ---------- iPhone Duo (Apple's own bezels) ----------
+
+// Draws the capture inside Apple's bezel cutout. Captures that are not the
+// exact size of the cutout are letterboxed, never cropped or stretched: a
+// capture from another Duo display or iPhone must stay readable.
+function DuoBezel({
+  display,
+  src,
+  alt = "",
+  style,
+  hideEmpty,
+}: FrameProps & { display: DuoDisplay }) {
+  const key = display.endsWith("-landscape") ? display : `${display}-portrait`;
+  const bezel = DUO_BEZELS[key];
+  return <BezelShell bezel={bezel} src={src} alt={alt} style={style} hideEmpty={hideEmpty} />;
+}
+
+export function DuoOuter({ src, alt = "", style, hideEmpty }: FrameProps) {
+  return <DuoBezel display="duo-outer" src={src} alt={alt} style={style} hideEmpty={hideEmpty} />;
+}
+
+export function DuoOuterLandscape({ src, alt = "", style, hideEmpty }: FrameProps) {
+  return <DuoBezel display="duo-outer-landscape" src={src} alt={alt} style={style} hideEmpty={hideEmpty} />;
+}
+
+export function DuoInner({ src, alt = "", style, hideEmpty }: FrameProps) {
+  return <DuoBezel display="duo-inner" src={src} alt={alt} style={style} hideEmpty={hideEmpty} />;
+}
+
+export function DuoInnerLandscape({ src, alt = "", style, hideEmpty }: FrameProps) {
+  return <DuoBezel display="duo-inner-landscape" src={src} alt={alt} style={style} hideEmpty={hideEmpty} />;
+}
+
+export function BezelShell({
+  bezel,
+  src,
+  alt = "",
+  style,
+  hideEmpty,
+}: {
+  bezel: BezelGeometry;
+  src: string;
+  alt?: string;
+  style?: React.CSSProperties;
+  hideEmpty?: boolean;
+}) {
+  const resolved = img(src);
+  const { L, T, W, H } = bezel.screen;
+  const { rect, radii } = bezel;
+  // Percent radii relative to the cutout div's own width/height (CSS uses two
+  // different bases), so the corners survive every export scale exactly.
+  const pct = (r: number, base: number) => (r / base) * 100;
+  const rx = radii.map((r) => pct(r, rect.w));
+  const ry = radii.map((r) => pct(r, rect.h));
+  const radius = `${rx[0]}% ${rx[1]}% ${rx[2]}% ${rx[3]}% / ${ry[0]}% ${ry[1]}% ${ry[2]}% ${ry[3]}%`;
+  return (
+    <div style={{ position: "relative", aspectRatio: `${bezel.aspect}`, ...style }}>
+      <img
+        src={img(bezel.file)}
+        alt=""
+        style={{ display: "block", width: "100%", height: "100%" }}
+        draggable={false}
+      />
+      <div
+        style={{
+          position: "absolute",
+          zIndex: 10,
+          overflow: "hidden",
+          left: `${L}%`,
+          top: `${T}%`,
+          width: `${W}%`,
+          height: `${H}%`,
+          background: "#111",
+          borderRadius: radius,
+        }}
+      >
+        {resolved ? (
+          <img
+            src={resolved}
+            alt={alt}
+            style={{ display: "block", width: "100%", height: "100%", objectFit: "contain" }}
+            draggable={false}
+          />
+        ) : hideEmpty ? (
+          <div style={{ width: "100%", height: "100%", background: "#111" }} />
+        ) : (
+          <EmptySlot />
+        )}
+      </div>
+    </div>
+  );
+}
+
+// The secondary element of a "Folded + open" Duo slide draws the phone's other
+// display: on the outer deck it is the open inner display, and on the inner
+// deck it is the closed outer display. slide-canvas picks the frame.

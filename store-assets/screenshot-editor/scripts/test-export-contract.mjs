@@ -9,12 +9,16 @@ import {
   validateRequest,
 } from "./export-contract.mjs";
 
-test("one complete locale produces fifty store images", () => {
+test("one complete locale produces fifty-nine store images", () => {
   const units = buildExportUnits("ka");
-  assert.equal(units.length, 50);
+  assert.equal(units.length, 59);
   assert.equal(units.filter((unit) => unit.device === "iphone").length, 28);
   assert.equal(units.filter((unit) => unit.device === "ipad").length, 14);
   assert.equal(units.filter((unit) => unit.device === "android").length, 7);
+  assert.equal(units.filter((unit) => unit.device === "duo-outer").length, 3);
+  assert.equal(units.filter((unit) => unit.device === "duo-inner").length, 3);
+  assert.equal(units.filter((unit) => unit.device === "store-header").length, 1);
+  assert.equal(units.filter((unit) => unit.device === "store-search").length, 2);
   assert.equal(units.filter((unit) => unit.device === "feature-graphic").length, 1);
   assert.equal(units[0].relativePath, "ka/iphone/1320x2868/01-hero.png");
 });
@@ -43,7 +47,18 @@ test("command arguments have deterministic defaults", () => {
     locale: "ja",
     output: "/tmp/out",
     baseUrl: "http://127.0.0.1:3100",
-    devices: ["iphone", "ipad", "android", "feature-graphic"],
+    devices: [
+      "iphone",
+      "ipad",
+      "android",
+      "duo-outer",
+      "duo-outer-landscape",
+      "duo-inner",
+      "duo-inner-landscape",
+      "store-header",
+      "store-search",
+      "feature-graphic",
+    ],
   });
 });
 
@@ -79,6 +94,7 @@ test("manual CI workflow publishes complete all-locale store drafts", () => {
   assert.match(workflow, /app_store_listing\.py stage/);
   assert.match(workflow, /--metadata-root fastlane\/metadata\/ios/);
   assert.match(workflow, /--screenshots-root fastlane\/screenshots/);
+  assert.match(workflow, /--creatives-root fastlane\/apple-creatives/);
   assert.match(workflow, /bundle exec fastlane ios publish_app_store_listing_draft/);
   assert.match(workflow, /APP_STORE_CONNECT_KEY_ID: \$\{\{ secrets\.APP_STORE_CONNECT_KEY_ID \}\}/);
   assert.match(workflow, /APP_STORE_CONNECT_ISSUER_ID: \$\{\{ secrets\.APP_STORE_CONNECT_ISSUER_ID \}\}/);
@@ -86,6 +102,8 @@ test("manual CI workflow publishes complete all-locale store drafts", () => {
   assert.match(workflow, /App Store locales: 28/);
   assert.match(workflow, /iPhone screenshots: 196/);
   assert.match(workflow, /iPad screenshots: 196/);
-  assert.match(workflow, /Total Apple screenshots: 392/);
+  assert.match(workflow, /iPhone Duo screenshots \(staged, not yet uploaded\): 168/);
+  assert.match(workflow, /App Store creative assets \(staged, not yet uploaded\): 84/);
+  assert.match(workflow, /Uploaded Apple screenshots: 392/);
   assert.doesNotMatch(workflow, /fastlane android release|upload_to_app_store/);
 });

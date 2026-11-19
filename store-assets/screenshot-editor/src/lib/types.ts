@@ -1,6 +1,12 @@
 export type Device =
   | "iphone"
   | "ipad"
+  | "duo-outer"
+  | "duo-outer-landscape"
+  | "duo-inner"
+  | "duo-inner-landscape"
+  | "store-header"
+  | "store-search"
   | "android"
   | "android-7"
   | "android-10"
@@ -19,6 +25,9 @@ export type SlideLayout =
   | "three-devices"    // three layered devices in a collection mosaic
   | "no-device"        // big headline + decorative blob, no device
   | "split-landscape"  // landscape tablets only: caption left + device right
+  | "folded-open"      // iPhone Duo only: closed + open pair at equal height
+  | "store-header"     // App Store creative: product page header asset
+  | "search-results"   // App Store creative: search results asset
   | "feature-graphic"; // 1024×500 banner with icon + name + tagline
 
 // Per-element rect in canvas pixel space. Optional rotation in degrees and zIndex.

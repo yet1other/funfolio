@@ -1,6 +1,17 @@
 import project from "../app-store-screenshots.json" with { type: "json" };
 
-export const SUPPORTED_DEVICES = ["iphone", "ipad", "android", "feature-graphic"];
+export const SUPPORTED_DEVICES = [
+  "iphone",
+  "ipad",
+  "android",
+  "duo-outer",
+  "duo-outer-landscape",
+  "duo-inner",
+  "duo-inner-landscape",
+  "store-header",
+  "store-search",
+  "feature-graphic",
+];
 
 export function shouldIgnoreConsoleError(message, url = "") {
   return message.includes("Failed to load resource") && url.endsWith("/favicon.ico");
@@ -10,6 +21,12 @@ const SIZES = {
   iphone: [[1320, 2868], [1284, 2778], [1206, 2622], [1125, 2436]],
   ipad: [[2064, 2752], [2048, 2732]],
   android: [[1080, 1920]],
+  "duo-outer": [[1398, 2034]],
+  "duo-outer-landscape": [[2034, 1398]],
+  "duo-inner": [[2007, 2853]],
+  "duo-inner-landscape": [[2853, 2007]],
+  "store-header": [[3840, 1646]],
+  "store-search": [[3840, 2560], [1920, 1280]],
   "feature-graphic": [[1024, 500]],
 };
 
@@ -48,8 +65,7 @@ export function parseArguments(argv) {
     locale: "",
     output: "",
     baseUrl: "http://127.0.0.1:3100",
-    devices: [...SUPPORTED_DEVICES],
-  };
+    devices: [...SUPPORTED_DEVICES],  };
   for (let index = 0; index < argv.length; index += 2) {
     const flag = argv[index];
     const value = argv[index + 1];

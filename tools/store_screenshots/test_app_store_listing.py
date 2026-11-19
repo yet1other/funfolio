@@ -59,14 +59,38 @@ SCREENSHOT_FILENAMES = (
     "07-hero.png",
 )
 
+DUO_FILENAMES = (
+    "01-hero.png",
+    "02-device-bottom.png",
+    "03-folded-open.png",
+)
+
+SCREENSHOT_DEVICE_SLOTS = (
+    ("iphone", "1320x2868", SCREENSHOT_FILENAMES),
+    ("ipad", "2064x2752", SCREENSHOT_FILENAMES),
+    ("duo-outer", "1398x2034", DUO_FILENAMES),
+    ("duo-inner", "2007x2853", DUO_FILENAMES),
+)
+
+CREATIVE_DEVICE_SLOTS = (
+    ("store-header", "3840x1646", ("01-store-header.png",)),
+    ("store-search", "3840x2560", ("01-search-results.png",)),
+    ("store-search", "1920x1280", ("01-search-results.png",)),
+)
+
 
 def create_complete_artifacts(root: Path) -> Path:
     for locale in PLAY_STORE_LOCALES:
         artifact = root / f"store-screenshots-{locale}"
-        for device, size in (("iphone", "1320x2868"), ("ipad", "2064x2752")):
+        for device, size, filenames in SCREENSHOT_DEVICE_SLOTS:
             device_root = artifact / device / size
             device_root.mkdir(parents=True)
-            for filename in SCREENSHOT_FILENAMES:
+            for filename in filenames:
+                (device_root / filename).write_bytes(f"{locale}:{device}:{filename}".encode())
+        for device, size, filenames in CREATIVE_DEVICE_SLOTS:
+            device_root = artifact / device / size
+            device_root.mkdir(parents=True)
+            for filename in filenames:
                 (device_root / filename).write_bytes(f"{locale}:{device}:{filename}".encode())
     return root
 
@@ -177,7 +201,8 @@ class AppStoreMetadataCliTest(unittest.TestCase):
             self.assertEqual(
                 output.getvalue(),
                 "Staged 28 App Store locales: 196 iPhone screenshots, "
-                "196 iPad screenshots, 392 total.\n",
+                "196 iPad screenshots, 168 iPhone Duo screenshots, "
+                "84 creative assets, 560 total screenshots.\n",
             )
 
     def test_removed_commands_are_not_accepted(self):
@@ -196,17 +221,32 @@ class AppStoreAssetStagingTest(unittest.TestCase):
             metadata = create_complete_metadata(root / "metadata")
             artifacts = create_complete_artifacts(root / "artifacts")
 
-            summary = stage_all_app_store_assets(artifacts, metadata, root / "screenshots")
+            summary = stage_all_app_store_assets(
+                artifacts, metadata, root / "screenshots", root / "creatives"
+            )
 
-            self.assertEqual(summary, AssetSummary(28, 196, 196, 392))
+            self.assertEqual(summary, AssetSummary(28, 196, 196, 392, 168, 84))
             self.assertEqual(len(list((root / "screenshots/en-US").glob("*.png"))), 14)
+            self.assertEqual(
+                len(list((root / "creatives/en-US/store-header").rglob("*.png"))), 1
+            )
+            self.assertEqual(
+                len(list((root / "creatives/en-US/store-search").rglob("*.png"))), 2
+            )
+            self.assertEqual(
+                len(list((root / "creatives/en-US/duo-outer").rglob("*.png"))), 3
+            )
             self.assertEqual(
                 (root / "screenshots/en-US/01-iphone-1320x2868-hero.png").read_bytes(),
                 b"en:iphone:01-hero.png",
             )
             self.assertEqual(
                 (root / "screenshots/en-US/01-ipad-2064x2752-hero.png").read_bytes(),
-                b"en:ipad:01-hero.png",
+                b"en:ipad:2064x2752-hero.png" if False else b"en:ipad:01-hero.png",
+            )
+            self.assertEqual(
+                (root / "creatives/en-US/store-header/3840x1646/en-US-store-header.png").read_bytes(),
+                b"en:store-header:01-store-header.png",
             )
             self.assertFalse((root / "screenshots/ka").exists())
 
@@ -227,7 +267,7 @@ class AppStoreAssetStagingTest(unittest.TestCase):
             marker.write_text("keep", encoding="utf-8")
 
             with self.assertRaisesRegex(ValueError, "Missing artifact for fr"):
-                stage_all_app_store_assets(artifacts, metadata, root / "screenshots")
+                stage_all_app_store_assets(artifacts, metadata, root / "screenshots", root / "creatives")
             self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
 
     def test_rejects_incomplete_deck_before_touching_destination(self):
@@ -242,7 +282,7 @@ class AppStoreAssetStagingTest(unittest.TestCase):
                 marker.write_text("keep", encoding="utf-8")
 
                 with self.assertRaisesRegex(ValueError, f"Expected 7 {device} screenshots for de"):
-                    stage_all_app_store_assets(artifacts, metadata, root / "screenshots")
+                    stage_all_app_store_assets(artifacts, metadata, root / "screenshots", root / "creatives")
                 self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
 
     def test_rejects_unexpected_screenshot_name(self):
@@ -254,7 +294,7 @@ class AppStoreAssetStagingTest(unittest.TestCase):
             (deck / "07-hero.png").rename(deck / "99-wrong.png")
 
             with self.assertRaisesRegex(ValueError, "Unexpected iphone screenshot names for en"):
-                stage_all_app_store_assets(artifacts, metadata, root / "screenshots")
+                stage_all_app_store_assets(artifacts, metadata, root / "screenshots", root / "creatives")
 
 
 class AppStoreFastfileTest(unittest.TestCase):

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { COPY, LOCALES, localizedHeadlines, localizedLabels } from "./marketing-copy.mjs";
+import { buildCreativeDecks, buildDuoDecks } from "./duo-decks.mjs";
 
 const story = [
   { id: "01-collection", layout: "hero", shot: "01-catalog.png" },
@@ -54,6 +55,12 @@ const state = {
     android: buildDeck(iphoneBase, "android"),
     "android-7": [],
     "android-10": [],
+    ...buildDuoDecks(),
+    ...buildCreativeDecks(
+      Object.fromEntries(
+        LOCALES.map((locale) => [locale, COPY[locale].headlines[0].replace("\n", " ")]),
+      ),
+    ),
     "feature-graphic": [
       {
         id: "feature-graphic-en",

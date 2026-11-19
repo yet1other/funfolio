@@ -79,6 +79,38 @@ for (const locale of expectedLocales) {
   );
 }
 
+for (const device of ["duo-outer", "duo-inner"]) {
+  const slides = project.slidesByDevice[device];
+  assert(Array.isArray(slides) && slides.length === 3, `${device} must contain three slides`);
+  for (const [index, slide] of slides.entries()) {
+    for (const locale of expectedLocales) {
+      assert(
+        typeof slide.label?.[locale] === "string" && slide.label[locale].trim().length > 0,
+        `${device} slide ${index + 1} is missing label.${locale}`,
+      );
+      assert(
+        typeof slide.headline?.[locale] === "string" && slide.headline[locale].trim().length > 0,
+        `${device} slide ${index + 1} is missing headline.${locale}`,
+      );
+    }
+  }
+}
+
+for (const device of ["store-header", "store-search"]) {
+  const slides = project.slidesByDevice[device];
+  assert(Array.isArray(slides) && slides.length === 1, `${device} must contain one slide`);
+  for (const locale of expectedLocales) {
+    assert(
+      typeof slides[0].label?.[locale] === "string" && slides[0].label[locale].trim().length > 0,
+      `${device} is missing label.${locale}`,
+    );
+    assert(
+      typeof slides[0].headline?.[locale] === "string" && slides[0].headline[locale].trim().length > 0,
+      `${device} is missing headline.${locale}`,
+    );
+  }
+}
+
 console.log(
   `Verified complete screenshot copy for ${expectedLocales.length} store-supported locales; ` +
     `${unsupportedByBothStores.join(", ")} remain app-only.`,

@@ -73,11 +73,23 @@ export function Inspector({
   onSelectElement,
 }: Props) {
   const isFeatureGraphic = device === "feature-graphic" || slide.layout === "feature-graphic";
+  const isDuoPortrait = device === "duo-outer" || device === "duo-inner";
+  const isCreativeDevice = device === "store-header" || device === "store-search";
   const isNoDevice = slide.layout === "no-device";
   const layoutValue = device === "feature-graphic" ? "feature-graphic" : slide.layout;
-  const layoutOptions = Object.entries(LAYOUT_LABEL).filter(([layout]) =>
-    device === "feature-graphic" ? layout === "feature-graphic" : layout !== "feature-graphic",
-  );
+  const layoutOptions = Object.entries(LAYOUT_LABEL).filter(([layout]) => {
+    if (device === "feature-graphic") return layout === "feature-graphic";
+    if (isCreativeDevice) return true; // single fixed layout, populated below
+    if (!isDuoPortrait && layout === "folded-open") return false;
+    return (
+      layout !== "feature-graphic" &&
+      layout !== "store-header" &&
+      layout !== "search-results"
+    );
+  });
+  const layoutChoices = isCreativeDevice
+    ? [[device === "store-header" ? "store-header" : "search-results", LAYOUT_LABEL[device]]]
+    : layoutOptions;
   const localeLabel = slide.label?.[locale] ?? "";
   const localeHeadline = slide.headline?.[locale] ?? "";
   // When the active locale is empty, surface the fallback (typically en) as
@@ -98,6 +110,17 @@ export function Inspector({
         layout: "feature-graphic",
         transforms: undefined,
         screenshotSecondary: undefined,
+        screenshotTertiary: undefined,
+      });
+    }
+  }, [device, onChange, slide.layout]);
+
+  React.useEffect(() => {
+    const fixed = device === "store-header" ? "store-header" : device === "store-search" ? "search-results" : undefined;
+    if (fixed && slide.layout !== fixed) {
+      onChange({
+        layout: fixed,
+        transforms: undefined,
         screenshotTertiary: undefined,
       });
     }
@@ -140,7 +163,7 @@ export function Inspector({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {layoutOptions.map(([layout, label]) => (
+              {layoutChoices.map(([layout, label]) => (
                 <SelectItem key={layout} value={layout}>
                   {label}
                 </SelectItem>
@@ -201,6 +224,18 @@ export function Inspector({
           </div>
         )}
 
+        {slide.layout === "folded-open" && (
+          <div className="space-y-1.5">
+            <Label className="text-xs">Open display screenshot</Label>
+            <ScreenshotPicker
+              label="Secondary (open display)"
+              value={slide.screenshotSecondary || ""}
+              locale={locale}
+              onChange={(v) => onChange({ screenshotSecondary: v })}
+            />
+          </div>
+        )}
+
         {slide.layout === "three-devices" && (
           <div className="space-y-1.5">
             <Label className="text-xs">Right device screenshot</Label>
@@ -213,7 +248,7 @@ export function Inspector({
           </div>
         )}
 
-        {!isFeatureGraphic && (
+        {!isFeatureGraphic && !isCreativeDevice && (
           <ElementTransformControls
             slide={slide}
             device={device}

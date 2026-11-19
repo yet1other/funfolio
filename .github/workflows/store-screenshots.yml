@@ -97,7 +97,7 @@ jobs:
           RENDER_SECONDS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["totalSeconds"])' "store-assets/ci-exports/${{ matrix.locale }}/manifest.json")
           echo "### ${{ matrix.locale }} screenshot timing" >> "$GITHUB_STEP_SUMMARY"
           echo "- Complete job: ${JOB_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Rendering 50 PNGs: ${RENDER_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Rendering 59 PNGs: ${RENDER_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload localized screenshot artifact
         uses: actions/upload-artifact@v4
@@ -108,6 +108,11 @@ jobs:
             store-assets/ci-exports/${{ matrix.locale }}/iphone/1320x2868
             store-assets/ci-exports/${{ matrix.locale }}/ipad/2064x2752
             store-assets/ci-exports/${{ matrix.locale }}/android/1080x1920
+            store-assets/ci-exports/${{ matrix.locale }}/duo-outer/1398x2034
+            store-assets/ci-exports/${{ matrix.locale }}/duo-inner/2007x2853
+            store-assets/ci-exports/${{ matrix.locale }}/store-header/3840x1646
+            store-assets/ci-exports/${{ matrix.locale }}/store-search/3840x2560
+            store-assets/ci-exports/${{ matrix.locale }}/store-search/1920x1280
             store-assets/ci-exports/${{ matrix.locale }}/feature-graphic/1024x500
           if-no-files-found: error
           retention-days: 14
@@ -202,6 +207,7 @@ jobs:
           --artifacts-root store-assets/ci-artifacts
           --metadata-root fastlane/metadata/ios
           --screenshots-root fastlane/screenshots
+          --creatives-root fastlane/apple-creatives
 
       - name: Upload App Store listing without sending for review
         run: bundle exec fastlane ios publish_app_store_listing_draft
@@ -212,5 +218,7 @@ jobs:
           echo "- App Store locales: 28" >> "$GITHUB_STEP_SUMMARY"
           echo "- iPhone screenshots: 196" >> "$GITHUB_STEP_SUMMARY"
           echo "- iPad screenshots: 196" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Total Apple screenshots: 392" >> "$GITHUB_STEP_SUMMARY"
+          echo "- iPhone Duo screenshots (staged, not yet uploaded): 168" >> "$GITHUB_STEP_SUMMARY"
+          echo "- App Store creative assets (staged, not yet uploaded): 84" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Uploaded Apple screenshots: 392" >> "$GITHUB_STEP_SUMMARY"
           echo "- Review status: not submitted for review" >> "$GITHUB_STEP_SUMMARY"
