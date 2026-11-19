@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="chess_moves_count">
+        <item quantity="one">%dটি চাল</item>
+        <item quantity="other">%dটি চাল</item>
+    </plural>
+</resources>

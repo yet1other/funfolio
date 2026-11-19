@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="chess_moves_count">
+        <item quantity="one">%d ruch</item>
+        <item quantity="few">%d ruchy</item>
+        <item quantity="many">%d ruchów</item>
+        <item quantity="other">%d ruchu</item>
+    </plural>
+</resources>

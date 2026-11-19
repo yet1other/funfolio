@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="chess_moves_count">
+        <item quantity="zero">%d نقلة</item>
+        <item quantity="one">نقلة واحدة (%d)</item>
+        <item quantity="two">نقلتان (%d)</item>
+        <item quantity="few">%d نقلات</item>
+        <item quantity="many">%d نقلة</item>
+        <item quantity="other">%d نقلة</item>
+    </plural>
+</resources>

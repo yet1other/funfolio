@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="chess_moves_count">
+        <item quantity="other">%d步</item>
+    </plural>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="chess_moves_count">
+        <item quantity="one">%d mutare</item>
+        <item quantity="few">%d mutări</item>
+        <item quantity="other">%d de mutări</item>
+    </plural>
+</resources>
