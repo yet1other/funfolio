@@ -1,6 +1,7 @@
 package ge.yet.game.dominoes.ui.screen.root
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,10 +15,24 @@ import ge.yet.game.dominoes.domain.model.DominoesSetup
 import ge.yet.game.dominoes.generated.resources.MR
 import ge.yet.game.dominoes.generated.resources.dominoes_mode_tab
 import ge.yet.game.dominoes.generated.resources.dominoes_opponents
+import ge.yet.game.dominoes.ui.placeholder.DominoesPlaceholderScreen
+import ge.yet.game.dominoes.ui.placeholder.MatchResultPlaceholder
+import ge.yet.game.dominoes.ui.placeholder.RoundResultPlaceholder
 
+/**
+ * The active child's screen. The screens are the temporary `ui/placeholder` ones until the
+ * UI port, which draws the table under the result panel.
+ */
 @Composable
 internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier) {
-    Box(modifier = modifier)
+    val stack by component.stack.subscribeAsState()
+    Box(modifier) {
+        when (val active = stack.active.instance) {
+            is RootComponent.Child.Game -> DominoesPlaceholderScreen(active.component, Modifier.fillMaxSize())
+            is RootComponent.Child.RoundResult -> RoundResultPlaceholder(active.component, Modifier.fillMaxSize())
+            is RootComponent.Child.MatchResult -> MatchResultPlaceholder(active.component, Modifier.fillMaxSize())
+        }
+    }
 }
 
 internal const val TopBarLabelTag = "dominoes_top_bar_label"
