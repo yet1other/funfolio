@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">落ちてくるピースを積んでラインを消そう。</string>
+    <string name="fallingblocks_score_label">スコア</string>
+    <string name="fallingblocks_best_label">ベスト</string>
+    <string name="fallingblocks_level_label">レベル</string>
+    <string name="fallingblocks_lines_label">ライン</string>
+    <string name="fallingblocks_next_label">ネクスト</string>
+    <string name="fallingblocks_board_description">Falling Blocksの盤面。スコア%1$d、レベル%2$d、ライン%3$d。</string>
+    <string name="fallingblocks_tutorial_tap">盤面をタップして回転</string>
+    <string name="fallingblocks_tutorial_move">横にドラッグして移動</string>
+    <string name="fallingblocks_tutorial_soft_drop">ゆっくり下にドラッグしてソフトドロップ</string>
+    <string name="fallingblocks_tutorial_hard_drop">下にはじいてハードドロップ</string>
+    <string name="fallingblocks_tutorial_progress">ステップ %1$d/4</string>
+    <string name="fallingblocks_game_over_title">ゲームオーバー</string>
+    <string name="fallingblocks_result_board_description">最終盤面、埋まったマス%1$d。</string>
+    <string name="fallingblocks_try_again_action">もう一度</string>
+    <string name="fallingblocks_new_game_action">新しいゲーム</string>
+    <string name="fallingblocks_advertisement_suffix">広告</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Складайте падаючі фігури й очищайте лінії.</string>
+    <string name="fallingblocks_score_label">Рахунок</string>
+    <string name="fallingblocks_best_label">Рекорд</string>
+    <string name="fallingblocks_level_label">Рівень</string>
+    <string name="fallingblocks_lines_label">Лінії</string>
+    <string name="fallingblocks_next_label">Далі</string>
+    <string name="fallingblocks_board_description">Поле Falling Blocks. Рахунок %1$d, рівень %2$d, ліній %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Торкніться поля, щоб повернути</string>
+    <string name="fallingblocks_tutorial_move">Ведіть убік, щоб зсунути</string>
+    <string name="fallingblocks_tutorial_soft_drop">Повільно ведіть донизу, щоб прискорити падіння</string>
+    <string name="fallingblocks_tutorial_hard_drop">Різко змахніть донизу, щоб скинути</string>
+    <string name="fallingblocks_tutorial_progress">Крок %1$d з 4</string>
+    <string name="fallingblocks_game_over_title">Гру закінчено</string>
+    <string name="fallingblocks_result_board_description">Підсумкове поле, зайнято клітинок: %1$d.</string>
+    <string name="fallingblocks_try_again_action">Ще раз</string>
+    <string name="fallingblocks_new_game_action">Нова гра</string>
+    <string name="fallingblocks_advertisement_suffix">Реклама</string>
+</resources>

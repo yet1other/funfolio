@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">गिरते टुकड़ों को जमाएँ और लाइनें साफ़ करें.</string>
+    <string name="fallingblocks_score_label">स्कोर</string>
+    <string name="fallingblocks_best_label">बेस्ट</string>
+    <string name="fallingblocks_level_label">स्तर</string>
+    <string name="fallingblocks_lines_label">लाइनें</string>
+    <string name="fallingblocks_next_label">अगला</string>
+    <string name="fallingblocks_board_description">Falling Blocks बोर्ड. स्कोर %1$d, स्तर %2$d, लाइनें %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">घुमाने के लिए बोर्ड पर टैप करें</string>
+    <string name="fallingblocks_tutorial_move">खिसकाने के लिए बगल में खींचें</string>
+    <string name="fallingblocks_tutorial_soft_drop">तेज़ गिराने के लिए धीरे से नीचे खींचें</string>
+    <string name="fallingblocks_tutorial_hard_drop">तुरंत गिराने के लिए नीचे स्वाइप करें</string>
+    <string name="fallingblocks_tutorial_progress">चरण %1$d / 4</string>
+    <string name="fallingblocks_game_over_title">गेम ख़त्म</string>
+    <string name="fallingblocks_result_board_description">आख़िरी बोर्ड, %1$d भरे खाने.</string>
+    <string name="fallingblocks_try_again_action">फिर कोशिश करें</string>
+    <string name="fallingblocks_new_game_action">नया गेम</string>
+    <string name="fallingblocks_advertisement_suffix">विज्ञापन</string>
+</resources>

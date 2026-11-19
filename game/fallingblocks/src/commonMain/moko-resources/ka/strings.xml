@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">დააწყვეთ ჩამოვარდნილი ფიგურები და გაასუფთავეთ ხაზები.</string>
+    <string name="fallingblocks_score_label">ქულა</string>
+    <string name="fallingblocks_best_label">რეკორდი</string>
+    <string name="fallingblocks_level_label">დონე</string>
+    <string name="fallingblocks_lines_label">ხაზები</string>
+    <string name="fallingblocks_next_label">შემდეგი</string>
+    <string name="fallingblocks_board_description">Falling Blocks-ის დაფა. ქულა %1$d, დონე %2$d, ხაზები %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">შესატრიალებლად შეეხეთ დაფას</string>
+    <string name="fallingblocks_tutorial_move">გადასაადგილებლად გადაათრიეთ გვერდზე</string>
+    <string name="fallingblocks_tutorial_soft_drop">ნელა ჩაათრიეთ ქვემოთ დასაჩქარებლად</string>
+    <string name="fallingblocks_tutorial_hard_drop">სწრაფად გაუსვით ქვემოთ ჩამოსაგდებად</string>
+    <string name="fallingblocks_tutorial_progress">ნაბიჯი %1$d / 4</string>
+    <string name="fallingblocks_game_over_title">თამაში დასრულდა</string>
+    <string name="fallingblocks_result_board_description">საბოლოო დაფა, დაკავებული უჯრები: %1$d.</string>
+    <string name="fallingblocks_try_again_action">თავიდან</string>
+    <string name="fallingblocks_new_game_action">ახალი თამაში</string>
+    <string name="fallingblocks_advertisement_suffix">რეკლამა</string>
+</resources>

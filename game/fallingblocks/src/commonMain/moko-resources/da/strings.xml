@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Stabl faldende brikker og ryd rækker.</string>
+    <string name="fallingblocks_score_label">Point</string>
+    <string name="fallingblocks_best_label">Rekord</string>
+    <string name="fallingblocks_level_label">Niveau</string>
+    <string name="fallingblocks_lines_label">Rækker</string>
+    <string name="fallingblocks_next_label">Næste</string>
+    <string name="fallingblocks_board_description">Falling Blocks-bræt. Point %1$d, niveau %2$d, rækker %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Tryk på feltet for at dreje</string>
+    <string name="fallingblocks_tutorial_move">Træk til siden for at flytte</string>
+    <string name="fallingblocks_tutorial_soft_drop">Træk langsomt ned for at falde hurtigere</string>
+    <string name="fallingblocks_tutorial_hard_drop">Svirp ned for at slippe</string>
+    <string name="fallingblocks_tutorial_progress">Trin %1$d af 4</string>
+    <string name="fallingblocks_game_over_title">Spillet er slut</string>
+    <string name="fallingblocks_result_board_description">Slutbræt med %1$d optagne felter.</string>
+    <string name="fallingblocks_try_again_action">Prøv igen</string>
+    <string name="fallingblocks_new_game_action">Nyt spil</string>
+    <string name="fallingblocks_advertisement_suffix">Reklame</string>
+</resources>

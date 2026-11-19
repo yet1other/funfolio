@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Кулаган фигураларды тизип, саптарды тазалаңыз.</string>
+    <string name="fallingblocks_score_label">Упай</string>
+    <string name="fallingblocks_best_label">Рекорд</string>
+    <string name="fallingblocks_level_label">Деңгээл</string>
+    <string name="fallingblocks_lines_label">Саптар</string>
+    <string name="fallingblocks_next_label">Кийинки</string>
+    <string name="fallingblocks_board_description">Falling Blocks талаасы. Упай %1$d, деңгээл %2$d, саптар %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Буруу үчүн талааны басыңыз</string>
+    <string name="fallingblocks_tutorial_move">Жылдыруу үчүн капталга сүйрөңүз</string>
+    <string name="fallingblocks_tutorial_soft_drop">Тездетүү үчүн ылдый акырын сүйрөңүз</string>
+    <string name="fallingblocks_tutorial_hard_drop">Таштоо үчүн ылдый тез сүрүңүз</string>
+    <string name="fallingblocks_tutorial_progress">%1$d-кадам / 4</string>
+    <string name="fallingblocks_game_over_title">Оюн бүттү</string>
+    <string name="fallingblocks_result_board_description">Акыркы талаа, толгон клетка: %1$d.</string>
+    <string name="fallingblocks_try_again_action">Кайрадан</string>
+    <string name="fallingblocks_new_game_action">Жаңы оюн</string>
+    <string name="fallingblocks_advertisement_suffix">Жарнама</string>
+</resources>

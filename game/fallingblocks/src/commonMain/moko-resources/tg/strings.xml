@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Шаклҳои афтандаро чинед ва сатрҳоро тоза кунед.</string>
+    <string name="fallingblocks_score_label">Хол</string>
+    <string name="fallingblocks_best_label">Рекорд</string>
+    <string name="fallingblocks_level_label">Сатҳ</string>
+    <string name="fallingblocks_lines_label">Сатрҳо</string>
+    <string name="fallingblocks_next_label">Навбатӣ</string>
+    <string name="fallingblocks_board_description">Майдони Falling Blocks. Хол %1$d, сатҳ %2$d, сатрҳо %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Барои гардондан майдонро пахш кунед</string>
+    <string name="fallingblocks_tutorial_move">Барои ҷунбондан ба паҳлу кашед</string>
+    <string name="fallingblocks_tutorial_soft_drop">Барои тезонидан оҳиста ба поён кашед</string>
+    <string name="fallingblocks_tutorial_hard_drop">Барои партофтан зуд ба поён лағжонед</string>
+    <string name="fallingblocks_tutorial_progress">Қадами %1$d аз 4</string>
+    <string name="fallingblocks_game_over_title">Бозӣ тамом шуд</string>
+    <string name="fallingblocks_result_board_description">Майдони ниҳоӣ, хонаҳои пур: %1$d.</string>
+    <string name="fallingblocks_try_again_action">Аз нав</string>
+    <string name="fallingblocks_new_game_action">Бозии нав</string>
+    <string name="fallingblocks_advertisement_suffix">Реклама</string>
+</resources>

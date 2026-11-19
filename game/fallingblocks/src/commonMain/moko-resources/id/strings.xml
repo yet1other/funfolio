@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Tumpuk kepingan yang jatuh dan hapus baris.</string>
+    <string name="fallingblocks_score_label">Skor</string>
+    <string name="fallingblocks_best_label">Terbaik</string>
+    <string name="fallingblocks_level_label">Level</string>
+    <string name="fallingblocks_lines_label">Baris</string>
+    <string name="fallingblocks_next_label">Berikut</string>
+    <string name="fallingblocks_board_description">Papan Falling Blocks. Skor %1$d, level %2$d, baris %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Ketuk papan untuk memutar</string>
+    <string name="fallingblocks_tutorial_move">Seret ke samping untuk memindah</string>
+    <string name="fallingblocks_tutorial_soft_drop">Seret pelan ke bawah untuk mempercepat</string>
+    <string name="fallingblocks_tutorial_hard_drop">Usap cepat ke bawah untuk menjatuhkan</string>
+    <string name="fallingblocks_tutorial_progress">Langkah %1$d dari 4</string>
+    <string name="fallingblocks_game_over_title">Permainan selesai</string>
+    <string name="fallingblocks_result_board_description">Papan akhir dengan %1$d sel terisi.</string>
+    <string name="fallingblocks_try_again_action">Coba lagi</string>
+    <string name="fallingblocks_new_game_action">Game baru</string>
+    <string name="fallingblocks_advertisement_suffix">Iklan</string>
+</resources>

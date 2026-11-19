@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">堆叠下落的方块，消除整行。</string>
+    <string name="fallingblocks_score_label">得分</string>
+    <string name="fallingblocks_best_label">最高</string>
+    <string name="fallingblocks_level_label">等级</string>
+    <string name="fallingblocks_lines_label">行数</string>
+    <string name="fallingblocks_next_label">下一个</string>
+    <string name="fallingblocks_board_description">Falling Blocks 场地。得分%1$d，等级%2$d，行数%3$d。</string>
+    <string name="fallingblocks_tutorial_tap">点按场地旋转</string>
+    <string name="fallingblocks_tutorial_move">左右拖动移动</string>
+    <string name="fallingblocks_tutorial_soft_drop">慢慢向下拖动加速下落</string>
+    <string name="fallingblocks_tutorial_hard_drop">快速下滑直接落下</string>
+    <string name="fallingblocks_tutorial_progress">第%1$d步，共4步</string>
+    <string name="fallingblocks_game_over_title">游戏结束</string>
+    <string name="fallingblocks_result_board_description">最终场地，已占%1$d格。</string>
+    <string name="fallingblocks_try_again_action">再试一次</string>
+    <string name="fallingblocks_new_game_action">新游戏</string>
+    <string name="fallingblocks_advertisement_suffix">广告</string>
+</resources>

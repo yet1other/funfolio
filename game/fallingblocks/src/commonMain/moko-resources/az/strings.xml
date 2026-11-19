@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Düşən fiqurları yığın və xətləri təmizləyin.</string>
+    <string name="fallingblocks_score_label">Xal</string>
+    <string name="fallingblocks_best_label">Rekord</string>
+    <string name="fallingblocks_level_label">Səviyyə</string>
+    <string name="fallingblocks_lines_label">Xətlər</string>
+    <string name="fallingblocks_next_label">Növbəti</string>
+    <string name="fallingblocks_board_description">Falling Blocks sahəsi. Xal %1$d, səviyyə %2$d, xətlər %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Döndərmək üçün sahəyə toxunun</string>
+    <string name="fallingblocks_tutorial_move">Hərəkət etdirmək üçün yana sürüşdürün</string>
+    <string name="fallingblocks_tutorial_soft_drop">Sürətləndirmək üçün yavaşca aşağı sürüşdürün</string>
+    <string name="fallingblocks_tutorial_hard_drop">Atmaq üçün sürətlə aşağı sürüşdürün</string>
+    <string name="fallingblocks_tutorial_progress">Addım %1$d / 4</string>
+    <string name="fallingblocks_game_over_title">Oyun bitdi</string>
+    <string name="fallingblocks_result_board_description">%1$d dolu xanası olan son sahə.</string>
+    <string name="fallingblocks_try_again_action">Yenidən</string>
+    <string name="fallingblocks_new_game_action">Yeni oyun</string>
+    <string name="fallingblocks_advertisement_suffix">Reklam</string>
+</resources>

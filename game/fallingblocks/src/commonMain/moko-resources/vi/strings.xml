@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Xếp các khối rơi và xóa hàng.</string>
+    <string name="fallingblocks_score_label">Điểm</string>
+    <string name="fallingblocks_best_label">Kỷ lục</string>
+    <string name="fallingblocks_level_label">Cấp</string>
+    <string name="fallingblocks_lines_label">Hàng</string>
+    <string name="fallingblocks_next_label">Tiếp</string>
+    <string name="fallingblocks_board_description">Bảng Falling Blocks. Điểm %1$d, cấp %2$d, hàng %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Chạm vào bảng để xoay</string>
+    <string name="fallingblocks_tutorial_move">Kéo sang bên để di chuyển</string>
+    <string name="fallingblocks_tutorial_soft_drop">Kéo chậm xuống để rơi nhanh hơn</string>
+    <string name="fallingblocks_tutorial_hard_drop">Vuốt nhanh xuống để thả ngay</string>
+    <string name="fallingblocks_tutorial_progress">Bước %1$d/4</string>
+    <string name="fallingblocks_game_over_title">Hết ván</string>
+    <string name="fallingblocks_result_board_description">Bảng cuối với %1$d ô đã lấp.</string>
+    <string name="fallingblocks_try_again_action">Thử lại</string>
+    <string name="fallingblocks_new_game_action">Ván mới</string>
+    <string name="fallingblocks_advertisement_suffix">Quảng cáo</string>
+</resources>

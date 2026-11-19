@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Stapla fallande bitar och rensa rader.</string>
+    <string name="fallingblocks_score_label">Poäng</string>
+    <string name="fallingblocks_best_label">Rekord</string>
+    <string name="fallingblocks_level_label">Nivå</string>
+    <string name="fallingblocks_lines_label">Rader</string>
+    <string name="fallingblocks_next_label">Nästa</string>
+    <string name="fallingblocks_board_description">Falling Blocks-plan. Poäng %1$d, nivå %2$d, rader %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Tryck på planen för att rotera</string>
+    <string name="fallingblocks_tutorial_move">Dra åt sidan för att flytta</string>
+    <string name="fallingblocks_tutorial_soft_drop">Dra långsamt nedåt för att falla snabbare</string>
+    <string name="fallingblocks_tutorial_hard_drop">Svep nedåt för att släppa</string>
+    <string name="fallingblocks_tutorial_progress">Steg %1$d av 4</string>
+    <string name="fallingblocks_game_over_title">Spelet är slut</string>
+    <string name="fallingblocks_result_board_description">Slutplan med %1$d fyllda rutor.</string>
+    <string name="fallingblocks_try_again_action">Försök igen</string>
+    <string name="fallingblocks_new_game_action">Nytt spel</string>
+    <string name="fallingblocks_advertisement_suffix">Annons</string>
+</resources>

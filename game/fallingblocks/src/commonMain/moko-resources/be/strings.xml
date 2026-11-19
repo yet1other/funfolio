@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Складвайце фігуры, што падаюць, і ачышчайце лініі.</string>
+    <string name="fallingblocks_score_label">Лік</string>
+    <string name="fallingblocks_best_label">Рэкорд</string>
+    <string name="fallingblocks_level_label">Узровень</string>
+    <string name="fallingblocks_lines_label">Лініі</string>
+    <string name="fallingblocks_next_label">Далей</string>
+    <string name="fallingblocks_board_description">Поле Falling Blocks. Лік %1$d, узровень %2$d, ліній %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Націсніце на поле, каб павярнуць</string>
+    <string name="fallingblocks_tutorial_move">Вядзіце ўбок, каб зрушыць</string>
+    <string name="fallingblocks_tutorial_soft_drop">Павольна вядзіце ўніз, каб паскорыць падзенне</string>
+    <string name="fallingblocks_tutorial_hard_drop">Рэзка змахніце ўніз, каб скінуць</string>
+    <string name="fallingblocks_tutorial_progress">Крок %1$d з 4</string>
+    <string name="fallingblocks_game_over_title">Гульня скончана</string>
+    <string name="fallingblocks_result_board_description">Выніковае поле, занята клетак: %1$d.</string>
+    <string name="fallingblocks_try_again_action">Яшчэ раз</string>
+    <string name="fallingblocks_new_game_action">Новая гульня</string>
+    <string name="fallingblocks_advertisement_suffix">Рэклама</string>
+</resources>

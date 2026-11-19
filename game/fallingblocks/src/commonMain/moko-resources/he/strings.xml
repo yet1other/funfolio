@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">ערמו חלקים נופלים ונקו שורות.</string>
+    <string name="fallingblocks_score_label">ניקוד</string>
+    <string name="fallingblocks_best_label">שיא</string>
+    <string name="fallingblocks_level_label">רמה</string>
+    <string name="fallingblocks_lines_label">שורות</string>
+    <string name="fallingblocks_next_label">הבא</string>
+    <string name="fallingblocks_board_description">לוח Falling Blocks. ניקוד %1$d, רמה %2$d, שורות %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">הקישו על הלוח כדי לסובב</string>
+    <string name="fallingblocks_tutorial_move">גררו הצידה כדי להזיז</string>
+    <string name="fallingblocks_tutorial_soft_drop">גררו לאט למטה כדי להאיץ</string>
+    <string name="fallingblocks_tutorial_hard_drop">החליקו מהר למטה כדי להפיל</string>
+    <string name="fallingblocks_tutorial_progress">שלב %1$d מתוך 4</string>
+    <string name="fallingblocks_game_over_title">המשחק נגמר</string>
+    <string name="fallingblocks_result_board_description">לוח סופי עם %1$d משבצות תפוסות.</string>
+    <string name="fallingblocks_try_again_action">נסו שוב</string>
+    <string name="fallingblocks_new_game_action">משחק חדש</string>
+    <string name="fallingblocks_advertisement_suffix">פרסומת</string>
+</resources>

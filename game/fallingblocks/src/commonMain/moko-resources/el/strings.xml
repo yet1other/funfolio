@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Στοίβαξε τα κομμάτια που πέφτουν και καθάρισε γραμμές.</string>
+    <string name="fallingblocks_score_label">Σκορ</string>
+    <string name="fallingblocks_best_label">Ρεκόρ</string>
+    <string name="fallingblocks_level_label">Επίπεδο</string>
+    <string name="fallingblocks_lines_label">Γραμμές</string>
+    <string name="fallingblocks_next_label">Επόμενο</string>
+    <string name="fallingblocks_board_description">Ταμπλό Falling Blocks. Σκορ %1$d, επίπεδο %2$d, γραμμές %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Πάτησε το ταμπλό για περιστροφή</string>
+    <string name="fallingblocks_tutorial_move">Σύρε στο πλάι για μετακίνηση</string>
+    <string name="fallingblocks_tutorial_soft_drop">Σύρε αργά προς τα κάτω για πιο γρήγορη πτώση</string>
+    <string name="fallingblocks_tutorial_hard_drop">Σύρε γρήγορα προς τα κάτω για άμεση πτώση</string>
+    <string name="fallingblocks_tutorial_progress">Βήμα %1$d από 4</string>
+    <string name="fallingblocks_game_over_title">Τέλος παιχνιδιού</string>
+    <string name="fallingblocks_result_board_description">Τελικό ταμπλό με %1$d κατειλημμένα κελιά.</string>
+    <string name="fallingblocks_try_again_action">Ξανά</string>
+    <string name="fallingblocks_new_game_action">Νέο παιχνίδι</string>
+    <string name="fallingblocks_advertisement_suffix">Διαφήμιση</string>
+</resources>

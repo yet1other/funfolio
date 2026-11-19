@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">떨어지는 조각을 쌓고 줄을 지우세요.</string>
+    <string name="fallingblocks_score_label">점수</string>
+    <string name="fallingblocks_best_label">최고</string>
+    <string name="fallingblocks_level_label">레벨</string>
+    <string name="fallingblocks_lines_label">줄</string>
+    <string name="fallingblocks_next_label">다음</string>
+    <string name="fallingblocks_board_description">Falling Blocks 보드. 점수 %1$d, 레벨 %2$d, 줄 %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">보드를 탭해 회전</string>
+    <string name="fallingblocks_tutorial_move">옆으로 드래그해 이동</string>
+    <string name="fallingblocks_tutorial_soft_drop">천천히 아래로 드래그해 소프트 드롭</string>
+    <string name="fallingblocks_tutorial_hard_drop">아래로 튕겨 하드 드롭</string>
+    <string name="fallingblocks_tutorial_progress">%1$d/4단계</string>
+    <string name="fallingblocks_game_over_title">게임 종료</string>
+    <string name="fallingblocks_result_board_description">칸 %1$d개가 찬 최종 보드.</string>
+    <string name="fallingblocks_try_again_action">다시 하기</string>
+    <string name="fallingblocks_new_game_action">새 게임</string>
+    <string name="fallingblocks_advertisement_suffix">광고</string>
+</resources>

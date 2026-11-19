@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">ซ้อนชิ้นที่ร่วงลงมาและเคลียร์แถว</string>
+    <string name="fallingblocks_score_label">คะแนน</string>
+    <string name="fallingblocks_best_label">ดีที่สุด</string>
+    <string name="fallingblocks_level_label">ระดับ</string>
+    <string name="fallingblocks_lines_label">แถว</string>
+    <string name="fallingblocks_next_label">ถัดไป</string>
+    <string name="fallingblocks_board_description">กระดาน Falling Blocks คะแนน %1$d ระดับ %2$d แถว %3$d</string>
+    <string name="fallingblocks_tutorial_tap">แตะกระดานเพื่อหมุน</string>
+    <string name="fallingblocks_tutorial_move">ลากไปด้านข้างเพื่อย้าย</string>
+    <string name="fallingblocks_tutorial_soft_drop">ลากลงช้าๆ เพื่อให้ตกเร็วขึ้น</string>
+    <string name="fallingblocks_tutorial_hard_drop">ปัดลงเร็วๆ เพื่อทิ้งทันที</string>
+    <string name="fallingblocks_tutorial_progress">ขั้นที่ %1$d จาก 4</string>
+    <string name="fallingblocks_game_over_title">จบเกม</string>
+    <string name="fallingblocks_result_board_description">กระดานสุดท้าย มี %1$d ช่องที่เต็ม</string>
+    <string name="fallingblocks_try_again_action">ลองอีกครั้ง</string>
+    <string name="fallingblocks_new_game_action">เกมใหม่</string>
+    <string name="fallingblocks_advertisement_suffix">โฆษณา</string>
+</resources>

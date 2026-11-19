@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Stivuiește piesele care cad și golește linii.</string>
+    <string name="fallingblocks_score_label">Scor</string>
+    <string name="fallingblocks_best_label">Record</string>
+    <string name="fallingblocks_level_label">Nivel</string>
+    <string name="fallingblocks_lines_label">Linii</string>
+    <string name="fallingblocks_next_label">Următoarea</string>
+    <string name="fallingblocks_board_description">Tabla Falling Blocks. Scor %1$d, nivel %2$d, linii %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Atinge tabla pentru a roti</string>
+    <string name="fallingblocks_tutorial_move">Trage lateral pentru a muta</string>
+    <string name="fallingblocks_tutorial_soft_drop">Trage încet în jos pentru a grăbi căderea</string>
+    <string name="fallingblocks_tutorial_hard_drop">Glisează rapid în jos pentru cădere instantă</string>
+    <string name="fallingblocks_tutorial_progress">Pasul %1$d din 4</string>
+    <string name="fallingblocks_game_over_title">Joc terminat</string>
+    <string name="fallingblocks_result_board_description">Tabla finală cu %1$d celule ocupate.</string>
+    <string name="fallingblocks_try_again_action">Încearcă iar</string>
+    <string name="fallingblocks_new_game_action">Joc nou</string>
+    <string name="fallingblocks_advertisement_suffix">Reclamă</string>
+</resources>

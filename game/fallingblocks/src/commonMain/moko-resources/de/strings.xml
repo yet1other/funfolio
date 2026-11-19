@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Staple fallende Teile und räume Reihen ab.</string>
+    <string name="fallingblocks_score_label">Punkte</string>
+    <string name="fallingblocks_best_label">Best</string>
+    <string name="fallingblocks_level_label">Level</string>
+    <string name="fallingblocks_lines_label">Reihen</string>
+    <string name="fallingblocks_next_label">Nächstes</string>
+    <string name="fallingblocks_board_description">Falling-Blocks-Feld. Punkte %1$d, Level %2$d, Reihen %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Tippe auf das Feld zum Drehen</string>
+    <string name="fallingblocks_tutorial_move">Zur Seite ziehen zum Bewegen</string>
+    <string name="fallingblocks_tutorial_soft_drop">Langsam nach unten ziehen für schnelleren Fall</string>
+    <string name="fallingblocks_tutorial_hard_drop">Nach unten wischen zum sofortigen Fallen</string>
+    <string name="fallingblocks_tutorial_progress">Schritt %1$d von 4</string>
+    <string name="fallingblocks_game_over_title">Spiel vorbei</string>
+    <string name="fallingblocks_result_board_description">Endstand mit %1$d belegten Feldern.</string>
+    <string name="fallingblocks_try_again_action">Nochmal</string>
+    <string name="fallingblocks_new_game_action">Neues Spiel</string>
+    <string name="fallingblocks_advertisement_suffix">Werbung</string>
+</resources>

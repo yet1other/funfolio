@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Empilhe as peças que caem e limpe linhas.</string>
+    <string name="fallingblocks_score_label">Pontos</string>
+    <string name="fallingblocks_best_label">Recorde</string>
+    <string name="fallingblocks_level_label">Nível</string>
+    <string name="fallingblocks_lines_label">Linhas</string>
+    <string name="fallingblocks_next_label">Próxima</string>
+    <string name="fallingblocks_board_description">Tabuleiro do Falling Blocks. Pontos %1$d, nível %2$d, linhas %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Toque no campo para girar</string>
+    <string name="fallingblocks_tutorial_move">Arraste para o lado para mover</string>
+    <string name="fallingblocks_tutorial_soft_drop">Arraste devagar para baixo para acelerar</string>
+    <string name="fallingblocks_tutorial_hard_drop">Deslize rápido para baixo para soltar</string>
+    <string name="fallingblocks_tutorial_progress">Passo %1$d de 4</string>
+    <string name="fallingblocks_game_over_title">Fim de jogo</string>
+    <string name="fallingblocks_result_board_description">Tabuleiro final com %1$d casas ocupadas.</string>
+    <string name="fallingblocks_try_again_action">Tentar de novo</string>
+    <string name="fallingblocks_new_game_action">Novo jogo</string>
+    <string name="fallingblocks_advertisement_suffix">Anúncio</string>
+</resources>

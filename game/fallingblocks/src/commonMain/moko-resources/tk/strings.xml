@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Gaçýan şekilleri üýşüriň we setirleri arassalaň.</string>
+    <string name="fallingblocks_score_label">Utuk</string>
+    <string name="fallingblocks_best_label">Rekord</string>
+    <string name="fallingblocks_level_label">Dereje</string>
+    <string name="fallingblocks_lines_label">Setirler</string>
+    <string name="fallingblocks_next_label">Indiki</string>
+    <string name="fallingblocks_board_description">Falling Blocks meýdany. Utuk %1$d, dereje %2$d, setir %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Öwürmek üçin meýdana basyň</string>
+    <string name="fallingblocks_tutorial_move">Süýşürmek üçin gapdala çekiň</string>
+    <string name="fallingblocks_tutorial_soft_drop">Çaltlandyrmak üçin aşak ýuwaşja çekiň</string>
+    <string name="fallingblocks_tutorial_hard_drop">Taşlamak üçin aşak çalt süýşüriň</string>
+    <string name="fallingblocks_tutorial_progress">%1$d-nji ädim / 4</string>
+    <string name="fallingblocks_game_over_title">Oýun gutardy</string>
+    <string name="fallingblocks_result_board_description">Soňky meýdan, dolan öýjük: %1$d.</string>
+    <string name="fallingblocks_try_again_action">Täzeden</string>
+    <string name="fallingblocks_new_game_action">Täze oýun</string>
+    <string name="fallingblocks_advertisement_suffix">Mahabat</string>
+</resources>

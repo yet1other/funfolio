@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">كدّس القطع المتساقطة وامسح الصفوف.</string>
+    <string name="fallingblocks_score_label">النقاط</string>
+    <string name="fallingblocks_best_label">الأفضل</string>
+    <string name="fallingblocks_level_label">المستوى</string>
+    <string name="fallingblocks_lines_label">الصفوف</string>
+    <string name="fallingblocks_next_label">التالي</string>
+    <string name="fallingblocks_board_description">لوحة Falling Blocks. النقاط %1$d، المستوى %2$d، الصفوف %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">المس اللوحة للتدوير</string>
+    <string name="fallingblocks_tutorial_move">اسحب جانبًا للتحريك</string>
+    <string name="fallingblocks_tutorial_soft_drop">اسحب ببطء لأسفل لتسريع السقوط</string>
+    <string name="fallingblocks_tutorial_hard_drop">مرّر بسرعة لأسفل للإسقاط الفوري</string>
+    <string name="fallingblocks_tutorial_progress">الخطوة %1$d من 4</string>
+    <string name="fallingblocks_game_over_title">انتهت اللعبة</string>
+    <string name="fallingblocks_result_board_description">اللوحة النهائية فيها %1$d خانة مشغولة.</string>
+    <string name="fallingblocks_try_again_action">حاول مجددًا</string>
+    <string name="fallingblocks_new_game_action">لعبة جديدة</string>
+    <string name="fallingblocks_advertisement_suffix">إعلان</string>
+</resources>

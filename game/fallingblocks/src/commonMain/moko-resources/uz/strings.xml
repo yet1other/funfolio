@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Tushayotgan shakllarni taxlang va qatorlarni tozalang.</string>
+    <string name="fallingblocks_score_label">Ochko</string>
+    <string name="fallingblocks_best_label">Rekord</string>
+    <string name="fallingblocks_level_label">Daraja</string>
+    <string name="fallingblocks_lines_label">Qatorlar</string>
+    <string name="fallingblocks_next_label">Keyingi</string>
+    <string name="fallingblocks_board_description">Falling Blocks maydoni. Ochko %1$d, daraja %2$d, qatorlar %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Aylantirish uchun maydonga bosing</string>
+    <string name="fallingblocks_tutorial_move">Siljitish uchun yonga torting</string>
+    <string name="fallingblocks_tutorial_soft_drop">Tezlashtirish uchun pastga sekin torting</string>
+    <string name="fallingblocks_tutorial_hard_drop">Tashlash uchun pastga tez suring</string>
+    <string name="fallingblocks_tutorial_progress">%1$d-qadam / 4</string>
+    <string name="fallingblocks_game_over_title">O‘yin tugadi</string>
+    <string name="fallingblocks_result_board_description">Yakuniy maydon, to‘lgan katak: %1$d.</string>
+    <string name="fallingblocks_try_again_action">Qaytadan</string>
+    <string name="fallingblocks_new_game_action">Yangi o‘yin</string>
+    <string name="fallingblocks_advertisement_suffix">Reklama</string>
+</resources>

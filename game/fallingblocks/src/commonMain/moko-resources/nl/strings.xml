@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Stapel vallende blokken en maak rijen vol.</string>
+    <string name="fallingblocks_score_label">Score</string>
+    <string name="fallingblocks_best_label">Record</string>
+    <string name="fallingblocks_level_label">Level</string>
+    <string name="fallingblocks_lines_label">Rijen</string>
+    <string name="fallingblocks_next_label">Volgende</string>
+    <string name="fallingblocks_board_description">Falling Blocks-veld. Score %1$d, level %2$d, rijen %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Tik op het veld om te draaien</string>
+    <string name="fallingblocks_tutorial_move">Sleep opzij om te verplaatsen</string>
+    <string name="fallingblocks_tutorial_soft_drop">Sleep langzaam omlaag om sneller te vallen</string>
+    <string name="fallingblocks_tutorial_hard_drop">Veeg snel omlaag om direct te laten vallen</string>
+    <string name="fallingblocks_tutorial_progress">Stap %1$d van 4</string>
+    <string name="fallingblocks_game_over_title">Game over</string>
+    <string name="fallingblocks_result_board_description">Eindveld met %1$d bezette vakjes.</string>
+    <string name="fallingblocks_try_again_action">Opnieuw</string>
+    <string name="fallingblocks_new_game_action">Nieuw spel</string>
+    <string name="fallingblocks_advertisement_suffix">Advertentie</string>
+</resources>

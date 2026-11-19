@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallingblocks_miniapp_title">Falling Blocks</string>
+    <string name="fallingblocks_miniapp_description">Rakd egymásra a hulló elemeket, és tüntess el sorokat.</string>
+    <string name="fallingblocks_score_label">Pont</string>
+    <string name="fallingblocks_best_label">Rekord</string>
+    <string name="fallingblocks_level_label">Szint</string>
+    <string name="fallingblocks_lines_label">Sorok</string>
+    <string name="fallingblocks_next_label">Következő</string>
+    <string name="fallingblocks_board_description">Falling Blocks-pálya. Pont %1$d, szint %2$d, sorok %3$d.</string>
+    <string name="fallingblocks_tutorial_tap">Koppints a pályára a forgatáshoz</string>
+    <string name="fallingblocks_tutorial_move">Húzd oldalra a mozgatáshoz</string>
+    <string name="fallingblocks_tutorial_soft_drop">Húzd lassan lefelé a gyorsabb eséshez</string>
+    <string name="fallingblocks_tutorial_hard_drop">Söpörj lefelé a ledobáshoz</string>
+    <string name="fallingblocks_tutorial_progress">%1$d. lépés / 4</string>
+    <string name="fallingblocks_game_over_title">Vége a játéknak</string>
+    <string name="fallingblocks_result_board_description">Végső pálya %1$d foglalt mezővel.</string>
+    <string name="fallingblocks_try_again_action">Újra</string>
+    <string name="fallingblocks_new_game_action">Új játék</string>
+    <string name="fallingblocks_advertisement_suffix">Hirdetés</string>
+</resources>
