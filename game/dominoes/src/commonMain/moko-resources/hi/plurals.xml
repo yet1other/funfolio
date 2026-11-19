@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d प्रतिद्वंद्वी</item>
+        <item quantity="other">%d प्रतिद्वंद्वी</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d टाइल</item>
+        <item quantity="other">%d टाइलें</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d अंक</item>
+        <item quantity="other">%d अंक</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">ढेर, %d टाइल</item>
+        <item quantity="other">ढेर, %d टाइलें</item>
+    </plural>
+</resources>

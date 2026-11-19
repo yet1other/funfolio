@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d αντίπαλος</item>
+        <item quantity="other">%d αντίπαλοι</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d πλακίδιο</item>
+        <item quantity="other">%d πλακίδια</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d πόντος</item>
+        <item quantity="other">%d πόντοι</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Στοίβα, %d πλακίδιο</item>
+        <item quantity="other">Στοίβα, %d πλακίδια</item>
+    </plural>
+</resources>

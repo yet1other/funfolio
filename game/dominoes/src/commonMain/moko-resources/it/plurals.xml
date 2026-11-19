@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d avversario</item>
+        <item quantity="other">%d avversari</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d tessera</item>
+        <item quantity="other">%d tessere</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d punto</item>
+        <item quantity="other">%d punti</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Mazzo, %d tessera</item>
+        <item quantity="other">Mazzo, %d tessere</item>
+    </plural>
+</resources>

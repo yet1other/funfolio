@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d adversar</item>
+        <item quantity="few">%d adversari</item>
+        <item quantity="other">%d de adversari</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d piesă</item>
+        <item quantity="few">%d piese</item>
+        <item quantity="other">%d de piese</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d punct</item>
+        <item quantity="few">%d puncte</item>
+        <item quantity="other">%d de puncte</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Rezervă, %d piesă</item>
+        <item quantity="few">Rezervă, %d piese</item>
+        <item quantity="other">Rezervă, %d de piese</item>
+    </plural>
+</resources>

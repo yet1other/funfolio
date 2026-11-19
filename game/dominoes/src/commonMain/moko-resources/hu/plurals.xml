@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d ellenfél</item>
+        <item quantity="other">%d ellenfél</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d kő</item>
+        <item quantity="other">%d kő</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d pont</item>
+        <item quantity="other">%d pont</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Készlet, %d kő</item>
+        <item quantity="other">Készlet, %d kő</item>
+    </plural>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d rywal</item>
+        <item quantity="few">%d rywali</item>
+        <item quantity="many">%d rywali</item>
+        <item quantity="other">%d rywala</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d kostka</item>
+        <item quantity="few">%d kostki</item>
+        <item quantity="many">%d kostek</item>
+        <item quantity="other">%d kostki</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d punkt</item>
+        <item quantity="few">%d punkty</item>
+        <item quantity="many">%d punktów</item>
+        <item quantity="other">%d punktu</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Pula, %d kostka</item>
+        <item quantity="few">Pula, %d kostki</item>
+        <item quantity="many">Pula, %d kostek</item>
+        <item quantity="other">Pula, %d kostki</item>
+    </plural>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d қарсылас</item>
+        <item quantity="other">%d қарсылас</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d тас</item>
+        <item quantity="other">%d тас</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d ұпай</item>
+        <item quantity="other">%d ұпай</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Базар, %d тас</item>
+        <item quantity="other">Базар, %d тас</item>
+    </plural>
+</resources>

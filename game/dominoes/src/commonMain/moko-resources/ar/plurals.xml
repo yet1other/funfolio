@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="zero">%d خصم</item>
+        <item quantity="one">خصم واحد (%d)</item>
+        <item quantity="two">خصمان (%d)</item>
+        <item quantity="few">%d خصوم</item>
+        <item quantity="many">%d خصمًا</item>
+        <item quantity="other">%d خصم</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="zero">%d حجر</item>
+        <item quantity="one">حجر واحد (%d)</item>
+        <item quantity="two">حجران (%d)</item>
+        <item quantity="few">%d أحجار</item>
+        <item quantity="many">%d حجرًا</item>
+        <item quantity="other">%d حجر</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="zero">%d نقطة</item>
+        <item quantity="one">نقطة واحدة (%d)</item>
+        <item quantity="two">نقطتان (%d)</item>
+        <item quantity="few">%d نقاط</item>
+        <item quantity="many">%d نقطة</item>
+        <item quantity="other">%d نقطة</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="zero">المخزن، %d حجر</item>
+        <item quantity="one">المخزن، حجر واحد (%d)</item>
+        <item quantity="two">المخزن، حجران (%d)</item>
+        <item quantity="few">المخزن، %d أحجار</item>
+        <item quantity="many">المخزن، %d حجرًا</item>
+        <item quantity="other">المخزن، %d حجر</item>
+    </plural>
+</resources>

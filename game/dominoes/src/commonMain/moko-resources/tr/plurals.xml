@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d rakip</item>
+        <item quantity="other">%d rakip</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d taş</item>
+        <item quantity="other">%d taş</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d puan</item>
+        <item quantity="other">%d puan</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Yığın, %d taş</item>
+        <item quantity="other">Yığın, %d taş</item>
+    </plural>
+</resources>

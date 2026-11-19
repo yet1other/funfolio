@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="other">%d đối thủ</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="other">%d quân</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="other">%d điểm</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="other">Nọc, %d quân</item>
+    </plural>
+</resources>

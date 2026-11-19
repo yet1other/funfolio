@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d garşydaş</item>
+        <item quantity="other">%d garşydaş</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d daş</item>
+        <item quantity="other">%d daş</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d utuk</item>
+        <item quantity="other">%d utuk</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Bazar, %d daş</item>
+        <item quantity="other">Bazar, %d daş</item>
+    </plural>
+</resources>

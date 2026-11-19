@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="other">%d lawan</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="other">%d kartu</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="other">%d poin</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="other">Tumpukan, %d kartu</item>
+    </plural>
+</resources>

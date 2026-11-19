@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d adversário</item>
+        <item quantity="other">%d adversários</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d peça</item>
+        <item quantity="other">%d peças</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d ponto</item>
+        <item quantity="other">%d pontos</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Monte, %d peça</item>
+        <item quantity="other">Monte, %d peças</item>
+    </plural>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d сапернік</item>
+        <item quantity="few">%d сапернікі</item>
+        <item quantity="many">%d сапернікаў</item>
+        <item quantity="other">%d саперніка</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d костка</item>
+        <item quantity="few">%d косткі</item>
+        <item quantity="many">%d костак</item>
+        <item quantity="other">%d косткі</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d ачко</item>
+        <item quantity="few">%d ачкі</item>
+        <item quantity="many">%d ачкоў</item>
+        <item quantity="other">%d ачка</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Базар, %d костка</item>
+        <item quantity="few">Базар, %d косткі</item>
+        <item quantity="many">Базар, %d костак</item>
+        <item quantity="other">Базар, %d косткі</item>
+    </plural>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">יריב אחד (%d)</item>
+        <item quantity="two">%d יריבים</item>
+        <item quantity="other">%d יריבים</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">אבן אחת (%d)</item>
+        <item quantity="two">%d אבנים</item>
+        <item quantity="other">%d אבנים</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">נקודה אחת (%d)</item>
+        <item quantity="two">%d נקודות</item>
+        <item quantity="other">%d נקודות</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">קופה, אבן אחת (%d)</item>
+        <item quantity="two">קופה, %d אבנים</item>
+        <item quantity="other">קופה, %d אבנים</item>
+    </plural>
+</resources>

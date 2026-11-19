@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d მოწინააღმდეგე</item>
+        <item quantity="other">%d მოწინააღმდეგე</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d ქვა</item>
+        <item quantity="other">%d ქვა</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d ქულა</item>
+        <item quantity="other">%d ქულა</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">ბაზარი, %d ქვა</item>
+        <item quantity="other">ბაზარი, %d ქვა</item>
+    </plural>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d մրցակից</item>
+        <item quantity="other">%d մրցակից</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d քար</item>
+        <item quantity="other">%d քար</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d միավոր</item>
+        <item quantity="other">%d միավոր</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Բազար, %d քար</item>
+        <item quantity="other">Բազար, %d քար</item>
+    </plural>
+</resources>

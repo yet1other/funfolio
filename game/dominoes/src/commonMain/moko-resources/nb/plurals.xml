@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d motstander</item>
+        <item quantity="other">%d motstandere</item>
+    </plural>
+    <plural name="dominoes_tiles">
+        <item quantity="one">%d brikke</item>
+        <item quantity="other">%d brikker</item>
+    </plural>
+    <plural name="dominoes_points">
+        <item quantity="one">%d poeng</item>
+        <item quantity="other">%d poeng</item>
+    </plural>
+    <plural name="dominoes_boneyard_node">
+        <item quantity="one">Pott, %d brikke</item>
+        <item quantity="other">Pott, %d brikker</item>
+    </plural>
+</resources>
