@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="dominoes_opponents">
+        <item quantity="one">%d opponent</item>
+        <item quantity="other">%d opponents</item>
+    </plural>
+</resources>

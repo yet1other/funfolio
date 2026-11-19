@@ -1,4 +1,5 @@
 <resources>
     <string name="dominoes_miniapp_title">Dominoes</string>
-    <string name="dominoes_miniapp_description">Dominoes mini-app</string>
+    <string name="dominoes_miniapp_description">The Draw game to 100 against one to three AI players.</string>
+    <string name="dominoes_mode_tab">%1$s · level %2$d</string>
 </resources>
