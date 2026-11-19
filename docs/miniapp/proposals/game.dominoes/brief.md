@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-18
 **Phase:** Design proposal (canvas "Funfolio Table Games"); owner review pending
-**Shipping status:** NOT ALLOWLISTED
+**Shipping status:** Allowlisted by the owner on 2026-11-19
 **Next decision:** The owner confirms that v1 has AI opponents only (no two players on one device).
 
 The owner rules from Chess and Checkers apply here:

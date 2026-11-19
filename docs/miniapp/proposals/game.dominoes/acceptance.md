@@ -1,6 +1,6 @@
 # Dominoes acceptance record
 
-**MiniApp:** `game.dominoes` (`:game:dominoes`) · **Branch:** `feat/game-dominoes` · **Shipping status:** NOT ALLOWLISTED
+**MiniApp:** `game.dominoes` (`:game:dominoes`) · **Branch:** `feat/game-dominoes` · **Shipping status:** Allowlisted by the owner on 2026-11-19
 
 **Scope of this record:** the business logic (rules, `RuleSet` seam, AI, store, components,
 persistence, audio seam, placeholder screen) on `feat/game-dominoes`, and the presentation (the

@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-18
 **Phase:** Design proposal (canvas "Funfolio Table Games"); owner review pending
-**Shipping status:** NOT ALLOWLISTED
+**Shipping status:** Allowlisted by the owner on 2026-11-18
 **Next decision:** The owner confirms the v1 scope: no doubling cube and no match play.
 
 ## Owner overrides (2026-11-18)

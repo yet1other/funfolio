@@ -41,7 +41,7 @@ The brief's open questions use the brief's recommendations:
 4. Block scoring: the lowest hand scores the sum of all other hands' pips.
 5. Only the Draw game in v1. Keep the rules behind a `RuleSet` seam for
    Block and All Fives in v2.
-6. Dominoes stays **off the allowlist** until the owner reviews it.
+6. Dominoes was off the allowlist until the owner reviewed it. The owner added it on 2026-11-19.
 
 ## Lessons from Backgammon (every prompt repeats the ones it needs)
 

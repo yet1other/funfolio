@@ -1,6 +1,6 @@
 # Backgammon acceptance record
 
-**MiniApp:** `game.backgammon` (`:game:backgammon`) · **Branch:** `feat/game-backgammon` · **Shipping status:** NOT ALLOWLISTED
+**MiniApp:** `game.backgammon` (`:game:backgammon`) · **Branch:** `feat/game-backgammon` · **Shipping status:** Allowlisted by the owner on 2026-11-18
 
 **Scope of this record:** the business logic (rules port, adapter, AI, store, components,
 persistence, audio seam) on `feat/game-backgammon`, and the presentation (the canvas
