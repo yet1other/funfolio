@@ -61,7 +61,21 @@ Statuses: passed, failed, blocked, not-run.
 | Moments: new-match sheet, round result, match result with the outlined stamp, "Start a new match?" dialog | `NewMatchSheet`, `DominoesRoundResultPanel`, `DominoesMatchResultPanel`, `NewMatchDialog`; renders 02, 09a, 09b | passed |
 | Accessibility: hand, table tiles, ends, boneyard, seats and the rail as one node; polite play announcements; 200% type | `DominoesAccessibilityTest` (3) | passed |
 | No replay after recreation | `DominoesTableReplayTest` (a recreated table is pixel-identical to the settled one 100 ms later; it fails when `rememberFreshEvent` stops de-duplicating, checked once by hand) | passed |
-| Real host on the iPhone Duo | See "Real-host check" below | see below |
+| Real host on the iPhone Duo | See "Real-host check" below | passed (one landscape bug found and fixed after the build; see below) |
+
+**Real-host check (iPhone Duo simulator)**
+
+- A temporary allowlist entry in `settings.gradle.kts` (reverted after the build, never committed);
+  `xcodebuild` Debug for the simulator; the owner's linkage-package, `.swiftpm-locks` and Xcode
+  `Package.resolved` files had identical checksums before and after.
+- Open (landscape inner display): the new-match sheet over a dealt table; Deal; Kip "Thinking"
+  with its bar and the acting outline; the first-match tutorial (tile and end spotlights, finger,
+  Skip); a drag of 6|4 onto the ringed right end; Kip's reply tinted; tap-tap of 6|3 (lift, ticks,
+  ring) onto the right end. The mat fills the height and the panel keeps 280 dp.
+- Closed (outer display, portrait): the same table, rows stacked from the top, state kept.
+- Found there: in landscape the tally rail had no height inside the panel, so the note line drew
+  over it. Fixed (the rail is 28 dp in the panel too) and checked in the landscape renders; the app
+  was not rebuilt for the Duo after the fix.
 
 **Remaining differences from the canvas**
 
