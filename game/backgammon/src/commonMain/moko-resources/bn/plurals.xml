@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">%d পয়েন্ট</item>
+        <item quantity="other">%d পয়েন্ট</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">%1$dটি %2$s ঘুঁটি</item>
+        <item quantity="other">%1$dটি %2$s ঘুঁটি</item>
+    </plural>
+</resources>

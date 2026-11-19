@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">%d अंक</item>
+        <item quantity="other">%d अंक</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">%2$s: %1$d गोटी</item>
+        <item quantity="other">%2$s: %1$d गोटियाँ</item>
+    </plural>
+</resources>

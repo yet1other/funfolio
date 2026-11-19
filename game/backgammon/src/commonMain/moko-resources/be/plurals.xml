@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">%d ачко</item>
+        <item quantity="few">%d ачкі</item>
+        <item quantity="many">%d ачкоў</item>
+        <item quantity="other">%d ачка</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">%1$d шашка (%2$s)</item>
+        <item quantity="few">%1$d шашкі (%2$s)</item>
+        <item quantity="many">%1$d шашак (%2$s)</item>
+        <item quantity="other">%1$d шашкі (%2$s)</item>
+    </plural>
+</resources>

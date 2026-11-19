@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="zero">%d نقطة</item>
+        <item quantity="one">نقطة واحدة (%d)</item>
+        <item quantity="two">نقطتان (%d)</item>
+        <item quantity="few">%d نقاط</item>
+        <item quantity="many">%d نقطة</item>
+        <item quantity="other">%d نقطة</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="zero">%2$s: %1$d قطعة</item>
+        <item quantity="one">%2$s: قطعة واحدة (%1$d)</item>
+        <item quantity="two">%2$s: قطعتان (%1$d)</item>
+        <item quantity="few">%2$s: %1$d قطع</item>
+        <item quantity="many">%2$s: %1$d قطعة</item>
+        <item quantity="other">%2$s: %1$d قطعة</item>
+    </plural>
+</resources>

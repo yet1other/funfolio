@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">נקודה אחת (%d)</item>
+        <item quantity="two">%d נקודות</item>
+        <item quantity="other">%d נקודות</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">אבן אחת של %2$s (%1$d)</item>
+        <item quantity="two">%1$d אבנים של %2$s</item>
+        <item quantity="other">%1$d אבנים של %2$s</item>
+    </plural>
+</resources>

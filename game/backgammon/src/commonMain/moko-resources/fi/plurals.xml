@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">%d piste</item>
+        <item quantity="other">%d pistettä</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">%1$d nappula (%2$s)</item>
+        <item quantity="other">%1$d nappulaa (%2$s)</item>
+    </plural>
+</resources>

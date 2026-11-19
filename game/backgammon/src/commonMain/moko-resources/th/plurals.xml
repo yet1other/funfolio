@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="other">%d แต้ม</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="other">หมาก%2$s %1$d ตัว</item>
+    </plural>
+</resources>

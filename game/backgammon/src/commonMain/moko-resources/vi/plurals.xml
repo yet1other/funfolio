@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="other">%d điểm</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="other">%1$d quân %2$s</item>
+    </plural>
+</resources>

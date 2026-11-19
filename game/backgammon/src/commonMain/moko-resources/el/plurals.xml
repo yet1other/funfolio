@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="backgammon_points">
+        <item quantity="one">%d πόντος</item>
+        <item quantity="other">%d πόντοι</item>
+    </plural>
+    <plural name="backgammon_checkers">
+        <item quantity="one">%1$d πούλι (%2$s)</item>
+        <item quantity="other">%1$d πούλια (%2$s)</item>
+    </plural>
+</resources>
