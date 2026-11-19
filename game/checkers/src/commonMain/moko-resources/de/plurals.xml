@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d Zug</item>
+        <item quantity="other">%d Züge</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">noch %d Stein</item>
+        <item quantity="other">noch %d Steine</item>
+    </plural>
+</resources>

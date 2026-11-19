@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d ruch</item>
+        <item quantity="few">%d ruchy</item>
+        <item quantity="many">%d ruchów</item>
+        <item quantity="other">%d ruchu</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">został %d pionek</item>
+        <item quantity="few">zostały %d pionki</item>
+        <item quantity="many">zostało %d pionków</item>
+        <item quantity="other">zostało %d pionka</item>
+    </plural>
+</resources>

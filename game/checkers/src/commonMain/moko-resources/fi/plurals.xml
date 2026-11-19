@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d siirto</item>
+        <item quantity="other">%d siirtoa</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">%d nappula jäljellä</item>
+        <item quantity="other">%d nappulaa jäljellä</item>
+    </plural>
+</resources>

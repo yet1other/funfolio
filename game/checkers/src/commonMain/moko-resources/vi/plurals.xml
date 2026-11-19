@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="other">%d nước</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="other">còn %d quân</item>
+    </plural>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d სვლა</item>
+        <item quantity="other">%d სვლა</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">დარჩა %d ქვა</item>
+        <item quantity="other">დარჩა %d ქვა</item>
+    </plural>
+</resources>

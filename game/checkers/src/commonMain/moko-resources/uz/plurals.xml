@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d yurish</item>
+        <item quantity="other">%d yurish</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">%d shashka qoldi</item>
+        <item quantity="other">%d shashka qoldi</item>
+    </plural>
+</resources>

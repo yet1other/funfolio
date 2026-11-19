@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">מסע אחד (%d)</item>
+        <item quantity="two">%d מסעים</item>
+        <item quantity="other">%d מסעים</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">נותרה אבן אחת (%d)</item>
+        <item quantity="two">נותרו %d אבנים</item>
+        <item quantity="other">נותרו %d אבנים</item>
+    </plural>
+</resources>

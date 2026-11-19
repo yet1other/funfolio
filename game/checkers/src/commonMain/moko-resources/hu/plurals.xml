@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d lépés</item>
+        <item quantity="other">%d lépés</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">%d korong maradt</item>
+        <item quantity="other">%d korong maradt</item>
+    </plural>
+</resources>

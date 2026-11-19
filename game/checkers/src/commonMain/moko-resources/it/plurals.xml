@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d mossa</item>
+        <item quantity="other">%d mosse</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">resta %d pedina</item>
+        <item quantity="other">restano %d pedine</item>
+    </plural>
+</resources>

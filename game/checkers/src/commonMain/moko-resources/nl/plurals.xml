@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d zet</item>
+        <item quantity="other">%d zetten</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">nog %d schijf</item>
+        <item quantity="other">nog %d schijven</item>
+    </plural>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="zero">%d نقلة</item>
+        <item quantity="one">نقلة واحدة (%d)</item>
+        <item quantity="two">نقلتان (%d)</item>
+        <item quantity="few">%d نقلات</item>
+        <item quantity="many">%d نقلة</item>
+        <item quantity="other">%d نقلة</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="zero">بقي %d حجر</item>
+        <item quantity="one">بقي حجر واحد (%d)</item>
+        <item quantity="two">بقي حجران (%d)</item>
+        <item quantity="few">بقيت %d أحجار</item>
+        <item quantity="many">بقي %d حجرًا</item>
+        <item quantity="other">بقي %d حجر</item>
+    </plural>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="checkers_moves_count">
+        <item quantity="one">%d ход</item>
+        <item quantity="few">%d хады</item>
+        <item quantity="many">%d хадоў</item>
+        <item quantity="other">%d хода</item>
+    </plural>
+    <plural name="checkers_pieces_left">
+        <item quantity="one">засталася %d шашка</item>
+        <item quantity="few">засталося %d шашкі</item>
+        <item quantity="many">засталося %d шашак</item>
+        <item quantity="other">засталося %d шашкі</item>
+    </plural>
+</resources>
