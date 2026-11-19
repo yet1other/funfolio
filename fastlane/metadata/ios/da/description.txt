@@ -1,20 +1,29 @@
-Én app. En voksende verden af puslespil.
+Én app. En voksende verden af puslespil og brætspil.
 
-Funfolio samler rolige og gennemtænkte spil ét sted. Start en hurtig udfordring, prøv en ny strategi, og skift spil, når du har lyst.
+Funfolio samler afslappende, gennemtænkte spil ét sted. Løs et hurtigt puslespil, sæt dig til et klassisk brætspil, og skift spil, når du vil.
 
 SPIL PÅ DIN MÅDE
-• Ryd linjer og form brættet i Block Blast
-• Kombinér brikker og nå højere tal i 2048
-• Slip og flet frugter i fysikpuslespillet Fruit Merge
-• Opdag flere puslespil, mens samlingen vokser
+• Block Blast: placér blokke og ryd rækker
+• 2048: kombinér fliser og jag højere tal
+• Fruit Merge: slip og flet frugter i et legende fysikpuslespil
+• Falling Blocks: stabl faldende brikker og ryd rækker
+• Skak: det tidløse strategispil
+• Dam: russisk dam på brættet med 8 × 8 felter
+• Backgammon: slå med terningerne og før dine brikker hjem
+• Domino: trækspillet til 100 point
+
+Skak, Dam, Backgammon og Domino har hver fem AI-niveauer, fra Nybegynder til Ekspert. Skak, Dam og Backgammon har også en tilstand for to spillere på samme enhed.
 
 TIL ETHVERT ØJEBLIK
-• Korte runder, der er nemme at starte
-• Enkel styring med tilfredsstillende respons
+• Korte spil, der er nemme at starte
+• Enkel styring med tilfredsstillende feedback
 • Personlige rekorder og gemte fremskridt
-• Spil offline, uanset hvor du er
-• En ren og rolig brugerflade
+• Spil offline, hvor du end er
+• En ren, rolig brugerflade, der holder fokus på spillet
 
-Uanset om du foretrækker blokke, tal, fletning eller logiske udfordringer, giver Funfolio dig en voksende samling uden en separat app til hvert spil.
+Uanset om du kan lide blokpuslespil, talspil, fletspil eller klassiske brætspil, giver Funfolio dig en voksende samling uden at fylde telefonen med separate apps.
 
-Vælg et spil, og find dit næste yndlingspuslespil.
+Vælg et spil, slå dig ned, og find din næste favorit.
+
+OPEN SOURCE, BYGGET TIL AT VOKSE
+Funfolio er open source. Alle kan bygge og foreslå et nyt spil; vedligeholderne gennemgår hvert bidrag, før det kommer med i samlingen. Udforsk projektet på GitHub, og vær med til at forme, hvad der kommer næste gang.

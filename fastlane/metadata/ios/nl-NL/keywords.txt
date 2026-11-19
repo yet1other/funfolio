@@ -1,1 +1,1 @@
-puzzel,blokken,getallen,samenvoegen,funfolio,strategie,offline,ontspannen
+dammen,backgammon,domino,puzzel,blokken,getallen,samenvoegen,strategie,offline,ontspannen

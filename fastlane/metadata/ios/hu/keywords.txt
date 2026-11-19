@@ -1,1 +1,1 @@
-puzzle,blokkok,számok,egyesítés,logika,stratégia,offline,nyugodt
+dáma,ostábla,dominó,blokkok,számok,egyesítés,logika,stratégia,offline,nyugodt,társasjáték

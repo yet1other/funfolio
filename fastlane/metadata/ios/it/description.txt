@@ -1,20 +1,29 @@
-Una sola app. Un mondo di puzzle in continua crescita.
+Un’app. Un mondo di puzzle e giochi da tavolo che continua a crescere.
 
-Funfolio riunisce giochi rilassanti e ragionati in un unico posto. Inizia una partita veloce, prova nuove strategie e cambia gioco quando vuoi.
+Funfolio riunisce giochi rilassanti e ragionati in un unico posto. Risolvi un puzzle veloce, siediti per un classico da tavolo e cambia gioco quando vuoi.
 
-GIOCA A MODO TUO
-• Completa le linee e organizza la griglia in Block Blast
-• Unisci le tessere e raggiungi numeri più alti in 2048
-• Lascia cadere e fondi la frutta nel puzzle fisico Fruit Merge
-• Scopri nuovi puzzle mentre la raccolta cresce
+GIOCA COME VUOI
+• Block Blast: incastra i blocchi e completa le righe
+• 2048: combina le tessere e punta a numeri sempre più alti
+• Fruit Merge: lascia cadere e unisci la frutta in un divertente puzzle fisico
+• Falling Blocks: impila i pezzi che cadono e completa le righe
+• Scacchi: il gioco di strategia senza tempo
+• Dama: la dama russa sulla scacchiera 8 × 8
+• Backgammon: lancia i dadi e porta a casa le tue pedine
+• Domino: il gioco con pesca a 100 punti
+
+Scacchi, Dama, Backgammon e Domino hanno ciascuno cinque livelli di IA, da Principiante a Esperto. Scacchi, Dama e Backgammon offrono anche una modalità per due giocatori sullo stesso dispositivo.
 
 PER OGNI MOMENTO
-• Partite rapide e facili da iniziare
-• Comandi semplici e risposte soddisfacenti
+• Partite brevi e facili da iniziare
+• Comandi semplici con un riscontro appagante
 • Record personali e progressi salvati
-• Gioca offline ovunque
-• Un’interfaccia pulita e tranquilla
+• Gioca offline ovunque tu sia
+• Un’interfaccia pulita e calma che mette il gioco al centro
 
-Blocchi, numeri, fusioni o sfide logiche: Funfolio offre una raccolta crescente senza riempire il telefono di app separate.
+Che tu ami i puzzle a blocchi, i giochi di numeri, i giochi di fusione o i classici da tavolo, Funfolio ti offre una raccolta in crescita senza riempire il telefono di app separate.
 
-Scegli un gioco e trova il tuo prossimo puzzle preferito.
+Scegli un gioco, mettiti comodo e trova il tuo prossimo preferito.
+
+OPEN SOURCE, FATTO PER CRESCERE
+Funfolio è open source. Chiunque può creare e proporre un nuovo gioco; i maintainer esaminano ogni contributo prima che entri nella raccolta. Scopri il progetto su GitHub e aiuta a decidere cosa verrà dopo.

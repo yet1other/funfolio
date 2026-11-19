@@ -1,20 +1,29 @@
-En app. En växande värld av pusselspel.
+En app. En växande värld av pussel och brädspel.
 
-Funfolio samlar lugna och genomtänkta spel på ett ställe. Starta en snabb utmaning, prova en ny strategi och byt spel när du vill.
+Funfolio samlar avkopplande, genomtänkta spel på ett ställe. Lös ett snabbt pussel, slå dig ner med ett klassiskt brädspel och byt spel när du vill.
 
 SPELA PÅ DITT SÄTT
-• Fyll rader och forma brädet i Block Blast
-• Slå ihop brickor och nå högre tal i 2048
-• Släpp och slå ihop frukter i fysikpusslet Fruit Merge
-• Upptäck nya pusselspel medan samlingen växer
+• Block Blast: passa in block och rensa rader
+• 2048: kombinera brickor och jaga högre tal
+• Fruit Merge: släpp och slå ihop frukt i ett lekfullt fysikpussel
+• Falling Blocks: stapla fallande bitar och rensa rader
+• Schack: det tidlösa strategispelet
+• Dam: rysk dam på brädet med 8 × 8 rutor
+• Backgammon: slå tärningarna och för hem dina brickor
+• Domino: dragspelet till 100 poäng
+
+Schack, Dam, Backgammon och Domino har var och en fem AI-nivåer, från Nybörjare till Expert. Schack, Dam och Backgammon har också ett läge för två spelare på samma enhet.
 
 FÖR VARJE STUND
-• Korta omgångar som är enkla att starta
-• Enkel styrning med tillfredsställande respons
+• Korta omgångar som är lätta att starta
+• Enkla kontroller med tillfredsställande respons
 • Personliga rekord och sparade framsteg
 • Spela offline var du än är
-• Ett rent och lugnt gränssnitt
+• Ett rent, lugnt gränssnitt som håller fokus på spelet
 
-Oavsett om du gillar block, siffror, sammanslagning eller logiska utmaningar ger Funfolio dig en växande samling utan en separat app för varje spel.
+Oavsett om du gillar blockpussel, sifferspel, sammanslagningsspel eller klassiska brädspel ger Funfolio dig en växande samling utan att fylla telefonen med separata appar.
 
-Välj ett spel och hitta ditt nästa favoritpussel.
+Välj ett spel, slå dig ner och hitta din nästa favorit.
+
+ÖPPEN KÄLLKOD, BYGGT FÖR ATT VÄXA
+Funfolio har öppen källkod. Vem som helst kan bygga och föreslå ett nytt spel; ansvariga utvecklare granskar varje bidrag innan det ansluter till samlingen. Utforska projektet på GitHub och var med och forma det som kommer härnäst.

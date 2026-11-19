@@ -1,20 +1,29 @@
-Yksi sovellus. Kasvava maailma pulmapelejä.
+Yksi sovellus. Kasvava maailma pulmia ja lautapelejä.
 
-Funfolio kokoaa rauhalliset ja oivaltavat pelit yhteen paikkaan. Aloita nopea haaste, kokeile uutta strategiaa ja vaihda peliä milloin haluat.
+Funfolio kokoaa rauhalliset ja harkitut pelit yhteen paikkaan. Ratkaise nopea pulma, uppoudu klassiseen lautapeliin ja vaihda peliä milloin haluat.
 
 PELAA OMALLA TAVALLASI
-• Täytä rivejä ja muotoile pelilautaa Block Blastissa
-• Yhdistä laattoja ja tavoittele suurempia lukuja 2048:ssa
-• Pudota ja yhdistä hedelmiä Fruit Mergen fysiikkapulmassa
-• Löydä uusia pulmapelejä kokoelman kasvaessa
+• Block Blast: sovita palikat ja tyhjennä rivejä
+• 2048: yhdistä laattoja ja tavoittele suurempia lukuja
+• Fruit Merge: pudota ja yhdistä hedelmiä leikkisässä fysiikkapulmassa
+• Falling Blocks: pinoa putoavat palat ja tyhjennä rivejä
+• Shakki: ajaton strategiapeli
+• Tammi: venäläinen tammi 8 × 8 -laudalla
+• Backgammon: heitä noppia ja vie nappulasi kotiin
+• Domino: nostopeli sataan pisteeseen
+
+Shakissa, Tammessa, Backgammonissa ja Dominossa on kussakin viisi tekoälytasoa Aloittelijasta Mestariin. Shakkia, Tammea ja Backgammonia voi myös pelata kaksin samalla laitteella.
 
 JOKAISEEN HETKEEN
-• Lyhyet pelit on helppo aloittaa
-• Yksinkertainen ohjaus ja miellyttävä palaute
+• Nopeita pelejä, jotka on helppo aloittaa
+• Yksinkertainen ohjaus ja palkitseva palaute
 • Omat ennätykset ja tallennettu edistyminen
-• Pelaa ilman verkkoyhteyttä missä vain
-• Selkeä ja rauhallinen käyttöliittymä
+• Pelaa offline missä tahansa
+• Selkeä ja rauhallinen käyttöliittymä, joka pitää pelin keskiössä
 
-Piditpä palikoista, numeroista, yhdistelystä tai logiikkahaasteista, Funfolio tarjoaa kasvavan kokoelman ilman erillistä sovellusta jokaiselle pelille.
+Pidätpä palikkapulmista, numeropeleistä, yhdistelypeleistä tai klassisista lautapeleistä, Funfolio tarjoaa kasvavan kokoelman ilman, että puhelin täyttyy erillisistä sovelluksista.
 
-Valitse peli ja löydä seuraava suosikkipulmasi.
+Valitse peli, asetu aloillesi ja löydä seuraava suosikkisi.
+
+AVOINTA LÄHDEKOODIA, TEHTY KASVAMAAN
+Funfolio on avointa lähdekoodia. Kuka tahansa voi tehdä ja ehdottaa uutta peliä; ylläpitäjät tarkistavat jokaisen panoksen ennen kuin se liitetään kokoelmaan. Tutustu projektiin GitHubissa ja auta päättämään, mitä tulee seuraavaksi.

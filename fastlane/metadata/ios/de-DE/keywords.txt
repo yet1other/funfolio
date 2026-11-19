@@ -1,1 +1,1 @@
-2048,gehirn,logik,entspannend,strategie,klassisch,arcade,match,herausforderung,kachel,ohne wlan
+2048,dame,backgammon,domino,gehirn,logik,entspannend,strategie,klassisch,kachel,ohne wlan,brettspiel

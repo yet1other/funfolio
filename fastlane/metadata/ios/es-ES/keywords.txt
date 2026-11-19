@@ -1,1 +1,1 @@
-2048,cerebro,lógica,casual,relajante,estrategia,clásico,arcade,desafío,cuadrícula,viaje,sin wifi
+2048,damas,dominó,cerebro,lógica,casual,relajante,estrategia,clásico,sin wifi,tablero

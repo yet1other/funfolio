@@ -1,20 +1,29 @@
-Egy alkalmazás. A kirakós játékok folyamatosan bővülő világa.
+Egy alkalmazás. Kirakók és társasjátékok egyre bővülő világa.
 
-A Funfolio nyugodt, átgondolt játékokat gyűjt egy helyre. Kezdj gyors kihívásba, próbálj ki új stratégiát, és válts játékot bármikor.
+A Funfolio egy helyre gyűjti a nyugodt, átgondolt játékokat. Oldj meg egy gyors kirakót, ülj le egy klasszikus táblás játékhoz, és válts játékot, amikor csak akarsz.
 
-JÁTSSZ A SAJÁT MÓDODON
-• Tölts ki sorokat és alakítsd a táblát a Block Blastban
-• Egyesíts lapkákat és érj el nagyobb számokat a 2048-ban
-• Ejts le és egyesíts gyümölcsöket a Fruit Merge fizikai fejtörőben
-• Fedezz fel új játékokat a gyűjtemény bővülésével
+JÁTSSZ A MAGAD MÓDJÁN
+• Block Blast: illeszd be a blokkokat, és tüntesd el a sorokat
+• 2048: egyesítsd a lapokat, és hajszold a nagyobb számokat
+• Fruit Merge: ejtsd le és olvaszd össze a gyümölcsöket egy játékos fizikai kirakóban
+• Falling Blocks: rakd egymásra a hulló elemeket, és tüntesd el a sorokat
+• Sakk: az időtlen stratégiai játék
+• Dáma: orosz dáma 8 × 8-as táblán
+• Ostábla: dobj a kockákkal, és vidd haza a korongjaidat
+• Dominó: húzós játék 100 pontig
+
+A Sakkban, a Dámában, az Ostáblában és a Dominóban öt-öt MI-szint van, Kezdőtől Mesterig. Sakkot, Dámát és Ostáblát ketten is játszhattok egy eszközön.
 
 MINDEN PILLANATRA
-• Gyorsan elindítható rövid játékmenetek
-• Egyszerű irányítás és kellemes visszajelzés
-• Személyes rekordok és mentett haladás
-• Offline játék bárhol
-• Letisztult, nyugodt felület
+• Gyors menetek, amelyeket könnyű elkezdeni
+• Egyszerű irányítás, kellemes visszajelzéssel
+• Személyes rekordok és mentett előrehaladás
+• Játssz offline, bárhol is vagy
+• Letisztult, nyugodt felület, amely a játékra összpontosít
 
-Akár a blokkokat, számokat, egyesítést vagy logikai kihívásokat kedveled, a Funfolio bővülő gyűjteményt ad külön alkalmazások nélkül.
+Akár a blokkos kirakókat, a számos játékokat, az egyesítős játékokat vagy a klasszikus társasjátékokat szereted, a Funfolio bővülő gyűjteményt ad, anélkül hogy külön alkalmazásokkal töltenéd meg a telefonod.
 
-Válassz játékot, és találd meg az új kedvencedet.
+Válassz egy játékot, helyezkedj el kényelmesen, és találd meg a következő kedvencedet.
+
+NYÍLT FORRÁSKÓD, NÖVEKEDÉSRE TERVEZVE
+A Funfolio nyílt forráskódú. Bárki készíthet és javasolhat új játékot; a karbantartók minden hozzájárulást átnéznek, mielőtt az bekerül a gyűjteménybe. Fedezd fel a projektet a GitHubon, és segíts alakítani, mi jöjjön ezután.

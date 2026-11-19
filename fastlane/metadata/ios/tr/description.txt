@@ -1,20 +1,29 @@
-Tek uygulama. Sürekli büyüyen bir bulmaca dünyası.
+Tek uygulama. Bulmacalar ve masa oyunlarından oluşan, büyüyen bir dünya.
 
-Funfolio, sakin ve düşündüren oyunları tek yerde buluşturur. Hızlı bir mücadeleye başla, yeni stratejiler dene ve istediğin zaman oyun değiştir.
+Funfolio sakin ve düşündürücü oyunları tek bir yerde toplar. Hızlı bir bulmaca çöz, klasik bir masa oyununa otur ve istediğin zaman oyun değiştir.
 
 KENDİ TARZINDA OYNA
-• Block Blast’ta satırları tamamla ve tahtayı şekillendir
-• 2048’de taşları birleştir ve daha büyük sayılara ulaş
-• Fruit Merge fizik bulmacasında meyveleri bırakıp birleştir
-• Koleksiyon büyüdükçe yeni bulmacalar keşfet
+• Block Blast: blokları yerleştir ve satırları temizle
+• 2048: karoları birleştir ve daha büyük sayıların peşine düş
+• Fruit Merge: meyveleri bırak ve eğlenceli bir fizik bulmacasında birleştir
+• Falling Blocks: düşen parçaları yığ ve satırları temizle
+• Satranç: zamansız strateji oyunu
+• Dama: 8 × 8 tahtada Rus daması
+• Tavla: zarları at ve pullarını eve getir
+• Domino: 100 puana kadar çekmeli oyun
 
-HER ANA UYGUN
-• Başlaması kolay kısa oyunlar
+Satranç, Dama, Tavla ve Domino’nun her birinde Acemi’den Uzman’a beş yapay zekâ seviyesi var. Satranç, Dama ve Tavla aynı cihazda iki kişilik modu da sunar.
+
+HER AN İÇİN
+• Kolayca başlayan kısa oyunlar
 • Basit kontroller ve tatmin edici geri bildirim
-• Kişisel rekorlar ve kaydedilen ilerleme
-• İstediğin yerde çevrimdışı oyna
-• Temiz ve sakin bir arayüz
+• Kişisel rekorlar ve kayıtlı ilerleme
+• Nerede olursan ol çevrimdışı oyna
+• Oyunu odakta tutan sade ve sakin bir arayüz
 
-Blokları, sayıları, birleştirme oyunlarını veya mantık mücadelelerini seviyorsan Funfolio, her oyun için ayrı uygulama yüklemeden büyüyen bir koleksiyon sunar.
+Blok bulmacaları, sayı oyunlarını, birleştirme oyunlarını ya da klasik masa oyunlarını seviyor olsan da Funfolio, telefonunu ayrı uygulamalarla doldurmadan büyüyen bir koleksiyon sunar.
 
-Bir oyun seç ve sıradaki favori bulmacanı bul.
+Bir oyun seç, rahatına bak ve yeni favorini bul.
+
+AÇIK KAYNAK, BÜYÜMEK İÇİN YAPILDI
+Funfolio açık kaynaklıdır. Herkes yeni bir oyun geliştirip önerebilir; bakımcılar her katkıyı koleksiyona katılmadan önce inceler. Projeyi GitHub’da keşfet ve sırada ne olacağını şekillendirmeye yardım et.

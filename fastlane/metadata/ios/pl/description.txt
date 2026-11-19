@@ -1,20 +1,29 @@
-Jedna aplikacja. Stale rosnący świat łamigłówek.
+Jedna aplikacja. Rosnący świat łamigłówek i gier planszowych.
 
-Funfolio łączy spokojne, przemyślane gry w jednym miejscu. Rozpocznij krótkie wyzwanie, wypróbuj nową strategię i zmieniaj gry, kiedy chcesz.
+Funfolio zbiera spokojne, przemyślane gry w jednym miejscu. Rozwiąż szybką łamigłówkę, usiądź do klasycznej gry planszowej i zmieniaj gry, kiedy chcesz.
 
 GRAJ PO SWOJEMU
-• Układaj linie i kształtuj planszę w Block Blast
-• Łącz płytki i zdobywaj coraz wyższe liczby w 2048
-• Upuszczaj i łącz owoce w fizycznej układance Fruit Merge
-• Odkrywaj nowe łamigłówki wraz z rozwojem kolekcji
+• Block Blast: dopasowuj bloki i czyść linie
+• 2048: łącz kafelki i goń coraz wyższe liczby
+• Fruit Merge: upuszczaj i łącz owoce w zabawnej łamigłówce z fizyką
+• Falling Blocks: układaj spadające klocki i czyść linie
+• Szachy: ponadczasowa gra strategiczna
+• Warcaby: warcaby rosyjskie na planszy 8 × 8
+• Backgammon: rzucaj kośćmi i prowadź pionki do domu
+• Domino: gra z dobieraniem do 100 punktów
+
+Szachy, Warcaby, Backgammon i Domino mają po pięć poziomów SI, od Nowicjusza do Eksperta. W Szachy, Warcaby i Backgammon można też grać we dwoje na jednym urządzeniu.
 
 NA KAŻDĄ CHWILĘ
-• Krótkie rozgrywki, które łatwo rozpocząć
-• Proste sterowanie i przyjemne efekty
-• Osobiste rekordy i zapisane postępy
-• Gra offline w dowolnym miejscu
-• Czysty, spokojny interfejs
+• Krótkie rozgrywki, które łatwo zacząć
+• Proste sterowanie i satysfakcjonująca reakcja
+• Osobiste rekordy i zapisany postęp
+• Graj offline, gdziekolwiek jesteś
+• Czysty, spokojny interfejs, który skupia uwagę na grze
 
-Niezależnie od tego, czy lubisz bloki, liczby, łączenie czy wyzwania logiczne, Funfolio daje Ci rosnącą kolekcję bez instalowania osobnej aplikacji do każdej gry.
+Lubisz łamigłówki z klockami, gry liczbowe, gry w łączenie czy klasyczne planszówki? Funfolio daje ci rosnącą kolekcję bez zapełniania telefonu osobnymi aplikacjami.
 
-Wybierz grę i znajdź swoją następną ulubioną łamigłówkę.
+Wybierz grę, rozgość się i znajdź swoją nową ulubioną.
+
+OTWARTY KOD, STWORZONY, BY ROSNĄĆ
+Funfolio ma otwarty kod źródłowy. Każdy może zbudować i zaproponować nową grę; opiekunowie projektu sprawdzają każdy wkład, zanim trafi do kolekcji. Zajrzyj do projektu na GitHubie i pomóż zdecydować, co będzie dalej.

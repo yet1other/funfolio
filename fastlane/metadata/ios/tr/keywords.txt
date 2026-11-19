@@ -1,1 +1,1 @@
-bulmaca,bloklar,sayılar,birleştirme,mantık,strateji,çevrimdışı,rahat
+dama,domino,masa oyunu,bulmaca,bloklar,sayılar,birleştirme,mantık,strateji,çevrimdışı

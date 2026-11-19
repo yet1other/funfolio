@@ -1,1 +1,1 @@
-puzzle,blocchi,numeri,unione,funfolio,strategia,offline,relax
+dama,domino,giochi da tavolo,blocchi,numeri,unione,strategia,offline,relax,logica

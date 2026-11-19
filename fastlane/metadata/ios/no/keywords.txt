@@ -1,1 +1,1 @@
-puslespill,blokker,tall,fletting,logikk,strategi,offline,avslappende
+dam,backgammon,domino,blokker,tall,fletting,logikk,strategi,offline,avslappende,brettspill

@@ -1,20 +1,29 @@
-Satu aplikasi. Dunia game puzzle yang terus berkembang.
+Satu aplikasi. Dunia puzzle dan permainan papan yang terus bertambah.
 
-Funfolio menyatukan game santai dan penuh strategi di satu tempat. Mulai tantangan singkat, coba strategi baru, dan ganti game kapan saja.
+Funfolio mengumpulkan game yang santai dan penuh pertimbangan di satu tempat. Selesaikan puzzle singkat, nikmati permainan papan klasik, dan ganti game kapan saja.
 
-MAIN DENGAN CARA ANDA
-• Selesaikan baris dan susun papan di Block Blast
-• Gabungkan ubin dan raih angka lebih tinggi di 2048
-• Jatuhkan dan gabungkan buah dalam puzzle fisika Fruit Merge
-• Temukan puzzle baru seiring bertambahnya koleksi
+MAIN SESUKAMU
+• Block Blast: susun balok dan hapus baris
+• 2048: gabungkan ubin dan kejar angka yang lebih besar
+• Fruit Merge: jatuhkan dan gabungkan buah dalam puzzle fisika yang seru
+• Falling Blocks: tumpuk kepingan yang jatuh dan hapus baris
+• Catur: permainan strategi sepanjang masa
+• Dam: dam Rusia di papan 8 × 8
+• Backgammon: lempar dadu dan bawa bidakmu pulang
+• Domino: permainan ambil sampai 100 poin
+
+Catur, Dam, Backgammon, dan Domino masing-masing punya lima level AI, dari Pemula hingga Ahli. Catur, Dam, dan Backgammon juga punya mode dua pemain di satu perangkat.
 
 UNTUK SETIAP SAAT
 • Sesi singkat yang mudah dimulai
-• Kontrol sederhana dengan respons memuaskan
-• Skor terbaik dan progres tersimpan
+• Kontrol sederhana dengan respons yang memuaskan
+• Skor terbaik pribadi dan progres tersimpan
 • Main offline di mana saja
-• Antarmuka yang bersih dan tenang
+• Tampilan bersih dan tenang yang menjaga fokus pada game
 
-Baik Anda menyukai balok, angka, penggabungan, maupun tantangan logika, Funfolio memberi Anda koleksi yang terus berkembang tanpa memasang aplikasi terpisah untuk setiap game.
+Entah kamu suka puzzle balok, game angka, game gabung, atau permainan papan klasik, Funfolio memberimu koleksi yang terus bertambah tanpa memenuhi ponselmu dengan aplikasi terpisah.
 
-Pilih game dan temukan puzzle favorit Anda berikutnya.
+Pilih game, bersantailah, dan temukan favorit barumu.
+
+OPEN SOURCE, DIBUAT UNTUK BERKEMBANG
+Funfolio adalah open source. Siapa pun bisa membuat dan mengusulkan game baru; pengelola meninjau setiap kontribusi sebelum masuk ke koleksi. Jelajahi proyeknya di GitHub dan bantu tentukan apa yang berikutnya.

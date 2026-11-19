@@ -1,1 +1,1 @@
-puzzle,blocuri,numere,combinare,logică,strategie,offline,relaxare
+dame,domino,jocuri de masă,blocuri,numere,combinare,logică,strategie,offline,relaxare

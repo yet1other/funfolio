@@ -1,20 +1,29 @@
-Eén app. Een groeiende wereld vol puzzelspellen.
+Eén app. Een groeiende wereld van puzzels en bordspellen.
 
-Funfolio brengt rustige, doordachte spellen samen op één plek. Start een korte uitdaging, probeer een nieuwe strategie en wissel van spel wanneer je wilt.
+Funfolio brengt ontspannen, doordachte spellen samen op één plek. Los snel een puzzel op, ga zitten voor een klassiek bordspel en wissel van spel wanneer je wilt.
 
 SPEEL OP JOUW MANIER
-• Voltooi lijnen en vorm het bord in Block Blast
-• Combineer tegels en bereik hogere getallen in 2048
-• Laat fruit vallen en samensmelten in de fysieke puzzel Fruit Merge
-• Ontdek nieuwe puzzels terwijl de verzameling groeit
+• Block Blast: pas blokken in en maak rijen vol
+• 2048: combineer tegels en jaag op hogere getallen
+• Fruit Merge: laat fruit vallen en voeg het samen in een speelse natuurkundepuzzel
+• Falling Blocks: stapel vallende blokken en maak rijen vol
+• Schaken: het tijdloze strategiespel
+• Dammen: Russisch dammen op het 8 × 8-bord
+• Backgammon: gooi de dobbelstenen en breng je schijven naar huis
+• Domino: het trekspel tot 100 punten
+
+Schaken, Dammen, Backgammon en Domino hebben elk vijf AI-niveaus, van Beginner tot Expert. Schaken, Dammen en Backgammon hebben ook een modus voor twee spelers op één apparaat.
 
 VOOR ELK MOMENT
-• Korte sessies die je direct kunt starten
-• Eenvoudige besturing met fijne feedback
+• Korte potjes die snel beginnen
+• Eenvoudige bediening met fijne feedback
 • Persoonlijke records en opgeslagen voortgang
-• Speel offline waar je ook bent
-• Een heldere, rustige interface
+• Speel offline, waar je ook bent
+• Een rustige, overzichtelijke interface die het spel centraal zet
 
-Of je nu houdt van blokken, getallen, samenvoegen of logische uitdagingen: Funfolio biedt een groeiende verzameling zonder losse apps voor elk spel.
+Of je nu houdt van blokpuzzels, getallenspellen, samenvoegspellen of klassieke bordspellen: Funfolio geeft je een groeiende collectie zonder je telefoon te vullen met losse apps.
 
-Kies een spel en vind je volgende favoriete puzzel.
+Kies een spel, ga er even voor zitten en vind je nieuwe favoriet.
+
+OPEN SOURCE, GEMAAKT OM TE GROEIEN
+Funfolio is open source. Iedereen kan een nieuw spel bouwen en voorstellen; maintainers beoordelen elke bijdrage voordat die aan de collectie wordt toegevoegd. Bekijk het project op GitHub en help bepalen wat er hierna komt.

@@ -1,20 +1,29 @@
-Một ứng dụng. Cả thế giới trò chơi giải đố không ngừng mở rộng.
+Một ứng dụng. Một thế giới giải đố và trò chơi bàn cờ ngày càng lớn.
 
-Funfolio tập hợp các trò chơi nhẹ nhàng và đầy tính chiến thuật tại một nơi. Bắt đầu thử thách nhanh, thử chiến lược mới và đổi trò chơi bất cứ lúc nào.
+Funfolio tập hợp những trò chơi thư giãn, cần suy nghĩ vào một nơi. Giải nhanh một câu đố, ngồi xuống với một trò chơi bàn cờ kinh điển và đổi trò bất cứ lúc nào.
 
 CHƠI THEO CÁCH CỦA BẠN
-• Hoàn thành các hàng và sắp xếp bàn chơi trong Block Blast
-• Ghép ô và chinh phục số lớn hơn trong 2048
-• Thả và hợp nhất trái cây trong câu đố vật lý Fruit Merge
-• Khám phá thêm trò chơi mới khi bộ sưu tập phát triển
+• Block Blast: xếp khối và xóa hàng
+• 2048: ghép ô số và chinh phục những con số lớn hơn
+• Fruit Merge: thả và ghép trái cây trong câu đố vật lý vui nhộn
+• Falling Blocks: xếp các khối rơi và xóa hàng
+• Cờ vua: trò chơi chiến thuật vượt thời gian
+• Cờ đam: cờ đam kiểu Nga trên bàn 8 × 8
+• Backgammon: đổ xúc xắc và đưa quân về nhà
+• Domino: kiểu bốc đến 100 điểm
 
-PHÙ HỢP MỌI KHOẢNH KHẮC
-• Ván chơi ngắn, dễ bắt đầu
-• Điều khiển đơn giản và phản hồi thú vị
-• Kỷ lục cá nhân và tiến trình được lưu
-• Chơi ngoại tuyến ở mọi nơi
-• Giao diện sạch sẽ, nhẹ nhàng
+Cờ vua, Cờ đam, Backgammon và Domino đều có năm cấp độ AI, từ Tập sự đến Chuyên gia. Cờ vua, Cờ đam và Backgammon còn có chế độ hai người chơi trên cùng thiết bị.
 
-Dù bạn thích khối hình, con số, hợp nhất hay thử thách logic, Funfolio mang đến một bộ sưu tập ngày càng lớn mà không cần cài nhiều ứng dụng riêng.
+CHO MỌI KHOẢNH KHẮC
+• Ván ngắn, dễ bắt đầu
+• Điều khiển đơn giản, phản hồi thỏa mãn
+• Kỷ lục cá nhân và lưu tiến trình
+• Chơi ngoại tuyến ở bất cứ đâu
+• Giao diện gọn gàng, yên tĩnh để bạn tập trung vào trò chơi
 
-Chọn một trò chơi và tìm câu đố yêu thích tiếp theo.
+Dù bạn thích xếp khối, trò chơi số, trò chơi ghép hay trò chơi bàn cờ kinh điển, Funfolio mang đến bộ sưu tập ngày càng lớn mà không làm đầy điện thoại bằng nhiều ứng dụng riêng lẻ.
+
+Chọn một trò chơi, ngồi thoải mái và tìm trò yêu thích tiếp theo của bạn.
+
+MÃ NGUỒN MỞ, ĐƯỢC TẠO RA ĐỂ PHÁT TRIỂN
+Funfolio là mã nguồn mở. Ai cũng có thể tạo và đề xuất trò chơi mới; người duy trì xem xét mọi đóng góp trước khi đưa vào bộ sưu tập. Khám phá dự án trên GitHub và cùng định hình những gì tiếp theo.

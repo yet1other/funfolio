@@ -1,20 +1,29 @@
-Una app. Un mundo de puzles que no deja de crecer.
+Una app. Un mundo creciente de puzles y juegos de mesa.
 
-Funfolio reúne juegos tranquilos e ingeniosos en un solo lugar. Empieza una partida rápida, prueba nuevas estrategias y cambia de juego cuando quieras.
+Funfolio reúne juegos relajantes y pensados en un solo lugar. Resuelve un puzle rápido, siéntate a jugar un clásico de mesa y cambia de juego cuando quieras.
 
 JUEGA A TU MANERA
-• Completa líneas y organiza el tablero en Block Blast
-• Combina fichas y alcanza números más altos en 2048
-• Deja caer y fusiona frutas en el puzle de física Fruit Merge
-• Descubre nuevos puzles a medida que crece la colección
+• Block Blast: encaja bloques y completa líneas
+• 2048: combina fichas y persigue números más altos
+• Fruit Merge: suelta y fusiona frutas en un divertido puzle de física
+• Falling Blocks: apila las piezas que caen y completa líneas
+• Ajedrez: el juego de estrategia de siempre
+• Damas: damas rusas en el tablero de 8 × 8
+• Backgammon: tira los dados y lleva tus fichas a casa
+• Dominó: el juego de robar a 100 puntos
 
-PARA CUALQUIER MOMENTO
+Ajedrez, Damas, Backgammon y Dominó tienen cinco niveles de IA, de Novato a Experto. Ajedrez, Damas y Backgammon también tienen modo de dos jugadores en el mismo dispositivo.
+
+PARA CADA MOMENTO
 • Partidas rápidas y fáciles de empezar
 • Controles sencillos con una respuesta satisfactoria
-• Mejores puntuaciones y progreso guardado
+• Récords personales y progreso guardado
 • Juega sin conexión estés donde estés
-• Una interfaz limpia y tranquila
+• Una interfaz limpia y tranquila que pone el juego en primer plano
 
-Si te gustan los bloques, los números, las fusiones o los retos de lógica, Funfolio te ofrece una colección creciente sin llenar el móvil de apps separadas.
+Tanto si te gustan los puzles de bloques, los juegos de números, los de fusionar o los clásicos de mesa, Funfolio te ofrece una colección creciente sin llenar tu teléfono de apps sueltas.
 
-Elige un juego y encuentra tu próximo puzle favorito.
+Elige un juego, ponte cómodo y encuentra tu próximo favorito.
+
+CÓDIGO ABIERTO, HECHO PARA CRECER
+Funfolio es de código abierto. Cualquiera puede crear y proponer un juego nuevo; los mantenedores revisan cada aportación antes de que se una a la colección. Explora el proyecto en GitHub y ayuda a decidir lo que viene.

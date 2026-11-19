@@ -1,1 +1,1 @@
-pulmapeli,palikat,numerot,yhdistäminen,logiikka,strategia,offline,rento
+tammi,backgammon,domino,pulmapeli,palikat,numerot,logiikka,strategia,offline,rento,lautapeli

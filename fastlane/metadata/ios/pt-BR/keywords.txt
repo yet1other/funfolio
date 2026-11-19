@@ -1,1 +1,1 @@
-puzzle,blocos,números,combinar,lógica,estratégia,offline,relaxante
+damas,dominó,jogos de tabuleiro,blocos,números,combinar,lógica,estratégia,offline,relaxante

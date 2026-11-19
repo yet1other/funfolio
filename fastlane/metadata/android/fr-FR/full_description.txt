@@ -1,20 +1,29 @@
-Une seule app. Un univers de puzzles qui ne cesse de grandir.
+Une app. Un monde de puzzles et de jeux de plateau qui s’agrandit.
 
-Funfolio réunit des jeux calmes et malins au même endroit. Lancez une partie rapide, trouvez une nouvelle stratégie et changez de jeu quand vous le souhaitez.
+Funfolio réunit des jeux apaisants et réfléchis au même endroit. Faites un puzzle rapide, installez-vous pour un grand classique du plateau et changez de jeu quand vous voulez.
 
 JOUEZ À VOTRE FAÇON
-• Complétez des lignes et maîtrisez le plateau dans Block Blast
-• Fusionnez les tuiles et visez des nombres toujours plus grands dans 2048
-• Faites tomber et fusionner des fruits dans le puzzle physique Fruit Merge
-• Découvrez de nouveaux puzzles à mesure que la collection grandit
+• Block Blast : placez des blocs et complétez des lignes
+• 2048 : combinez les tuiles et visez des nombres plus grands
+• Fruit Merge : lâchez et fusionnez des fruits dans un puzzle physique ludique
+• Falling Blocks : empilez les pièces qui tombent et complétez des lignes
+• Échecs : l’intemporel jeu de stratégie
+• Dames : les dames russes sur le damier 8 × 8
+• Backgammon : lancez les dés et ramenez vos dames à la maison
+• Dominos : le jeu de pioche en 100 points
 
-POUR CHAQUE MOMENT
-• Des parties rapides et faciles à lancer
-• Des commandes simples et agréables
-• Vos meilleurs scores et votre progression sauvegardés
+Échecs, Dames, Backgammon et Dominos proposent chacun cinq niveaux d’IA, de Novice à Expert. Échecs, Dames et Backgammon offrent aussi un mode deux joueurs sur le même appareil.
+
+POUR CHAQUE INSTANT
+• Des parties rapides, faciles à lancer
+• Des commandes simples et un retour satisfaisant
+• Records personnels et progression sauvegardée
 • Jouez hors ligne où que vous soyez
-• Une interface claire qui laisse toute la place au jeu
+• Une interface claire et calme qui laisse toute la place au jeu
 
-Blocs, nombres, fusion ou logique : Funfolio rassemble une collection variée sans encombrer votre téléphone d’applications séparées.
+Que vous aimiez les puzzles de blocs, les jeux de nombres, les jeux de fusion ou les classiques du plateau, Funfolio vous offre une collection qui s’agrandit sans remplir votre téléphone d’apps séparées.
 
-Choisissez un jeu et trouvez votre prochain puzzle préféré.
+Choisissez un jeu, installez-vous et trouvez votre prochain favori.
+
+OPEN SOURCE, CONÇU POUR GRANDIR
+Funfolio est open source. Chacun peut créer et proposer un nouveau jeu ; les mainteneurs examinent chaque contribution avant qu’elle rejoigne la collection. Découvrez le projet sur GitHub et aidez à façonner la suite.

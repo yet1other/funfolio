@@ -1,20 +1,29 @@
-Um app. Um mundo de quebra-cabeças que não para de crescer.
+Um app. Um mundo crescente de puzzles e jogos de tabuleiro.
 
-Funfolio reúne jogos tranquilos e inteligentes em um só lugar. Comece uma partida rápida, experimente novas estratégias e troque de jogo quando quiser.
+O Funfolio reúne jogos tranquilos e inteligentes em um só lugar. Resolva um puzzle rápido, sente-se para um clássico de tabuleiro e troque de jogo quando quiser.
 
 JOGUE DO SEU JEITO
-• Complete linhas e organize o tabuleiro em Block Blast
-• Combine peças e alcance números maiores em 2048
-• Solte e junte frutas no quebra-cabeça de física Fruit Merge
-• Descubra novos jogos conforme a coleção cresce
+• Block Blast: encaixe blocos e limpe linhas
+• 2048: combine peças e busque números maiores
+• Fruit Merge: solte e junte frutas em um divertido puzzle de física
+• Falling Blocks: empilhe as peças que caem e limpe linhas
+• Xadrez: o eterno jogo de estratégia
+• Damas: damas russas no tabuleiro 8 × 8
+• Gamão: role os dados e leve suas pedras para casa
+• Dominó: o jogo de compra até 100 pontos
+
+Xadrez, Damas, Gamão e Dominó têm cinco níveis de IA, de Iniciante a Mestre. Xadrez, Damas e Gamão também têm modo para dois jogadores no mesmo aparelho.
 
 PARA QUALQUER MOMENTO
 • Partidas rápidas e fáceis de começar
-• Controles simples com respostas agradáveis
+• Controles simples com resposta satisfatória
 • Recordes pessoais e progresso salvo
 • Jogue offline onde estiver
-• Uma interface limpa e tranquila
+• Uma interface limpa e calma que mantém o foco no jogo
 
-Se você gosta de blocos, números, jogos de combinar ou desafios de lógica, Funfolio oferece uma coleção crescente sem lotar o celular com vários apps.
+Se você gosta de puzzles de blocos, jogos de números, jogos de combinar ou clássicos de tabuleiro, o Funfolio oferece uma coleção que cresce sem encher seu celular de apps separados.
 
-Escolha um jogo e encontre seu próximo quebra-cabeça favorito.
+Escolha um jogo, fique à vontade e encontre seu próximo favorito.
+
+CÓDIGO ABERTO, FEITO PARA CRESCER
+O Funfolio é de código aberto. Qualquer pessoa pode criar e propor um novo jogo; os mantenedores revisam cada contribuição antes que ela entre na coleção. Conheça o projeto no GitHub e ajude a decidir o que vem a seguir.
