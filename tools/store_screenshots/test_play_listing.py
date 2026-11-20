@@ -49,11 +49,11 @@ def create_complete_metadata(root: Path) -> Path:
 SCREENSHOT_FILENAMES = [
     "01-hero.png",
     "02-device-bottom.png",
-    "03-device-top.png",
+    "03-device-bottom.png",
     "04-hero.png",
     "05-device-bottom.png",
-    "06-three-devices.png",
-    "07-hero.png",
+    "06-device-bottom.png",
+    "07-two-devices.png",
 ]
 
 
@@ -229,7 +229,7 @@ class PlayAssetStagingTest(unittest.TestCase):
             marker.parent.mkdir()
             marker.write_text("keep", encoding="utf-8")
             artifacts = create_complete_artifacts(root / "artifacts")
-            (artifacts / "store-screenshots-de/android/1080x1920/07-hero.png").unlink()
+            (artifacts / "store-screenshots-de/android/1080x1920/07-two-devices.png").unlink()
 
             with self.assertRaisesRegex(ValueError, "Expected 7 phone screenshots for de"):
                 stage_all_play_assets(artifacts, metadata)
@@ -256,7 +256,7 @@ class PlayAssetStagingTest(unittest.TestCase):
             metadata = create_complete_metadata(root / "metadata")
             artifacts = create_complete_artifacts(root / "artifacts")
             phone_root = artifacts / "store-screenshots-en/android/1080x1920"
-            (phone_root / "07-hero.png").rename(phone_root / "99-wrong.png")
+            (phone_root / "07-two-devices.png").rename(phone_root / "99-wrong.png")
 
             with self.assertRaisesRegex(ValueError, "Unexpected phone screenshot names for en"):
                 stage_all_play_assets(artifacts, metadata)

@@ -52,11 +52,11 @@ def create_complete_metadata(root: Path) -> Path:
 SCREENSHOT_FILENAMES = (
     "01-hero.png",
     "02-device-bottom.png",
-    "03-device-top.png",
+    "03-device-bottom.png",
     "04-hero.png",
     "05-device-bottom.png",
-    "06-three-devices.png",
-    "07-hero.png",
+    "06-device-bottom.png",
+    "07-two-devices.png",
 )
 
 DUO_FILENAMES = (
@@ -276,7 +276,7 @@ class AppStoreAssetStagingTest(unittest.TestCase):
                 root = Path(temp)
                 metadata = create_complete_metadata(root / "metadata")
                 artifacts = create_complete_artifacts(root / "artifacts")
-                (artifacts / f"store-screenshots-de/{device}/{size}/07-hero.png").unlink()
+                (artifacts / f"store-screenshots-de/{device}/{size}/07-two-devices.png").unlink()
                 marker = root / "screenshots/en-US/marker.txt"
                 marker.parent.mkdir(parents=True)
                 marker.write_text("keep", encoding="utf-8")
@@ -291,7 +291,7 @@ class AppStoreAssetStagingTest(unittest.TestCase):
             metadata = create_complete_metadata(root / "metadata")
             artifacts = create_complete_artifacts(root / "artifacts")
             deck = artifacts / "store-screenshots-en/iphone/1320x2868"
-            (deck / "07-hero.png").rename(deck / "99-wrong.png")
+            (deck / "07-two-devices.png").rename(deck / "99-wrong.png")
 
             with self.assertRaisesRegex(ValueError, "Unexpected iphone screenshot names for en"):
                 stage_all_app_store_assets(artifacts, metadata, root / "screenshots", root / "creatives")

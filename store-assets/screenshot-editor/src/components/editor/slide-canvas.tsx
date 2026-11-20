@@ -273,7 +273,9 @@ function marketingHeadlineScale(headline: string): number {
     1,
     ...headline.split("\n").map((line) => Array.from(line.trim()).length),
   );
-  return Math.max(0.64, Math.min(1, 15 / longestLine));
+  // One headline size across the deck, as on the design canvas; only lines
+  // longer than 22 characters (mostly translations) shrink.
+  return Math.max(0.6, Math.min(1, 22 / longestLine));
 }
 
 // The last headline line carries the one Terracotta accent; earlier lines are ink.
@@ -324,7 +326,7 @@ function Caption({
   const unit = Math.min(cW, cH);
   const headlineStyle: React.CSSProperties = {
     // Landscape canvases set the caption in a narrow column beside the device.
-    fontSize: unit * 0.092 * marketingHeadlineScale(headline) * (cW > cH ? 0.72 : 1),
+    fontSize: unit * 0.076 * marketingHeadlineScale(headline) * (cW > cH ? 0.6 : 1),
     fontWeight: 400,
     lineHeight: 1.12,
     letterSpacing: "-0.01em",
@@ -440,22 +442,20 @@ function getDefaultRects(
           height: deviceH,
         },
       };
-    case "two-devices":
+    case "two-devices": {
+      // Caption on top, two equal phones side by side below it, inside the
+      // screen (light on the left, dark on the right for the themes slot).
+      const pairW = Math.min(cW * 0.42, cH * 0.6 * frameAspect);
+      const pairH = pairW / frameAspect;
+      const gap = cW * 0.04;
+      const left = (cW - pairW * 2 - gap) / 2;
+      const top = cH - pairH - cH * 0.03;
       return {
         caption: { x: cW * 0.08, y: cH * 0.08, width: capW, height: capH, align: "center" },
-        deviceSecondary: {
-          x: -cW * 0.06,
-          y: cH - smallH - cH * 0.05,
-          width: smallW,
-          height: smallH,
-        },
-        device: {
-          x: cW - deviceW * 0.9 + cW * 0.06,
-          y: cH - deviceH * 0.9 - cH * 0.02,
-          width: deviceW * 0.9,
-          height: (deviceW * 0.9) / frameAspect,
-        },
+        device: { x: left, y: top, width: pairW, height: pairH },
+        deviceSecondary: { x: left + pairW + gap, y: top, width: pairW, height: pairH },
       };
+    }
     case "three-devices": {
       const mosaicW = Math.min(smallW, cW * 0.48);
       const mosaicH = mosaicW / frameAspect;

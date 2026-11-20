@@ -56,11 +56,13 @@ for (const device of ["store-header", "store-universal", "store-search"]) {
   }
 }
 
-// Story shape: slot 7 is the dark frame; slots 1–6 are paper.
+// Story shape, as on the design canvas: caption on top and screen below in
+// every slot, all on paper; slot 7 pairs the light and the dark capture.
 for (const device of ["iphone", "ipad", "android"]) {
   const slides = state.slidesByDevice[device];
-  assert(slides[6].inverted === true, `${device} slot 7 must be the dark frame`);
-  assert(slides.slice(0, 6).every((slide) => !slide.inverted), `${device} slots 1-6 must be paper`);
+  assert(slides.every((slide) => ["hero", "device-bottom", "two-devices"].includes(slide.layout)), `${device} slides must keep the caption on top`);
+  assert(slides.every((slide) => !slide.inverted), `${device} slides are all paper`);
+  assert(slides[6].layout === "two-devices" && slides[6].screenshotSecondary, `${device} slot 7 pairs light and dark`);
   assert(slides.every((slide) => !slide.transforms), `${device} slides must keep the layout geometry`);
 }
 

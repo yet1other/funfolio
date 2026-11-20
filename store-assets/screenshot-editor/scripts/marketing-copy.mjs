@@ -79,7 +79,7 @@ export const COPY = {
     duoPair: "Small enough to carry.\nOpen to play.",
     foldBook: "Board on one side.\nControls on the other.",
     foldTable: "Half open.\nBoard on top.",
-    headlines: ["Eight calm games.\nOne app, offline.", "Chess and more.\nFive AI levels.", "Play a friend\non one device.", "Backgammon,\nfolded from paper.", "Dominoes,\nend to end.", "The puzzles\nyou know.", "Light or dark.\nAlways paper."],
+    headlines: ["Eight relaxing games.\nOne app, offline.", "Chess and more.\nFive AI levels.", "Play with a friend\non one device.", "Backgammon,\nmade from folded paper.", "Dominoes,\nend to end.", "The puzzles\nyou know.", "Light or dark.\nAlways paper."],
     games: { chess: "Chess", backgammon: "Backgammon", dominoes: "Dominoes", twoPlayers: "Two players" },
   },
   es: {
@@ -336,7 +336,7 @@ export function localizedLabels() {
       games.twoPlayers,
       games.backgammon,
       games.dominoes,
-      "BLOCK BLAST · 2048 · FRUIT MERGE",
+      "BLOCK BLAST",
       growing,
     ].forEach((value, index) => { labels[index][locale] = value; });
   }

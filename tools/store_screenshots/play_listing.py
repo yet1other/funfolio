@@ -28,11 +28,11 @@ PLAY_STORE_LOCALES: dict[str, str] = {
 PHONE_SCREENSHOT_FILENAMES = (
     "01-hero.png",
     "02-device-bottom.png",
-    "03-device-top.png",
+    "03-device-bottom.png",
     "04-hero.png",
     "05-device-bottom.png",
-    "06-three-devices.png",
-    "07-hero.png",
+    "06-device-bottom.png",
+    "07-two-devices.png",
 )
 
 

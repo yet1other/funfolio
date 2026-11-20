@@ -11,10 +11,10 @@ const expectedLocales = [
   "tr", "uk", "vi", "zh",
 ];
 const expectedHeadlines = [
-  "Eight calm games.\nOne app, offline.",
+  "Eight relaxing games.\nOne app, offline.",
   "Chess and more.\nFive AI levels.",
-  "Play a friend\non one device.",
-  "Backgammon,\nfolded from paper.",
+  "Play with a friend\non one device.",
+  "Backgammon,\nmade from folded paper.",
   "Dominoes,\nend to end.",
   "The puzzles\nyou know.",
   "Light or dark.\nAlways paper.",
@@ -22,11 +22,11 @@ const expectedHeadlines = [
 const expectedLayouts = [
   "hero",
   "device-bottom",
-  "device-top",
+  "device-bottom",
   "hero",
   "device-bottom",
-  "three-devices",
-  "hero",
+  "device-bottom",
+  "two-devices",
 ];
 const imageDecks = ["iphone", "ipad", "android"];
 
@@ -53,14 +53,14 @@ for (const device of imageDecks) {
     JSON.stringify(slides.map((slide) => slide.headline.en)) === JSON.stringify(expectedHeadlines),
     `${device} narrative copy is wrong`,
   );
-  const mosaic = slides[5];
-  assert(mosaic.screenshot && mosaic.screenshotSecondary && mosaic.screenshotTertiary, `${device} mosaic needs three captures`);
+  const themes = slides[6];
+  assert(themes.screenshot && themes.screenshotSecondary, `${device} slot 7 needs the light and the dark capture`);
 }
 
 const feature = state.slidesByDevice["feature-graphic"];
 assert(Array.isArray(feature) && feature.length === 1, "feature graphic deck must have one slide");
 assert(feature[0].layout === "feature-graphic", "feature graphic layout is required");
-assert(feature[0].headline.en === "Eight calm games. One app, offline.", "feature graphic copy is wrong");
+assert(feature[0].headline.en === "Eight relaxing games. One app, offline.", "feature graphic copy is wrong");
 
 const captureDecks = [...imageDecks, "duo-outer", "duo-inner-landscape", "android-fold"];
 const referenced = new Set();
