@@ -97,6 +97,11 @@ Pushing a `vX.Y.Z` tag starts Android and iOS release jobs independently. The
 tag supplies version `X.Y.Z`; the GitHub run number supplies the monotonically
 increasing build/version code.
 
+Because the store version code is the run number, it never matches the
+`changelogs/<version-code>.txt` file that `release_metadata.py` writes.
+The script therefore also writes `changelogs/default.txt` in every Play
+locale, and `supply` uses it as Play's "What's New". Commit both files.
+
 The Android job builds a signed AAB and APK, uploads the AAB and the localized
 release changelogs as a draft to the Google Play internal track, and attaches the APK to the GitHub Release. It
 requires:

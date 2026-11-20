@@ -4,6 +4,11 @@
 The checked-in JSON is the translation source of truth.  The command updates
 all App Store Connect ``release_notes.txt`` files and the Google Play
 ``changelogs/<version-code>.txt`` files in one repeatable step.
+
+Each Play locale also gets ``changelogs/default.txt`` with the same text.
+The release workflow builds the store version code from the GitHub run
+number, so it never matches ``<version-code>.txt``; fastlane ``supply`` then
+falls back to ``default.txt`` and Play's "What's New" is not empty.
 """
 
 from __future__ import annotations
@@ -81,12 +86,14 @@ def generate(root: Path, version_code: str, notes_path: Path) -> None:
 
     english = notes["en-US"]
     for locale in PLAY_LOCALES:
-        destination = play_root / locale / "changelogs" / f"{version_code}.txt"
-        destination.parent.mkdir(parents=True, exist_ok=True)
+        changelogs = play_root / locale / "changelogs"
+        changelogs.mkdir(parents=True, exist_ok=True)
         # Play uses the same release-notes API shape. Reuse the closest iOS
         # translation for locales that have a different store locale code.
         ios_locale = PLAY_TO_IOS.get(locale)
-        destination.write_text(notes.get(ios_locale, english) + "\n", encoding="utf-8")
+        text = notes.get(ios_locale, english) + "\n"
+        for name in (f"{version_code}.txt", "default.txt"):
+            (changelogs / name).write_text(text, encoding="utf-8")
 
 
 def main() -> int:

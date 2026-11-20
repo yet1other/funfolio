@@ -1,0 +1,1 @@
+Fire klassiske spil kommer med i samlingen: Skak, Dam, Backgammon og Domino, hver med fem AI-niveauer. Et nyt, roligt papirdesign i hele appen og alle spil. Bedre layout på iPhone Duo og foldbare Android-telefoner. Plus mindre rettelser.

@@ -1,0 +1,1 @@
+Quatro clássicos chegam à coleção: Xadrez, Damas, Gamão e Dominó, cada um com cinco níveis de IA. Um novo visual de papel, tranquilo, em todo o app e em cada jogo. Layouts melhores no iPhone Duo e em dobráveis Android. E correções menores.
