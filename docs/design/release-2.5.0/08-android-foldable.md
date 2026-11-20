@@ -17,6 +17,11 @@ Google Play's rules for this section:
 - Each extra screenshot uses one of these ratios: 4:3, 3:4, 16:10, 10:16, 1:1,
   16:9, 9:16.
 - PNG or JPEG, at most 8 MB, each side from 960 px to 3840 px.
+- Google's capture guide is stricter. Follow it, so that both texts are
+  satisfied: the ratio is **exact**; the foldable section takes only 1:1,
+  4:3, 10:16 and 16:10; the outer 10:16 image is at most 2400 px wide. Its
+  reference sizes are 2106 × 2106, 2688 × 2016 and 1260 × 2016. The sizes in
+  section 5 obey all of these rules.
 
 Today the editor has only the `android-fold` deck: three 4:3 slides
 (2400 × 1800). The 1:1 inner slide and the 10:16 outer slide do not exist.
@@ -33,7 +38,14 @@ today. Do not try to work around it.
   `phoneScreenshots`, `sevenInchScreenshots`, `tenInchScreenshots`,
   `tvScreenshots`, `wearScreenshots`, `icon`, `featureGraphic`, `tvBanner`.
   There is no foldable type.
-- fastlane `supply` uploads only those folders.
+- fastlane `supply` uploads only those folders. The repository already uses
+  fastlane 2.242.0, the newest release; no version adds a foldable folder.
+- Google's guide
+  (<https://developer.android.com/google/play/requirements/screenshots-android-cli>)
+  captures the screenshots with the Android CLI and then says to upload
+  them in Play Console. The blog post of 18 Nov 2026 also names only Play
+  Console (Grow → Store presence → Store listings). From April 2027, new
+  apps and updates need 3 foldable and 2 phone screenshots at submission.
 - Do not put foldable images into `tenInchScreenshots` or another folder.
   That replaces the tablet screenshots with wrong images.
 - Do not automate Play Console in a browser, and do not use the owner's
@@ -107,11 +119,23 @@ Add the two new sizes as their own editor devices (for example
 
 ## 6. The captures
 
-- Use the Android **emulator** with a foldable profile (for example the
-  Pixel 9 Pro Fold AVD). Do **not** use the owner's connected physical phone.
-  Check `adb devices` and pass `-s emulator-…` to every `adb` command.
-- The outer capture is on the folded posture (the outer display). The 1:1
-  capture is on the unfolded inner display.
+- Use the Android **emulator** with Google's foldable profiles. Do **not**
+  use the owner's connected physical phone. Check `adb devices` and pass
+  `-s emulator-…` to every `adb` command. Follow
+  <https://developer.android.com/google/play/requirements/screenshots-android-cli>:
+  ```bash
+  android emulator create foldable_1_1
+  android emulator create foldable_4_3
+  android emulator start foldable_1_1
+  android run app/androidApp/build/outputs/apk/debug/androidApp-debug.apk
+  android screen capture --output=<scratch>/foldable_1_1_unfolded.png
+  adb -s emulator-… emu fold
+  ```
+  Do not pass `--annotate`. On a folded device, capture the active display
+  with `adb shell screencap -d <display-id>` as the guide shows.
+- The 1:1 capture comes from `foldable_1_1` unfolded. The 10:16 capture comes
+  from `foldable_4_3` folded (the outer display), portrait. Captures for the
+  4:3 slides already exist; do not take them again.
 - Use the release UI from `main` (version 2.5.0), the English locale and the
   light theme, as the other captures do. The status bar must be clean (demo
   mode: full battery, full signal, the time 9:41, no notifications).
@@ -181,7 +205,8 @@ artifact is on the run page.
 
 When everything passes:
 
-- delete the foldable AVD if you created it (`avdmanager delete avd -n …`);
+- stop and delete the `foldable_1_1` and `foldable_4_3` emulators that you
+  created (`android emulator stop …`, then delete the AVD);
 - delete your scratch exports and screenshots outside the repository;
 - remove the worktree (`git worktree remove ../funfolio-foldable`), but keep
   the branch.
