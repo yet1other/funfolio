@@ -7,9 +7,11 @@ export type Device =
   | "duo-inner-landscape"
   | "store-header"
   | "store-search"
+  | "store-universal"
   | "android"
   | "android-7"
   | "android-10"
+  | "android-fold"
   | "feature-graphic";
 
 export type Orientation = "portrait" | "landscape";
@@ -74,6 +76,8 @@ export type Slide = {
   screenshotSecondary?: string; // for two-devices layout — may contain {locale}
   screenshotTertiary?: string; // for three-devices layout — may contain {locale}
   inverted?: boolean;         // dark background variant
+  // Android foldable only: "portrait" draws the rotated (tabletop) frame.
+  deviceOrientation?: "portrait" | "landscape";
   // Per-element overrides; when present, replaces layout default placement.
   transforms?: Partial<Record<BuiltInElementId, ElementTransform>>;
   textElements?: TextElement[];
@@ -84,6 +88,7 @@ export type ThemeId =
   | "dark-bold"
   | "warm-editorial"
   | "quiet-editorial"
+  | "pressed-paper"
   | "ocean-fresh"
   | "bloom-roast";
 

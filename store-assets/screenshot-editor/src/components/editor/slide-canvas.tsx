@@ -16,6 +16,7 @@ import type {
 import {
   CANVAS,
   DUO_BEZELS,
+  isCreativeDevice,
   IPAD_RATIO,
   MK_RATIO,
   frameFitW,
@@ -26,6 +27,7 @@ import {
   tabletPW,
 } from "@/lib/constants";
 import { toTextElementId } from "@/lib/elements";
+import { CREATIVE_SAFE_AREA, KEY_ART_DARK, KEY_ART_LIGHT, KeyArtCanvas } from "./key-art";
 import { img } from "@/lib/image-cache";
 import { pickText, resolveScreenshot } from "@/lib/locale";
 import { directionForLocale } from "@/lib/store-locales";
@@ -37,8 +39,11 @@ import {
   DuoInnerLandscape,
   DuoOuter,
   DuoOuterLandscape,
+  FoldableOpen,
+  FoldableTabletop,
   IPad,
   Phone,
+  foldableAspect,
 } from "./device-frames";
 
 type FrameComp = React.ComponentType<{
@@ -48,8 +53,12 @@ type FrameComp = React.ComponentType<{
   hideEmpty?: boolean;
 }>;
 
+// Pressed Paper headlines use the platform serif, as the app does (New York on
+// Apple platforms, Noto Serif on Android); labels use the platform sans.
 const MARKETING_FONT_FAMILY =
-  '"SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+  'ui-serif, "New York", "Noto Serif", "Source Serif 4", Georgia, serif';
+const LABEL_FONT_FAMILY =
+  '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Noto Sans", "Helvetica Neue", sans-serif';
 
 export function getCanvas(device: Device, orientation: Orientation) {
   const c = CANVAS[device];
@@ -71,6 +80,7 @@ function getFrameAspect(device: Device, orientation: Orientation) {
     case "duo-inner-landscape": return DUO_BEZELS["duo-inner-landscape"].aspect;
     case "android-7":
     case "android-10":  return orientation === "landscape" ? 8 / 5 : 5 / 8;
+    case "android-fold": return foldableAspect(false);
     default:            return 1;
   }
 }
@@ -83,8 +93,11 @@ function getSecondaryFrameFor(device: Device, slide: Slide): {
   aspect: number;
 } | null {
   if (slide.layout !== "folded-open") return null;
-  if (device === "duo-outer") return { Comp: DuoInner, aspect: DUO_BEZELS["duo-inner-portrait"].aspect };
+  // The open inner display presents landscape, so the outer deck pairs with the
+  // landscape inner frame and the landscape inner deck with the portrait outer.
+  if (device === "duo-outer") return { Comp: DuoInnerLandscape, aspect: DUO_BEZELS["duo-inner-landscape"].aspect };
   if (device === "duo-inner") return { Comp: DuoOuter, aspect: DUO_BEZELS["duo-outer-portrait"].aspect };
+  if (device === "duo-inner-landscape") return { Comp: DuoOuter, aspect: DUO_BEZELS["duo-outer-portrait"].aspect };
   return null;
 }
 
@@ -108,6 +121,10 @@ export function getFrameForDevice(device: Device, orientation: Orientation): {
   if (device === "duo-inner-landscape") {
     const aspect = DUO_BEZELS["duo-inner-landscape"].aspect;
     return { Comp: DuoInnerLandscape, widthFn: frameFitW(aspect, 0.62, 0.86), smallWidthFn: frameFitW(aspect, 0.46, 0.7) };
+  }
+  if (device === "android-fold") {
+    const aspect = foldableAspect(false);
+    return { Comp: FoldableOpen, widthFn: frameFitW(aspect, 0.56, 0.52), smallWidthFn: frameFitW(aspect, 0.46, 0.42) };
   }
   switch (device) {
     case "iphone":
@@ -259,6 +276,23 @@ function marketingHeadlineScale(headline: string): number {
   return Math.max(0.64, Math.min(1, 15 / longestLine));
 }
 
+// The last headline line carries the one Terracotta accent; earlier lines are ink.
+function AccentHeadline({ headline, ink, accent }: { headline: string; ink: string; accent: string }) {
+  const lines = headline.split("\n");
+  return (
+    <>
+      {lines.map((line, index) => (
+        <span
+          key={index}
+          style={{ display: "block", color: lines.length > 1 && index === lines.length - 1 ? accent : ink }}
+        >
+          {line}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function Caption({
   cW,
   cH,
@@ -288,6 +322,13 @@ function Caption({
   // Scale typography off the *shorter* dimension so landscape layouts don't
   // produce headlines so tall they overlap the device frame.
   const unit = Math.min(cW, cH);
+  const headlineStyle: React.CSSProperties = {
+    // Landscape canvases set the caption in a narrow column beside the device.
+    fontSize: unit * 0.092 * marketingHeadlineScale(headline) * (cW > cH ? 0.72 : 1),
+    fontWeight: 500,
+    lineHeight: 1.04,
+    letterSpacing: -unit * 0.0012,
+  };
   return (
     <div
       dir={directionForLocale(locale)}
@@ -305,8 +346,9 @@ function Caption({
         onFocus={onFocus}
         placeholder="LABEL"
         style={{
+          fontFamily: LABEL_FONT_FAMILY,
           fontSize: unit * 0.028,
-          fontWeight: 700,
+          fontWeight: 600,
           letterSpacing: unit * 0.0015,
           color: accent,
           textTransform: "uppercase",
@@ -314,80 +356,31 @@ function Caption({
           minHeight: unit * 0.03,
         }}
       />
-      <EditableText
-        value={headline}
-        editable={editable}
-        multiline
-        onChange={edit?.onHeadlineChange}
-        onFocus={onFocus}
-        placeholder="Headline goes here"
-        style={{
-          fontSize: unit * 0.092 * marketingHeadlineScale(headline),
-          fontWeight: 900,
-          lineHeight: 0.94,
-          letterSpacing: -unit * 0.001,
-          color: fg,
-        }}
-      />
+      {editable ? (
+        <EditableText
+          value={headline}
+          editable={editable}
+          multiline
+          onChange={edit?.onHeadlineChange}
+          onFocus={onFocus}
+          placeholder="Headline goes here"
+          style={{ ...headlineStyle, color: fg }}
+        />
+      ) : (
+        <div style={headlineStyle}>
+          <AccentHeadline headline={headline} ink={fg} accent={accent} />
+        </div>
+      )}
     </div>
   );
 }
 
 // ---------- Background ----------
 
+// Flat paper: Pressed Paper has no gradients, glow or blur. Inverted slides are
+// the dark theme (true black in the Pressed Paper theme).
 function backgroundFor(theme: Theme, inverted?: boolean) {
-  if (inverted) {
-    return `linear-gradient(160deg, ${theme.bgAlt} 0%, ${shade(theme.bgAlt, -8)} 100%)`;
-  }
-  return `linear-gradient(160deg, ${theme.bg} 0%, ${shade(theme.bg, -6)} 100%)`;
-}
-
-function shade(hex: string, percent: number) {
-  const c = hex.replace("#", "");
-  const num = parseInt(c.length === 3 ? c.split("").map((x) => x + x).join("") : c, 16);
-  let r = (num >> 16) & 0xff;
-  let g = (num >> 8) & 0xff;
-  let b = num & 0xff;
-  const amt = Math.round((255 * percent) / 100);
-  r = Math.max(0, Math.min(255, r + amt));
-  g = Math.max(0, Math.min(255, g + amt));
-  b = Math.max(0, Math.min(255, b + amt));
-  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
-}
-
-// ---------- Decorative blob ----------
-
-function Blob({
-  cW,
-  color,
-  x,
-  y,
-  size,
-  opacity = 0.4,
-}: {
-  cW: number;
-  color: string;
-  x: number;
-  y: number;
-  size: number;
-  opacity?: number;
-}) {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: `${x}%`,
-        top: `${y}%`,
-        width: `${size}%`,
-        aspectRatio: "1 / 1",
-        background: color,
-        borderRadius: "50%",
-        filter: `blur(${cW * 0.06}px)`,
-        opacity,
-        pointerEvents: "none",
-      }}
-    />
-  );
+  return inverted ? theme.bgAlt : theme.bg;
 }
 
 // ---------- Default element rects per layout ----------
@@ -503,12 +496,13 @@ function getDefaultRects(
         caption: {
           x: cW * 0.05,
           y: cH * 0.25,
-          width: cW * 0.38,
+          width: cW * 0.4,
           height: cH * 0.5,
           align: "left",
         },
         device: {
-          x: cW - deviceW + cW * 0.03,
+          // Inside the screen: a bleed would cross into the next connected screen.
+          x: cW - deviceW - cW * 0.05,
           y: (cH - deviceH) / 2,
           width: deviceW,
           height: deviceH,
@@ -520,7 +514,7 @@ function getDefaultRects(
       // aspect, passed by getSlideGeometry.
       const pairH = cH * 0.74;
       const primaryW = pairH * frameAspect;
-      const secondaryW = pairH * secondaryAspect;
+      const secondaryW = pairH * (secondaryAspect ?? frameAspect);
       const gap = cW * 0.02;
       const groupW = Math.min(primaryW + secondaryW + gap, cW * 0.94);
       const scale = groupW / (primaryW + secondaryW + gap);
@@ -568,8 +562,12 @@ function rectFor(
 
 function getSlideGeometry(slide: Slide, device: Device, orientation: Orientation) {
   const { cW, cH } = getCanvas(device, orientation);
-  const { Comp: Frame, widthFn, smallWidthFn } = getFrameForDevice(device, orientation);
-  const frameAspect = getFrameAspect(device, orientation);
+  const base = getFrameForDevice(device, orientation);
+  const tabletop = device === "android-fold" && slide.deviceOrientation === "portrait";
+  const Frame = tabletop ? FoldableTabletop : base.Comp;
+  const frameAspect = tabletop ? foldableAspect(true) : getFrameAspect(device, orientation);
+  const widthFn = tabletop ? frameFitW(frameAspect, 0.72, 0.5) : base.widthFn;
+  const smallWidthFn = tabletop ? frameFitW(frameAspect, 0.5, 0.4) : base.smallWidthFn;
   const secondary = getSecondaryFrameFor(device, slide);
   const fwFrac = widthFn(cW, cH);
   const fwSmallFrac = smallWidthFn(cW, cH);
@@ -650,7 +648,7 @@ export function SlideCanvas({
     );
   }
 
-  if (device === "store-header" || device === "store-search") {
+  if (isCreativeDevice(device)) {
     return (
       <CreativeCanvas
         slide={slide}
@@ -772,7 +770,7 @@ export function DeckCanvas({
             </div>
           );
         }
-        if (device === "store-header" || device === "store-search") {
+        if (isCreativeDevice(device)) {
           return (
             <div
               key={`${slide.id}-creative`}
@@ -834,7 +832,7 @@ export function DeckCanvas({
 
       {slides.map((slide, index) => {
         if (slide.layout === "feature-graphic" || device === "feature-graphic") return null;
-        if (device === "store-header" || device === "store-search") return null;
+        if (isCreativeDevice(device)) return null;
         const selectedElementId =
           selectedElement?.slideId === slide.id ? selectedElement.elementId : null;
         const perSlideEdit: EditHandlers | undefined = editable
@@ -912,8 +910,6 @@ function SlideBackground({
         color: inverted ? theme.fgAlt : theme.fg,
       }}
     >
-      <Blob cW={cW} color={theme.accent} x={-15} y={-10} size={55} opacity={inverted ? 0.25 : 0.32} />
-      <Blob cW={cW} color={theme.accent} x={70} y={75} size={45} opacity={inverted ? 0.18 : 0.25} />
     </div>
   );
 }
@@ -985,6 +981,17 @@ function FeatureGraphicCanvas({
   editable?: boolean;
   edit?: EditHandlers;
 }) {
+  // 1024 x 500, the same paper and key art as the App Store creatives. Play can
+  // crop the edges and may put a play button in the centre, so the brand block
+  // and the art sit in the outer thirds with 6% margins and the middle stays quiet.
+  const cH = cW * (500 / 1024);
+  const rtl = directionForLocale(locale) === "rtl";
+  const inverted = !!slide.inverted;
+  const palette = inverted ? KEY_ART_DARK : KEY_ART_LIGHT;
+  const artSafe = rtl
+    ? { x: cW * 0.06, y: cH * 0.2, w: cW * 0.36, h: cH * 0.6 }
+    : { x: cW * 0.58, y: cH * 0.2, w: cW * 0.36, h: cH * 0.6 };
+  const ink = inverted ? theme.fgAlt : theme.fg;
   return (
     <div
       style={{
@@ -992,276 +999,83 @@ function FeatureGraphicCanvas({
         height: "100%",
         position: "relative",
         overflow: "hidden",
-        background: "linear-gradient(125deg, #862B18 0%, #A93B1E 52%, #C84E25 100%)",
-        display: "flex",
-        alignItems: "center",
-        padding: `0 ${cW * 0.06}px`,
-        color: "#FFFFFF",
-        fontFamily: MARKETING_FONT_FAMILY,
+        background: palette.ground,
+        color: ink,
       }}
     >
-      <Blob cW={cW} color={theme.accent} x={70} y={20} size={50} opacity={0.45} />
-      <div style={{ display: "flex", alignItems: "center", gap: cW * 0.03, zIndex: 2 }}>
+      <KeyArtCanvas cW={cW} cH={cH} safe={artSafe} palette={palette} mirrored={rtl} inset={0} />
+      <div
+        dir={rtl ? "rtl" : "ltr"}
+        style={{
+          position: "absolute",
+          top: cH * 0.2,
+          bottom: cH * 0.2,
+          left: rtl ? undefined : cW * 0.06,
+          right: rtl ? cW * 0.06 : undefined,
+          width: cW * 0.36,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "flex-start",
+          gap: cH * 0.035,
+        }}
+      >
         {appIcon && img(appIcon) ? (
           <img
             src={img(appIcon)}
             alt=""
-            style={{
-              width: cW * 0.13,
-              height: cW * 0.13,
-              borderRadius: cW * 0.022,
-              boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
-            }}
+            style={{ width: cH * 0.2, height: cH * 0.2, borderRadius: cH * 0.045 }}
             draggable={false}
           />
-        ) : (
-          <div
-            aria-hidden
-            style={{
-              width: cW * 0.13,
-              height: cW * 0.13,
-              borderRadius: cW * 0.022,
-              background: `linear-gradient(135deg, ${theme.accent}55, ${theme.accent})`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: theme.fgAlt,
-              fontWeight: 800,
-              fontSize: cW * 0.07,
-              boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
-            }}
-          >
-            {(appName || "A").slice(0, 1).toUpperCase()}
-          </div>
-        )}
-        <div dir={directionForLocale(locale)}>
-          <div style={{ fontSize: cW * 0.06, fontWeight: 900, lineHeight: 1.05 }}>{appName || "App"}</div>
-          <EditableText
-            value={pickText(slide.headline, locale)}
-            editable={editable}
-            multiline
-            onChange={edit?.onHeadlineChange}
-            style={{
-              fontSize: cW * 0.028,
-              color: "#FFFFFF",
-              fontWeight: 700,
-              marginTop: cW * 0.012,
-              lineHeight: 1.25,
-            }}
-          />
+        ) : null}
+        <div style={{ fontFamily: MARKETING_FONT_FAMILY, fontSize: cH * 0.13, fontWeight: 500, lineHeight: 1 }}>
+          {appName || "Funfolio"}
         </div>
+        <EditableText
+          value={pickText(slide.headline, locale)}
+          editable={editable}
+          multiline
+          onChange={edit?.onHeadlineChange}
+          style={{
+            fontFamily: LABEL_FONT_FAMILY,
+            fontSize: cH * 0.052,
+            fontWeight: 500,
+            lineHeight: 1.3,
+            color: inverted ? "#B0AEA5" : "#5E5D59",
+          }}
+        />
       </div>
     </div>
   );
 }
 
-// ---------- App Store creative assets (store-header / store-search) ----------
+// ---------- App Store creative assets (store-header / store-universal / store-search) ----------
 
-// Left/right composition helper: RTL locales mirror the layout so the brand
-// block always enters first in reading order.
-function CreativeStrip({
-  slide,
-  cW,
-  cH,
-  theme,
-  locale,
-  appName,
-  appIcon,
-  editable,
-  edit,
-  mirrored,
-  screenshots,
-}: {
-  slide: Slide;
-  cW: number;
-  cH: number;
-  theme: Theme;
-  locale: string;
-  appName?: string;
-  appIcon?: string;
-  editable?: boolean;
-  edit?: EditHandlers;
-  mirrored: boolean;
-  screenshots: string[];
-}) {
-  const inverted = !!slide.inverted;
-  const headline = pickText(slide.headline, locale);
-  const dir = directionForLocale(locale);
-  const unit = Math.min(cW, cH);
-  const icon = appIcon && img(appIcon) ? (
-    <img
-      src={img(appIcon)}
-      alt=""
-      style={{
-        width: cH * 0.34,
-        height: cH * 0.34,
-        borderRadius: cH * 0.072,
-        boxShadow: "0 6px 28px rgba(0,0,0,0.35)",
-      }}
-      draggable={false}
-    />
-  ) : (
-    <div
-      aria-hidden
-      style={{
-        width: cH * 0.34,
-        height: cH * 0.34,
-        borderRadius: cH * 0.072,
-        background: `linear-gradient(135deg, ${theme.accent}55, ${theme.accent})`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: inverted ? theme.bg : theme.fgAlt,
-        fontWeight: 900,
-        fontSize: cH * 0.16,
-      }}
-    >
-      {(appName || "A").slice(0, 1).toUpperCase()}
-    </div>
-  );
-  const brandBlock = (
-    <div
-      dir={dir}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        gap: unit * 0.035,
-        maxWidth: cW * 0.46,
-        fontFamily: MARKETING_FONT_FAMILY,
-      }}
-    >
-      {icon}
-      <div style={{ fontSize: cH * 0.115, fontWeight: 900, lineHeight: 1, color: inverted ? theme.fgAlt : theme.fg }}>
-        {pickText(slide.label, locale) || appName || "Funfolio"}
-      </div>
-      <EditableText
-        value={headline}
-        editable={editable}
-        multiline
-        onChange={edit?.onHeadlineChange}
-        style={{
-          fontSize: cH * 0.062 * marketingHeadlineScale(headline),
-          fontWeight: 800,
-          lineHeight: 1.08,
-          letterSpacing: -unit * 0.0008,
-          color: inverted ? theme.fgAlt : theme.fg,
-        }}
-      />
-    </div>
-  );
-  // iPhone devices anchor the composition from the trailing edge and bleed
-  // off it; the bottom edge is also cropped.
-  const deviceCount = Math.max(1, screenshots.filter(Boolean).length);
-  const bleedW = deviceCount === 1 ? cW * 0.3 : cW * 0.2;
-  return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        position: "relative",
-        overflow: "hidden",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: mirrored ? "flex-end" : "flex-start",
-        padding: `0 ${cW * (mirrored ? 0.055 : 0.055)}px`,
-      }}
-    >
-      <div style={{ position: "relative", width: "100%", height: "100%" }}>
-        <Blob cW={cW} color={theme.accent} x={mirrored ? 68 : -18} y={-15} size={48} opacity={inverted ? 0.22 : 0.3} />
-        <div
-          style={{
-            position: "absolute",
-            top: cH * 0.07,
-            left: mirrored ? undefined : cW * 0.055,
-            right: mirrored ? cW * 0.055 : undefined,
-          }}
-        >
-          {brandBlock}
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            bottom: -cH * 0.06,
-            top: cH * 0.3,
-            left: mirrored ? cW * 0.05 : undefined,
-            right: mirrored ? undefined : cW * 0.05,
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: mirrored ? "flex-start" : "flex-end",
-          }}
-        >
-          {screenshots.filter(Boolean).map((shot, index) => (
-            <div
-              key={`${shot}-${index}`}
-              style={{
-                width: bleedW,
-                aspectRatio: `${MK_RATIO}`,
-                marginLeft: mirrored && index > 0 ? bleedW * 0.12 : 0,
-                marginRight: !mirrored && index > 0 ? bleedW * 0.12 : 0,
-                zIndex: 10 + index,
-              }}
-            >
-              <Phone src={shot} hideEmpty style={{ width: "100%", height: "100%" }} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
+// Apple overlays its own title and text on featured art, so the creatives carry
+// no text and no screenshots: only the paper key art inside the safe area and
+// margin rulers outside it. Inverted slides render the dark proposal.
 function CreativeCanvas({
   slide,
   device,
   cW,
   cH,
-  theme,
-  locale,
-  appName,
-  appIcon,
-  editable,
-  edit,
 }: {
   slide: Slide;
   device: Device;
   cW: number;
   cH: number;
-  theme: Theme;
-  locale: string;
+  theme?: Theme;
+  locale?: string;
   appName?: string;
   appIcon?: string;
   editable?: boolean;
   edit?: EditHandlers;
 }) {
-  const screenshots = [
-    resolveScreenshot(slide.screenshot, locale),
-    resolveScreenshot(slide.screenshotSecondary, locale),
-  ];
+  const safe = CREATIVE_SAFE_AREA[device] ?? { x: cW * 0.25, y: cH * 0.25, w: cW * 0.5, h: cH * 0.5 };
+  const palette = slide.inverted ? KEY_ART_DARK : KEY_ART_LIGHT;
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        position: "relative",
-        overflow: "hidden",
-        background: backgroundFor(theme, slide.inverted),
-        color: slide.inverted ? theme.fgAlt : theme.fg,
-      }}
-    >
-      <CreativeStrip
-        slide={slide}
-        cW={cW}
-        cH={cH}
-        theme={theme}
-        locale={locale}
-        appName={appName}
-        appIcon={appIcon}
-        editable={editable}
-        edit={edit}
-        mirrored={directionForLocale(locale) === "rtl"}
-        screenshots={screenshots}
-      />
+    <div style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", background: palette.ground }}>
+      <KeyArtCanvas cW={cW} cH={cH} safe={safe} palette={palette} />
     </div>
   );
 }

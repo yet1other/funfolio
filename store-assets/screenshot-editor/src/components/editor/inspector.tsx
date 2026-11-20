@@ -24,7 +24,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { LAYOUT_HINT, LAYOUT_LABEL } from "@/lib/constants";
+import { LAYOUT_HINT, LAYOUT_LABEL, isCreativeDevice } from "@/lib/constants";
 import { nid } from "@/lib/defaults";
 import {
   isBuiltInElementId,
@@ -73,13 +73,13 @@ export function Inspector({
   onSelectElement,
 }: Props) {
   const isFeatureGraphic = device === "feature-graphic" || slide.layout === "feature-graphic";
-  const isDuoPortrait = device === "duo-outer" || device === "duo-inner";
-  const isCreativeDevice = device === "store-header" || device === "store-search";
+  const isDuoPortrait = device === "duo-outer" || device === "duo-inner" || device === "duo-inner-landscape";
+  const isCreative = isCreativeDevice(device);
   const isNoDevice = slide.layout === "no-device";
   const layoutValue = device === "feature-graphic" ? "feature-graphic" : slide.layout;
   const layoutOptions = Object.entries(LAYOUT_LABEL).filter(([layout]) => {
     if (device === "feature-graphic") return layout === "feature-graphic";
-    if (isCreativeDevice) return true; // single fixed layout, populated below
+    if (isCreative) return true; // single fixed layout, populated below
     if (!isDuoPortrait && layout === "folded-open") return false;
     return (
       layout !== "feature-graphic" &&
@@ -87,8 +87,8 @@ export function Inspector({
       layout !== "search-results"
     );
   });
-  const layoutChoices = isCreativeDevice
-    ? [[device === "store-header" ? "store-header" : "search-results", LAYOUT_LABEL[device]]]
+  const layoutChoices = isCreative
+    ? [[device === "store-search" ? "search-results" : "store-header", LAYOUT_LABEL[device === "store-search" ? "search-results" : "store-header"]]]
     : layoutOptions;
   const localeLabel = slide.label?.[locale] ?? "";
   const localeHeadline = slide.headline?.[locale] ?? "";
@@ -116,7 +116,7 @@ export function Inspector({
   }, [device, onChange, slide.layout]);
 
   React.useEffect(() => {
-    const fixed = device === "store-header" ? "store-header" : device === "store-search" ? "search-results" : undefined;
+    const fixed = device === "store-header" || device === "store-universal" ? "store-header" : device === "store-search" ? "search-results" : undefined;
     if (fixed && slide.layout !== fixed) {
       onChange({
         layout: fixed,
@@ -248,7 +248,7 @@ export function Inspector({
           </div>
         )}
 
-        {!isFeatureGraphic && !isCreativeDevice && (
+        {!isFeatureGraphic && !isCreative && (
           <ElementTransformControls
             slide={slide}
             device={device}

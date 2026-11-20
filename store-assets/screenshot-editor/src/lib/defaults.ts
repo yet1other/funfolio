@@ -181,8 +181,10 @@ export const DEFAULT_PROJECT: ProjectState = {
       id: `${slide.id}-search-${index}`,
       layout: "search-results" as const,
     })),
+    "store-universal": creativeStarter(),
     "android-7": tabletStarter("7"),
     "android-10": tabletStarter("10"),
+    "android-fold": [],
     "feature-graphic": fgStarter(),
   },
 };
@@ -207,6 +209,7 @@ export function detectPlatform(device: Device): "ios" | "android" {
     case "duo-inner-landscape":
     case "store-header":
     case "store-search":
+    case "store-universal":
       return "ios";
     default:
       return "android";

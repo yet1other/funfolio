@@ -14,9 +14,14 @@ export const CANVAS: Record<Device, { w: number; h: number; wL?: number; hL?: nu
   // product page header (16:6.8...) and search results (3:2).
   "store-header":        { w: 3840, h: 1646 },
   "store-search":        { w: 3840, h: 2560 },
+  // Universal featuring asset (16:9), used for headers, search and featuring.
+  "store-universal":     { w: 5244, h: 2950 },
   android:       { w: 1080, h: 1920 },
   "android-7":   { w: 1200, h: 1920, wL: 1920, hL: 1200 },
   "android-10":  { w: 1600, h: 2560, wL: 2560, hL: 1600 },
+  // Google Play foldable, inner display, 4:3 landscape (games need one 4:3
+  // or 3:4 inner-display screenshot; each side 960 to 3840 px).
+  "android-fold": { w: 2400, h: 1800 },
   "feature-graphic": { w: 1024, h: 500 },
 };
 
@@ -45,9 +50,11 @@ export const EXPORT_SIZES: Record<Device, ExportSize[]> = {
     { label: "Search (3840 x 2560)", w: 3840, h: 2560 },
     { label: "Search (1920 x 1280)", w: 1920, h: 1280 },
   ],
+  "store-universal":     [{ label: "Universal (5244 x 2950)", w: 5244, h: 2950 }],
   android:       [{ label: "Phone",          w: 1080, h: 1920 }],
   "android-7":   [{ label: '7" Portrait',    w: 1200, h: 1920 }],
   "android-10":  [{ label: '10" Portrait',   w: 1600, h: 2560 }],
+  "android-fold": [{ label: "Foldable inner 4:3", w: 2400, h: 1800 }],
   "feature-graphic": [{ label: "Feature Graphic", w: 1024, h: 500 }],
 };
 
@@ -124,7 +131,8 @@ export const DUO_BEZELS: Record<string, BezelGeometry> = {
 
 // ---------- Width formula helpers ----------
 export function phoneW(cW: number, cH: number, clamp = 0.84) {
-  return Math.min(clamp, 0.72 * (cH / cW) * MK_RATIO);
+  // 64% of the canvas height leaves the two-line serif headline clear of the frame.
+  return Math.min(clamp, 0.64 * (cH / cW) * MK_RATIO);
 }
 export function phoneWSmall(cW: number, cH: number) {
   return phoneW(cW, cH, 0.66);
@@ -143,6 +151,19 @@ export function ipadW(cW: number, cH: number, clamp = 0.75) {
 export const DEFAULT_THEME_ID: ThemeId = "clean-light";
 
 export const THEMES: Record<string, Theme> = {
+  // The app's own Pressed Paper tokens (core/uikit theme/Color.kt): Parchment
+  // paper, NearBlack ink, one Terracotta accent. Inverted slides are the dark
+  // theme: true black with Ivory ink.
+  "pressed-paper": {
+    id: "pressed-paper",
+    name: "Pressed Paper",
+    bg: "#F5F4ED",
+    bgAlt: "#000000",
+    fg: "#141413",
+    fgAlt: "#FAF9F5",
+    accent: "#C96442",
+    muted: "#87867F",
+  },
   "clean-light": {
     id: "clean-light",
     name: "Clean Light",
@@ -225,9 +246,11 @@ export const DEVICE_LABEL: Record<Device, string> = {
   "duo-inner-landscape": "iPhone Duo inner (landscape)",
   "store-header": "Store page header",
   "store-search": "Store search results",
+  "store-universal": "Store universal (featuring)",
   android: "Android Phone",
   "android-7": 'Android 7" Tablet',
   "android-10": 'Android 10" Tablet',
+  "android-fold": "Android foldable (inner)",
   "feature-graphic": "Feature Graphic",
 };
 
@@ -271,6 +294,8 @@ export type DuoDevice =
   | "duo-inner"
   | "duo-inner-landscape";
 
-export function isCreativeDevice(device: Device): device is "store-header" | "store-search" {
-  return device === "store-header" || device === "store-search";
+export function isCreativeDevice(
+  device: Device,
+): device is "store-header" | "store-search" | "store-universal" {
+  return device === "store-header" || device === "store-search" || device === "store-universal";
 }

@@ -2,49 +2,63 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
+// Release 2.5.0 visual contract: the Pressed Paper look (docs/design/
+// redesign-implementation-plan.md and the 2.5.0 store spec).
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const frames = read("src/components/editor/device-frames.tsx");
 const canvas = read("src/components/editor/slide-canvas.tsx");
+const keyArt = read("src/components/editor/key-art.tsx");
+const constants = read("src/lib/constants.ts");
 const state = JSON.parse(read("app-store-screenshots.json"));
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+// Theme: Parchment paper, NearBlack ink, one Terracotta accent, true-black dark.
+assert(state.themeId === "pressed-paper", "the project must use the Pressed Paper theme");
+const theme = constants.slice(constants.indexOf('"pressed-paper": {'), constants.indexOf('"clean-light": {'));
+for (const token of ['bg: "#F5F4ED"', 'bgAlt: "#000000"', 'fg: "#141413"', 'fgAlt: "#FAF9F5"', 'accent: "#C96442"']) {
+  assert(theme.includes(token), `Pressed Paper theme is missing ${token}`);
+}
+
+// Type: platform serif headlines at a regular weight, sans labels.
+assert(canvas.includes("ui-serif") && canvas.includes('"New York"'), "headlines must use the platform serif");
+assert(!canvas.includes("fontWeight: 900"), "headlines must not use the old 900 weight");
+assert(canvas.includes("marketingHeadlineScale(headline)"), "localized headlines must shrink to keep two lines");
+assert(canvas.includes("AccentHeadline"), "the last headline line carries the Terracotta accent");
+
+// No glow, blur, gradients or heavy shadows on the marketing canvas.
+const exported = canvas.slice(canvas.indexOf("function FeatureGraphicCanvas"), canvas.indexOf("function SlideElements"));
+for (const source of [canvas, keyArt]) {
+  assert(!/filter:\s*`?blur|linear-gradient|radial-gradient/.test(source), "marketing art must have no blur or gradient");
+}
+assert(!/boxShadow/.test(exported + keyArt), "creatives and the feature graphic must have no shadow");
+assert(!canvas.includes("#862B18"), "the old orange feature graphic must be gone");
+
+// Frames: camera-free Android phone; original flat foldable frame.
 const androidPhone = frames.slice(
   frames.indexOf("export function AndroidPhone"),
   frames.indexOf("export function AndroidTabletP"),
 );
-
-assert(canvas.includes('"SF Pro Display"'), "marketing canvas must use SF Pro Display");
-assert(canvas.includes("fontWeight: 900"), "marketing headline weight must be 900");
-assert(
-  canvas.includes("marketingHeadlineScale(headline)"),
-  "localized headlines must shrink to preserve the two-line composition",
-);
-assert(canvas.includes("#862B18") && canvas.includes("#C84E25"), "feature graphic needs the approved orange gradient");
-assert(canvas.includes('color: "#FFFFFF"'), "feature graphic text must be opaque white");
 assert(androidPhone.includes('data-device-shell="camera-free"'), "Android phone shell must be camera-free");
-assert(!androidPhone.includes('transform: "translateX(-50%)"'), "Android phone shell must not render a centered camera dot");
+const foldable = frames.slice(frames.indexOf("export const FOLDABLE_SCREEN"));
+assert(foldable && !/boxShadow|gradient/.test(foldable), "the foldable frame must be flat");
 
-const androidSlide = state.slidesByDevice.android.find(
-  (slide) => slide.id === "android-03-blockblast",
-);
-assert(androidSlide, "Android Block Blast slide is missing");
-assert(
-  JSON.stringify(androidSlide.transforms) ===
-    JSON.stringify({
-      device: { x: 252, y: -96, width: 576, height: 1248, zIndex: 3 },
-    }),
-  "Android screen 3 must use the approved device transform",
-);
-
-for (const device of ["iphone", "ipad"]) {
-  const slide = state.slidesByDevice[device].find((item) =>
-    item.id.endsWith("03-blockblast"),
-  );
-  assert(!slide.transforms, `${device} screen 3 must keep its original geometry`);
+// Creatives carry no screenshots (Apple overlays its own text).
+for (const device of ["store-header", "store-universal", "store-search"]) {
+  for (const slide of state.slidesByDevice[device]) {
+    assert(!slide.screenshot && !slide.screenshotSecondary, `${device} must not contain screenshots`);
+  }
 }
 
-console.log("Verified orange feature graphic, SF typography, camera-free Android frame, and screen-3 spacing.");
+// Story shape: slot 7 is the dark frame; slots 1–6 are paper.
+for (const device of ["iphone", "ipad", "android"]) {
+  const slides = state.slidesByDevice[device];
+  assert(slides[6].inverted === true, `${device} slot 7 must be the dark frame`);
+  assert(slides.slice(0, 6).every((slide) => !slide.inverted), `${device} slots 1-6 must be paper`);
+  assert(slides.every((slide) => !slide.transforms), `${device} slides must keep the layout geometry`);
+}
+
+console.log("Verified Pressed Paper theme, serif headlines, flat frames, text-free creatives and the 2.5.0 story shape.");

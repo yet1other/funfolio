@@ -5,6 +5,7 @@ import { toPng } from "html-to-image";
 import { Toaster, toast } from "sonner";
 import {
   getExportSizes,
+  isCreativeDevice,
   hasTheme,
   supportsLandscape,
   themeById,
@@ -719,8 +720,7 @@ function slugify(s: string) {
 function slideNeedsScreenshot(device: Device, slide: Slide) {
   if (
     device === "feature-graphic" ||
-    device === "store-header" ||
-    device === "store-search"
+    isCreativeDevice(device)
   ) {
     return false;
   }

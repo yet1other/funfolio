@@ -11,13 +11,13 @@ const expectedLocales = [
   "tr", "uk", "vi", "zh",
 ];
 const expectedHeadlines = [
-  "A growing world\nof puzzles.",
-  "Choose your\nnext challenge.",
-  "Clear lines.\nFind your flow.",
-  "Merge numbers.\nThink ahead.",
-  "Drop fruit.\nGrow bigger.",
-  "Different games.\nOne thoughtful home.",
-  "Your next\npuzzle awaits.",
+  "Eight calm games.\nOne app, offline.",
+  "Chess and more.\nFive AI levels.",
+  "Play a friend\non one device.",
+  "Backgammon,\nfolded from paper.",
+  "Dominoes,\nend to end.",
+  "The puzzles\nyou know.",
+  "Light or dark.\nAlways paper.",
 ];
 const expectedLayouts = [
   "hero",
@@ -36,7 +36,7 @@ function assert(condition, message) {
 
 assert(state.schemaVersion === 2, "schemaVersion must be 2");
 assert(state.appName === "Funfolio", "appName must be Funfolio");
-assert(state.themeId === "quiet-editorial", "Quiet Editorial theme must be active");
+assert(state.themeId === "pressed-paper", "Pressed Paper theme must be active");
 assert(state.connectedCanvas === true, "new decks must use connected canvas");
 assert(JSON.stringify(state.locales) === JSON.stringify(expectedLocales), "all store-supported locales must be in scope");
 assert(state.locale === "en", "active locale must be en");
@@ -60,10 +60,11 @@ for (const device of imageDecks) {
 const feature = state.slidesByDevice["feature-graphic"];
 assert(Array.isArray(feature) && feature.length === 1, "feature graphic deck must have one slide");
 assert(feature[0].layout === "feature-graphic", "feature graphic layout is required");
-assert(feature[0].headline.en === "A growing world of puzzles.", "feature graphic copy is wrong");
+assert(feature[0].headline.en === "Eight calm games. One app, offline.", "feature graphic copy is wrong");
 
+const captureDecks = [...imageDecks, "duo-outer", "duo-inner-landscape", "android-fold"];
 const referenced = new Set();
-for (const device of imageDecks) {
+for (const device of captureDecks) {
   for (const slide of state.slidesByDevice[device]) {
     for (const key of ["screenshot", "screenshotSecondary", "screenshotTertiary"]) {
       const value = slide[key];
@@ -76,4 +77,4 @@ for (const publicPath of referenced) {
   assert(fs.existsSync(diskPath), `missing referenced screenshot: ${publicPath}`);
 }
 
-console.log(`Verified ${imageDecks.length} seven-slide decks and ${referenced.size} source paths.`);
+console.log(`Verified ${imageDecks.length} seven-slide decks, ${captureDecks.length} capture decks and ${referenced.size} source paths.`);

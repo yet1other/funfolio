@@ -2,16 +2,18 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { COPY, LOCALES, localizedHeadlines, localizedLabels } from "./marketing-copy.mjs";
-import { buildCreativeDecks, buildDuoDecks } from "./duo-decks.mjs";
+import { buildCreativeDecks, buildDuoDecks, buildFoldableDeck } from "./duo-decks.mjs";
 
+// Release 2.5.0 story. The layout order is part of the store contract: the
+// listing tools stage 01-hero … 07-hero by these names.
 const story = [
   { id: "01-collection", layout: "hero", shot: "01-catalog.png" },
-  { id: "02-choice", layout: "device-bottom", shot: "01-catalog.png" },
-  { id: "03-blockblast", layout: "device-top", shot: "02-blockblast.png", inverted: true },
-  { id: "04-2048", layout: "hero", shot: "03-2048.png" },
-  { id: "05-fruitmerge", layout: "device-bottom", shot: "04-fruitmerge.png" },
-  { id: "06-collection", layout: "three-devices", shot: "02-blockblast.png", secondary: "03-2048.png", tertiary: "04-fruitmerge.png", inverted: true },
-  { id: "07-close", layout: "hero", shot: "01-catalog.png" },
+  { id: "02-chess", layout: "device-bottom", shot: "02-chess.png" },
+  { id: "03-two-players", layout: "device-top", shot: "03-checkers-two-players.png" },
+  { id: "04-backgammon", layout: "hero", shot: "04-backgammon.png" },
+  { id: "05-dominoes", layout: "device-bottom", shot: "05-dominoes.png" },
+  { id: "06-puzzles", layout: "three-devices", shot: "06-blockblast.png", secondary: "07-2048-light.png", tertiary: "09-fruitmerge.png" },
+  { id: "07-themes", layout: "hero", shot: "08-2048-dark.png", inverted: true },
 ];
 
 const labels = localizedLabels();
@@ -27,22 +29,17 @@ function buildDeck(basePath, device) {
     ...(item.secondary ? { screenshotSecondary: `${basePath}${item.secondary}` } : {}),
     ...(item.tertiary ? { screenshotTertiary: `${basePath}${item.tertiary}` } : {}),
     ...(item.inverted ? { inverted: true } : {}),
-    ...(device === "android" && item.id === "03-blockblast"
-      ? {
-          transforms: {
-            device: { x: 252, y: -96, width: 576, height: 1248, zIndex: 3 },
-          },
-        }
-      : {}),
   }));
 }
 
-const iphoneBase = "/screenshots/apple/iphone/en/";
-const ipadBase = "/screenshots/apple/ipad/en/";
+const tagline = Object.fromEntries(
+  LOCALES.map((locale) => [locale, COPY[locale].headlines[0].replace("\n", " ")]),
+);
+
 const state = {
   schemaVersion: 2,
   appName: "Funfolio",
-  themeId: "quiet-editorial",
+  themeId: "pressed-paper",
   connectedCanvas: true,
   locales: LOCALES,
   locale: "en",
@@ -50,27 +47,16 @@ const state = {
   orientation: "portrait",
   appIcon: "/app-icon.png",
   slidesByDevice: {
-    iphone: buildDeck(iphoneBase, "iphone"),
-    ipad: buildDeck(ipadBase, "ipad"),
-    android: buildDeck(iphoneBase, "android"),
+    iphone: buildDeck("/screenshots/apple/iphone/en/", "iphone"),
+    ipad: buildDeck("/screenshots/apple/ipad/en/", "ipad"),
+    android: buildDeck("/screenshots/android/phone/en/", "android"),
     "android-7": [],
     "android-10": [],
+    ...buildFoldableDeck(),
     ...buildDuoDecks(),
-    ...buildCreativeDecks(
-      Object.fromEntries(
-        LOCALES.map((locale) => [locale, COPY[locale].headlines[0].replace("\n", " ")]),
-      ),
-    ),
+    ...buildCreativeDecks(tagline),
     "feature-graphic": [
-      {
-        id: "feature-graphic-en",
-        layout: "feature-graphic",
-        label: {},
-        headline: Object.fromEntries(
-          LOCALES.map((locale) => [locale, COPY[locale].headlines[0].replace("\n", " ")]),
-        ),
-        screenshot: "",
-      },
+      { id: "feature-graphic-en", layout: "feature-graphic", label: {}, headline: tagline, screenshot: "" },
     ],
   },
 };
@@ -79,3 +65,4 @@ fs.writeFileSync(
   path.join(process.cwd(), "app-store-screenshots.json"),
   `${JSON.stringify(state, null, 2)}\n`,
 );
+console.log("Seeded app-store-screenshots.json with the 2.5.0 story.");
