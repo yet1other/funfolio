@@ -31,7 +31,7 @@ export function ExportCanvas({
     const paths = new Set<string>();
     if (state.appIcon) paths.add(state.appIcon);
     for (const slide of slides) {
-      for (const source of [slide.screenshot, slide.screenshotSecondary, slide.screenshotTertiary]) {
+      for (const source of [slide.screenshot, slide.screenshotSecondary, slide.screenshotTertiary, slide.screenshotSplit]) {
         if (source) paths.add(resolveScreenshot(source, locale));
       }
     }

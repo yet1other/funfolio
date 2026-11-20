@@ -56,7 +56,8 @@ for (const device of imageDecks) {
     `${device} narrative copy is wrong`,
   );
   const themes = slides[6];
-  assert(themes.screenshot && themes.screenshotSecondary, `${device} slot 7 needs the light and the dark capture`);
+  assert(themes.screenshot && themes.screenshotSplit, `${device} slot 7 needs the light and the dark capture`);
+  assert(!themes.screenshotSecondary, `${device} slot 7 is one split screen, not two devices`);
 }
 
 const feature = state.slidesByDevice["feature-graphic"];
@@ -68,7 +69,7 @@ const captureDecks = [...imageDecks, "duo-outer", "duo-inner-landscape", "androi
 const referenced = new Set();
 for (const device of captureDecks) {
   for (const slide of state.slidesByDevice[device]) {
-    for (const key of ["screenshot", "screenshotSecondary", "screenshotTertiary"]) {
+    for (const key of ["screenshot", "screenshotSecondary", "screenshotTertiary", "screenshotSplit"]) {
       const value = slide[key];
       if (value) referenced.add(value.replace("{locale}", "en"));
     }

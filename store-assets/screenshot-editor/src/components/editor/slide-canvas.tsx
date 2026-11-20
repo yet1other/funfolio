@@ -51,6 +51,7 @@ type FrameComp = React.ComponentType<{
   alt?: string;
   style?: React.CSSProperties;
   hideEmpty?: boolean;
+  splitSrc?: string;
 }>;
 
 // Headlines in Source Serif 4 and labels in Inter, as on the approved design
@@ -633,7 +634,6 @@ function getDefaultRects(
   fwSmallFrac: number,
   secondaryAspect?: number,
   typeset?: DeckTypeset,
-  pair = false,
   captionAlign?: CaptionAlign,
   presetCaptionH?: number,
 ): LayoutRects {
@@ -682,15 +682,6 @@ function getDefaultRects(
         showLabel: t.showLabel,
         shrink: t.shrink,
       };
-      if (pair) {
-        const gap = cW * 0.03;
-        const width = (contentW - gap) / 2;
-        return {
-          caption,
-          device: { x, y: top, width, height: width / frameAspect },
-          deviceSecondary: { x: x + width + gap, y: top, width, height: width / frameAspect },
-        };
-      }
       // A frame that would stop short of the bottom edge (wider canvases such
       // as the iPhone Duo outer display) grows, centred, until it runs off it.
       const reach = (cH * (1 + CAPTION_TOP_BLEED.gap) - top) * frameAspect;
@@ -871,7 +862,6 @@ function getSlideGeometry(
     fwSmallFrac,
     secondary?.aspect,
     bleed ? captionTopBleedTypeset(slide, deck, locale, cW, cH) : undefined,
-    bleed && !!slide.screenshotSecondary,
     bleed ? (directionForLocale(locale) === "rtl" ? "right" : "left") : undefined,
     slide.layout === "folded-open" ? presetCaptionHeight(slide, locale, cW, cH, cW * 0.88) : undefined,
   );
@@ -1416,6 +1406,7 @@ function SlideElements({
   const screenshot = resolveScreenshot(slide.screenshot, locale);
   const screenshotSecondary = resolveScreenshot(slide.screenshotSecondary, locale);
   const screenshotTertiary = resolveScreenshot(slide.screenshotTertiary, locale);
+  const screenshotSplit = resolveScreenshot(slide.screenshotSplit, locale);
   const { cW, cH, Frame, frameAspect, secondary, defaults } = getSlideGeometry(
     slide,
     device,
@@ -1494,6 +1485,7 @@ function SlideElements({
     rect: Rect,
     src: string,
     extraStyle?: React.CSSProperties,
+    splitSrc?: string,
   ) {
     const saved = slide.transforms?.[id];
     const rotation = saved?.rotation ?? 0;
@@ -1527,6 +1519,7 @@ function SlideElements({
       >
         <SecondaryComp
           src={src}
+          splitSrc={splitSrc || undefined}
           hideEmpty={hideEmpty}
           style={{ width: "100%", height: "100%", ...extraStyle }}
         />
@@ -1608,14 +1601,15 @@ function SlideElements({
           opacity: 0.82,
         })}
       {secondaryRect &&
+        renderDevice("deviceSecondary", secondaryRect, screenshotSecondary || screenshot, { opacity: 0.85 })}
+      {deviceRect &&
         renderDevice(
-          "deviceSecondary",
-          secondaryRect,
-          screenshotSecondary || screenshot,
-          // The themes slot pairs light and dark at full strength.
-          slide.layout === "caption-top-bleed" ? undefined : { opacity: 0.85 },
+          "device",
+          deviceRect,
+          screenshot,
+          undefined,
+          slide.layout === "caption-top-bleed" ? screenshotSplit : undefined,
         )}
-      {deviceRect && renderDevice("device", deviceRect, screenshot)}
       {renderCaption()}
       {(slide.textElements || []).map(renderTextElement)}
     </>

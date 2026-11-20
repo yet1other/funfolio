@@ -6,8 +6,9 @@ import { buildCreativeDecks, buildDuoDecks, buildFoldableDeck } from "./duo-deck
 
 // Release 2.5.0 story, laid out as on the approved design canvas
 // (docs/superpowers/specs/store-2.5.0-canvas/Main.dc.html): every slot uses
-// the caption-top-bleed layout, so the headline sits top-left and the screen
-// starts at the same height on every slide; slot 7 pairs light and dark.
+// the caption-top-bleed layout: the headline sits top-left at the design's
+// fixed size and the screen starts 0.03 H below it; slot 7 is one screen split
+// down the middle, light on the left and dark on the right.
 // `exportName` keeps the file names the listing tools stage
 // (01-hero … 07-two-devices).
 const story = [
@@ -17,7 +18,7 @@ const story = [
   { id: "04-backgammon", exportName: "hero", shot: "04-backgammon.png" },
   { id: "05-dominoes", exportName: "device-bottom", shot: "05-dominoes.png" },
   { id: "06-puzzles", exportName: "device-bottom", shot: "06-blockblast.png" },
-  { id: "07-themes", exportName: "two-devices", shot: "07-2048-light.png", secondary: "08-2048-dark.png" },
+  { id: "07-themes", exportName: "two-devices", shot: "07-2048-light.png", split: "08-2048-dark.png" },
 ];
 
 const labels = localizedLabels();
@@ -31,7 +32,7 @@ function buildDeck(basePath, device) {
     label: labels[index],
     headline: headlines[index],
     screenshot: `${basePath}${item.shot}`,
-    ...(item.secondary ? { screenshotSecondary: `${basePath}${item.secondary}` } : {}),
+    ...(item.split ? { screenshotSplit: `${basePath}${item.split}` } : {}),
     ...(item.tertiary ? { screenshotTertiary: `${basePath}${item.tertiary}` } : {}),
     ...(item.inverted ? { inverted: true } : {}),
   }));

@@ -11,10 +11,41 @@ type FrameProps = {
   style?: React.CSSProperties;
   /** When true, hide EmptySlot placeholder (so it doesn't bake into exports). */
   hideEmpty?: boolean;
+  /**
+   * A second capture of the same screen: the right half of the screen shows
+   * the right half of this image, the left half keeps `src`. Slot 7 splits
+   * the light and the dark 2048 capture down the middle of one screen.
+   */
+  splitSrc?: string;
 };
 
+// The right half of a split screen, drawn over the full-screen capture with
+// the same fit, so both halves line up at one straight vertical edge.
+function SplitHalf({ src, objectFit }: { src?: string; objectFit: "cover" | "contain" }) {
+  const resolved = src ? img(src) : "";
+  if (!resolved) return null;
+  return (
+    <img
+      src={resolved}
+      alt=""
+      data-screen-split="right"
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "block",
+        width: "100%",
+        height: "100%",
+        objectFit,
+        objectPosition: "top",
+        clipPath: "inset(0 0 0 50%)",
+      }}
+      draggable={false}
+    />
+  );
+}
+
 // iPhone — uses pre-measured mockup.png overlay
-export function Phone({ src, alt = "", style, hideEmpty }: FrameProps) {
+export function Phone({ src, alt = "", style, hideEmpty, splitSrc }: FrameProps) {
   const resolved = img(src);
   return (
     <div style={{ position: "relative", aspectRatio: "1022 / 2082", ...style }}>
@@ -38,12 +69,15 @@ export function Phone({ src, alt = "", style, hideEmpty }: FrameProps) {
         }}
       >
         {resolved ? (
-          <img
-            src={resolved}
-            alt={alt}
-            style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-            draggable={false}
-          />
+          <>
+            <img
+              src={resolved}
+              alt={alt}
+              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+              draggable={false}
+            />
+            <SplitHalf src={splitSrc} objectFit="cover" />
+          </>
         ) : hideEmpty ? null : (
           <EmptySlot />
         )}
@@ -52,7 +86,7 @@ export function Phone({ src, alt = "", style, hideEmpty }: FrameProps) {
   );
 }
 
-export function AndroidPhone({ src, alt = "", style, hideEmpty }: FrameProps) {
+export function AndroidPhone({ src, alt = "", style, hideEmpty, splitSrc }: FrameProps) {
   const resolved = img(src);
   return (
     <div
@@ -83,12 +117,15 @@ export function AndroidPhone({ src, alt = "", style, hideEmpty }: FrameProps) {
           }}
         >
           {resolved ? (
-            <img
-              src={resolved}
-              alt={alt}
-              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-              draggable={false}
-            />
+            <>
+              <img
+                src={resolved}
+                alt={alt}
+                style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                draggable={false}
+              />
+              <SplitHalf src={splitSrc} objectFit="cover" />
+            </>
           ) : hideEmpty ? null : (
             <EmptySlot />
           )}
@@ -210,7 +247,7 @@ export function AndroidTabletL({ src, alt = "", style, hideEmpty }: FrameProps) 
   );
 }
 
-export function IPad({ src, alt = "", style, hideEmpty }: FrameProps) {
+export function IPad({ src, alt = "", style, hideEmpty, splitSrc }: FrameProps) {
   const resolved = img(src);
   return (
     <div style={{ position: "relative", aspectRatio: "770 / 1000", ...style }}>
@@ -251,12 +288,15 @@ export function IPad({ src, alt = "", style, hideEmpty }: FrameProps) {
           }}
         >
           {resolved ? (
-            <img
-              src={resolved}
-              alt={alt}
-              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-              draggable={false}
-            />
+            <>
+              <img
+                src={resolved}
+                alt={alt}
+                style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                draggable={false}
+              />
+              <SplitHalf src={splitSrc} objectFit="cover" />
+            </>
           ) : hideEmpty ? null : (
             <EmptySlot />
           )}

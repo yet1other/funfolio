@@ -75,6 +75,10 @@ export type Slide = {
   headline: LocalizedText;    // multi-line; newlines are intentional, per locale
   screenshot: string;         // path under /screenshots/ — may contain {locale}
   screenshotSecondary?: string; // for two-devices layout — may contain {locale}
+  // Right half of the one screen (caption-top-bleed): the screen shows the left
+  // half of `screenshot` and the right half of this capture, split at the
+  // centre. Slot 7 splits light and dark 2048. May contain {locale}.
+  screenshotSplit?: string;
   screenshotTertiary?: string; // for three-devices layout — may contain {locale}
   inverted?: boolean;         // dark background variant
   // Export file stem (`01-<exportName>.png`); defaults to the layout. Keeps the

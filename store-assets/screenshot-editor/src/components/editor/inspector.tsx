@@ -224,6 +224,18 @@ export function Inspector({
           </div>
         )}
 
+        {slide.layout === "caption-top-bleed" && slide.screenshotSplit !== undefined && (
+          <div className="space-y-1.5">
+            <Label className="text-xs">Split screen, right half</Label>
+            <ScreenshotPicker
+              label="Right half (same state)"
+              value={slide.screenshotSplit || ""}
+              locale={locale}
+              onChange={(v) => onChange({ screenshotSplit: v })}
+            />
+          </div>
+        )}
+
         {slide.layout === "folded-open" && (
           <div className="space-y-1.5">
             <Label className="text-xs">Open display screenshot</Label>
@@ -289,11 +301,7 @@ function ElementTransformControls({
 }) {
   const present: ElementId[] = ["caption"];
   if (slide.layout !== "no-device") present.push("device");
-  if (
-    slide.layout === "two-devices" ||
-    slide.layout === "three-devices" ||
-    (slide.layout === "caption-top-bleed" && slide.screenshotSecondary)
-  ) {
+  if (slide.layout === "two-devices" || slide.layout === "three-devices") {
     present.push("deviceSecondary");
   }
   if (slide.layout === "three-devices") present.push("deviceTertiary");

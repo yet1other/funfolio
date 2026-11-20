@@ -590,7 +590,7 @@
           "zh": "淺色或深色。\n始終是紙。"
         },
         "screenshot": "/screenshots/apple/iphone/en/07-2048-light.png",
-        "screenshotSecondary": "/screenshots/apple/iphone/en/08-2048-dark.png"
+        "screenshotSplit": "/screenshots/apple/iphone/en/08-2048-dark.png"
       }
     ],
     "ipad": [
@@ -1139,7 +1139,7 @@
           "zh": "淺色或深色。\n始終是紙。"
         },
         "screenshot": "/screenshots/apple/ipad/en/07-2048-light.png",
-        "screenshotSecondary": "/screenshots/apple/ipad/en/08-2048-dark.png"
+        "screenshotSplit": "/screenshots/apple/ipad/en/08-2048-dark.png"
       }
     ],
     "android": [
@@ -1688,7 +1688,7 @@
           "zh": "淺色或深色。\n始終是紙。"
         },
         "screenshot": "/screenshots/android/phone/en/07-2048-light.png",
-        "screenshotSecondary": "/screenshots/android/phone/en/08-2048-dark.png"
+        "screenshotSplit": "/screenshots/android/phone/en/08-2048-dark.png"
       }
     ],
     "android-7": [],
