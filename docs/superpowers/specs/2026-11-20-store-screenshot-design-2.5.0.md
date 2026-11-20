@@ -29,7 +29,7 @@ creative assets change. The pipeline does not change: the editor in
 | 4 | Backgammon | Backgammon, / folded from paper. | Backgammon with dice |
 | 5 | Dominoes | Dominoes, / end to end. | A long Dominoes line with the tally rail |
 | 6 | BLOCK BLAST · 2048 · FRUIT MERGE | The puzzles / you know. | Block Blast, 2048 and Fruit Merge |
-| 7 | MADE OF PAPER | Light or dark. / Always paper. | 2048 in dark mode on a true-black slot |
+| 7 | MADE OF PAPER | Light or dark. / Always paper. | One 2048 screen split down the middle: light left, dark right |
 
 The label "EIGHT OFFLINE GAMES" opens nothing on the phone; it is the
 `choose` field used by future decks. Slot 1's "offline" claim holds because
@@ -43,11 +43,15 @@ discounts, URLs, awards, other platforms or unprovable claims; 4+ content.
 - Theme `pressed-paper`: Parchment `#F5F4ED` paper, NearBlack `#141413` ink,
   one Terracotta `#C96442` accent, Ivory `#FAF9F5` ink on the true-black
   (`#000000`) dark slot. These are the `:core:uikit` tokens.
-- Headlines in Noto Serif (the app's serif on Android) at weight 500; the last
-  line is Terracotta. Labels in Noto Sans at 600. `app/layout.tsx` loads both
-  through `next/font`, so the Linux CI render matches a local render; scripts
-  Noto does not cover there (Georgian, Armenian, Arabic, Hebrew, Indic, Thai,
-  CJK) use the runner's system faces.
+- Headlines in Source Serif 4 at weight 400, as on the design canvas; the last
+  line is Terracotta. Labels in Inter at 500. `app/layout.tsx` loads both
+  through `next/font`, so the Linux CI render matches a local render. The serif
+  loads as the variable font with its optical-size axis (`axes: ["opsz"]`, as
+  the canvas loads it), and every headline sets
+  `font-variation-settings: "opsz" 22`: the cut the canvas shows at its 22 px
+  headline size, whatever the export size. Without it a 1080 px export gets
+  the thin display cut. Scripts Source Serif 4 does not cover (Georgian,
+  Armenian, Arabic, Hebrew, Indic, Thai, CJK) use the runner's system faces.
 - Flat paper. No blur, gradient, glow or heavy shadow; the old blurred accent
   blobs are gone. `verify:visual` enforces this.
 - The layout follows the approved design canvas, kept in
@@ -63,19 +67,23 @@ proportions measured from the design canvas, where each slot is a
 |---|---|
 | Side margin | 0.07 W |
 | Headline | top at 0.04 H, 0.86 W wide, left-aligned (right-aligned in ar and he; the screens do not mirror), line height 1.12, last line Terracotta |
-| Headline size | 0.106 W at most, one size per deck and locale (see below) |
-| Screen | the existing device frame, 0.86 W wide, 0.03 H below the headline, running off the bottom edge; a frame that would stop short (Duo outer) grows, centred, up to 0.94 W until it runs off |
-| Slot 7 | the light and the dark phone side by side, 0.03 W apart, at the same top; two half-width 9:19.5 phones end at about 0.71 H, above the edge |
+| Headline size | 0.106 W, fixed; letter spacing −0.01 em (see below) |
+| Screen | the existing device frame, 0.86 W wide, its top at the caption's bottom plus 0.03 H, running off the bottom edge; a frame that would stop short (Duo outer) grows, centred, up to 0.94 W until it runs off |
+| Slot 7 | the same single frame; its screen shows the left half of the light 2048 capture and the right half of the dark one, split at one straight vertical line at the centre (`screenshotSplit` on the slide). Both captures show the same game state (score 316, best 2,296), so the board, the score and the pip rail continue across the split. The staged name stays `07-two-devices` |
 
-The headline size is the largest, up to 0.106 W, at which every headline of
-the deck fits with the screen's top at or above 0.22 H; a deck wraps to a
-third line where that gives the larger type, and never shrinks below 0.6 of
-the design size. Lines are measured in the DOM after the fonts load, so
-scripts the serif does not cover fall back exactly as the rendered caption
-does. Because the size and the line count are set per deck, the screen
-starts at the same height on every slide of a deck. In English the type is
-0.078 W, three lines on slot 4 and the screen top at 0.218 H; the design's
-own English slots 1 and 4 also wrap at 0.106 W.
+As on the design canvas, the type size is fixed and the screen moves: a
+slide with two headline lines has its screen higher than one with three. In
+English every slide keeps 0.106 W; slots 1 and 4 wrap to three lines (as on
+the canvas) with the screen top at 0.27 H, the others have two lines and the
+screen top at 0.20 H. One slide, never the whole deck, takes a smaller size
+only when a word is wider than 0.86 W, the caption needs more than three
+lines, or the screen's top would fall below 0.36 H; it then takes the largest
+size that removes the problem, no smaller than 0.6 of the design size. CJK
+runs wrap between characters and are never one word. Lines are measured in
+the DOM after the fonts load, so scripts the serif does not cover fall back
+exactly as the rendered caption does. The caption carries
+`data-headline-shrink` (`word`, `lines` or `screen-top`) on a slide that
+shrank.
 
 Landscape canvases (Android foldable 2400 × 1800, Duo inner 2853 × 2007) set
 the label and headline in a left column from 0.07 W to 0.36 W at 0.08 H,
@@ -84,9 +92,12 @@ and the device in the right part, 0.38 W to 0.97 W, as large as that allows
 and bleeding 0.06 H below the bottom edge. The folded-open pair keeps its
 centred caption and grows to the largest size that fits below it.
 
-`verify:visual` measures the exported pixels: on portrait decks the frame is
-at least 0.80 W wide with a 0.07 W margin, starts at the same height on every
-slide and runs off the bottom edge (slot 7 excepted).
+`verify:visual` measures the exported pixels: on portrait decks there is one
+frame, at least 0.80 W wide with a 0.07 W margin, running off the bottom edge;
+its top is the caption's bottom plus 0.03 H (±0.01 H) on every slide, with the
+line pitch taken from the headline's row profile so that overlapping Arabic
+and Georgian lines measure too; and slot 7's screen is light left of its
+centre line and dark right of it.
 
 ## Device sets
 
@@ -145,10 +156,12 @@ Captions for all 34 store locales live in `scripts/marketing-copy.mjs`. Game
 names follow `docs/design/release-2.5.0/glossary.md`; Block Blast, 2048, Fruit
 Merge and Funfolio stay in English, and zh uses the Taiwan names for the
 zh-Hant listing. The iPhone Duo lines keep their reviewed 2.1 translations.
-Arabic and Hebrew render right to left with right-aligned captions. Locales
-whose lines do not fit take a smaller size for the whole deck or a third
-line; Georgian, Belarusian and Armenian wrap to three lines with the screen
-still above 0.22 H.
+Arabic and Hebrew render right to left with right-aligned captions. A slide
+whose translated caption would need four lines, or has a word wider than
+0.86 W, takes a smaller size on that slide only. Slot 1 shrinks in be, el,
+es, fi, fr, he, hy, id, ja, ka, kk, pl, ro, ru, uk and vi (0.076–0.105 W);
+slot 2 in be, hy, ka, kk, ky, ru and th; slot 3 in es, it, ka, pt, ro and
+ru; slot 6 in hy; slot 7 in ka. No English slide shrinks.
 
 Localized UI captures are possible because the app ships every string, but
 cost about 34 locales × 3 capture sessions; they are not part of 2.5.0.
