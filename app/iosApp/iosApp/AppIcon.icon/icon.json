@@ -1,0 +1,65 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.07843,0.07843,0.07451,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.90980,0.90196,0.86275,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "03-checker.svg",
+          "name" : "03-checker"
+        },
+        {
+          "glass" : true,
+          "image-name" : "02-piece.svg",
+          "name" : "02-piece"
+        },
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.90980,0.90196,0.86275,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "01-tiles.svg",
+          "name" : "01-tiles"
+        }
+      ],
+      "lighting" : "combined",
+      "name" : "F",
+      "position" : {
+        "scale" : 1.35,
+        "translation-in-points" : [
+          0,
+          0
+        ]
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.4
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "iOS"
+    ]
+  }
+}
