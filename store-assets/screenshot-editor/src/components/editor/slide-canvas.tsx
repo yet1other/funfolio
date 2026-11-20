@@ -301,8 +301,8 @@ export const CAPTION_TOP_BLEED = {
     columnRight: 0.36, // of W
     top: 0.08, // of H
     type: 0.068, // headline size, of H
-    deviceLeft: 0.39, // of W
-    deviceRight: 0.96, // of W
+    deviceLeft: 0.38, // of W
+    deviceRight: 0.97, // of W
     bleed: 0.06, // of H, below the bottom edge
   },
 } as const;
