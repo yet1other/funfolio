@@ -9,7 +9,9 @@ iPhone and iPad decks cannot export.
 
 1. Capture the iPhone and iPad UI.
 2. Put the captures in the iPhone and iPad decks, and export.
-3. When everything passes, **delete the simulators that you created and the
+3. Put the App Store **cover** (the creative assets) into the repository, so
+   that the owner can upload it to App Store Connect by hand (section 7a).
+4. When everything passes, **delete the simulators that you created and the
    screenshots that the agents left behind** (section 8).
 
 Do not change the layout, the type, the captions, the translations or the
@@ -133,6 +135,39 @@ python3 -m unittest tools.store_screenshots.test_app_store_listing tools.store_s
   report; send the English sheets with the report, then delete them in
   section 8.
 
+## 7a. The App Store cover for manual upload
+
+The owner uploads the creative assets to App Store Connect by hand. Put them
+in a tracked folder of the repository.
+
+1. Export the creative assets in English from the editor, in the light and in
+   the dark proposal (the `inverted` flag):
+   - `store-header` 3840 × 1646 (product page header, 21:9);
+   - `store-universal` 5244 × 2950 (header, search and featuring, 16:9);
+   - `store-search` 3840 × 2560 and 1920 × 1280 (search results, 3:2).
+2. Copy them to `store-assets/app-store-cover/light/` and
+   `store-assets/app-store-cover/dark/`, with names that say what each one
+   is, for example `app-store-header-3840x1646.png`,
+   `app-store-universal-5244x2950.png`, `app-store-search-3840x2560.png`,
+   `app-store-search-1920x1280.png`. This folder is not ignored by Git.
+3. Check each file before you commit it:
+   - the exact pixel size;
+   - PNG with **no alpha channel** (Apple rejects transparency): convert to
+     RGB if the export has alpha, and check that the pixels do not change;
+   - sRGB colour;
+   - the key art is inside Apple's safe area (use the crop check from the
+     earlier work).
+4. Add `store-assets/app-store-cover/README.md`: one table with each file, its
+   App Store Connect slot, its size, its safe area, and the note that the
+   universal safe-area offset (y 660) must be checked in App Store Connect
+   before upload. Say that the art has no text, so one set serves every
+   locale, and that the owner chooses light or dark.
+5. Also copy the English Google Play feature graphic (1024 × 500, light and
+   dark) to `store-assets/app-store-cover/play/`, so that all cover art is in
+   one place.
+6. These files are deliverables. The clean-up in section 8 must **not**
+   delete them.
+
 ## 8. Clean up (after everything passes and is committed)
 
 The owner wants the disk back. Delete only what this list names.
@@ -168,8 +203,9 @@ The owner wants the disk back. Delete only what this list names.
    checkout and in your worktree. It is ignored by Git and holds only local
    export runs (577 MB now).
 4. **Do not delete** anything in the repository that Git tracks: the captures
-   in `public/screenshots/`, the committed baselines in `store-assets/exports/`
-   and the canvas copies stay.
+   in `public/screenshots/`, the committed baselines in `store-assets/exports/`,
+   the cover files in `store-assets/app-store-cover/` and the canvas copies
+   stay.
 5. Report the disk space that you freed, and list the other large files that
    you saw in the scratch folders (for example linkage backups and
    DerivedData copies) with their sizes. Do not delete those; the owner
@@ -182,7 +218,8 @@ The owner wants the disk back. Delete only what this list names.
   2. the iPad captures;
   3. any deck or iPad width change;
   4. the refreshed iPhone baseline and the full `verify:visual` check;
-  5. the spec update (the iPhone and iPad rows).
+  5. the cover files in `store-assets/app-store-cover/` and their README;
+  6. the spec update (the iPhone and iPad rows, and the cover folder).
 - Commit only with `git commit -- <paths>`. Do **not** use
   `git commit --amend`, and do not run `git commit` without paths.
 - Do not push or merge. Do not upload anything to App Store Connect or Google
@@ -191,6 +228,7 @@ The owner wants the disk back. Delete only what this list names.
   - the commits;
   - the English iPhone and iPad contact sheets;
   - each iPad layout bug that you found;
+  - the cover files: path, size and alpha check for each one;
   - the commands that you ran and their exit codes;
   - the clean-up: the simulators that you deleted (name and UDID), the number
     of images and the space freed in each folder, and the large files that you
