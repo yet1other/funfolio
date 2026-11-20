@@ -9,12 +9,14 @@ creative assets change. The pipeline does not change: the editor in
 
 ## What we kept
 
-- Seven phone slots per locale, in the same layout order (`hero`,
-  `device-bottom`, `device-top`, `hero`, `device-bottom`, `three-devices`,
-  `hero`), so the listing tools stage the same file names.
+- Seven phone slots per locale. Every slot now uses the `caption-top-bleed`
+  layout; each slide's `exportName` keeps the staged file names
+  (`01-hero`, `02-device-bottom`, `03-device-bottom`, `04-hero`,
+  `05-device-bottom`, `06-device-bottom`, `07-two-devices`), so the listing
+  tools do not change.
 - One set of English UI captures for every locale.
-- A small uppercase label above a two-line headline that shrinks for long
-  translations.
+- The uppercase label as data. Portrait slides no longer draw it (the design
+  has none); the landscape caption column still does.
 - The camera-free Android phone frame and the measured iPhone Duo bezels.
 
 ## The story
@@ -48,10 +50,43 @@ discounts, URLs, awards, other platforms or unprovable claims; 4+ content.
   CJK) use the runner's system faces.
 - Flat paper. No blur, gradient, glow or heavy shadow; the old blurred accent
   blobs are gone. `verify:visual` enforces this.
-- Phone frames take 64% of the canvas height so two-line headlines stay clear.
-  Landscape canvases set headlines 28% smaller in a 40%-wide column, and their
-  devices stay inside the screen so nothing crosses into the next connected
-  screen.
+- The layout follows the approved design canvas, kept in
+  `store-2.5.0-canvas/Main.dc.html`; see "Layout" below.
+
+## Layout
+
+`caption-top-bleed` in `slide-canvas.tsx` (`CAPTION_TOP_BLEED`) carries the
+proportions measured from the design canvas, where each slot is a
+206.86 × 440 px card. W and H are the slide's width and height.
+
+| Element | Portrait slides (phone, iPad, Duo outer) |
+|---|---|
+| Side margin | 0.07 W |
+| Headline | top at 0.04 H, 0.86 W wide, left-aligned (right-aligned in ar and he; the screens do not mirror), line height 1.12, last line Terracotta |
+| Headline size | 0.106 W at most, one size per deck and locale (see below) |
+| Screen | the existing device frame, 0.86 W wide, 0.03 H below the headline, running off the bottom edge; a frame that would stop short (Duo outer) grows, centred, up to 0.94 W until it runs off |
+| Slot 7 | the light and the dark phone side by side, 0.03 W apart, at the same top; two half-width 9:19.5 phones end at about 0.71 H, above the edge |
+
+The headline size is the largest, up to 0.106 W, at which every headline of
+the deck fits with the screen's top at or above 0.22 H; a deck wraps to a
+third line where that gives the larger type, and never shrinks below 0.6 of
+the design size. Lines are measured in the DOM after the fonts load, so
+scripts the serif does not cover fall back exactly as the rendered caption
+does. Because the size and the line count are set per deck, the screen
+starts at the same height on every slide of a deck. In English the type is
+0.078 W, three lines on slot 4 and the screen top at 0.218 H; the design's
+own English slots 1 and 4 also wrap at 0.106 W.
+
+Landscape canvases (Android foldable 2400 × 1800, Duo inner 2853 × 2007) set
+the label and headline in a left column from 0.07 W to 0.36 W at 0.08 H,
+with the headline at 0.068 H at most (a single word must fit the column),
+and the device in the right part, 0.38 W to 0.97 W, as large as that allows
+and bleeding 0.06 H below the bottom edge. The folded-open pair keeps its
+centred caption and grows to the largest size that fits below it.
+
+`verify:visual` measures the exported pixels: on portrait decks the frame is
+at least 0.80 W wide with a 0.07 W margin, starts at the same height on every
+slide and runs off the bottom edge (slot 7 excepted).
 
 ## Device sets
 
@@ -110,8 +145,10 @@ Captions for all 34 store locales live in `scripts/marketing-copy.mjs`. Game
 names follow `docs/design/release-2.5.0/glossary.md`; Block Blast, 2048, Fruit
 Merge and Funfolio stay in English, and zh uses the Taiwan names for the
 zh-Hant listing. The iPhone Duo lines keep their reviewed 2.1 translations.
-Arabic and Hebrew render right to left. Some Georgian, Belarusian and
-Armenian headlines wrap to three lines but stay clear of the frames.
+Arabic and Hebrew render right to left with right-aligned captions. Locales
+whose lines do not fit take a smaller size for the whole deck or a third
+line; Georgian, Belarusian and Armenian wrap to three lines with the screen
+still above 0.22 H.
 
 Localized UI captures are possible because the app ships every string, but
 cost about 34 locales × 3 capture sessions; they are not part of 2.5.0.
@@ -123,7 +160,7 @@ cd store-assets/screenshot-editor
 bun run build
 bun run verify:project
 bun run verify:localizations
-bun run verify:visual
+bun run verify:visual            # or: node scripts/verify-visual-contract.mjs --export <dir>/en
 bun run test:export-contract
 bun start -- -H 127.0.0.1 -p 3100
 bun run export:ci -- --locale en --output ../../store-assets/ci-exports
