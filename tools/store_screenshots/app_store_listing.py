@@ -251,11 +251,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     stage_parser.add_argument("--artifacts-root", type=Path, required=True)
     stage_parser.add_argument("--metadata-root", type=Path, required=True)
     stage_parser.add_argument("--screenshots-root", type=Path, required=True)
-    stage_parser.add_argument(
-        "--creatives-root",
-        type=Path,
-        default=Path("fastlane/apple-creatives"),
-    )
+    # Required, like --screenshots-root: a default path would make any caller
+    # that omits it write (and first delete) staging files inside the repo.
+    stage_parser.add_argument("--creatives-root", type=Path, required=True)
     args = parser.parse_args(argv)
 
     summary = stage_all_app_store_assets(

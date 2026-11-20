@@ -196,6 +196,7 @@ class AppStoreMetadataCliTest(unittest.TestCase):
                     "--artifacts-root", str(artifacts),
                     "--metadata-root", str(metadata),
                     "--screenshots-root", str(root / "screenshots"),
+                    "--creatives-root", str(root / "creatives"),
                 ])
             self.assertEqual(result, 0)
             self.assertEqual(
@@ -204,6 +205,22 @@ class AppStoreMetadataCliTest(unittest.TestCase):
                 "196 iPad screenshots, 168 iPhone Duo screenshots, "
                 "84 creative assets, 560 total screenshots.\n",
             )
+
+    def test_stage_requires_an_explicit_creatives_root(self):
+        # A default path wrote (and first deleted) fastlane/apple-creatives in the repo.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            metadata = create_complete_metadata(root / "metadata")
+            artifacts = create_complete_artifacts(root / "artifacts")
+            with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+                with self.assertRaises(SystemExit):
+                    main([
+                        "stage",
+                        "--artifacts-root", str(artifacts),
+                        "--metadata-root", str(metadata),
+                        "--screenshots-root", str(root / "screenshots"),
+                    ])
+            self.assertFalse(Path("fastlane/apple-creatives").exists())
 
     def test_removed_commands_are_not_accepted(self):
         with tempfile.TemporaryDirectory() as temp:
