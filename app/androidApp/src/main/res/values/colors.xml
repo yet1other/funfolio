@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="splash_background">#F5F4ED</color>
+    <!-- NearBlack: the app icon background, so the Ivory tiles read on Parchment. -->
+    <color name="splash_icon_background">#141413</color>
 </resources>
