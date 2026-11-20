@@ -56,14 +56,99 @@ for (const device of ["store-header", "store-universal", "store-search"]) {
   }
 }
 
-// Story shape, as on the design canvas: caption on top and screen below in
-// every slot, all on paper; slot 7 pairs the light and the dark capture.
-for (const device of ["iphone", "ipad", "android"]) {
+// Story shape, as on the design canvas: every phone slot uses the
+// caption-top-bleed layout on paper; slot 7 pairs the light and the dark
+// capture. The layout, not per-slide transforms, places every element.
+for (const device of ["iphone", "ipad", "android", "duo-outer", "duo-inner-landscape", "android-fold"]) {
   const slides = state.slidesByDevice[device];
-  assert(slides.every((slide) => ["hero", "device-bottom", "two-devices"].includes(slide.layout)), `${device} slides must keep the caption on top`);
+  const story = device === "duo-outer" || device === "duo-inner-landscape" ? slides.slice(0, 2) : slides;
+  assert(story.every((slide) => slide.layout === "caption-top-bleed"), `${device} slides must use the caption-top-bleed layout`);
+  assert(story.every((slide) => slide.exportName), `${device} slides must keep their staged export names`);
   assert(slides.every((slide) => !slide.inverted), `${device} slides are all paper`);
-  assert(slides[6].layout === "two-devices" && slides[6].screenshotSecondary, `${device} slot 7 pairs light and dark`);
   assert(slides.every((slide) => !slide.transforms), `${device} slides must keep the layout geometry`);
 }
+for (const device of ["iphone", "ipad", "android"]) {
+  assert(state.slidesByDevice[device][6].screenshotSecondary, `${device} slot 7 pairs light and dark`);
+}
 
-console.log("Verified Pressed Paper theme, serif headlines, flat frames, text-free creatives and the 2.5.0 story shape.");
+// Layout geometry, measured from the design canvas (docs/superpowers/specs/
+// store-2.5.0-canvas/Main.dc.html).
+const bleed = canvas.slice(canvas.indexOf("export const CAPTION_TOP_BLEED"), canvas.indexOf("type DeckTypeset"));
+for (const token of ["margin: 0.07", "top: 0.04", "gap: 0.03", "type: 0.106", "pairGap: 0.03", "maxScreenTop: 0.22"]) {
+  assert(bleed.includes(token), `caption-top-bleed is missing ${token}`);
+}
+assert(canvas.includes('case "caption-top-bleed"'), "getDefaultRects must lay out caption-top-bleed");
+assert(canvas.includes('"rtl" ? "right" : "left"'), "right-to-left captions must be right-aligned");
+assert(!constants.includes("0.64 * (cH / cW)"), "phone frames must not be capped at 64% of the canvas height");
+
+// The exported pixels: on portrait phone decks the device frame is at least
+// 0.80 W wide, starts at the same height on every slide and runs off the
+// bottom edge (slot 7's light/dark pair shares the top but is two half-width
+// phones, so it ends above the edge). Checks the committed English baseline,
+// or `--export <dir>` holding <device>/<size>/NN-*.png folders.
+const exportArg = process.argv.indexOf("--export");
+const exportRoot = exportArg > 0 ? path.resolve(process.argv[exportArg + 1]) : path.join(root, "../exports/en");
+const { default: sharp } = await import("sharp");
+
+async function measureDevice(file) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H, channels } = info;
+  const dark = (x, y) => {
+    const i = (y * W + x) * channels;
+    return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2] < 70;
+  };
+  // The frame's top bezel is the first long dark run below the headline.
+  let top = -1;
+  for (let y = Math.round(H * 0.08); y < H * 0.6 && top < 0; y++) {
+    let run = 0;
+    for (let x = 0; x < W; x++) {
+      run = dark(x, y) ? run + 1 : 0;
+      if (run >= W * 0.25) {
+        top = y;
+        break;
+      }
+    }
+  }
+  if (top < 0) return { W, H, top: -1, left: -1, right: -1, touchesBottom: false };
+  const probe = Math.min(H - 1, top + Math.round(H * 0.06));
+  let left = 0;
+  while (left < W && !dark(left, probe)) left++;
+  let right = W - 1;
+  while (right > 0 && !dark(right, probe)) right--;
+  let touchesBottom = false;
+  for (let x = left; x <= Math.min(W - 1, left + W * 0.03); x++) if (dark(x, H - 1)) touchesBottom = true;
+  return { W, H, top, left, right, touchesBottom };
+}
+
+const decks = [
+  ["android", "1080x1920"],
+  ["duo-outer", "1398x2034"],
+  ["iphone", "1320x2868"],
+];
+let checked = 0;
+for (const [device, size] of decks) {
+  const dir = path.join(exportRoot, device, size);
+  if (!fs.existsSync(dir)) continue;
+  const slides = state.slidesByDevice[device].filter((slide) => slide.layout === "caption-top-bleed");
+  const files = fs.readdirSync(dir).filter((file) => file.endsWith(".png")).sort().slice(0, slides.length);
+  if (files.length < slides.length) throw new Error(`${dir} has ${files.length} slides, expected ${slides.length}`);
+  const tops = [];
+  for (const [index, file] of files.entries()) {
+    const m = await measureDevice(path.join(dir, file));
+    const where = `${device}/${size}/${file}`;
+    assert(m.top > 0, `${where}: no device frame found`);
+    const width = (m.right - m.left + 1) / m.W;
+    assert(width >= 0.8, `${where}: the device is ${width.toFixed(2)} W wide, expected at least 0.80 W`);
+    assert(Math.abs(m.left / m.W - 0.07) <= 0.02, `${where}: the side margin is ${(m.left / m.W).toFixed(3)} W, expected 0.07 W`);
+    if (!slides[index].screenshotSecondary) {
+      assert(m.touchesBottom, `${where}: the device must run off the bottom edge`);
+    }
+    tops.push([file, m.top / m.H]);
+  }
+  const spread = Math.max(...tops.map(([, top]) => top)) - Math.min(...tops.map(([, top]) => top));
+  assert(spread <= 0.005, `${device}/${size}: the device top must be the same on every slide (${tops.map(([file, top]) => `${file} ${top.toFixed(3)}`).join(", ")})`);
+  checked += 1;
+}
+assert(checked > 0, `no portrait phone export found under ${exportRoot}`);
+
+console.log(`Verified Pressed Paper theme, serif headlines, flat frames, text-free creatives, the 2.5.0 story shape and the caption-top-bleed geometry of ${checked} exported deck(s).`);
