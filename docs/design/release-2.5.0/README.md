@@ -16,6 +16,7 @@ Give each prompt to a different agent, in this order:
 | 3 | [03-store-art-layout-fix.md](03-store-art-layout-fix.md) | The same branch: the slide layout made to match the approved design canvas | Step 2 delivered; the owner found that the layout did not match |
 | 4 | [04-store-art-type-and-split.md](04-store-art-type-and-split.md) | The same branch: headline type as on the canvas, and slide 7 as one split screen | Step 3 delivered; replaces step 3's one-screen-height rule |
 | 5 | [05-store-art-iphone-ipad.md](05-store-art-iphone-ipad.md) | The same branch: the iPhone and iPad captures, then removal of the agents' simulators and screenshots | Step 4 delivered |
+| 6 | [06-app-icon.md](06-app-icon.md) | Three icon concepts, then branch `feat/app-icon-2.5.0`: the new app icon for iOS (Icon Composer) and Android (adaptive, themed, legacy), the Play icon and the refreshed feature graphic | Any time; stage 2 starts after the owner chooses a concept |
 
 ## Before step 2
 
