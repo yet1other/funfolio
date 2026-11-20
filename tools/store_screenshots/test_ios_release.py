@@ -70,13 +70,13 @@ class IosReleaseWorkflowTest(unittest.TestCase):
         lockfile = Path("Gemfile.lock").read_text(encoding="utf-8")
         self.assertIn("  arm64-darwin-25", lockfile)
 
-    def test_release_version_sources_are_210_with_build_16(self):
+    def test_release_version_sources_are_250_with_build_17(self):
         gradle_properties = Path("gradle.properties").read_text(encoding="utf-8")
         config = Path("app/iosApp/Configuration/Config.xcconfig").read_text(encoding="utf-8")
-        self.assertIn("appVersionName=2.1.0", gradle_properties)
-        self.assertIn("appVersionCode=16", gradle_properties)
-        self.assertIn("CURRENT_PROJECT_VERSION=16", config)
-        self.assertIn("MARKETING_VERSION=2.1.0", config)
+        self.assertIn("appVersionName=2.5.0", gradle_properties)
+        self.assertIn("appVersionCode=17", gradle_properties)
+        self.assertIn("CURRENT_PROJECT_VERSION=17", config)
+        self.assertIn("MARKETING_VERSION=2.5.0", config)
 
     def test_tag_workflow_builds_and_uploads_ios_artifacts_safely(self):
         workflow = Path(".github/workflows/release.yml").read_text(encoding="utf-8")
