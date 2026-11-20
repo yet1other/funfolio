@@ -24,7 +24,9 @@ for (const token of ['bg: "#F5F4ED"', 'bgAlt: "#000000"', 'fg: "#141413"', 'fgAl
 }
 
 // Type: platform serif headlines at a regular weight, sans labels.
-assert(canvas.includes("ui-serif") && canvas.includes('"New York"'), "headlines must use the platform serif");
+assert(canvas.includes("var(--font-marketing-serif)"), "headlines must use the loaded platform serif");
+const layout = read("src/app/layout.tsx");
+assert(layout.includes("Noto_Serif") && layout.includes("--font-marketing-serif"), "the marketing serif must be loaded for CI renders");
 assert(!canvas.includes("fontWeight: 900"), "headlines must not use the old 900 weight");
 assert(canvas.includes("marketingHeadlineScale(headline)"), "localized headlines must shrink to keep two lines");
 assert(canvas.includes("AccentHeadline"), "the last headline line carries the Terracotta accent");

@@ -53,12 +53,13 @@ type FrameComp = React.ComponentType<{
   hideEmpty?: boolean;
 }>;
 
-// Pressed Paper headlines use the platform serif, as the app does (New York on
-// Apple platforms, Noto Serif on Android); labels use the platform sans.
+// Pressed Paper headlines use the platform serif and labels the platform sans.
+// Noto (the app's Android faces) is loaded in app/layout.tsx so CI renders on
+// Linux match local ones; the system faces follow for scripts Noto lacks there.
 const MARKETING_FONT_FAMILY =
-  'ui-serif, "New York", "Noto Serif", "Source Serif 4", Georgia, serif';
+  'var(--font-marketing-serif), "Noto Serif", ui-serif, "New York", Georgia, serif';
 const LABEL_FONT_FAMILY =
-  '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Noto Sans", "Helvetica Neue", sans-serif';
+  'var(--font-marketing-sans), "Noto Sans", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif';
 
 export function getCanvas(device: Device, orientation: Orientation) {
   const c = CANVAS[device];
