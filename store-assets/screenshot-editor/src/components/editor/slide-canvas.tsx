@@ -53,13 +53,12 @@ type FrameComp = React.ComponentType<{
   hideEmpty?: boolean;
 }>;
 
-// Pressed Paper headlines use the platform serif and labels the platform sans.
-// Noto (the app's Android faces) is loaded in app/layout.tsx so CI renders on
-// Linux match local ones; the system faces follow for scripts Noto lacks there.
+// Headlines in Source Serif 4 and labels in Inter, as on the approved design
+// canvas; both are loaded in app/layout.tsx so CI renders match local ones.
 const MARKETING_FONT_FAMILY =
-  'var(--font-marketing-serif), "Noto Serif", ui-serif, "New York", Georgia, serif';
+  'var(--font-marketing-serif), "Source Serif 4", Georgia, serif';
 const LABEL_FONT_FAMILY =
-  'var(--font-marketing-sans), "Noto Sans", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif';
+  'var(--font-marketing-sans), Inter, -apple-system, BlinkMacSystemFont, "Roboto", sans-serif';
 
 export function getCanvas(device: Device, orientation: Orientation) {
   const c = CANVAS[device];
@@ -326,9 +325,9 @@ function Caption({
   const headlineStyle: React.CSSProperties = {
     // Landscape canvases set the caption in a narrow column beside the device.
     fontSize: unit * 0.092 * marketingHeadlineScale(headline) * (cW > cH ? 0.72 : 1),
-    fontWeight: 500,
-    lineHeight: 1.04,
-    letterSpacing: -unit * 0.0012,
+    fontWeight: 400,
+    lineHeight: 1.12,
+    letterSpacing: "-0.01em",
   };
   return (
     <div
@@ -349,8 +348,8 @@ function Caption({
         style={{
           fontFamily: LABEL_FONT_FAMILY,
           fontSize: unit * 0.028,
-          fontWeight: 600,
-          letterSpacing: unit * 0.0015,
+          fontWeight: 500,
+          letterSpacing: "0.08em",
           color: accent,
           textTransform: "uppercase",
           marginBottom: unit * 0.018,
@@ -1029,7 +1028,7 @@ function FeatureGraphicCanvas({
             draggable={false}
           />
         ) : null}
-        <div style={{ fontFamily: MARKETING_FONT_FAMILY, fontSize: cH * 0.13, fontWeight: 500, lineHeight: 1 }}>
+        <div style={{ fontFamily: MARKETING_FONT_FAMILY, fontSize: cH * 0.13, fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1 }}>
           {appName || "Funfolio"}
         </div>
         <EditableText

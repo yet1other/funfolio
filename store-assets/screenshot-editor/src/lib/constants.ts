@@ -151,13 +151,13 @@ export function ipadW(cW: number, cH: number, clamp = 0.75) {
 export const DEFAULT_THEME_ID: ThemeId = "clean-light";
 
 export const THEMES: Record<string, Theme> = {
-  // The app's own Pressed Paper tokens (core/uikit theme/Color.kt): Parchment
+  // The app's own Pressed Paper tokens (core/uikit theme/Color.kt): Ivory
   // paper, NearBlack ink, one Terracotta accent. Inverted slides are the dark
   // theme: true black with Ivory ink.
   "pressed-paper": {
     id: "pressed-paper",
     name: "Pressed Paper",
-    bg: "#F5F4ED",
+    bg: "#FAF9F5", // Ivory, the card paper of the approved design canvas
     bgAlt: "#000000",
     fg: "#141413",
     fgAlt: "#FAF9F5",

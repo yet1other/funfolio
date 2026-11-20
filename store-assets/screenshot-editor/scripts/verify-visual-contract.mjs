@@ -16,17 +16,18 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-// Theme: Parchment paper, NearBlack ink, one Terracotta accent, true-black dark.
+// Theme: Ivory paper, NearBlack ink, one Terracotta accent, true-black dark.
 assert(state.themeId === "pressed-paper", "the project must use the Pressed Paper theme");
 const theme = constants.slice(constants.indexOf('"pressed-paper": {'), constants.indexOf('"clean-light": {'));
-for (const token of ['bg: "#F5F4ED"', 'bgAlt: "#000000"', 'fg: "#141413"', 'fgAlt: "#FAF9F5"', 'accent: "#C96442"']) {
+for (const token of ['bg: "#FAF9F5"', 'bgAlt: "#000000"', 'fg: "#141413"', 'fgAlt: "#FAF9F5"', 'accent: "#C96442"']) {
   assert(theme.includes(token), `Pressed Paper theme is missing ${token}`);
 }
 
 // Type: platform serif headlines at a regular weight, sans labels.
 assert(canvas.includes("var(--font-marketing-serif)"), "headlines must use the loaded platform serif");
 const layout = read("src/app/layout.tsx");
-assert(layout.includes("Noto_Serif") && layout.includes("--font-marketing-serif"), "the marketing serif must be loaded for CI renders");
+assert(layout.includes("Source_Serif_4") && layout.includes("--font-marketing-serif"), "Source Serif 4 must be loaded for CI renders");
+assert(canvas.includes("fontWeight: 400"), "display headlines stay at a regular weight");
 assert(!canvas.includes("fontWeight: 900"), "headlines must not use the old 900 weight");
 assert(canvas.includes("marketingHeadlineScale(headline)"), "localized headlines must shrink to keep two lines");
 assert(canvas.includes("AccentHeadline"), "the last headline line carries the Terracotta accent");
