@@ -55,7 +55,11 @@ and 34 feature graphics. Fastlane uploads the listing with
 release track.
 
 App Store Connect stages 28 supported metadata packages, seven iPhone and seven
-iPad screenshots per locale. Fastlane uses `skip_binary_upload: true`,
+iPad screenshots per locale, and six iPhone Duo screenshots per locale (three
+for the outer display, 1398 × 2034, then three for the open inner display,
+2853 × 2007). Fastlane 2.242 or later uploads both Duo sizes to one
+`APP_IPHONE_DUO` set, ordered by file name. The App Store creative assets are
+staged in `fastlane/apple-creatives/` and are uploaded by hand. Fastlane uses `skip_binary_upload: true`,
 `submit_for_review: false`, and `automatic_release: false`. Before an
 all-locale run, `MARKETING_VERSION` in
 `iosApp/Configuration/Config.xcconfig` must identify the editable App Store

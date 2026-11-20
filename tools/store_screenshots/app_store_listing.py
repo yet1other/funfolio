@@ -211,6 +211,17 @@ def stage_all_app_store_assets(
                     iphone_count += 1
                 else:
                     ipad_count += 1
+        # deliver (fastlane >= 2.242) puts both Duo sizes in one APP_IPHONE_DUO
+        # set and orders it by file name: the outer display first (01-03), then
+        # the open inner display (04-06).
+        slide = 0
+        for device in DUO_DEVICE_DIRS:
+            size = f"{DUO_DEVICE_DIRS[device]}x{DUO_DEVICE_HEIGHTS[device]}"
+            for source in decks[device]:
+                slide += 1
+                rest = source.name.split("-", 1)[1]
+                shutil.copy2(source, destination / f"{slide:02d}-duo-{size}-{rest}")
+                duo_count += 1
 
     if creatives_root.exists():
         shutil.rmtree(creatives_root)
@@ -225,20 +236,12 @@ def stage_all_app_store_assets(
                 rest = source.name.split("-", 1)[1]
                 shutil.copy2(source, slot_root / f"{apple_locale}-{rest}")
                 creative_count += 1
-        for device in DUO_DEVICE_DIRS:
-            size = f"{DUO_DEVICE_DIRS[device]}x{DUO_DEVICE_HEIGHTS[device]}"
-            slot_root = destination / device / size
-            slot_root.mkdir(parents=True)
-            for source in decks[device]:
-                rest = source.name.split("-", 1)[1]
-                shutil.copy2(source, slot_root / f"{apple_locale}-{rest}")
-                duo_count += 1
 
     return AssetSummary(
         locales=len(sources),
         iphone_screenshots=iphone_count,
         ipad_screenshots=ipad_count,
-        screenshots=iphone_count + ipad_count,
+        screenshots=iphone_count + ipad_count + duo_count,
         duo_screenshots=duo_count,
         creative_assets=creative_count,
     )
@@ -268,7 +271,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"{summary.ipad_screenshots} iPad screenshots, "
         f"{summary.duo_screenshots} iPhone Duo screenshots, "
         f"{summary.creative_assets} creative assets, "
-        f"{summary.screenshots + summary.duo_screenshots} total screenshots."
+        f"{summary.screenshots} total screenshots."
     )
     return 0
 

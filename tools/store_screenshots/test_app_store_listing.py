@@ -242,16 +242,29 @@ class AppStoreAssetStagingTest(unittest.TestCase):
                 artifacts, metadata, root / "screenshots", root / "creatives"
             )
 
-            self.assertEqual(summary, AssetSummary(28, 196, 196, 392, 168, 84))
-            self.assertEqual(len(list((root / "screenshots/en-US").glob("*.png"))), 14)
+            self.assertEqual(summary, AssetSummary(28, 196, 196, 560, 168, 84))
+            self.assertEqual(len(list((root / "screenshots/en-US").glob("*.png"))), 20)
             self.assertEqual(
                 len(list((root / "creatives/en-US/store-header").rglob("*.png"))), 1
             )
             self.assertEqual(
                 len(list((root / "creatives/en-US/store-search").rglob("*.png"))), 2
             )
+            self.assertFalse((root / "creatives/en-US/duo-outer").exists())
             self.assertEqual(
-                len(list((root / "creatives/en-US/duo-outer").rglob("*.png"))), 3
+                sorted(p.name for p in (root / "screenshots/en-US").glob("*-duo-*.png")),
+                [
+                    "01-duo-1398x2034-hero.png",
+                    "02-duo-1398x2034-device-bottom.png",
+                    "03-duo-1398x2034-folded-open.png",
+                    "04-duo-2853x2007-hero.png",
+                    "05-duo-2853x2007-device-bottom.png",
+                    "06-duo-2853x2007-folded-open.png",
+                ],
+            )
+            self.assertEqual(
+                (root / "screenshots/en-US/04-duo-2853x2007-hero.png").read_bytes(),
+                b"en:duo-inner-landscape:01-hero.png",
             )
             self.assertEqual(
                 (root / "screenshots/en-US/01-iphone-1320x2868-hero.png").read_bytes(),

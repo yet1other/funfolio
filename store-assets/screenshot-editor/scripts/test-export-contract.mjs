@@ -107,8 +107,8 @@ test("manual CI workflow publishes complete all-locale store drafts", () => {
   assert.match(workflow, /App Store locales: 28/);
   assert.match(workflow, /iPhone screenshots: 196/);
   assert.match(workflow, /iPad screenshots: 196/);
-  assert.match(workflow, /iPhone Duo screenshots \(staged, not yet uploaded\): 168/);
+  assert.match(workflow, /iPhone Duo screenshots: 168/);
   assert.match(workflow, /App Store creative assets \(staged, not yet uploaded\): 84/);
-  assert.match(workflow, /Uploaded Apple screenshots: 392/);
+  assert.match(workflow, /Uploaded Apple screenshots: 560/);
   assert.doesNotMatch(workflow, /fastlane android release|upload_to_app_store/);
 });
