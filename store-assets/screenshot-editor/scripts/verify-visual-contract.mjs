@@ -140,7 +140,12 @@ async function measureSlide(file) {
   }
   if (top < 0) return { W, H, top: -1 };
   // One frame draws its top edge as one unbroken run; two phones draw two.
-  const topRun = longestRun(Math.min(H - 1, top + 3), ink) / W;
+  // The iPhone bezel's rounded corners lengthen that run row by row, so take
+  // the longest run in the top 0.006 W of the frame rather than one fixed row.
+  let topRun = 0;
+  for (let d = 0; d <= Math.round(W * 0.006); d++) {
+    topRun = Math.max(topRun, longestRun(Math.min(H - 1, top + d), ink) / W);
+  }
   const probe = Math.min(H - 1, top + Math.round(H * 0.06));
   let left = 0;
   while (left < W && !dark(left, probe)) left++;
@@ -200,12 +205,11 @@ async function measureSlide(file) {
   };
 }
 
-// The committed baseline holds Android only until the iPhone and iPad
-// captures exist (its iPhone files predate 2.5.0); a fresh export also
-// checks the Duo outer and iPhone decks.
-const decks = exportArg > 0
-  ? [["android", "1080x1920"], ["duo-outer", "1398x2034"], ["iphone", "1320x2868"]]
-  : [["android", "1080x1920"]];
+const decks = [
+  ["android", "1080x1920"],
+  ["duo-outer", "1398x2034"],
+  ["iphone", "1320x2868"],
+];
 let checked = 0;
 const report = [];
 for (const [device, size] of decks) {
