@@ -21,11 +21,20 @@ const story = [
   { id: "07-themes", exportName: "two-devices", shot: "07-2048-light.png", split: "08-2048-dark.png" },
 ];
 
+// The iPad shows the shared adaptive scaffold's portrait two-pane bug in
+// Block Blast and 2048 (board half-size at the bottom left, controls at the
+// top right), so its slot 6 shows Fruit Merge, named in that slide's label,
+// and its slot 7 splits Chess, captured in one state in both themes.
+const ipadShots = {
+  "06-puzzles": { shot: "06-fruitmerge.png" },
+  "07-themes": { shot: "07-chess-light.png", split: "08-chess-dark.png" },
+};
+
 const labels = localizedLabels();
 const headlines = localizedHeadlines();
 
-function buildDeck(basePath, device) {
-  return story.map((item, index) => ({
+function buildDeck(basePath, device, overrides = {}) {
+  return story.map((base) => ({ ...base, ...overrides[base.id] })).map((item, index) => ({
     id: `${device}-${item.id}`,
     layout: "caption-top-bleed",
     exportName: item.exportName,
@@ -54,7 +63,7 @@ const state = {
   appIcon: "/app-icon.png",
   slidesByDevice: {
     iphone: buildDeck("/screenshots/apple/iphone/en/", "iphone"),
-    ipad: buildDeck("/screenshots/apple/ipad/en/", "ipad"),
+    ipad: buildDeck("/screenshots/apple/ipad/en/", "ipad", ipadShots),
     android: buildDeck("/screenshots/android/phone/en/", "android"),
     "android-7": [],
     "android-10": [],

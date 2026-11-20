@@ -1060,7 +1060,7 @@
           "vi": "Những câu đố\nbạn đã biết.",
           "zh": "你熟悉的\n益智遊戲。"
         },
-        "screenshot": "/screenshots/apple/ipad/en/06-blockblast.png"
+        "screenshot": "/screenshots/apple/ipad/en/06-fruitmerge.png"
       },
       {
         "id": "ipad-07-themes",
@@ -1138,8 +1138,8 @@
           "vi": "Sáng hay tối.\nLuôn là giấy.",
           "zh": "淺色或深色。\n始終是紙。"
         },
-        "screenshot": "/screenshots/apple/ipad/en/07-2048-light.png",
-        "screenshotSplit": "/screenshots/apple/ipad/en/08-2048-dark.png"
+        "screenshot": "/screenshots/apple/ipad/en/07-chess-light.png",
+        "screenshotSplit": "/screenshots/apple/ipad/en/08-chess-dark.png"
       }
     ],
     "android": [
