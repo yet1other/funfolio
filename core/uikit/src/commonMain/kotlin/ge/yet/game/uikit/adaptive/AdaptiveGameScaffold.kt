@@ -108,10 +108,10 @@ internal data class AdaptiveHinge(
 
 /** Where the supporting controls sit relative to the board. */
 enum class AdaptiveGamePane {
-    /** Under the board: phones, flat-open foldables and tabletop. */
+    /** Under the board: phones, flat-open foldables, portrait tablets and tabletop. */
     Below,
 
-    /** Next to the board: tablets, phone landscape and book posture. */
+    /** Next to the board: landscape tablets, phone landscape and book posture. */
     Beside,
 }
 
@@ -178,6 +178,10 @@ internal fun adaptiveGameMetrics(
         WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND,
     )
     val usableHinge = hinge?.takeIf { it.splitsUsefully(availableWidthDp, availableHeightDp) }
+    // A portrait tablet (iPad Pro 13-inch: 1032 x 1376 dp) is expanded in
+    // width yet taller than wide: halving it leaves each pane narrower than the
+    // board's cap and bands of empty paper above and below, so it stacks.
+    val landscape = availableWidthDp >= availableHeightDp
     return AdaptiveGameMetrics(
         arrangement = when {
             usableHinge?.isVertical == true -> AdaptiveGameArrangement.HingeTwoPane
@@ -185,7 +189,7 @@ internal fun adaptiveGameMetrics(
             compactHeight && availableWidthDp >= COMPACT_HEIGHT_TWO_PANE_MIN_WIDTH_DP -> {
                 AdaptiveGameArrangement.CompactHeightTwoPane
             }
-            expandedWidth -> AdaptiveGameArrangement.TwoPane
+            expandedWidth && landscape -> AdaptiveGameArrangement.TwoPane
             else -> AdaptiveGameArrangement.Vertical
         },
         primaryMaxDp = if (expandedWidth) {
@@ -252,9 +256,11 @@ private fun Rect.overlapsOrTouches(other: Rect): Boolean =
  * The shared adaptive layout for every game: the board ([primary]) and its
  * controls ([header], [supporting]) in one of five arrangements.
  *
- * - Vertical: board above controls (phones, flat-open foldables).
- * - TwoPane: even 50/50 halves at expanded width, so the pane gap sits on the
- *   fold axis even when no hinge is reported (the iPhone Duo fallback).
+ * - Vertical: board above controls (phones, flat-open foldables, portrait
+ *   tablets).
+ * - TwoPane: even 50/50 halves at expanded width in a landscape viewport, so
+ *   the pane gap sits on the fold axis even when no hinge is reported (the
+ *   iPhone Duo fallback).
  * - CompactHeightTwoPane: phone landscape.
  * - HingeTwoPane: book posture; one pane each side of the reported hinge.
  * - Tabletop: half-open with a horizontal hinge; board on top, controls below.

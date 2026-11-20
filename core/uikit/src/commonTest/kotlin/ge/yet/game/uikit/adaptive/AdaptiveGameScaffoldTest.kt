@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
@@ -86,6 +87,47 @@ class AdaptiveGameScaffoldTest {
                 WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND,
             ),
         )
+    }
+
+    @Test
+    fun `portrait tablets stack the board above the controls`() {
+        // iPad Pro 13-inch under the MiniApp bar: expanded width, taller than wide.
+        val portrait = adaptiveGameMetrics(1032, 1270)
+        val square = adaptiveGameMetrics(900, 900)
+        val landscape = adaptiveGameMetrics(1376, 926)
+
+        assertEquals(AdaptiveGameArrangement.Vertical, portrait.arrangement)
+        assertEquals(AdaptiveGamePane.Below, portrait.arrangement.pane())
+        assertEquals(560, portrait.primaryMaxDp)
+        assertEquals(AdaptiveGameArrangement.TwoPane, square.arrangement)
+        assertEquals(AdaptiveGameArrangement.TwoPane, landscape.arrangement)
+    }
+
+    @Test
+    fun `portrait tablet centres the board over the controls`() = runComposeUiTest {
+        setContent {
+            AdaptiveGameScaffold(
+                // requiredSize: the iOS test window is 1024 x 768 dp and would
+                // clamp a plain size into a landscape viewport.
+                modifier = Modifier.requiredSize(width = 1032.dp, height = 1270.dp).testTag("scaffold_root"),
+                supportingPaneModifier = Modifier.testTag("supporting_pane"),
+                primary = {
+                    Box(Modifier.fillMaxSize().testTag("primary_content"))
+                },
+                supporting = {
+                    Box(Modifier.fillMaxWidth().height(200.dp))
+                },
+            )
+        }
+
+        val primary = onNodeWithTag("primary_content").fetchSemanticsNode().boundsInRoot
+        val supporting = onNodeWithTag("supporting_pane").fetchSemanticsNode().boundsInRoot
+        val centrePx = onNodeWithTag("scaffold_root").fetchSemanticsNode().boundsInRoot.center.x
+        val primaryMaxPx = with(density) { 560.dp.toPx() }
+        assertEquals(primaryMaxPx, primary.width, absoluteTolerance = 1f)
+        assertEquals(centrePx, primary.center.x, absoluteTolerance = 1f)
+        assertEquals(centrePx, supporting.center.x, absoluteTolerance = 1f)
+        assertTrue(supporting.top >= primary.bottom - 1f, "controls top ${supporting.top} above board bottom ${primary.bottom}")
     }
 
     @Test
