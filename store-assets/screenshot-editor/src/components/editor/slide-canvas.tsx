@@ -268,6 +268,178 @@ function EditableText({
 
 // ---------- Caption (label + headline) ----------
 
+const LABEL_SIZE = 0.028; // of the shorter canvas side
+const LABEL_GAP = 0.018;
+const LABEL_MIN_HEIGHT = 0.03;
+const HEADLINE_LINE_HEIGHT = 1.12;
+
+// Height of the uppercase label line and its gap, as the Caption draws it.
+function labelBlockHeight(unit: number) {
+  return unit * (Math.max(LABEL_MIN_HEIGHT, LABEL_SIZE * 1.21) + LABEL_GAP);
+}
+
+// ---------- Caption-top-bleed: the approved 2.5.0 design canvas ----------
+
+// Measured from docs/superpowers/specs/store-2.5.0-canvas/Main.dc.html, where
+// each slot is a 206.86 x 440 px card: 14 px side margins, the headline 18 px
+// below the top in a 22 px serif (line height 1.12), a 14 px gap, then the
+// screen across the full content width, running off the bottom edge.
+export const CAPTION_TOP_BLEED = {
+  margin: 0.07, // of W, left and right
+  top: 0.04, // of H, to the headline
+  gap: 0.03, // of H, headline to screen
+  type: 0.106, // headline size, of W
+  pairGap: 0.03, // of W, between the two screens of slot 7
+  // The screen's top stays at or above this (of H). A locale's headline size
+  // is the largest, up to `type`, that keeps it there, with lines wrapping as
+  // needed; a locale that cannot shrinks no further than `minScale`.
+  maxScreenTop: 0.22,
+  minScale: 0.6,
+  // Landscape canvases: the caption in a left column, the device in the right part.
+  landscape: {
+    columnLeft: 0.07, // of W
+    columnRight: 0.36, // of W
+    top: 0.08, // of H
+    type: 0.068, // headline size, of H
+    deviceLeft: 0.39, // of W
+    deviceRight: 0.96, // of W
+    bleed: 0.06, // of H, below the bottom edge
+  },
+} as const;
+
+type DeckTypeset = { fontPx: number; lines: number; showLabel: boolean; labelH: number };
+
+let measureNode: HTMLSpanElement | null = null;
+// Off until the page has mounted and its fonts have loaded: the server render
+// and the hydration render use the same estimate, then the canvas re-renders
+// with real measurements (see useMeasuredHeadlines).
+let measureHeadlines = false;
+
+function useMeasuredHeadlines() {
+  const [, setMeasured] = React.useState(measureHeadlines);
+  React.useEffect(() => {
+    let live = true;
+    (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      measureHeadlines = true;
+      if (live) setMeasured(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+}
+
+// Advance width of one headline line, measured in the DOM with the caption's
+// own font stack, so scripts the serif does not cover fall back to the same
+// system faces as the rendered caption.
+function headlineWidth(text: string, fontPx: number): number {
+  if (!measureHeadlines || typeof document === "undefined" || !document.body) {
+    return Array.from(text).length * fontPx * 0.5;
+  }
+  if (!measureNode || !measureNode.isConnected) {
+    measureNode = document.createElement("span");
+    measureNode.setAttribute("aria-hidden", "true");
+    Object.assign(measureNode.style, {
+      position: "absolute",
+      left: "-100000px",
+      top: "0",
+      visibility: "hidden",
+      whiteSpace: "pre",
+      fontFamily: MARKETING_FONT_FAMILY,
+      fontWeight: "400",
+      letterSpacing: "-0.01em",
+      lineHeight: String(HEADLINE_LINE_HEIGHT),
+    });
+    document.body.appendChild(measureNode);
+  }
+  measureNode.style.fontSize = `${fontPx}px`;
+  measureNode.textContent = text;
+  return measureNode.getBoundingClientRect().width;
+}
+
+// Lines one headline line takes at `maxW`: greedy breaks at spaces, or between
+// characters for scripts written without spaces.
+function wrappedLineCount(line: string, fontPx: number, maxW: number): number {
+  const text = line.trim();
+  if (!text || headlineWidth(text, fontPx) <= maxW) return 1;
+  const tokens = /\s/.test(text) ? text.split(/(?<=\s)/) : Array.from(text);
+  let count = 1;
+  let current = "";
+  for (const token of tokens) {
+    const next = current + token;
+    if (current && headlineWidth(next.trimEnd(), fontPx) > maxW) {
+      count += 1;
+      current = token.trimStart();
+    } else {
+      current = next;
+    }
+  }
+  return count;
+}
+
+function deckLineCount(headlines: string[], fontPx: number, maxW: number) {
+  return Math.max(
+    1,
+    ...headlines.map((headline) =>
+      headline.split("\n").reduce((sum, line) => sum + wrappedLineCount(line, fontPx, maxW), 0),
+    ),
+  );
+}
+
+// One headline size for every slide of a deck in a locale: the largest, from
+// `baseFontPx` down to `minScale` of it, for which `fits(fontPx, lines)` holds.
+// Lines wrap where they must; the deck takes its longest headline's count.
+// In a landscape column a single word must also fit its width.
+function deckTypeset(
+  headlines: string[],
+  baseFontPx: number,
+  maxW: number,
+  fits: (fontPx: number, lines: number) => boolean,
+): { fontPx: number; lines: number } {
+  const words = headlines.flatMap((headline) => headline.split(/\s+/)).filter(Boolean);
+  const widestWord = Math.max(1, ...words.map((word) => headlineWidth(word, baseFontPx)));
+  const wordScale = Math.min(1, (maxW * 0.99) / widestWord);
+  let fontPx = baseFontPx * Math.max(CAPTION_TOP_BLEED.minScale, wordScale);
+  for (let scale = Math.min(1, wordScale); scale >= CAPTION_TOP_BLEED.minScale; scale -= 0.01) {
+    const candidate = baseFontPx * scale;
+    if (fits(candidate, deckLineCount(headlines, candidate, maxW))) {
+      fontPx = candidate;
+      break;
+    }
+  }
+  return { fontPx, lines: deckLineCount(headlines, fontPx, maxW) };
+}
+
+function captionTopBleedTypeset(deck: Slide[], locale: string, cW: number, cH: number): DeckTypeset {
+  const headlines = deck
+    .filter((slide) => slide.layout === "caption-top-bleed")
+    .map((slide) => pickText(slide.headline, locale));
+  const landscape = cW > cH;
+  const L = CAPTION_TOP_BLEED.landscape;
+  const B = CAPTION_TOP_BLEED;
+  const { fontPx, lines } = landscape
+    ? deckTypeset(headlines, cH * L.type, cW * (L.columnRight - L.columnLeft), () => true)
+    : deckTypeset(
+        headlines,
+        cW * B.type,
+        cW * (1 - 2 * B.margin),
+        (size, count) => cH * B.top + count * size * HEADLINE_LINE_HEIGHT + cH * B.gap <= cH * B.maxScreenTop,
+      );
+  // The design has no label above the headline. Portrait slides drop it so the
+  // screen starts where the design puts it; the landscape column has room.
+  return { fontPx, lines, showLabel: landscape, labelH: landscape ? labelBlockHeight(Math.min(cW, cH)) : 0 };
+}
+
+// Height the default (preset) caption takes, for layouts that place devices
+// below it.
+function presetCaptionHeight(slide: Slide, locale: string, cW: number, cH: number, width: number) {
+  const unit = Math.min(cW, cH);
+  const headline = pickText(slide.headline, locale);
+  const fontPx = unit * 0.076 * marketingHeadlineScale(headline) * (cW > cH ? 0.6 : 1);
+  const lines = headline.split("\n").reduce((sum, line) => sum + wrappedLineCount(line, fontPx, width), 0);
+  return labelBlockHeight(unit) + lines * fontPx * HEADLINE_LINE_HEIGHT;
+}
+
 function marketingHeadlineScale(headline: string): number {
   const longestLine = Math.max(
     1,
@@ -304,6 +476,8 @@ function Caption({
   editable,
   edit,
   align = "center",
+  fontPx,
+  showLabel = true,
   inverted,
   onFocus,
 }: {
@@ -314,7 +488,10 @@ function Caption({
   locale: string;
   editable?: boolean;
   edit?: EditHandlers;
-  align?: "center" | "left";
+  align?: CaptionAlign;
+  /** Deck-wide headline size from the layout; overrides the per-slide scale. */
+  fontPx?: number;
+  showLabel?: boolean;
   inverted?: boolean;
   onFocus?: () => void;
 }) {
@@ -326,9 +503,9 @@ function Caption({
   const unit = Math.min(cW, cH);
   const headlineStyle: React.CSSProperties = {
     // Landscape canvases set the caption in a narrow column beside the device.
-    fontSize: unit * 0.076 * marketingHeadlineScale(headline) * (cW > cH ? 0.6 : 1),
+    fontSize: fontPx ?? unit * 0.076 * marketingHeadlineScale(headline) * (cW > cH ? 0.6 : 1),
     fontWeight: 400,
-    lineHeight: 1.12,
+    lineHeight: HEADLINE_LINE_HEIGHT,
     letterSpacing: "-0.01em",
   };
   return (
@@ -341,23 +518,25 @@ function Caption({
         fontFamily: MARKETING_FONT_FAMILY,
       }}
     >
-      <EditableText
-        value={pickText(slide.label, locale)}
-        editable={editable}
-        onChange={edit?.onLabelChange}
-        onFocus={onFocus}
-        placeholder="LABEL"
-        style={{
-          fontFamily: LABEL_FONT_FAMILY,
-          fontSize: unit * 0.028,
-          fontWeight: 500,
-          letterSpacing: "0.08em",
-          color: accent,
-          textTransform: "uppercase",
-          marginBottom: unit * 0.018,
-          minHeight: unit * 0.03,
-        }}
-      />
+      {showLabel && (
+        <EditableText
+          value={pickText(slide.label, locale)}
+          editable={editable}
+          onChange={edit?.onLabelChange}
+          onFocus={onFocus}
+          placeholder="LABEL"
+          style={{
+            fontFamily: LABEL_FONT_FAMILY,
+            fontSize: unit * LABEL_SIZE,
+            fontWeight: 500,
+            letterSpacing: "0.08em",
+            color: accent,
+            textTransform: "uppercase",
+            marginBottom: unit * LABEL_GAP,
+            minHeight: unit * LABEL_MIN_HEIGHT,
+          }}
+        />
+      )}
       {editable ? (
         <EditableText
           value={headline}
@@ -388,8 +567,10 @@ function backgroundFor(theme: Theme, inverted?: boolean) {
 // ---------- Default element rects per layout ----------
 
 type Rect = { x: number; y: number; width: number; height: number };
+type CaptionAlign = "center" | "left" | "right";
+type CaptionRect = Rect & { align?: CaptionAlign; fontPx?: number; showLabel?: boolean };
 type LayoutRects = {
-  caption?: Rect & { align?: "center" | "left" };
+  caption?: CaptionRect;
   device?: Rect;
   deviceSecondary?: Rect;
   deviceTertiary?: Rect;
@@ -403,6 +584,10 @@ function getDefaultRects(
   fwFrac: number,
   fwSmallFrac: number,
   secondaryAspect?: number,
+  typeset?: DeckTypeset,
+  pair = false,
+  captionAlign?: CaptionAlign,
+  presetCaptionH?: number,
 ): LayoutRects {
   const deviceW = fwFrac * cW;
   const deviceH = deviceW / frameAspect;
@@ -412,6 +597,60 @@ function getDefaultRects(
   const capH = cH * 0.28;
 
   switch (layout) {
+    case "caption-top-bleed": {
+      const t = typeset ?? { fontPx: cW * CAPTION_TOP_BLEED.type, lines: 2, showLabel: false, labelH: 0 };
+      const align = captionAlign ?? "left";
+      const headlineH = t.lines * t.fontPx * HEADLINE_LINE_HEIGHT + t.labelH;
+      if (cW > cH) {
+        const L = CAPTION_TOP_BLEED.landscape;
+        const maxW = cW * (L.deviceRight - L.deviceLeft);
+        const maxH = cH * (1 - L.top + L.bleed);
+        const width = Math.min(maxW, maxH * frameAspect);
+        const height = width / frameAspect;
+        return {
+          caption: {
+            x: cW * L.columnLeft,
+            y: cH * L.top,
+            width: cW * (L.columnRight - L.columnLeft),
+            height: headlineH,
+            align,
+            fontPx: t.fontPx,
+            showLabel: t.showLabel,
+          },
+          device: { x: cW * L.deviceRight - width, y: cH * (1 + L.bleed) - height, width, height },
+        };
+      }
+      const x = cW * CAPTION_TOP_BLEED.margin;
+      const contentW = cW - 2 * x;
+      const captionY = cH * CAPTION_TOP_BLEED.top;
+      const top = captionY + headlineH + cH * CAPTION_TOP_BLEED.gap;
+      const caption: CaptionRect = {
+        x,
+        y: captionY,
+        width: contentW,
+        height: headlineH,
+        align,
+        fontPx: t.fontPx,
+        showLabel: t.showLabel,
+      };
+      if (pair) {
+        const gap = cW * CAPTION_TOP_BLEED.pairGap;
+        const width = (contentW - gap) / 2;
+        return {
+          caption,
+          device: { x, y: top, width, height: width / frameAspect },
+          deviceSecondary: { x: x + width + gap, y: top, width, height: width / frameAspect },
+        };
+      }
+      // A frame that would stop short of the bottom edge (wider canvases such
+      // as the iPhone Duo outer display) grows, centred, until it runs off it.
+      const reach = (cH * (1 + CAPTION_TOP_BLEED.gap) - top) * frameAspect;
+      const width = Math.min(cW * 0.94, Math.max(contentW, reach));
+      return {
+        caption,
+        device: { x: (cW - width) / 2, y: top, width, height: width / frameAspect },
+      };
+    }
     case "hero":
       return {
         caption: { x: cW * 0.08, y: cH * 0.09, width: capW, height: capH, align: "center" },
@@ -509,32 +748,25 @@ function getDefaultRects(
         },
       };
     case "folded-open": {
-      // The closed and open phone drawn at equal height, side by side, bleeding
-      // off the bottom edge. `secondaryAspect` is the other display's frame
-      // aspect, passed by getSlideGeometry.
-      const pairH = cH * 0.74;
+      // The closed and the open phone at equal height, side by side, as large
+      // as the slide allows below the caption, bleeding off the bottom edge.
+      // `secondaryAspect` is the other display's frame aspect, passed by
+      // getSlideGeometry.
+      const captionY = cH * 0.06;
+      const captionH = presetCaptionH ?? cH * 0.2;
+      const bottom = cH * 1.04;
+      const gap = cW * 0.02;
+      const aspectSum = frameAspect + (secondaryAspect ?? frameAspect);
+      const maxH = bottom - (captionY + captionH + cH * 0.03);
+      const pairH = Math.min(maxH, (cW * 0.96 - gap) / aspectSum);
       const primaryW = pairH * frameAspect;
       const secondaryW = pairH * (secondaryAspect ?? frameAspect);
-      const gap = cW * 0.02;
-      const groupW = Math.min(primaryW + secondaryW + gap, cW * 0.94);
-      const scale = groupW / (primaryW + secondaryW + gap);
-      const y = cH * 1.04 - pairH;
-      const x0 = (cW - groupW) / 2;
+      const y = bottom - pairH;
+      const x0 = (cW - (primaryW + secondaryW + gap)) / 2;
       return {
-        caption: {
-          x: cW * 0.06,
-          y: cH * 0.06,
-          width: cW * 0.88,
-          height: cH * (pairH - cH * 0.06 - pairH * scale) / pairH,
-          align: "center",
-        },
-        device: {
-          x: x0 + secondaryW * scale + gap,
-          y,
-          width: primaryW * scale,
-          height: pairH * scale,
-        },
-        deviceSecondary: { x: x0, y, width: secondaryW * scale, height: pairH * scale },
+        caption: { x: cW * 0.06, y: captionY, width: cW * 0.88, height: captionH, align: "center" },
+        device: { x: x0 + secondaryW + gap, y, width: primaryW, height: pairH },
+        deviceSecondary: { x: x0, y, width: secondaryW, height: pairH },
       };
     }
     default:
@@ -546,9 +778,9 @@ function rectFor(
   id: BuiltInElementId,
   slide: Slide,
   defaults: LayoutRects,
-): (Rect & { align?: "center" | "left" }) | undefined {
+): CaptionRect | undefined {
   const saved = slide.transforms?.[id];
-  const def = defaults[id];
+  const def = defaults[id] as CaptionRect | undefined;
   if (!def && !saved) return undefined;
   if (!saved) return def;
   return {
@@ -556,11 +788,19 @@ function rectFor(
     y: saved.y,
     width: saved.width,
     height: saved.height,
-    align: (def as { align?: "center" | "left" } | undefined)?.align,
+    align: def?.align,
+    fontPx: def?.fontPx,
+    showLabel: def?.showLabel,
   };
 }
 
-function getSlideGeometry(slide: Slide, device: Device, orientation: Orientation) {
+function getSlideGeometry(
+  slide: Slide,
+  device: Device,
+  orientation: Orientation,
+  locale = "en",
+  deck: Slide[] = [slide],
+) {
   const { cW, cH } = getCanvas(device, orientation);
   const base = getFrameForDevice(device, orientation);
   const tabletop = device === "android-fold" && slide.deviceOrientation === "portrait";
@@ -571,6 +811,7 @@ function getSlideGeometry(slide: Slide, device: Device, orientation: Orientation
   const secondary = getSecondaryFrameFor(device, slide);
   const fwFrac = widthFn(cW, cH);
   const fwSmallFrac = smallWidthFn(cW, cH);
+  const bleed = slide.layout === "caption-top-bleed";
   const defaults = getDefaultRects(
     slide.layout,
     cW,
@@ -579,6 +820,10 @@ function getSlideGeometry(slide: Slide, device: Device, orientation: Orientation
     fwFrac,
     fwSmallFrac,
     secondary?.aspect,
+    bleed ? captionTopBleedTypeset(deck, locale, cW, cH) : undefined,
+    bleed && !!slide.screenshotSecondary,
+    bleed ? (directionForLocale(locale) === "rtl" ? "right" : "left") : undefined,
+    slide.layout === "folded-open" ? presetCaptionHeight(slide, locale, cW, cH, cW * 0.88) : undefined,
   );
   return { cW, cH, Frame, frameAspect, secondary, defaults };
 }
@@ -588,13 +833,15 @@ export function getElementTransform(
   device: Device,
   orientation: Orientation,
   id: ElementId,
+  locale?: string,
+  deck?: Slide[],
 ): ElementTransform | undefined {
   if (id.startsWith("text:")) {
     const textId = id.slice("text:".length);
     const textElement = slide.textElements?.find((element) => element.id === textId);
     return textElement?.transform;
   }
-  const { defaults } = getSlideGeometry(slide, device, orientation);
+  const { defaults } = getSlideGeometry(slide, device, orientation, locale, deck);
   const rect = rectFor(id as BuiltInElementId, slide, defaults);
   if (!rect) return undefined;
   const saved = slide.transforms?.[id as BuiltInElementId];
@@ -865,6 +1112,7 @@ export function DeckCanvas({
             boundsW={connectedCanvas ? totalW : cW}
             boundsH={cH}
             allowCrossScreen={connectedCanvas}
+            deck={slides}
           />
         );
         if (connectedCanvas) return elements;
@@ -1095,6 +1343,7 @@ function SlideElements({
   boundsW,
   boundsH,
   allowCrossScreen,
+  deck,
 }: {
   slide: Slide;
   device: Device;
@@ -1110,11 +1359,20 @@ function SlideElements({
   boundsW: number;
   boundsH: number;
   allowCrossScreen: boolean;
+  /** The slides typeset together (one headline size per deck and locale). */
+  deck?: Slide[];
 }) {
+  useMeasuredHeadlines();
   const screenshot = resolveScreenshot(slide.screenshot, locale);
   const screenshotSecondary = resolveScreenshot(slide.screenshotSecondary, locale);
   const screenshotTertiary = resolveScreenshot(slide.screenshotTertiary, locale);
-  const { cW, cH, Frame, frameAspect, secondary, defaults } = getSlideGeometry(slide, device, orientation);
+  const { cW, cH, Frame, frameAspect, secondary, defaults } = getSlideGeometry(
+    slide,
+    device,
+    orientation,
+    locale,
+    deck,
+  );
   const inverted = !!slide.inverted;
   const captionRect = rectFor("caption", slide, defaults);
   const deviceRect = rectFor("device", slide, defaults);
@@ -1144,6 +1402,8 @@ function SlideElements({
         editable={editable}
         edit={edit}
         align={captionRect.align || "center"}
+        fontPx={captionRect.fontPx}
+        showLabel={captionRect.showLabel ?? true}
         inverted={inverted}
         onFocus={() => edit?.onSelectElement?.("caption")}
       />
@@ -1301,7 +1561,8 @@ function SlideElements({
           "deviceSecondary",
           secondaryRect,
           screenshotSecondary || screenshot,
-          { opacity: 0.85 },
+          // The themes slot pairs light and dark at full strength.
+          slide.layout === "caption-top-bleed" ? undefined : { opacity: 0.85 },
         )}
       {deviceRect && renderDevice("device", deviceRect, screenshot)}
       {renderCaption()}

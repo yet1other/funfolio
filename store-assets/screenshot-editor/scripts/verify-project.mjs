@@ -19,7 +19,8 @@ const expectedHeadlines = [
   "The puzzles\nyou know.",
   "Light or dark.\nAlways paper.",
 ];
-const expectedLayouts = [
+// Every slot uses the design-canvas layout; exportName keeps the staged names.
+const expectedExportNames = [
   "hero",
   "device-bottom",
   "device-bottom",
@@ -45,9 +46,10 @@ assert(state.appIcon === "/app-icon.png", "production icon path is required");
 for (const device of imageDecks) {
   const slides = state.slidesByDevice[device];
   assert(Array.isArray(slides) && slides.length === 7, `${device} must have seven slides`);
+  assert(slides.every((slide) => slide.layout === "caption-top-bleed"), `${device} must use the caption-top-bleed layout`);
   assert(
-    JSON.stringify(slides.map((slide) => slide.layout)) === JSON.stringify(expectedLayouts),
-    `${device} layout rhythm is wrong`,
+    JSON.stringify(slides.map((slide) => slide.exportName)) === JSON.stringify(expectedExportNames),
+    `${device} export names are wrong`,
   );
   assert(
     JSON.stringify(slides.map((slide) => slide.headline.en)) === JSON.stringify(expectedHeadlines),

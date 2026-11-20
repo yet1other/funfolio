@@ -131,8 +131,7 @@ export const DUO_BEZELS: Record<string, BezelGeometry> = {
 
 // ---------- Width formula helpers ----------
 export function phoneW(cW: number, cH: number, clamp = 0.84) {
-  // 64% of the canvas height leaves the two-line serif headline clear of the frame.
-  return Math.min(clamp, 0.64 * (cH / cW) * MK_RATIO);
+  return Math.min(clamp, 0.72 * (cH / cW) * MK_RATIO);
 }
 export function phoneWSmall(cW: number, cH: number) {
   return phoneW(cW, cH, 0.66);
@@ -267,6 +266,7 @@ export const LAYOUT_LABEL: Record<SlideLayout, string> = {
   "store-header": "Store page header",
   "search-results": "Store search results",
   "feature-graphic": "Feature graphic",
+  "caption-top-bleed": "Caption top, screen bleeds",
 };
 
 // Short description shown under each layout name
@@ -282,6 +282,7 @@ export const LAYOUT_HINT: Record<SlideLayout, string> = {
   "store-header": "3840×1646 App Store product page header asset",
   "search-results": "3:2 App Store search results asset",
   "feature-graphic": "1024×500 Play Store banner",
+  "caption-top-bleed": "2.5.0 design: headline top-left, full-width screen running off the bottom",
 };
 
 export function isDuoDevice(device: Device): device is DuoDevice {

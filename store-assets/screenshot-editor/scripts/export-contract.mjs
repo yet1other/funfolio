@@ -48,7 +48,8 @@ export function buildExportUnits(locale, devices = SUPPORTED_DEVICES) {
     const slides = project.slidesByDevice[device] || [];
     for (const [width, height] of SIZES[device]) {
       slides.forEach((slide, slideIndex) => {
-        const filename = `${String(slideIndex + 1).padStart(2, "0")}-${slide.layout}.png`;
+        // `exportName` keeps the staged file name when a slide changes layout.
+        const filename = `${String(slideIndex + 1).padStart(2, "0")}-${slide.exportName ?? slide.layout}.png`;
         units.push({
           locale,
           device,

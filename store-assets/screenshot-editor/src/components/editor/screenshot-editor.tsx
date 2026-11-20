@@ -443,7 +443,7 @@ export function ScreenshotEditor() {
           try {
             const dataUrl = await captureSlide(el, cW, cH, size.w, size.h);
             const base64 = dataUrl.split(",")[1] || "";
-            const filename = `${String(i + 1).padStart(2, "0")}-${slide.layout}.png`;
+            const filename = `${String(i + 1).padStart(2, "0")}-${slide.exportName ?? slide.layout}.png`;
             const path = `${platform}/${state.device}/${size.w}x${size.h}/${locale}/${filename}`;
             zip.file(path, base64, { base64: true });
             okCount += 1;

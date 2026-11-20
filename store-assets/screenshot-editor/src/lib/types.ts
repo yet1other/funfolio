@@ -30,7 +30,8 @@ export type SlideLayout =
   | "folded-open"      // iPhone Duo only: closed + open pair at equal height
   | "store-header"     // App Store creative: product page header asset
   | "search-results"   // App Store creative: search results asset
-  | "feature-graphic"; // 1024×500 banner with icon + name + tagline
+  | "feature-graphic"   // 1024×500 banner with icon + name + tagline
+  | "caption-top-bleed"; // the 2.5.0 design: headline top-left, screen full width running off the bottom
 
 // Per-element rect in canvas pixel space. Optional rotation in degrees and zIndex.
 export type ElementTransform = {
@@ -76,6 +77,9 @@ export type Slide = {
   screenshotSecondary?: string; // for two-devices layout — may contain {locale}
   screenshotTertiary?: string; // for three-devices layout — may contain {locale}
   inverted?: boolean;         // dark background variant
+  // Export file stem (`01-<exportName>.png`); defaults to the layout. Keeps the
+  // file names the listing tools stage when a slide changes layout.
+  exportName?: string;
   // Android foldable only: "portrait" draws the rotated (tabletop) frame.
   deviceOrientation?: "portrait" | "landscape";
   // Per-element overrides; when present, replaces layout default placement.

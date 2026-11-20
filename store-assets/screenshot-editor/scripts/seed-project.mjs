@@ -4,17 +4,20 @@ import process from "node:process";
 import { COPY, LOCALES, localizedHeadlines, localizedLabels } from "./marketing-copy.mjs";
 import { buildCreativeDecks, buildDuoDecks, buildFoldableDeck } from "./duo-decks.mjs";
 
-// Release 2.5.0 story, laid out as on the approved design canvas: the caption
-// on top and the screen below in every slot; slot 7 pairs light and dark.
-// The listing tools stage these file names (01-hero … 07-two-devices).
+// Release 2.5.0 story, laid out as on the approved design canvas
+// (docs/superpowers/specs/store-2.5.0-canvas/Main.dc.html): every slot uses
+// the caption-top-bleed layout, so the headline sits top-left and the screen
+// starts at the same height on every slide; slot 7 pairs light and dark.
+// `exportName` keeps the file names the listing tools stage
+// (01-hero … 07-two-devices).
 const story = [
-  { id: "01-collection", layout: "hero", shot: "01-catalog.png" },
-  { id: "02-chess", layout: "device-bottom", shot: "02-chess.png" },
-  { id: "03-two-players", layout: "device-bottom", shot: "03-checkers-two-players.png" },
-  { id: "04-backgammon", layout: "hero", shot: "04-backgammon.png" },
-  { id: "05-dominoes", layout: "device-bottom", shot: "05-dominoes.png" },
-  { id: "06-puzzles", layout: "device-bottom", shot: "06-blockblast.png" },
-  { id: "07-themes", layout: "two-devices", shot: "07-2048-light.png", secondary: "08-2048-dark.png" },
+  { id: "01-collection", exportName: "hero", shot: "01-catalog.png" },
+  { id: "02-chess", exportName: "device-bottom", shot: "02-chess.png" },
+  { id: "03-two-players", exportName: "device-bottom", shot: "03-checkers-two-players.png" },
+  { id: "04-backgammon", exportName: "hero", shot: "04-backgammon.png" },
+  { id: "05-dominoes", exportName: "device-bottom", shot: "05-dominoes.png" },
+  { id: "06-puzzles", exportName: "device-bottom", shot: "06-blockblast.png" },
+  { id: "07-themes", exportName: "two-devices", shot: "07-2048-light.png", secondary: "08-2048-dark.png" },
 ];
 
 const labels = localizedLabels();
@@ -23,7 +26,8 @@ const headlines = localizedHeadlines();
 function buildDeck(basePath, device) {
   return story.map((item, index) => ({
     id: `${device}-${item.id}`,
-    layout: item.layout,
+    layout: "caption-top-bleed",
+    exportName: item.exportName,
     label: labels[index],
     headline: headlines[index],
     screenshot: `${basePath}${item.shot}`,

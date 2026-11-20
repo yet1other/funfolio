@@ -7,15 +7,17 @@ const inner = (shot) => `/screenshots/apple/duo-inner-landscape/en/${shot}`;
 const fold = (shot) => `/screenshots/android/fold/en/${shot}`;
 const same = (value) => Object.fromEntries(Object.keys(COPY).map((locale) => [locale, value]));
 
-// iPhone Duo decks. The closed outer display is portrait; the open inner
+// iPhone Duo decks, in the caption-top-bleed layout of the phone deck (portrait
+// on the outer display, the landscape column on the inner one); `exportName`
+// keeps the staged file names. The closed outer display is portrait; the open inner
 // display presents landscape (board on one side, panel on the other), so its
 // deck uses the 2853 x 2007 landscape canvas. The folded-open slide pairs the
 // closed and the open capture.
 export function buildDuoDecks() {
   return {
     "duo-outer": [
-      { id: "duo-outer-01-closed", layout: "hero", label: labels[0], headline: headlines[0], screenshot: outer("01-catalog.png") },
-      { id: "duo-outer-02-backgammon", layout: "device-bottom", label: labels[3], headline: headlines[3], screenshot: outer("02-backgammon.png") },
+      { id: "duo-outer-01-closed", layout: "caption-top-bleed", exportName: "hero", label: labels[0], headline: headlines[0], screenshot: outer("01-catalog.png") },
+      { id: "duo-outer-02-backgammon", layout: "caption-top-bleed", exportName: "device-bottom", label: labels[3], headline: headlines[3], screenshot: outer("02-backgammon.png") },
       {
         id: "duo-outer-03-folded",
         layout: "folded-open",
@@ -26,8 +28,8 @@ export function buildDuoDecks() {
       },
     ],
     "duo-inner-landscape": [
-      { id: "duo-inner-01-open", layout: "hero", label: labels[3], headline: localizedField("duoOpen"), screenshot: inner("01-backgammon.png") },
-      { id: "duo-inner-02-levels", layout: "device-bottom", label: labels[1], headline: headlines[1], screenshot: inner("03-chess-levels.png") },
+      { id: "duo-inner-01-open", layout: "caption-top-bleed", exportName: "hero", label: labels[3], headline: localizedField("duoOpen"), screenshot: inner("01-backgammon.png") },
+      { id: "duo-inner-02-levels", layout: "caption-top-bleed", exportName: "device-bottom", label: labels[1], headline: headlines[1], screenshot: inner("03-chess-levels.png") },
       {
         id: "duo-inner-03-folded",
         layout: "folded-open",
@@ -46,16 +48,17 @@ export function buildDuoDecks() {
 export function buildFoldableDeck() {
   return {
     "android-fold": [
-      { id: "fold-01-book", layout: "split-landscape", label: same("2048"), headline: localizedField("foldBook"), screenshot: fold("02-2048-book.png") },
+      { id: "fold-01-book", layout: "caption-top-bleed", exportName: "split-landscape", label: same("2048"), headline: localizedField("foldBook"), screenshot: fold("02-2048-book.png") },
       {
         id: "fold-02-tabletop",
-        layout: "split-landscape",
+        layout: "caption-top-bleed",
+        exportName: "split-landscape",
         label: same("BLOCK BLAST"),
         headline: localizedField("foldTable"),
         screenshot: fold("04-blockblast-tabletop.png"),
         deviceOrientation: "portrait",
       },
-      { id: "fold-03-table", layout: "split-landscape", label: labels[2], headline: headlines[2], screenshot: fold("05-backgammon-two-players.png") },
+      { id: "fold-03-table", layout: "caption-top-bleed", exportName: "split-landscape", label: labels[2], headline: headlines[2], screenshot: fold("05-backgammon-two-players.png") },
     ],
   };
 }

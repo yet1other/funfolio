@@ -289,7 +289,11 @@ function ElementTransformControls({
 }) {
   const present: ElementId[] = ["caption"];
   if (slide.layout !== "no-device") present.push("device");
-  if (slide.layout === "two-devices" || slide.layout === "three-devices") {
+  if (
+    slide.layout === "two-devices" ||
+    slide.layout === "three-devices" ||
+    (slide.layout === "caption-top-bleed" && slide.screenshotSecondary)
+  ) {
     present.push("deviceSecondary");
   }
   if (slide.layout === "three-devices") present.push("deviceTertiary");
@@ -299,7 +303,7 @@ function ElementTransformControls({
   const activeId =
     selectedElementId && present.includes(selectedElementId) ? selectedElementId : null;
   const activeTransform = activeId
-    ? getElementTransform(slide, device, orientation, activeId)
+    ? getElementTransform(slide, device, orientation, activeId, locale)
     : undefined;
   const activeTextElement =
     activeId && isTextElementId(activeId)
@@ -307,7 +311,7 @@ function ElementTransformControls({
       : null;
 
   function getTransform(id: ElementId) {
-    return getElementTransform(slide, device, orientation, id);
+    return getElementTransform(slide, device, orientation, id, locale);
   }
 
   function patchElement(id: ElementId, patch: Partial<ElementTransform>) {

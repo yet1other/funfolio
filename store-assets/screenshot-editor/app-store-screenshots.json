@@ -47,7 +47,8 @@
     "iphone": [
       {
         "id": "iphone-01-collection",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "FUNFOLIO",
           "az": "FUNFOLIO",
@@ -124,7 +125,8 @@
       },
       {
         "id": "iphone-02-chess",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الشطرنج",
           "az": "Şahmat",
@@ -201,7 +203,8 @@
       },
       {
         "id": "iphone-03-two-players",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "لاعبان",
           "az": "İki oyunçu",
@@ -278,7 +281,8 @@
       },
       {
         "id": "iphone-04-backgammon",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "الطاولة",
           "az": "Nərd",
@@ -355,7 +359,8 @@
       },
       {
         "id": "iphone-05-dominoes",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الدومينو",
           "az": "Domino",
@@ -432,7 +437,8 @@
       },
       {
         "id": "iphone-06-puzzles",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "BLOCK BLAST",
           "az": "BLOCK BLAST",
@@ -509,7 +515,8 @@
       },
       {
         "id": "iphone-07-themes",
-        "layout": "two-devices",
+        "layout": "caption-top-bleed",
+        "exportName": "two-devices",
         "label": {
           "ar": "مصنوعة من الورق",
           "az": "KAĞIZDAN",
@@ -589,7 +596,8 @@
     "ipad": [
       {
         "id": "ipad-01-collection",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "FUNFOLIO",
           "az": "FUNFOLIO",
@@ -666,7 +674,8 @@
       },
       {
         "id": "ipad-02-chess",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الشطرنج",
           "az": "Şahmat",
@@ -743,7 +752,8 @@
       },
       {
         "id": "ipad-03-two-players",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "لاعبان",
           "az": "İki oyunçu",
@@ -820,7 +830,8 @@
       },
       {
         "id": "ipad-04-backgammon",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "الطاولة",
           "az": "Nərd",
@@ -897,7 +908,8 @@
       },
       {
         "id": "ipad-05-dominoes",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الدومينو",
           "az": "Domino",
@@ -974,7 +986,8 @@
       },
       {
         "id": "ipad-06-puzzles",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "BLOCK BLAST",
           "az": "BLOCK BLAST",
@@ -1051,7 +1064,8 @@
       },
       {
         "id": "ipad-07-themes",
-        "layout": "two-devices",
+        "layout": "caption-top-bleed",
+        "exportName": "two-devices",
         "label": {
           "ar": "مصنوعة من الورق",
           "az": "KAĞIZDAN",
@@ -1131,7 +1145,8 @@
     "android": [
       {
         "id": "android-01-collection",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "FUNFOLIO",
           "az": "FUNFOLIO",
@@ -1208,7 +1223,8 @@
       },
       {
         "id": "android-02-chess",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الشطرنج",
           "az": "Şahmat",
@@ -1285,7 +1301,8 @@
       },
       {
         "id": "android-03-two-players",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "لاعبان",
           "az": "İki oyunçu",
@@ -1362,7 +1379,8 @@
       },
       {
         "id": "android-04-backgammon",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "الطاولة",
           "az": "Nərd",
@@ -1439,7 +1457,8 @@
       },
       {
         "id": "android-05-dominoes",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الدومينو",
           "az": "Domino",
@@ -1516,7 +1535,8 @@
       },
       {
         "id": "android-06-puzzles",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "BLOCK BLAST",
           "az": "BLOCK BLAST",
@@ -1593,7 +1613,8 @@
       },
       {
         "id": "android-07-themes",
-        "layout": "two-devices",
+        "layout": "caption-top-bleed",
+        "exportName": "two-devices",
         "label": {
           "ar": "مصنوعة من الورق",
           "az": "KAĞIZDAN",
@@ -1675,7 +1696,8 @@
     "android-fold": [
       {
         "id": "fold-01-book",
-        "layout": "split-landscape",
+        "layout": "caption-top-bleed",
+        "exportName": "split-landscape",
         "label": {
           "ar": "2048",
           "az": "2048",
@@ -1752,7 +1774,8 @@
       },
       {
         "id": "fold-02-tabletop",
-        "layout": "split-landscape",
+        "layout": "caption-top-bleed",
+        "exportName": "split-landscape",
         "label": {
           "ar": "BLOCK BLAST",
           "az": "BLOCK BLAST",
@@ -1830,7 +1853,8 @@
       },
       {
         "id": "fold-03-table",
-        "layout": "split-landscape",
+        "layout": "caption-top-bleed",
+        "exportName": "split-landscape",
         "label": {
           "ar": "لاعبان",
           "az": "İki oyunçu",
@@ -1909,7 +1933,8 @@
     "duo-outer": [
       {
         "id": "duo-outer-01-closed",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "FUNFOLIO",
           "az": "FUNFOLIO",
@@ -1986,7 +2011,8 @@
       },
       {
         "id": "duo-outer-02-backgammon",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الطاولة",
           "az": "Nərd",
@@ -2143,7 +2169,8 @@
     "duo-inner-landscape": [
       {
         "id": "duo-inner-01-open",
-        "layout": "hero",
+        "layout": "caption-top-bleed",
+        "exportName": "hero",
         "label": {
           "ar": "الطاولة",
           "az": "Nərd",
@@ -2220,7 +2247,8 @@
       },
       {
         "id": "duo-inner-02-levels",
-        "layout": "device-bottom",
+        "layout": "caption-top-bleed",
+        "exportName": "device-bottom",
         "label": {
           "ar": "الشطرنج",
           "az": "Şahmat",
