@@ -15,6 +15,7 @@ Give each prompt to a different agent, in this order:
 | 2 | [02-store-screenshots.md](02-store-screenshots.md) | Branch `feat/release-2.5.0-store-art`: new screenshots (iPhone, iPad, iPhone Duo, Android phone, Android foldable), the App Store header and featuring art, and the Play feature graphic | Step 1 merged, and the owner's work in progress in `store-assets/` committed |
 | 3 | [03-store-art-layout-fix.md](03-store-art-layout-fix.md) | The same branch: the slide layout made to match the approved design canvas | Step 2 delivered; the owner found that the layout did not match |
 | 4 | [04-store-art-type-and-split.md](04-store-art-type-and-split.md) | The same branch: headline type as on the canvas, and slide 7 as one split screen | Step 3 delivered; replaces step 3's one-screen-height rule |
+| 5 | [05-store-art-iphone-ipad.md](05-store-art-iphone-ipad.md) | The same branch: the iPhone and iPad captures, then removal of the agents' simulators and screenshots | Step 4 delivered |
 
 ## Before step 2
 
