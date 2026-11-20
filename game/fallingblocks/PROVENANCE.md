@@ -10,7 +10,7 @@ assistance from OpenAI Codex.
 
 ## References
 
-- <https://github.com/yet300/TetrisLite> was inspected for falling-tetromino
+- <https://github.com/yet1other/TetrisLite> was inspected for falling-tetromino
   domain behavior. Its repository license file is Apache-2.0. No source file,
   UI, artwork or audio is copied verbatim; the new engine is independently
   implemented and corrects the issues recorded in the approved design.

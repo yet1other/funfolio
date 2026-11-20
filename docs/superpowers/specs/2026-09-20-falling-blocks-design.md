@@ -18,7 +18,7 @@ games. It must not be added to the production allowlist in this change.
 
 ## Research and Provenance
 
-The archived <https://github.com/yet300/TetrisLite> project was inspected for
+The archived <https://github.com/yet1other/TetrisLite> project was inspected for
 domain behavior. Its license file is Apache-2.0. The new implementation uses
 genre-level mechanics and independently authored Kotlin rather than copied
 source.

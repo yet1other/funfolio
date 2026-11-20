@@ -148,7 +148,7 @@ awards two points per cell.
 
 ## Source Evidence and Corrections
 
-The archived TetrisLite repository at <https://github.com/yet300/TetrisLite>
+The archived TetrisLite repository at <https://github.com/yet1other/TetrisLite>
 was inspected as behavioral reference. Its repository license file is
 Apache-2.0. No source file will be copied verbatim.
 
