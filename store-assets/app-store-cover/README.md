@@ -23,6 +23,7 @@ are only the thin margin rulers.
 | `app-store-search-1920x1280.png` | Search results (3:2), smaller size | 1920 × 1280 | 418, 383, 1084 × 515 |
 | `play/play-feature-graphic-light-1024x500.png` | Google Play feature graphic | 1024 × 500 | Icon and name in the left third, art in the right third, centre clear |
 | `play/play-feature-graphic-dark-1024x500.png` | Google Play feature graphic (dark) | 1024 × 500 | As above |
+| `play/play-app-icon-512.png` | Google Play app icon | 512 × 512 | Full square, opaque 32-bit RGBA; Play applies the mask. Made from `app/icon-source` |
 
 **Check the universal safe area in App Store Connect before you upload.** The
 listed y offset of 660 is not centred in the 2950 px height. The art stays in
