@@ -9,14 +9,17 @@ import {
   validateRequest,
 } from "./export-contract.mjs";
 
-test("one complete locale produces fifty-nine store images", () => {
+test("one complete locale produces sixty-three store images", () => {
   const units = buildExportUnits("ka");
-  assert.equal(units.length, 59);
+  assert.equal(units.length, 63);
   assert.equal(units.filter((unit) => unit.device === "iphone").length, 28);
   assert.equal(units.filter((unit) => unit.device === "ipad").length, 14);
   assert.equal(units.filter((unit) => unit.device === "android").length, 7);
   assert.equal(units.filter((unit) => unit.device === "duo-outer").length, 3);
-  assert.equal(units.filter((unit) => unit.device === "duo-inner").length, 3);
+  assert.equal(units.filter((unit) => unit.device === "duo-inner").length, 0);
+  assert.equal(units.filter((unit) => unit.device === "duo-inner-landscape").length, 3);
+  assert.equal(units.filter((unit) => unit.device === "store-universal").length, 1);
+  assert.equal(units.filter((unit) => unit.device === "android-fold").length, 3);
   assert.equal(units.filter((unit) => unit.device === "store-header").length, 1);
   assert.equal(units.filter((unit) => unit.device === "store-search").length, 2);
   assert.equal(units.filter((unit) => unit.device === "feature-graphic").length, 1);
@@ -57,6 +60,8 @@ test("command arguments have deterministic defaults", () => {
       "duo-inner-landscape",
       "store-header",
       "store-search",
+      "store-universal",
+      "android-fold",
       "feature-graphic",
     ],
   });

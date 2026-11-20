@@ -66,16 +66,16 @@ SCREENSHOT_FILENAMES = (
     "07-hero.png",
 )
 
-# iPhone Duo exports: one portrait sextet per display. Apple lists one size per
-# display, so One-off sizes get one deck per device.
+# iPhone Duo exports: three per display. The closed outer display is portrait;
+# the open inner display presents landscape, so its deck is 2853 x 2007.
 DUO_DEVICE_DIRS: dict[str, int] = {
     "duo-outer": 1398,
-    "duo-inner": 2007,
+    "duo-inner-landscape": 2853,
 }
 
 DUO_DEVICE_HEIGHTS: dict[str, int] = {
     "duo-outer": 2034,
-    "duo-inner": 2853,
+    "duo-inner-landscape": 2007,
 }
 
 DUO_FILENAMES = (

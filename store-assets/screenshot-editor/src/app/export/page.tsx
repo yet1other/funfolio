@@ -7,7 +7,21 @@ import type { Device, ProjectState } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const devices = new Set<Device>(["iphone", "ipad", "android", "feature-graphic"]);
+// Every device in scripts/export-contract.mjs SUPPORTED_DEVICES.
+const devices = new Set<Device>([
+  "iphone",
+  "ipad",
+  "android",
+  "duo-outer",
+  "duo-outer-landscape",
+  "duo-inner",
+  "duo-inner-landscape",
+  "store-header",
+  "store-search",
+  "store-universal",
+  "android-fold",
+  "feature-graphic",
+]);
 
 function required(value: string | string[] | undefined, name: string): string {
   if (typeof value !== "string" || !value) throw new Error(`${name} is required`);

@@ -109,10 +109,12 @@ jobs:
             store-assets/ci-exports/${{ matrix.locale }}/ipad/2064x2752
             store-assets/ci-exports/${{ matrix.locale }}/android/1080x1920
             store-assets/ci-exports/${{ matrix.locale }}/duo-outer/1398x2034
-            store-assets/ci-exports/${{ matrix.locale }}/duo-inner/2007x2853
+            store-assets/ci-exports/${{ matrix.locale }}/duo-inner-landscape/2853x2007
             store-assets/ci-exports/${{ matrix.locale }}/store-header/3840x1646
             store-assets/ci-exports/${{ matrix.locale }}/store-search/3840x2560
             store-assets/ci-exports/${{ matrix.locale }}/store-search/1920x1280
+            store-assets/ci-exports/${{ matrix.locale }}/store-universal/5244x2950
+            store-assets/ci-exports/${{ matrix.locale }}/android-fold/2400x1800
             store-assets/ci-exports/${{ matrix.locale }}/feature-graphic/1024x500
           if-no-files-found: error
           retention-days: 14

@@ -10,6 +10,8 @@ export const SUPPORTED_DEVICES = [
   "duo-inner-landscape",
   "store-header",
   "store-search",
+  "store-universal",
+  "android-fold",
   "feature-graphic",
 ];
 
@@ -27,6 +29,8 @@ const SIZES = {
   "duo-inner-landscape": [[2853, 2007]],
   "store-header": [[3840, 1646]],
   "store-search": [[3840, 2560], [1920, 1280]],
+  "store-universal": [[5244, 2950]],
+  "android-fold": [[2400, 1800]],
   "feature-graphic": [[1024, 500]],
 };
 

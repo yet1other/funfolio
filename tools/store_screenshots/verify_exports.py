@@ -14,7 +14,7 @@ EXPECTED = {
     "ipad/2048x2732": {"size": (2048, 2732), "count": 7},
     "android/1080x1920": {"size": (1080, 1920), "count": 7},
     "duo-outer/1398x2034": {"size": (1398, 2034), "count": 3},
-    "duo-inner/2007x2853": {"size": (2007, 2853), "count": 3},
+    "duo-inner-landscape/2853x2007": {"size": (2853, 2007), "count": 3},
     "store-header/3840x1646": {"size": (3840, 1646), "count": 1},
     "store-search/3840x2560": {"size": (3840, 2560), "count": 1},
     "store-search/1920x1280": {"size": (1920, 1280), "count": 1},
@@ -25,7 +25,7 @@ PRIMARY = (
     "ipad/2064x2752",
     "android/1080x1920",
     "duo-outer/1398x2034",
-    "duo-inner/2007x2853",
+    "duo-inner-landscape/2853x2007",
     "store-header/3840x1646",
     "feature-graphic/1024x500",
 )

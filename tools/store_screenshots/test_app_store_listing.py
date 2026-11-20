@@ -69,7 +69,7 @@ SCREENSHOT_DEVICE_SLOTS = (
     ("iphone", "1320x2868", SCREENSHOT_FILENAMES),
     ("ipad", "2064x2752", SCREENSHOT_FILENAMES),
     ("duo-outer", "1398x2034", DUO_FILENAMES),
-    ("duo-inner", "2007x2853", DUO_FILENAMES),
+    ("duo-inner-landscape", "2853x2007", DUO_FILENAMES),
 )
 
 CREATIVE_DEVICE_SLOTS = (
