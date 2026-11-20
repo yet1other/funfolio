@@ -288,12 +288,14 @@ export const CAPTION_TOP_BLEED = {
   margin: 0.07, // of W, left and right
   top: 0.04, // of H, to the headline
   gap: 0.03, // of H, headline to screen
-  type: 0.106, // headline size, of W
-  pairGap: 0.03, // of W, between the two screens of slot 7
-  // The screen's top stays at or above this (of H). A locale's headline size
-  // is the largest, up to `type`, that keeps it there, with lines wrapping as
-  // needed; a locale that cannot shrinks no further than `minScale`.
-  maxScreenTop: 0.22,
+  type: 0.106, // headline size, of W, fixed: the screen moves instead
+  // The headline keeps `type` on every slide; one slide (never the deck) takes
+  // a smaller size only when a word is wider than the 0.86 W column, the
+  // caption needs more than `maxLines`, or the screen's top would fall below
+  // `maxScreenTop` (of H). It then takes the largest size that removes the
+  // problem, no smaller than `minScale` of `type`.
+  maxLines: 3,
+  maxScreenTop: 0.36,
   minScale: 0.6,
   // Landscape canvases: the caption in a left column, the device in the right part.
   landscape: {
@@ -307,7 +309,20 @@ export const CAPTION_TOP_BLEED = {
   },
 } as const;
 
-type DeckTypeset = { fontPx: number; lines: number; showLabel: boolean; labelH: number };
+// Why a slide's headline is smaller than the design size, if it is.
+type ShrinkReason = "word" | "lines" | "screen-top";
+type DeckTypeset = {
+  fontPx: number;
+  lines: number;
+  showLabel: boolean;
+  labelH: number;
+  shrink?: ShrinkReason;
+};
+
+// Source Serif 4 loads with its optical-size axis; the headline always uses
+// the cut the design canvas shows at its own 22 px headline size, whatever
+// the export size, so large exports keep the canvas's stroke contrast.
+const HEADLINE_OPTICAL_SIZE = '"opsz" 22';
 
 let measureNode: HTMLSpanElement | null = null;
 // Off until the page has mounted and its fonts have loaded: the server render
@@ -349,6 +364,7 @@ function headlineWidth(text: string, fontPx: number): number {
       fontWeight: "400",
       letterSpacing: "-0.01em",
       lineHeight: String(HEADLINE_LINE_HEIGHT),
+      fontVariationSettings: HEADLINE_OPTICAL_SIZE,
     });
     document.body.appendChild(measureNode);
   }
@@ -410,24 +426,50 @@ function deckTypeset(
   return { fontPx, lines: deckLineCount(headlines, fontPx, maxW) };
 }
 
-function captionTopBleedTypeset(deck: Slide[], locale: string, cW: number, cH: number): DeckTypeset {
-  const headlines = deck
-    .filter((slide) => slide.layout === "caption-top-bleed")
-    .map((slide) => pickText(slide.headline, locale));
-  const landscape = cW > cH;
+// The problem, if any, that keeps a portrait headline from its size `fontPx`.
+function portraitHeadlineProblem(headline: string, fontPx: number, cW: number, cH: number): ShrinkReason | undefined {
+  const B = CAPTION_TOP_BLEED;
+  const maxW = cW * (1 - 2 * B.margin);
+  // CJK text wraps between characters (as the browser and wrappedLineCount
+  // do), so a run of it is not one unbreakable word.
+  const words = headline
+    .split(/\s+/)
+    .filter((word) => word && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]/.test(word));
+  if (words.some((word) => headlineWidth(word, fontPx) > maxW)) return "word";
+  const lines = deckLineCount([headline], fontPx, maxW);
+  if (lines > B.maxLines) return "lines";
+  if (cH * B.top + lines * fontPx * HEADLINE_LINE_HEIGHT + cH * B.gap > cH * B.maxScreenTop) return "screen-top";
+  return undefined;
+}
+
+function captionTopBleedTypeset(slide: Slide, deck: Slide[], locale: string, cW: number, cH: number): DeckTypeset {
   const L = CAPTION_TOP_BLEED.landscape;
   const B = CAPTION_TOP_BLEED;
-  const { fontPx, lines } = landscape
-    ? deckTypeset(headlines, cH * L.type, cW * (L.columnRight - L.columnLeft), () => true)
-    : deckTypeset(
-        headlines,
-        cW * B.type,
-        cW * (1 - 2 * B.margin),
-        (size, count) => cH * B.top + count * size * HEADLINE_LINE_HEIGHT + cH * B.gap <= cH * B.maxScreenTop,
-      );
-  // The design has no label above the headline. Portrait slides drop it so the
-  // screen starts where the design puts it; the landscape column has room.
-  return { fontPx, lines, showLabel: landscape, labelH: landscape ? labelBlockHeight(Math.min(cW, cH)) : 0 };
+  if (cW > cH) {
+    // Landscape column: one size per deck, a single word must fit the column.
+    const headlines = deck
+      .filter((s) => s.layout === "caption-top-bleed")
+      .map((s) => pickText(s.headline, locale));
+    const { fontPx, lines } = deckTypeset(headlines, cH * L.type, cW * (L.columnRight - L.columnLeft), () => true);
+    return { fontPx, lines, showLabel: true, labelH: labelBlockHeight(Math.min(cW, cH)) };
+  }
+  // Portrait: the design's fixed size on every slide, the screen below it.
+  // The design has no label above the headline, so portrait slides drop it.
+  const headline = pickText(slide.headline, locale);
+  const maxW = cW * (1 - 2 * B.margin);
+  const baseFontPx = cW * B.type;
+  const shrink = portraitHeadlineProblem(headline, baseFontPx, cW, cH);
+  let fontPx = baseFontPx;
+  if (shrink) {
+    fontPx = baseFontPx * B.minScale;
+    for (let scale = 0.995; scale >= B.minScale; scale -= 0.005) {
+      if (!portraitHeadlineProblem(headline, baseFontPx * scale, cW, cH)) {
+        fontPx = baseFontPx * scale;
+        break;
+      }
+    }
+  }
+  return { fontPx, lines: deckLineCount([headline], fontPx, maxW), showLabel: false, labelH: 0, shrink };
 }
 
 // Height the default (preset) caption takes, for layouts that place devices
@@ -478,6 +520,7 @@ function Caption({
   align = "center",
   fontPx,
   showLabel = true,
+  shrink,
   inverted,
   onFocus,
 }: {
@@ -489,8 +532,10 @@ function Caption({
   editable?: boolean;
   edit?: EditHandlers;
   align?: CaptionAlign;
-  /** Deck-wide headline size from the layout; overrides the per-slide scale. */
+  /** Headline size from the layout; overrides the per-slide scale. */
   fontPx?: number;
+  /** Why the layout made this headline smaller than the design size. */
+  shrink?: ShrinkReason;
   showLabel?: boolean;
   inverted?: boolean;
   onFocus?: () => void;
@@ -507,10 +552,13 @@ function Caption({
     fontWeight: 400,
     lineHeight: HEADLINE_LINE_HEIGHT,
     letterSpacing: "-0.01em",
+    fontVariationSettings: HEADLINE_OPTICAL_SIZE,
   };
   return (
     <div
       dir={directionForLocale(locale)}
+      data-headline-px={headlineStyle.fontSize as number}
+      data-headline-shrink={shrink}
       style={{
         textAlign: align,
         position: "relative",
@@ -568,7 +616,7 @@ function backgroundFor(theme: Theme, inverted?: boolean) {
 
 type Rect = { x: number; y: number; width: number; height: number };
 type CaptionAlign = "center" | "left" | "right";
-type CaptionRect = Rect & { align?: CaptionAlign; fontPx?: number; showLabel?: boolean };
+type CaptionRect = Rect & { align?: CaptionAlign; fontPx?: number; showLabel?: boolean; shrink?: ShrinkReason };
 type LayoutRects = {
   caption?: CaptionRect;
   device?: Rect;
@@ -632,9 +680,10 @@ function getDefaultRects(
         align,
         fontPx: t.fontPx,
         showLabel: t.showLabel,
+        shrink: t.shrink,
       };
       if (pair) {
-        const gap = cW * CAPTION_TOP_BLEED.pairGap;
+        const gap = cW * 0.03;
         const width = (contentW - gap) / 2;
         return {
           caption,
@@ -791,6 +840,7 @@ function rectFor(
     align: def?.align,
     fontPx: def?.fontPx,
     showLabel: def?.showLabel,
+    shrink: def?.shrink,
   };
 }
 
@@ -820,7 +870,7 @@ function getSlideGeometry(
     fwFrac,
     fwSmallFrac,
     secondary?.aspect,
-    bleed ? captionTopBleedTypeset(deck, locale, cW, cH) : undefined,
+    bleed ? captionTopBleedTypeset(slide, deck, locale, cW, cH) : undefined,
     bleed && !!slide.screenshotSecondary,
     bleed ? (directionForLocale(locale) === "rtl" ? "right" : "left") : undefined,
     slide.layout === "folded-open" ? presetCaptionHeight(slide, locale, cW, cH, cW * 0.88) : undefined,
@@ -1404,6 +1454,7 @@ function SlideElements({
         align={captionRect.align || "center"}
         fontPx={captionRect.fontPx}
         showLabel={captionRect.showLabel ?? true}
+        shrink={captionRect.shrink}
         inverted={inverted}
         onFocus={() => edit?.onSelectElement?.("caption")}
       />

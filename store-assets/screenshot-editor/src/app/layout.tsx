@@ -9,9 +9,14 @@ const font = Inter({ subsets: ["latin"] });
 // a regular weight for headlines and Inter for labels. Loading them here makes
 // local and CI (Linux) renders identical; scripts these faces do not cover
 // (Georgian, Armenian, Arabic, Hebrew, Indic, Thai, CJK) use system faces.
+// The serif loads as the variable font with its optical-size axis (opsz 8-60),
+// as the canvas does, so the headline can ask for the cut the canvas shows at
+// its own 22 px size (`font-variation-settings: "opsz" 22`) instead of the
+// thin display cut a large export would otherwise get.
 const marketingSerif = Source_Serif_4({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese"],
-  weight: ["400"],
+  weight: "variable",
+  axes: ["opsz"],
   variable: "--font-marketing-serif",
 });
 const marketingSans = Inter({
