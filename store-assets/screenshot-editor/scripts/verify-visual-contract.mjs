@@ -120,11 +120,12 @@ async function measureDevice(file) {
   return { W, H, top, left, right, touchesBottom };
 }
 
-const decks = [
-  ["android", "1080x1920"],
-  ["duo-outer", "1398x2034"],
-  ["iphone", "1320x2868"],
-];
+// The committed baseline holds Android only until the iPhone and iPad
+// captures exist (its iPhone files predate 2.5.0); a fresh export also
+// checks the Duo outer and iPhone decks.
+const decks = exportArg > 0
+  ? [["android", "1080x1920"], ["duo-outer", "1398x2034"], ["iphone", "1320x2868"]]
+  : [["android", "1080x1920"]];
 let checked = 0;
 for (const [device, size] of decks) {
   const dir = path.join(exportRoot, device, size);
