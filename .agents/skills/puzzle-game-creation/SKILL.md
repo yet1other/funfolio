@@ -1,9 +1,16 @@
 ---
 name: puzzle-game-creation
-description: Use when creating or substantially redesigning a puzzle MiniApp in Logica, including reference-game requests, unclear mechanics, prototype-looking UI, missing procedural music or repetitive SFX.
+description: Use when creating or substantially redesigning a game MiniApp in Funfolio, including reference-game requests, unclear mechanics, prototype-looking UI, missing procedural music or repetitive SFX.
 ---
 
 # Puzzle game creation
+
+**Staged pipeline.** A new game is built in stages, one agent for each stage:
+design, optional engine research, business logic, UI port, audio, catalog
+icon, translation and shipping. The ASD-STE100 prompt templates are in
+`docs/miniapp/game-pipeline/` (start at its `README.md`). Copy them to
+`docs/design/<id>/` for the new game. This skill gives the research,
+interview and quality rules that the design stage and the reviews use.
 
 Turn a reference or idea into an agreed, playable product. Research before inventing facts; ask before deciding product preferences; demonstrate visual and audible quality before scaling content. Never promise a flawless first attempt.
 

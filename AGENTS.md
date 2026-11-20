@@ -33,6 +33,11 @@ reference research, detailed user interviews, visual/motion samples,
 procedural music and SFX, level validation and experience acceptance. Preserve
 the user's approved choices and icon-source restrictions; do not silently
 replace missing reference evidence with invented mechanics or level counts.
+To build a new game in agent stages (design, engine research, business
+logic, UI port, audio, catalog icon, translation, shipping), copy the
+ASD-STE100 prompt templates in `docs/miniapp/game-pipeline/` to
+`docs/design/<id>/`; its `README.md` gives the order, the owner's gates and
+the rules every stage repeats.
 
 ## Repository Map
 
