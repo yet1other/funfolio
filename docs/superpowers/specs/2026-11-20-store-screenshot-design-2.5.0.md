@@ -103,12 +103,28 @@ centre line and dark right of it.
 
 | Set | Canvas | Captures from | Slides |
 |---|---|---|---|
-| iPhone | 1320 × 2868 (+ 1284, 1206, 1125) | iOS simulator, iPhone 17 Pro Max class | 7 |
-| iPad | 2064 × 2752 (+ 2048 × 2732) | iOS simulator, iPad Pro 13-inch | 7 |
+| iPhone | 1320 × 2868 (+ 1284, 1206, 1125) | iOS 27.2 simulator, iPhone 17 Pro Max | 7 |
+| iPad | 2064 × 2752 (+ 2048 × 2732) | iOS 27.2 simulator, iPad Pro 13-inch (M5), full-screen apps | 7 |
 | Android phone | 1080 × 1920 | Resizable emulator, phone mode | 7 |
 | iPhone Duo outer | 1398 × 2034 | iPhone Duo simulator, closed | 3 |
 | iPhone Duo inner | 2853 × 2007 (`duo-inner-landscape`) | iPhone Duo simulator, open | 3 |
 | Android foldable | 2400 × 1800 (`android-fold`, 4:3) | Resizable emulator, foldable mode | 3 |
+
+The iPhone and iPad captures show the Android states: the catalog, Chess
+after 12… Rb8, two-player Checkers after 2. d4:f6, Backgammon at the start
+with 3-2 to play, a ten-tile Dominoes line, and 2048 at 316 (best 2,296) in
+both themes. The status bar reads 9:41 with full bars, ads are off through the
+app's own preference, and the iPad runs full-screen apps so the windowing
+grabber stays out of the corner.
+
+The iPad deck differs in two slots. Block Blast and 2048 show the shared
+adaptive scaffold's portrait two-pane bug on the 13-inch iPad (board at half
+size in the bottom left, controls at the top right), so slot 6 shows Fruit
+Merge, which the slot's label already names, and slot 7 splits Chess, captured
+in one state in both themes. `seed-project.mjs` carries the override
+(`ipadShots`); return both slots to Block Blast and 2048 once the scaffold
+lays the iPad portrait out correctly. Backgammon's folded board and the
+Dominoes tiles also stay phone-sized on the iPad; they are captured as they are.
 
 The open iPhone Duo presents its inner display in landscape, with the board on
 one side and the panel on the other, so the inner deck moved from the portrait
@@ -149,6 +165,13 @@ upload: the listed y of 660 is not centred.
 
 The listing tools stage the header and search assets; the universal asset and
 the foldable deck are exported for manual upload.
+
+The English cover set for manual upload is committed in
+`store-assets/app-store-cover/`: `light/` and `dark/` hold the header,
+universal and both search assets, and `play/` holds the light and dark feature
+graphic. Each file is an opaque RGB PNG with an embedded sRGB profile, and its
+key art lies inside the safe area above (only the margin rulers fall outside).
+Its README maps each file to its App Store Connect slot.
 
 ## Localization
 
