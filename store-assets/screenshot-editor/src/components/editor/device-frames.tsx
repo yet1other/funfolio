@@ -383,3 +383,66 @@ export function BezelShell({
 // The secondary element of a "Folded + open" Duo slide draws the phone's other
 // display: on the outer deck it is the open inner display, and on the inner
 // deck it is the closed outer display. slide-canvas picks the frame.
+
+// Android foldable, open inner display. An original flat frame (no maker
+// artwork, so no licence question): a NearBlack bezel of even width around the
+// 2208 x 1840 inner display of the Android Studio resizable foldable profile,
+// no shadow, as Pressed Paper allows no heavy shadows.
+export const FOLDABLE_SCREEN = { w: 2208, h: 1840, bezel: 56, radius: 64 };
+
+export function foldableAspect(portrait: boolean) {
+  const { w, h, bezel } = FOLDABLE_SCREEN;
+  const fw = (portrait ? h : w) + bezel * 2;
+  const fh = (portrait ? w : h) + bezel * 2;
+  return fw / fh;
+}
+
+function FoldableShell({ src, alt = "", style, hideEmpty, portrait }: FrameProps & { portrait: boolean }) {
+  const resolved = img(src);
+  const { w, h, bezel, radius } = FOLDABLE_SCREEN;
+  const fw = (portrait ? h : w) + bezel * 2;
+  const fh = (portrait ? w : h) + bezel * 2;
+  return (
+    <div style={{ position: "relative", aspectRatio: `${fw} / ${fh}`, ...style }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: `${((radius + bezel) / fw) * 100}% / ${((radius + bezel) / fh) * 100}%`,
+          background: "#141413",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: `${(bezel / fw) * 100}%`,
+          top: `${(bezel / fh) * 100}%`,
+          width: `${((fw - bezel * 2) / fw) * 100}%`,
+          height: `${((fh - bezel * 2) / fh) * 100}%`,
+          borderRadius: `${(radius / (fw - bezel * 2)) * 100}% / ${(radius / (fh - bezel * 2)) * 100}%`,
+          overflow: "hidden",
+          background: "#000",
+        }}
+      >
+        {resolved ? (
+          <img
+            src={resolved}
+            alt={alt}
+            style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+            draggable={false}
+          />
+        ) : hideEmpty ? null : (
+          <EmptySlot />
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function FoldableOpen(props: FrameProps) {
+  return <FoldableShell {...props} portrait={false} />;
+}
+
+export function FoldableTabletop(props: FrameProps) {
+  return <FoldableShell {...props} portrait />;
+}
