@@ -18,6 +18,7 @@ Give each prompt to a different agent, in this order:
 | 5 | [05-store-art-iphone-ipad.md](05-store-art-iphone-ipad.md) | The same branch: the iPhone and iPad captures, then removal of the agents' simulators and screenshots | Step 4 delivered |
 | 6 | [06-app-icon.md](06-app-icon.md) | Three icon concepts, then branch `feat/app-icon-2.5.0`: the new app icon for iOS (Icon Composer) and Android (adaptive, themed, legacy), the Play icon and the refreshed feature graphic | Any time; stage 2 starts after the owner chooses a concept |
 | 7 | [07-release.md](07-release.md) | The release: version 2.5.0, local verification, push, CI, store listing drafts, the `v2.5.0` tag (Play internal, TestFlight) and the owner's manual checklist | Every earlier step merged, and the owner's confirmations in its section 3 |
+| 8 | [08-android-foldable.md](08-android-foldable.md) | Branch `feat/play-foldable-screenshots`: the Play foldable set (inner 1:1, inner 4:3, outer 10:16) for every locale, rendered in CI and packaged as one artifact for manual upload, because the Play API has no foldable image type | Step 7 done |
 
 ## Before step 2
 
