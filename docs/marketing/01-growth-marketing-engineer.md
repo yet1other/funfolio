@@ -129,7 +129,8 @@ Learn the facts from the repository; do not guess. Start with:
    ivory, near-black, terracotta, serif headlines, calm motion).
 7. `feature/review/`: when the app asks for a store review today.
 8. The privacy policy (`privacy_policy.md` in the repository root) and
-   `AppConfig.kt`: the store and support links.
+   `core/common/src/commonMain/kotlin/com/app/common/config/AppConfig.kt`:
+   the store and support links.
 
 The facts that you will probably use (check each one):
 
