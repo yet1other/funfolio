@@ -681,6 +681,8 @@ class DefaultRootComponentTest {
         override fun onContinueFailed() {
             continueFailureCount += 1
         }
+
+        override fun onContinueUnavailable() = Unit
     }
 
     private class OneByOneGenerator : ShapeGenerator {

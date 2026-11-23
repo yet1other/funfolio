@@ -9,6 +9,8 @@ internal interface ResultComponent {
     fun onPrimaryClicked(requestContinue: (onApproved: () -> Unit) -> Unit)
     fun onContinueFailed()
 
+    fun onContinueUnavailable()
+
     data class Model(
         val snapshot: FallingBlocksResultSnapshot,
         val canContinue: Boolean,

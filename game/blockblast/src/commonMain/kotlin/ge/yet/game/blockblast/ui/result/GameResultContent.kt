@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,9 +48,14 @@ internal fun GameResultContent(
 ) {
     val model by component.model.subscribeAsState()
     val reducedMotion = rememberReducedMotion()
+    val continueAvailable = interstitialGate.isAvailable
+    LaunchedEffect(component, continueAvailable) {
+        if (!continueAvailable) component.onContinueUnavailable()
+    }
 
     GameResultContent(
-        model = model,
+        // Never show a revive that would be granted without its ad.
+        model = if (continueAvailable) model else model.copy(canContinue = false),
         onPrimaryClicked = {
             component.onPrimaryClicked(interstitialGate.request)
         },

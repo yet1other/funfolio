@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -244,6 +245,47 @@ class FruitMergeScreenTest {
 
         assertEquals(token, requested)
         assertEquals(1, component.clearRequests)
+    }
+
+    @Test
+    fun `exhausted actions are disabled while their ad is unavailable`() = runComposeUiTest {
+        val component = FakeFruitMergeComponent(
+            playingModel().copy(game = playingModel().game.copy(freeClears = 0, freeShakes = 0)),
+            clearToken = PaidActionToken(sessionKey = 7, runOrdinal = 3, id = 11, action = PaidAction.CLEAR),
+        )
+        var requested: PaidActionToken? = null
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    FruitMergeScreen(
+                        component = component,
+                        requestClearAd = { requested = it },
+                        requestShakeAd = { requested = it },
+                        paidActionsAvailable = false,
+                    )
+                }
+            }
+        }
+
+        onNodeWithTag(FruitMergeTestTags.Clear).assertIsNotEnabled()
+        onNodeWithTag(FruitMergeTestTags.Shake).assertIsNotEnabled()
+        assertEquals(null, requested)
+        assertEquals(0, component.clearRequests)
+    }
+
+    @Test
+    fun `free actions stay enabled while ads are unavailable`() = runComposeUiTest {
+        val component = FakeFruitMergeComponent(playingModel())
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(390.dp, 760.dp)) {
+                    FruitMergeScreen(component, {}, {}, paidActionsAvailable = false)
+                }
+            }
+        }
+
+        onNodeWithTag(FruitMergeTestTags.Clear).assertIsEnabled()
+        onNodeWithTag(FruitMergeTestTags.Shake).assertIsEnabled()
     }
 
     @Test

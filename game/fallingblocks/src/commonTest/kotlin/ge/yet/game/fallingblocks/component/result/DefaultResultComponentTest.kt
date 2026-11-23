@@ -55,6 +55,27 @@ class DefaultResultComponentTest {
         lifecycle.destroy()
     }
 
+    @Test
+    fun `unavailable ad drops the continue offer`() = runTest {
+        val lifecycle = MiniAppLifecycleHarness().also { it.resume() }
+        var requests = 0
+        var continues = 0
+        var newGames = 0
+        val component = DefaultResultComponent(
+            lifecycle.componentContext, snapshot(), true, MutableMiniAppVisibilitySource(),
+            { continues += 1 }, { newGames += 1 },
+        )
+
+        component.onContinueUnavailable()
+        assertFalse(component.model.value.isContinuePhase)
+        component.onPrimaryClicked { requests += 1 }
+
+        assertEquals(0, requests)
+        assertEquals(0, continues)
+        assertEquals(1, newGames)
+        lifecycle.destroy()
+    }
+
     private fun snapshot(): FallingBlocksResultSnapshot = FallingBlocksResultSnapshot.from(
         ge.yet.game.fallingblocks.gameFixture(score = 10),
         bestScore = 20,

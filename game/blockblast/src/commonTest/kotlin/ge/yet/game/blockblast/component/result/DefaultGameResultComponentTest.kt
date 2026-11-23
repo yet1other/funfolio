@@ -80,6 +80,23 @@ class DefaultGameResultComponentTest {
     }
 
     @Test
+    fun unavailable_ad_drops_the_continue_offer_and_starts_a_new_game() = runTest(testDispatcher) {
+        val setup = build(canContinue = true)
+
+        setup.component.onContinueUnavailable()
+        assertFalse(setup.component.model.value.isContinuePhase)
+        advanceTimeBy(10_000)
+        runCurrent()
+        assertEquals(0, setup.component.model.value.continueSecondsRemaining)
+
+        setup.component.onPrimaryClicked(failIfContinueGateRequested)
+
+        assertEquals(0, setup.continueCalls)
+        assertEquals(1, setup.newGameCalls)
+        setup.lifecycle.destroy()
+    }
+
+    @Test
     fun primary_action_continues_once_while_countdown_is_active() = runTest(testDispatcher) {
         val setup = build(canContinue = true)
 

@@ -17,6 +17,14 @@ class AdsPolicyTest {
     }
 
     @Test
+    fun ads_are_unreachable_only_when_due_and_offline() {
+        assertTrue(MonetizationState(true, true, MonetizationEntitlement.FREE, networkAvailable = false).adsUnreachable)
+        assertFalse(MonetizationState(true, true, MonetizationEntitlement.FREE, networkAvailable = true).adsUnreachable)
+        assertFalse(MonetizationState(false, true, MonetizationEntitlement.FREE, networkAvailable = false).adsUnreachable)
+        assertFalse(MonetizationState(true, true, MonetizationEntitlement.AD_FREE, networkAvailable = false).adsUnreachable)
+    }
+
+    @Test
     fun interstitial_requires_permission_and_readiness() {
         assertTrue(shouldShowInterstitial(adsAllowed = true, isReady = true))
         assertFalse(shouldShowInterstitial(adsAllowed = false, isReady = true))

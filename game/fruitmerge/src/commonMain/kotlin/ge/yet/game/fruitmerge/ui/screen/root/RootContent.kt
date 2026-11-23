@@ -18,6 +18,7 @@ internal fun RootContent(
     requestClearAd: (PaidActionToken) -> Unit,
     requestShakeAd: (PaidActionToken) -> Unit,
     modifier: Modifier = Modifier,
+    paidActionsAvailable: Boolean = true,
 ) {
     Children(
         stack = component.stack,
@@ -39,6 +40,7 @@ internal fun RootContent(
                 requestClearAd = requestClearAd,
                 requestShakeAd = requestShakeAd,
                 modifier = Modifier,
+                paidActionsAvailable = paidActionsAvailable,
             )
 
             is RootComponent.Child.Result -> FruitMergeResultScreen(

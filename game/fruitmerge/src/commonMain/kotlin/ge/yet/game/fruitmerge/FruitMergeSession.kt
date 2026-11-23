@@ -56,6 +56,7 @@ class FruitMergeSession internal constructor(
                 shakeGate.request { component.completePaidAction(token) }
             },
             modifier = modifier,
+            paidActionsAvailable = clearGate.isAvailable && shakeGate.isAvailable,
         )
     }
 }

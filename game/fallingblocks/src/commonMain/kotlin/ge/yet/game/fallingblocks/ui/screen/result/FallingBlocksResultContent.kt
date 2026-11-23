@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,8 +51,13 @@ internal fun FallingBlocksResultContent(
     modifier: Modifier = Modifier,
 ) {
     val model by component.model.subscribeAsState()
+    val continueAvailable = interstitialGate.isAvailable
+    LaunchedEffect(component, continueAvailable) {
+        if (!continueAvailable) component.onContinueUnavailable()
+    }
     FallingBlocksResultContent(
-        model = model,
+        // Never show a revive that would be granted without its ad.
+        model = if (continueAvailable) model else model.copy(canContinue = false),
         advertisementExpected = interstitialGate.willShowAd,
         onPrimary = { component.onPrimaryClicked(interstitialGate.request) },
         modifier = modifier,

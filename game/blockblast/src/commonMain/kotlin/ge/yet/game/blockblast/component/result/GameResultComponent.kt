@@ -10,6 +10,9 @@ internal interface GameResultComponent {
     fun onPrimaryClicked(requestContinue: (onApproved: () -> Unit) -> Unit)
     fun onContinueFailed()
 
+    /** The ad behind Continue cannot be shown (e.g. offline): drop the revive offer. */
+    fun onContinueUnavailable()
+
     data class Model(
         val snapshot: BlockBlastResultSnapshot,
         val canContinue: Boolean,

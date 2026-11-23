@@ -32,9 +32,18 @@ sealed interface MiniAppAdKind {
     data object Banner : MiniAppAdKind
 }
 
+/**
+ * @param willShowAd an ad is expected for this kind (advertising is enabled).
+ * @param isAvailable `false` when an ad is expected but cannot be shown right
+ * now, for example while the device is offline. [request] still completes, so
+ * a game must not offer an ad-backed reward (such as a revive) while this is
+ * `false`: it would be granted without the ad. Always `true` when
+ * [willShowAd] is `false` (ad-free rewards stay available).
+ */
 @Immutable
 data class MiniAppAdGate(
     val willShowAd: Boolean,
+    val isAvailable: Boolean = true,
     val request: (onComplete: () -> Unit) -> Unit,
 )
 

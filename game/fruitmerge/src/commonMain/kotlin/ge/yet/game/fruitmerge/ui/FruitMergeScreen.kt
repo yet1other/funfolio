@@ -118,6 +118,7 @@ internal fun FruitMergeScreen(
     requestClearAd: (PaidActionToken) -> Unit,
     requestShakeAd: (PaidActionToken) -> Unit,
     modifier: Modifier = Modifier,
+    paidActionsAvailable: Boolean = true,
 ) {
     val model by component.model.subscribeAsState()
     val reducedMotion = rememberReducedMotion()
@@ -225,6 +226,7 @@ internal fun FruitMergeScreen(
                     reducedMotion = reducedMotion,
                     freeClears = game.freeClears,
                     freeShakes = game.freeShakes,
+                    paidActionsAvailable = paidActionsAvailable,
                     hasBodies = game.bodies.isNotEmpty(),
                     isTargeting = game.targetingMode == TargetingMode.CLEAR,
                     isShaking = game.shakeStepsRemaining > 0,
@@ -314,6 +316,7 @@ private fun GameHeader(
     reducedMotion: Boolean,
     freeClears: Int,
     freeShakes: Int,
+    paidActionsAvailable: Boolean,
     hasBodies: Boolean,
     isTargeting: Boolean,
     isShaking: Boolean,
@@ -334,6 +337,7 @@ private fun GameHeader(
             ActionHud(
                 freeClears = freeClears,
                 freeShakes = freeShakes,
+                paidActionsAvailable = paidActionsAvailable,
                 hasBodies = hasBodies,
                 isTargeting = isTargeting,
                 isShaking = isShaking,
@@ -517,6 +521,7 @@ private fun LoadingContent() {
 private fun ActionHud(
     freeClears: Int,
     freeShakes: Int,
+    paidActionsAvailable: Boolean,
     hasBodies: Boolean,
     isTargeting: Boolean,
     isShaking: Boolean,
@@ -549,7 +554,8 @@ private fun ActionHud(
             contentDescription = if (isTargeting) stringResource(MR.strings.fruitmerge_cancel) else {
                 if (freeClears == 0) "$clearLabel, $advertisement" else clearLabel
             },
-            enabled = isTargeting || hasBodies,
+            // Offline an exhausted action would be granted without its ad.
+            enabled = isTargeting || (hasBodies && (freeClears > 0 || paidActionsAvailable)),
             onClick = if (isTargeting) onCancelClear else onClear,
             modifier = Modifier.semantics { testTag = FruitMergeTestTags.Clear },
         )
@@ -557,7 +563,8 @@ private fun ActionHud(
             badge = if (freeShakes > 0) freeShakes.toString() else "AD",
             icon = Vibration,
             contentDescription = if (freeShakes == 0) "$shakeLabel, $advertisement" else shakeLabel,
-            enabled = !isTargeting && hasBodies && !isShaking,
+            enabled = !isTargeting && hasBodies && !isShaking &&
+                (freeShakes > 0 || paidActionsAvailable),
             onClick = onShake,
             iconRotationDegrees = handleRotationDegrees,
             modifier = Modifier.semantics { testTag = FruitMergeTestTags.Shake },

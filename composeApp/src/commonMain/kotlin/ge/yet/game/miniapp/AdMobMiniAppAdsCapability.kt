@@ -24,8 +24,12 @@ internal class AdMobMiniAppAdsCapability(
         return when (kind) {
             is MiniAppAdKind.Fullscreen -> {
                 val presenter = rememberFullscreenInterstitial()
-                remember(state.canShowAds, presenter, kind.reason) {
-                    miniAppAdGate(state.canShowAds, presenter)
+                remember(state.canShowAds, state.adsUnreachable, presenter, kind.reason) {
+                    miniAppAdGate(
+                        canShowAds = state.canShowAds,
+                        isAvailable = !state.adsUnreachable,
+                        presenter = presenter,
+                    )
                         .withFullscreenAdVisibility(adVisibility)
                 }
             }
@@ -44,9 +48,11 @@ internal class AdMobMiniAppAdsCapability(
 
 internal fun miniAppAdGate(
     canShowAds: Boolean,
+    isAvailable: Boolean = true,
     presenter: (onComplete: () -> Unit) -> Unit,
 ): MiniAppAdGate = MiniAppAdGate(
     willShowAd = canShowAds,
+    isAvailable = isAvailable,
     request = { completion ->
         val completeOnce = once(completion)
         if (canShowAds) presenter(completeOnce) else completeOnce()
@@ -63,6 +69,7 @@ internal fun MiniAppAdGate.withFullscreenAdVisibility(
     adVisibility: FullscreenAdVisibility,
 ): MiniAppAdGate = MiniAppAdGate(
     willShowAd = willShowAd,
+    isAvailable = isAvailable,
     request = { onComplete ->
         adVisibility.enterFullscreenAd()
         request {

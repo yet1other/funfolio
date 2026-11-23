@@ -175,5 +175,6 @@ class RootComponentTest {
         fun newGameRequested() = onNewGameRequested()
         override fun onPrimaryClicked(requestContinue: (onApproved: () -> Unit) -> Unit) = Unit
         override fun onContinueFailed() = Unit
+        override fun onContinueUnavailable() = Unit
     }
 }

@@ -105,7 +105,7 @@ BlockBlast/
 | `:game:blockblast` | Block Blast rules, models, persistence, bundled-audio filename mapping, Metro child graph, MiniApp plugin/session, components, tests and Compose UI | `funfolio.miniapp` convention; MiniApp/core contracts and MVIKotlin; no raw Settings, platform-audio or native-ad dependency |
 | `:game:twentyfortyeight` | Allowlisted 2048 MiniApp with game-owned rules, persistence, session graph, UI and tests | `funfolio.miniapp` convention; approved inward core and MVI dependencies; included in the production bundle |
 | `:monetization:core` | SDK-neutral entitlement state and advertising policy | no project dependency declared |
-| `:monetization:ads` | AdMob/UMP integration, ATT bridge, banners and interstitials | `:monetization:core`, `:miniapp:api` |
+| `:monetization:ads` | AdMob/UMP integration, ATT bridge, banners, interstitials and ad network reachability | `:monetization:core`, `:miniapp:api` |
 | `:miniapp:api` | Stable Compose-free IDs, storage-key helpers, review/session and visibility contracts, fullscreen-ad signal | kotlinx serialization, coroutines |
 | `:miniapp:compose` | Compose-facing MiniApp plugin, session, audio-bound session context, optional host-toolbar content, manifest, registry and interstitial-capability contracts | `:miniapp:api`, `:miniapp:audio`, Compose, resources, Decompose |
 | `:miniapp:metro` | Immutable app-scoped MiniApp registry, empty-capable Metro set bindings, session-scope marker and retained graph handle | `:miniapp:compose`, Metro |
@@ -181,6 +181,15 @@ a MiniApp host,
 `:feature:root`, `:composeApp`, native application modules or native-ad modules.
 Never add game-specific ad subtypes, placements or names to `:miniapp:compose`:
 game semantics travel only in `Fullscreen.reason`, which the host never interprets.
+`MiniAppAdGate.isAvailable` is `false` while an ad is expected but cannot be
+shown. `:monetization:ads` watches device connectivity
+(`dev.jordond.connectivity`, only while ads are requested) into
+`MonetizationState.networkAvailable`; `:monetization:core` derives
+`adsUnreachable`, and the host gate passes it through. Its request still completes, so
+a game must not offer an ad-backed reward then: Block Blast and Falling Blocks
+drop their revive (`onContinueUnavailable`), and Fruit Merge disables its
+bomb and shake once their free charges are spent. With ads disabled the gate stays
+available and revives remain free.
 A session opts into the host banner through `MiniAppSession.wantsBanner`; mounting,
 sizing, safe-area handling and the zero-space policy stay host-owned.
 `:composeApp` renders every running session inside one host-owned frame. Back,

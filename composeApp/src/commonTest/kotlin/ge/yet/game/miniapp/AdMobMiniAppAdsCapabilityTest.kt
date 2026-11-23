@@ -69,4 +69,13 @@ class AdMobMiniAppAdsCapabilityTest {
         assertEquals(1, completions)
         assertFalse(adVisibility.showing.value)
     }
+
+    @Test
+    fun `availability passes through visibility bracketing`() {
+        val gate = miniAppAdGate(canShowAds = true, isAvailable = false) { it() }
+            .withFullscreenAdVisibility(FullscreenAdVisibility())
+
+        assertTrue(gate.willShowAd)
+        assertFalse(gate.isAvailable)
+    }
 }

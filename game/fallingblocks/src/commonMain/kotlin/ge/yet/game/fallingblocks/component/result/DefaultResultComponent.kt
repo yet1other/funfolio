@@ -57,6 +57,15 @@ internal class DefaultResultComponent(
         restartCountdown()
     }
 
+    override fun onContinueUnavailable() {
+        if (terminalActionHandled || !mutableModel.value.canContinue) return
+        countdown?.cancel()
+        mutableModel.value = mutableModel.value.copy(
+            canContinue = false,
+            continueSecondsRemaining = 0,
+        )
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun restartCountdown() {
         countdown?.cancel()

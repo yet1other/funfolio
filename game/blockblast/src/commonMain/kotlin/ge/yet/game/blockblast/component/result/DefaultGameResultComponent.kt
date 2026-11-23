@@ -69,6 +69,15 @@ internal class DefaultGameResultComponent(
         startCountdown()
     }
 
+    override fun onContinueUnavailable() {
+        if (terminalActionHandled || !modelState.value.canContinue) return
+        countdownJob?.cancel()
+        modelState.value = modelState.value.copy(
+            canContinue = false,
+            continueSecondsRemaining = 0,
+        )
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun startCountdown() {
         countdownJob?.cancel()

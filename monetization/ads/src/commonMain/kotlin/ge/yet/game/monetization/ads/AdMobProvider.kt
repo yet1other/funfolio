@@ -29,10 +29,12 @@ fun rememberAdMobState(
     val adsRequested =
         preferenceEnabled && entitlement != MonetizationEntitlement.AD_FREE
     val consentAllowsAds = rememberAdsConsentAllowsRequests(adsRequested)
+    val networkAvailable = rememberAdNetworkAvailable(monitor = adsRequested)
     return MonetizationState(
         adsPreferenceEnabled = preferenceEnabled,
         consentAllowsAds = consentAllowsAds,
         entitlement = entitlement,
+        networkAvailable = networkAvailable,
     )
 }
 

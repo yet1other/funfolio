@@ -31,6 +31,7 @@ kotlin {
             implementation(projects.miniapp.api)
 
             implementation(libs.basic.ads)
+            implementation(libs.connectivity.compose.device)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
