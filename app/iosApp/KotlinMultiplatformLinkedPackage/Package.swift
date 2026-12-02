@@ -14,18 +14,18 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "subpackages/_monetization_ads"),
-    .package(path: "subpackages/dev_gitlive_firebase_crashlytics_3_0_0_beta1"),
-    .package(path: "subpackages/dev_gitlive_firebase_analytics_3_0_0_beta1"),
-    .package(path: "subpackages/dev_gitlive_firebase_app_3_0_0_beta1")
+    .package(path: "subpackages/dev_gitlive_firebase_crashlytics_3_0_0_rc1"),
+    .package(path: "subpackages/dev_gitlive_firebase_analytics_3_0_0_rc1"),
+    .package(path: "subpackages/dev_gitlive_firebase_app_3_0_0_rc1")
   ],
   targets: [
     .target(
       name: "KotlinMultiplatformLinkedPackage",
       dependencies: [
         .product(name: "_monetization_ads", package: "_monetization_ads"),
-        .product(name: "dev_gitlive_firebase_crashlytics_3_0_0_beta1", package: "dev_gitlive_firebase_crashlytics_3_0_0_beta1"),
-        .product(name: "dev_gitlive_firebase_analytics_3_0_0_beta1", package: "dev_gitlive_firebase_analytics_3_0_0_beta1"),
-        .product(name: "dev_gitlive_firebase_app_3_0_0_beta1", package: "dev_gitlive_firebase_app_3_0_0_beta1")
+        .product(name: "dev_gitlive_firebase_crashlytics_3_0_0_rc1", package: "dev_gitlive_firebase_crashlytics_3_0_0_rc1"),
+        .product(name: "dev_gitlive_firebase_analytics_3_0_0_rc1", package: "dev_gitlive_firebase_analytics_3_0_0_rc1"),
+        .product(name: "dev_gitlive_firebase_app_3_0_0_rc1", package: "dev_gitlive_firebase_app_3_0_0_rc1")
       ]
     )
   ]
