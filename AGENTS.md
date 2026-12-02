@@ -97,7 +97,7 @@ BlockBlast/
 | `:core:data` | App settings, reusable audio playback and repository implementations | `:core:domain`, `:core:common` |
 | `:core:telemetry` | Shared analytics and crash-reporting facade | `:core:domain` |
 | `:core:pattern` | Exact, bounded and audio-independent temporal event patterns | no project dependency declared |
-| `:core:uikit` | Shared Compose theme (Pressed Paper tokens on the platform fonts), design-system components, the shared game kit (piece marks, bevel, popup placement and tiers, reward curve, particles, new-best sequence) and the reusable Material 3 adaptive game scaffold. The scaffold reads hinges from `currentWindowAdaptiveInfoV2().windowPosture` (Android `FoldingFeature`): a vertical separating hinge gives a book two-pane split at the hinge, a half-open horizontal hinge gives a tabletop layout (board on top, controls below), and no pane enters the hinge or the 8 dp keep-out on each side. iOS reports no hinge to Compose (including the iPhone Duo), so it keeps the even 50/50 two-pane split, which puts the pane gap on the fold axis. The two-pane split needs an expanded width in a landscape (or square) viewport: a portrait tablet such as the iPad stacks the board above the controls | Compose convention, including Material 3 Adaptive |
+| `:core:uikit` | Shared Compose theme (Pressed Paper tokens on the platform fonts), design-system components, the shared game kit (piece marks, bevel, popup placement and tiers, reward curve, particles, new-best sequence, and the shared playing card in `game/cards/` that Solitaire and Poker draw) and the reusable Material 3 adaptive game scaffold. The scaffold reads hinges from `currentWindowAdaptiveInfoV2().windowPosture` (Android `FoldingFeature`): a vertical separating hinge gives a book two-pane split at the hinge, a half-open horizontal hinge gives a tabletop layout (board on top, controls below), and no pane enters the hinge or the 8 dp keep-out on each side. iOS reports no hinge to Compose (including the iPhone Duo), so it keeps the even 50/50 two-pane split, which puts the pane gap on the fold axis. The two-pane split needs an expanded width in a landscape (or square) viewport: a portrait tablet such as the iPad stacks the board above the controls | Compose convention, including Material 3 Adaptive |
 | `:feature:settings` | Settings components, stores and the confirmation/progress/result state holder for game-data reset | `:core:domain`, `:core:common`, `:miniapp:api` |
 | `:feature:catalog` | Registry-backed MiniApp catalog component and direct Play actions; its Compose cards live in `:composeApp` | `:miniapp:compose` contracts and Decompose |
 | `:feature:review` | Reusable app-review policy, prompt persistence, analytics and component | `:core:domain`, `:core:common`, multiplatform-settings |
@@ -436,6 +436,16 @@ instead of local colours, shapes, timings or effects:
   (strike, count, stamp), and an achievement without a number uses its
   stamp-only form; the stamp is `Filled` or `Outlined` (`NewBestStampStyle`);
   squash keeps its area (`Squash`).
+- **Playing cards.** Card games draw the shared card in `game/cards/`
+  (`drawPlayingCard`, `drawCardBack`, `drawCardSlot` with a
+  `rememberPlayingCardPainter()` per table; `CardFace`, `CardStyle`,
+  `CardGeometry`, `CardFaceColors`). The card is Ivory paper in both themes
+  with the folio notch; from 46 dp wide it has stacked indices, pips, an ace
+  medallion and 12 original double-ended court figures, below that a compact
+  face with a head glyph for courts. The painter parses each path once and
+  caches scaled paths and measured indices per width, so one `Canvas` draws
+  52 cards without allocating; the index keeps its size at any font scale.
+  The lifted shadow and table marks are the game's.
 - **Rules.** No glow longer than 300 ms, no blur, `RenderEffect`, scanlines or
   vignettes, and no shadows on true black (dark depth is lightness steps plus
   `edgeLight`). The only infinite animations are the tutorial hint and the
