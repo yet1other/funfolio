@@ -1,0 +1,120 @@
+# Solitaire acceptance record
+
+**MiniApp:** `game.solitaire` (`:game:solitaire`) · **Branch:** `solitaire` · **Shipping status:** not allowlisted
+
+**Scope of this record:** stage 4, the business logic (rules, the lonelybot solver port, Hint,
+deal lists, store, components, persistence, audio seam, placeholder screen) on `solitaire`. The
+card face (stage 3, `:core:uikit`), the table design (stage 5) and the music come in later steps
+of `docs/design/solitaire/README.md`; their criteria are not-run here.
+
+Statuses: passed, failed, blocked, not-run.
+
+## Brief acceptance criteria
+
+| # | Criterion | Evidence | Status |
+|---|---|---|---|
+| 1 | All rule tests and the solver fixtures pass | `SolitaireRulesTest` (33): the deal layout and seed determinism, tableau and foundation building, runs, empty columns, Draw 1 and Draw 3 stock and waste, recycles, every score-table row and the floor at 0, Undo of every move kind, illegal moves, the automatic finish, tap-to-move order and refusal, the safe move, replay equals apply. `LonelybotUpstreamTest` (11), `LonelybotGoldenTest` (2: golden seeds up to 50 000 visits, result, visits, unique states and depth equal to upstream), `SolitaireSolverTest` (12), `SolitaireSolverRunnerTest` (4) | passed |
+| 2 | 200 random seeds from each deal list are won by the solver in CI | `SolitaireDealListTest` (4): 200 random seeds per list re-solved within the 2 000 000-visit limit alone (no deadline), every replayed line legal and won; the cursor walks the list and wraps; the parser skips the header | passed |
+| 3 | Contrast pairs in `SolitaireColorsTest` and `CardFaceColorsTest` | Stage 3 / stage 5 | not-run |
+| 4 | Longest column fits at 300 × 568 | Stage 5 | not-run |
+| 5 | Undo restores the state and the score | `SolitaireRulesTest` Undo tests; `SolitaireFullGameTest`: Undo of each whole won game (400 games) returns the first deal exactly; `SolitaireStoreTest` Undo tests | passed |
+| 6 | Card face matches `Cards.dc.html` | Stage 3 | not-run |
+| 7 | Court figures and head glyphs, golden images | Stage 3 | not-run |
+| 8 | Longest column fits at 414 × 736 with the 28 dp strip | Stage 5 | not-run |
+
+## Task requirements
+
+| Requirement | Evidence | Status |
+|---|---|---|
+| Scaffold `:game:solitaire`, `createGameSolitaireSessionGraph`; not allowlisted | `SolitaireSessionGraph`; `settings.gradle.kts` untouched | passed |
+| Rules engine, internal, pure, immutable | `engine/SolitaireRules`, `RuleSet` (`DrawOne`, `DrawThree`), `SolitaireRng` (SplitMix64 + Fisher–Yates) | passed |
+| lonelybot port (MIT, `41023bcd7cd9ea90bfbe9540d0220289b564e3fb`) with LICENSE and NOTICE | `engine/lonelybot/LICENSE`, `NOTICE` (list of changes), a source and licence header in every file | passed |
+| Replay referee | `SolitaireSolver` replays every line through `SolitaireRules`; a failed replay is `Unknown`. `SolitaireSolverTest` covers it | passed |
+| CyclePruner re-check of "Unsolvable" | `SolitaireSolver` re-checks with the rigorous cycle pruner (upstream issue #15); `SolitaireSolverTest` | passed |
+| Golden file | `engine/lonelybot` golden: upstream `lonecli rate` for Klondike-Solver seeds 0–999, Draw 1 and 3. `LonelybotGoldenTest` (≤ 50 000 visits) in every run; the gated `LonelybotGatedTest` holds all 2 × 1 000 rows | passed (all 2 000 rows in the gated run) |
+| Hint: 400 ms deadline; Won → first move; NoWin → safe move + note; Unknown → safe move | `SolitaireHint`, `DefaultSolitaireSolverRunner`, `SolitaireHintBudget`; `SolitaireSolverRunnerTest` (deadline and cancellation timing), `SolitaireStoreTest` hint tests (cached line, note, cancel on move and hide) | passed |
+| Deal lists: 2 000 seeds each, gated generator, 2 000 000 visits or 10 s per seed, header line | `files/solitaire_deals_draw1.txt`, `_draw3.txt`; `gated/SolitaireDealBankGenerator`; table below | passed |
+| Tap-to-move and the automatic finish | `SolitaireRules.tapMove`, `canAutoFinish`, `nextFinishMove`; `SolitaireStoreTest` (finish one card every 80 ms, Undo and Hint off, win after 900 ms) | passed |
+| MVIKotlin store, Decompose Root Game/Result, `ContentOnly` on Result | `SolitaireStore`, `SolitaireStoreFactory`, `RootComponent`; `RootComponentTest` (3) | passed |
+| Visual events with ids, not replayed after recreation | `SolitaireVisualEvent`, `pendingEvents`, `Intent.EventPlayed`; `SolitaireStoreTest` | passed |
+| New deal confirmation dialog in state | `State.dialog` (`NEW_DEAL`, `REPLAY`); `SolitaireStoreTest` | passed |
+| A finished game reopens on its result with `sheetOpen = false` | `RootComponentTest` (plays known deal 37547 Draw 1 to the win, reopens, checks the result, the sheet and Back) | passed |
+| Best score per mode with previous and new best | `Label.Won(previousBest, newBest)`, `SolitaireResultSnapshot`; `SolitaireStoreTest`, `SolitairePersistenceTest` | passed |
+| Persistence: `deal_snapshot`, `best_score_draw1/3`, `used_seed_cursor_draw1/3`, `four_colour`, `tutorial_seen`; save after every move | `data/SolitairePersistence`, `data/SolitaireSchemas`; `SolitairePersistenceTest` (8: round trip mid-game and won, corrupt and mismatched saves, keys); store tests check the save after each move | passed |
+| Audio seam `SolitaireAudioPlayer`, `SolitaireTension.of`, adapter over `SessionAudioProgram` with existing presets | `audio/`; `SolitaireAudioTest` (3, numeric only, not heard) | passed |
+| Unstyled placeholder screen in `ui/placeholder/` | `SolitairePlaceholderScreen`, `SolitairePlaceholderResult` | passed (not rendered in a test) |
+| Full-game test: 200 deals per list to the win, every move legal, score matches the table, Undo of the whole game | `SolitaireFullGameTest` (2): 400 games; the score table is computed in the test, independently of the rules | passed |
+| Deadline and cancellation timing tests | `SolitaireSolverRunnerTest` (4) | passed |
+| Separate benchmark, not a gate; release times on the Android emulator and the iOS simulator | `gated/SolitaireSolverBenchmark`; table below | passed |
+| Licence entry in `aboutlibraries.json` | `composeApp/.../files/aboutlibraries.json` (`io.github.vuonghy2442:lonelybot`, MIT), its own commit | passed |
+
+Test counts (iOS simulator, `:game:solitaire:allTests`): 106 tests in 15 classes, 0 failures.
+The four gated tests return at once without their variables.
+
+## Deal lists
+
+Generated on 2026-12-02 by generator 1 (master seed `5769526867445289474`) on the iOS simulator
+(debug test binary), limits 2 000 000 visits or 10 s per seed.
+
+| Mode | Candidates | Kept (won) | No win | Dropped by a limit | Time |
+|---|---|---|---|---|---|
+| Draw 1 | 2 245 | 2 000 (89.08 %) | 162 | 83 | 771 s |
+| Draw 3 | 2 486 | 2 000 (80.45 %) | 365 | 121 | 572 s |
+
+## Solver benchmark (`gated/SolitaireSolverBenchmark`, not a gate)
+
+All 2 000 seeds of each list. "Deal": solve from the deal with the deal-list limit (2 000 000
+visits, no deadline). "Hint": from the position 20 moves along the winning line, with Hint's own
+budget (400 ms, 2 000 000 visits). Milliseconds.
+
+| Target | Measurement | Median | p90 | p99 | Max | Visits/s | Hint won in 400 ms |
+|---|---|---|---|---|---|---|---|
+| Android emulator (arm64), ART | Deal Draw 1 | 0.2 | 3.7 | 102.1 | 348.3 | 7.2 M | |
+| | Hint Draw 1 | 0.1 | 3.0 | 71.5 | 169.7 | 9.7 M | 2 000 / 2 000 |
+| | Deal Draw 3 | 0.1 | 6.5 | 108.5 | 222.7 | 9.2 M | |
+| | Hint Draw 3 | 0.1 | 3.3 | 49.0 | 190.1 | 9.9 M | 1 999 / 2 000 |
+| iOS simulator, release test binary | Deal Draw 1 | 0.9 | 54.6 | 1 220.3 | 8 031.1 | 0.53 M | |
+| | Hint Draw 1 | 0.8 | 15.2 | 279.2 | 401.5 | 2.4 M | 1 991 / 2 000 |
+| | Deal Draw 3 | 0.6 | 27.7 | 360.3 | 906.5 | 2.4 M | |
+| | Hint Draw 3 | 0.5 | 18.2 | 209.2 | 406.5 | 2.1 M | 1 993 / 2 000 |
+
+The few hints past the deadline fall back to the safe move (no note), as designed. The iOS
+build searches 3–14 times fewer visits per second than ART; not investigated (see deviations).
+Not measured on a physical device.
+
+How it was run: iOS, the gated test from a release test binary (a temporary Gradle init script
+adding `binaries.test("bench", RELEASE)`, not committed), run with `xcrun simctl spawn` on the
+iPhone Duo simulator. Android, a Java driver compiled against the module's `compileAndroidMain`
+classes and the Kotlin standard library, dexed with `d8` and run with `app_process` on the
+emulator. No Gradle configuration was committed.
+
+## Gated runs
+
+| Run | Command (in `game/solitaire/AGENTS.md`) | Status |
+|---|---|---|
+| Deal-list generator | `SIMCTL_CHILD_SOLITAIRE_GENERATE_DEALS=…` | passed (the committed lists) |
+| Full golden (2 × 1 000 rows) and upstream's no-cycle test | `SIMCTL_CHILD_SOLITAIRE_FULL_GOLDEN=1 SIMCTL_CHILD_SOLITAIRE_NO_CYCLE=1` | passed (2026-12-02, debug binary: full golden 842 s, no-cycle 39 s) |
+| Benchmark | `SIMCTL_CHILD_SOLITAIRE_BENCHMARK=1` | passed (table above) |
+
+## Deviations from the brief and the task
+
+- **Gated runs are iOS tests**, switched on by `SIMCTL_CHILD_<NAME>`, not Android host tests or
+  Gradle tasks (the module has no Android host tests).
+- **Commit order.** The store and components, persistence and audio seam are one commit: the
+  Metro session bindings need all three to compile.
+- **Hint at the deadline** returns the safe move (`Unknown`), not a best-so-far line: lonelybot's
+  search has no partial line to offer.
+- **Replay deal also asks for confirmation** (`Dialog.REPLAY`), like New deal.
+- **Deal order.** The app deals the lists in the generator's (pseudo-random) order, with a
+  cursor per mode that wraps after 2 000; there is no per-install shuffle.
+- **Placeholder audio** has no GlassBell line and no pitch rise per finish step; `onFinishStep`
+  carries the index for the composer.
+- **The 10 s generator limit depends on the machine**, so another run may drop a different few
+  seeds; the visit limit and the kept seeds' wins do not.
+- **The winnable fixture's Draw 3 solve** needs about 19 M visits, so `SolitaireSolverTest`
+  checks it in Draw 1 only.
+- **iOS solver speed.** The Kotlin/Native build is markedly slower than ART on the same port;
+  Hint still meets its deadline in 99.5–99.7 % of mid-game positions. Profiling it is a
+  follow-up.
+- **Placeholder text** is English literals, not resources, because stage 5 deletes it. The mode
+  tab uses the resources `solitaire_draw_1` and `solitaire_draw_3`.
