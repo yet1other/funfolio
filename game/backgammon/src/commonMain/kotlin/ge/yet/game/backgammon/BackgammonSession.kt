@@ -11,7 +11,7 @@ class BackgammonSession internal constructor(
     private val component: RootComponent,
 ) : DelegatingMiniAppSession(
     frameMode = component.frameMode,
-    wantsBanner = false,
+    wantsBanner = true,
     onBack = component::handleBack,
 ) {
     /** The mode tab: "Club · level 3" or "Two players". */

@@ -11,6 +11,7 @@ import ge.yet.game.miniapp.testkit.MiniAppContractAssertions
 import ge.yet.game.miniapp.testkit.withMiniAppSession
 import kotlin.test.Test
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 @DependencyGraph(
     scope = AppScope::class,
@@ -41,6 +42,7 @@ class BackgammonPluginContractTest {
             assertNotNull(harness.context.audio)
             assertNotNull(sharedSfx)
             val session = plugin.createSession(harness.context)
+            assertTrue(session.wantsBanner)
             MiniAppContractAssertions.assertRetainedGraphSession(session)
             harness.resume()
         }

@@ -11,7 +11,7 @@ class DominoesSession internal constructor(
     private val component: RootComponent,
 ) : DelegatingMiniAppSession(
     frameMode = component.frameMode,
-    wantsBanner = false,
+    wantsBanner = true,
     onBack = component::handleBack,
 ) {
     /** The mode tab: "3 opponents · level 2". */

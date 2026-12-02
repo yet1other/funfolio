@@ -10,7 +10,7 @@ import ge.yet.game.miniapp.compose.DelegatingMiniAppSession
 class ChessSession internal constructor(
     private val component: RootComponent,
 ) : DelegatingMiniAppSession(
-    wantsBanner = false,
+    wantsBanner = true,
     onBack = component::handleBack,
 ) {
     @Composable
