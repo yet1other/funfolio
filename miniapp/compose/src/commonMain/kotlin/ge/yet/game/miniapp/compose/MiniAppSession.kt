@@ -12,7 +12,8 @@ enum class MiniAppFrameMode {
     ContentOnly,
 }
 
-private object StandardMiniAppFrameMode : Value<MiniAppFrameMode>() {
+/** A session that never leaves the standard frame. */
+internal object StandardMiniAppFrameMode : Value<MiniAppFrameMode>() {
     override val value: MiniAppFrameMode = MiniAppFrameMode.Standard
 
     override fun subscribe(observer: (MiniAppFrameMode) -> Unit): Cancellation {

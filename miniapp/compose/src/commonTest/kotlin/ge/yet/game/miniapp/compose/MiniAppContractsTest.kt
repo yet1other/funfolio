@@ -92,17 +92,15 @@ class MiniAppContractsTest {
     }
 
     @Test
-    fun `delegating session does not consume Back by default`() {
-        val session = object : DelegatingMiniAppSession(
-            frameMode = MutableValue(MiniAppFrameMode.Standard),
-            wantsBanner = false,
-        ) {
+    fun `delegating session does not consume Back and keeps the standard frame by default`() {
+        val session = object : DelegatingMiniAppSession(wantsBanner = false) {
             @Composable
             override fun Content(modifier: Modifier) = Unit
         }
 
         assertFalse(session.wantsBanner)
         assertFalse(session.handleBack())
+        assertEquals(MiniAppFrameMode.Standard, session.frameMode.value)
     }
 
     private class FakePlugin : MiniAppPlugin {

@@ -8,19 +8,16 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.navigate
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.operator.map
 import dev.zacsweers.metro.Inject
 import ge.yet.game.chess.component.game.ChessComponent
 import ge.yet.game.chess.component.game.store.ChessStore
 import ge.yet.game.chess.component.result.ChessResultComponent
 import ge.yet.game.chess.component.result.ChessResultSnapshot
-import ge.yet.game.miniapp.compose.MiniAppFrameMode
 import kotlinx.serialization.Serializable
 
 /** The session-owned root: Playing, with Result pushed on top when a game ends. */
 internal interface RootComponent {
     val stack: Value<ChildStack<*, Child>>
-    val frameMode: Value<MiniAppFrameMode>
 
     /** False hands Back to the host, which leaves the MiniApp. */
     fun handleBack(): Boolean
@@ -49,14 +46,6 @@ internal class DefaultRootComponent(
         handleBackButton = false,
         childFactory = ::createChild,
     )
-
-    override val frameMode: Value<MiniAppFrameMode> = stack.map { children ->
-        when (children.active.instance) {
-            is RootComponent.Child.Playing -> MiniAppFrameMode.Standard
-            // The canvas keeps the host bar (Back, level tab, Settings) over the result panel.
-            is RootComponent.Child.Result -> MiniAppFrameMode.Standard
-        }
-    }
 
     /** On Result, Back belongs to the host; on Playing, only an open picker or sheet consumes it. */
     override fun handleBack(): Boolean = when (val active = stack.value.active.instance) {

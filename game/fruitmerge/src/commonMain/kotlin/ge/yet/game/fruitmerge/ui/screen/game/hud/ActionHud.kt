@@ -5,8 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import dev.icerock.moko.resources.compose.stringResource
 import ge.yet.game.fruitmerge.generated.resources.MR
@@ -57,7 +56,7 @@ internal fun ActionHud(
             contentDescription = if (tools.isTargeting) stringResource(MR.strings.fruitmerge_cancel) else clearLabel,
             enabled = tools.clearEnabled,
             onClick = if (tools.isTargeting) onCancelClear else onClear,
-            modifier = Modifier.semantics { testTag = FruitMergeTestTags.Clear },
+            modifier = Modifier.testTag(FruitMergeTestTags.Clear),
         )
         MarketToolButton(
             badge = chargesBadge(tools.freeShakes),
@@ -66,7 +65,7 @@ internal fun ActionHud(
             enabled = tools.shakeEnabled,
             onClick = onShake,
             iconRotationDegrees = handleRotationDegrees,
-            modifier = Modifier.semantics { testTag = FruitMergeTestTags.Shake },
+            modifier = Modifier.testTag(FruitMergeTestTags.Shake),
         )
     }
 }

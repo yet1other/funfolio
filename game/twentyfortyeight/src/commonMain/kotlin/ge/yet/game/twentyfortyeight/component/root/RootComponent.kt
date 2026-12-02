@@ -3,7 +3,6 @@ package ge.yet.game.twentyfortyeight.component.root
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.value.Value
-import ge.yet.game.miniapp.compose.MiniAppFrameMode
 import ge.yet.game.twentyfortyeight.component.playing.PlayingComponent
 import ge.yet.game.twentyfortyeight.component.result.ResultComponent
 import ge.yet.game.twentyfortyeight.component.playing.store.AnnouncementFact
@@ -12,7 +11,6 @@ import ge.yet.game.twentyfortyeight.component.playing.store.UiErrorCode
 
 internal interface RootComponent {
     val stack: Value<ChildStack<*, Child>>
-    val frameMode: Value<MiniAppFrameMode>
     val effect: Value<EffectState>
     fun onEffectConsumed(effectId: Long)
     fun handleBack(): Boolean

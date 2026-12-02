@@ -15,9 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onLayoutRectChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toOffset
 import androidx.compose.ui.unit.toRect
@@ -93,7 +93,7 @@ internal fun FruitMergeScreen(
             .fillMaxSize()
             .onLayoutRectChanged(debounceMillis = 0) { transfers.viewportOriginInWindow = it.positionInWindow.toOffset() }
             .dropInput(enabled = dropEnabled, onMovePreview = component::movePreview, onDrop = onDrop)
-            .semantics { testTag = FruitMergeTestTags.Viewport },
+            .testTag(FruitMergeTestTags.Viewport),
         contentAlignment = Alignment.Center,
     ) {
         if (!model.initialized || !model.tutorialReady) {
@@ -164,7 +164,7 @@ private fun PlayingLayout(
 ) {
     AdaptiveGameScaffold(
         modifier = modifier.fillMaxSize(),
-        supportingPaneModifier = Modifier.semantics { testTag = FruitMergeTestTags.Support },
+        supportingPaneModifier = Modifier.testTag(FruitMergeTestTags.Support),
         layoutPolicy = AdaptiveGameLayoutPolicy.CenteredVertical,
         verticalPrimaryWeight = 5f,
         header = {
@@ -197,7 +197,7 @@ private fun PlayingLayout(
                     modifier = Modifier
                         .fillMaxSize()
                         .onLayoutRectChanged(debounceMillis = 0) { onBoardBoundsChanged(it.boundsInWindow.toRect()) }
-                        .semantics { testTag = FruitMergeTestTags.Board },
+                        .testTag(FruitMergeTestTags.Board),
                 )
             }
         },
@@ -207,7 +207,7 @@ private fun PlayingLayout(
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 10.dp)
                     .height(64.dp)
-                    .semantics { testTag = FruitMergeTestTags.Evolution },
+                    .testTag(FruitMergeTestTags.Evolution),
             )
         },
     )

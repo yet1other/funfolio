@@ -1,5 +1,6 @@
 package ge.yet.game.checkers.component.root
 
+import ge.yet.game.checkers.CheckersSession
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.resume
@@ -75,7 +76,7 @@ class RootComponentTest {
         val result = assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component
         assertEquals(CheckersResultKind.NO_PIECES, result.snapshot.kind)
         assertEquals(true, result.snapshot.whiteWon)
-        assertEquals(MiniAppFrameMode.Standard, root.frameMode.value, "the host bar stays over the result panel")
+        assertEquals(MiniAppFrameMode.Standard, CheckersSession(root).frameMode.value, "the host bar stays over the result panel")
         assertFalse(root.handleBack())
     }
 

@@ -11,6 +11,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.platform.testTag
 import ge.yet.game.uikit.components.result.ResultPanel
 import ge.yet.game.uikit.theme.TabularFigures
 import androidx.compose.runtime.Composable
@@ -65,7 +66,7 @@ internal fun FruitMergeResultContent(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 20.dp, vertical = 16.dp)
-            .semantics { testTag = FruitMergeTestTags.Result },
+            .testTag(FruitMergeTestTags.Result),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         FruitMergeBoard(
@@ -83,7 +84,7 @@ internal fun FruitMergeResultContent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .semantics { testTag = FruitMergeTestTags.Board },
+                .testTag(FruitMergeTestTags.Board),
         )
         // The result sits on the shared panel under the frozen sheet.
         ResultPanel(
@@ -96,8 +97,8 @@ internal fun FruitMergeResultContent(
                 .fillMaxWidth()
                 .widthIn(max = 520.dp)
                 .padding(top = 12.dp),
-            scoreModifier = Modifier.semantics { testTag = FruitMergeTestTags.ResultScore },
-            primaryModifier = Modifier.semantics { testTag = FruitMergeTestTags.NewGame },
+            scoreModifier = Modifier.testTag(FruitMergeTestTags.ResultScore),
+            primaryModifier = Modifier.testTag(FruitMergeTestTags.NewGame),
             supporting = {
                 Text(
                     text = stringResource(MR.strings.fruitmerge_game_over_supporting),

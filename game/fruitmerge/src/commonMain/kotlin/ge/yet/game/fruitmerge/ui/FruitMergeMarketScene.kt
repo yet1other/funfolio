@@ -1,5 +1,6 @@
 package ge.yet.game.fruitmerge.ui
 
+import androidx.compose.ui.platform.testTag
 import ge.yet.game.uikit.components.result.cappedScoreStyle
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -30,7 +31,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,7 +83,7 @@ internal fun MarketStallBackground(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .semantics { testTag = FruitMergeTestTags.Background },
+            .testTag(FruitMergeTestTags.Background),
     ) {
         Box(Modifier.fillMaxSize().background(palette.canvas))
         Canvas(Modifier.fillMaxSize()) {

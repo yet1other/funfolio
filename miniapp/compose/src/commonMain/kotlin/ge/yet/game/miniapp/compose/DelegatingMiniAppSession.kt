@@ -6,7 +6,8 @@ import com.arkivanov.decompose.value.Value
  * Base for sessions bound to one game-owned root component.
  *
  * Covers the three members every session wires identically: the frame mode
- * derived from the active internal child, the host-banner opt-in (passed
+ * derived from the active internal child (always Standard unless a child
+ * selects another), the host-banner opt-in (passed
  * explicitly so ad-free games never inherit it by accident) and back
  * delegation to the root component. Session-specific chrome
  * ([TopBarContent], [Background], [Content]) stays in the game session.
@@ -17,8 +18,8 @@ import com.arkivanov.decompose.value.Value
  * session audio and unlocks the catalog.
  */
 abstract class DelegatingMiniAppSession(
-    override val frameMode: Value<MiniAppFrameMode>,
     override val wantsBanner: Boolean,
+    override val frameMode: Value<MiniAppFrameMode> = StandardMiniAppFrameMode,
     private val onBack: () -> Boolean = { false },
 ) : MiniAppSession {
     override fun handleBack(): Boolean = onBack()

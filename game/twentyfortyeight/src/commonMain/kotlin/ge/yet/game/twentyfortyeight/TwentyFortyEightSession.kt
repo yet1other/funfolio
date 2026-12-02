@@ -9,7 +9,6 @@ import ge.yet.game.twentyfortyeight.ui.screen.root.RootContent
 class TwentyFortyEightSession internal constructor(
     internal val component: RootComponent,
 ) : DelegatingMiniAppSession(
-    frameMode = component.frameMode,
     wantsBanner = true,
     onBack = component::handleBack,
 ) {

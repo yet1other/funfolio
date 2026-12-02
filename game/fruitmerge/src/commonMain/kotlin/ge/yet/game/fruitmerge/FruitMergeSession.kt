@@ -3,8 +3,7 @@ package ge.yet.game.fruitmerge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.platform.testTag
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ge.yet.game.fruitmerge.component.root.RootComponent
 import ge.yet.game.fruitmerge.ui.screen.root.RootContent
@@ -33,7 +32,7 @@ class FruitMergeSession internal constructor(
                 score = model.game.score,
                 bestScore = model.game.bestScore,
                 bestImprovedInRun = model.game.bestImprovedInRun,
-                modifier = Modifier.semantics { testTag = FruitMergeTestTags.PriceTag },
+                modifier = Modifier.testTag(FruitMergeTestTags.PriceTag),
             )
         }
     }

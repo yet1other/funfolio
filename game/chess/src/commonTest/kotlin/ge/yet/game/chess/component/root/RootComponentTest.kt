@@ -1,5 +1,6 @@
 package ge.yet.game.chess.component.root
 
+import ge.yet.game.chess.ChessSession
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.resume
@@ -82,7 +83,7 @@ class RootComponentTest {
         assertEquals(ChessResultKind.CHECKMATE, result.snapshot.kind)
         assertEquals(false, result.snapshot.whiteWon)
         assertEquals(2, result.snapshot.moves)
-        assertEquals(MiniAppFrameMode.Standard, root.frameMode.value, "the host bar stays over the result panel")
+        assertEquals(MiniAppFrameMode.Standard, ChessSession(root).frameMode.value, "the host bar stays over the result panel")
         assertFalse(root.handleBack(), "Back on Result returns false so the host closes the session")
         assertIs<RootComponent.Child.Result>(root.stack.value.active.instance)
     }
@@ -97,7 +98,7 @@ class RootComponentTest {
         advanceUntilIdle()
         assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component.onReview()
         assertIs<RootComponent.Child.Playing>(root.stack.value.active.instance)
-        assertEquals(MiniAppFrameMode.Standard, root.frameMode.value)
+        assertEquals(MiniAppFrameMode.Standard, ChessSession(root).frameMode.value)
         assertTrue(playing.model.value.position?.isOver == true, "the final board stays, read only")
         assertFalse(playing.model.value.sheetOpen)
     }

@@ -1,5 +1,6 @@
 package ge.yet.game.twentyfortyeight.component.root
 
+import ge.yet.game.twentyfortyeight.TwentyFortyEightSession
 import ge.yet.game.twentyfortyeight.domain.model.Board
 import ge.yet.game.twentyfortyeight.domain.model.GameState
 import ge.yet.game.twentyfortyeight.domain.model.TutorialCompletionReason
@@ -115,7 +116,7 @@ class RootComponentTest {
         val first = assertIs<RootComponent.Child.Result>(
             harness.component.stack.value.active.instance,
         )
-        assertEquals(MiniAppFrameMode.Standard, harness.component.frameMode.value)
+        assertEquals(MiniAppFrameMode.Standard, TwentyFortyEightSession(harness.component).frameMode.value)
 
         harness.component.navigateToResult(resultSnapshot())
 

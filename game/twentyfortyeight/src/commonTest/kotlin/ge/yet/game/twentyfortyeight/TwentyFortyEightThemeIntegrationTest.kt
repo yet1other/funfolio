@@ -17,7 +17,6 @@ import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
-import ge.yet.game.miniapp.compose.MiniAppFrameMode
 import ge.yet.game.twentyfortyeight.component.overlay.OverlayComponent
 import ge.yet.game.twentyfortyeight.component.playing.PlayingComponent
 import ge.yet.game.twentyfortyeight.domain.model.Direction
@@ -89,7 +88,6 @@ class TwentyFortyEightThemeIntegrationTest {
         override val stack: Value<ChildStack<*, RootComponent.Child>> = MutableValue(
             ChildStack(Unit, RootComponent.Child.Playing(playing)),
         )
-        override val frameMode: Value<MiniAppFrameMode> = MutableValue(MiniAppFrameMode.Standard)
         override val effect: Value<RootComponent.EffectState> =
             MutableValue(RootComponent.EffectState())
 

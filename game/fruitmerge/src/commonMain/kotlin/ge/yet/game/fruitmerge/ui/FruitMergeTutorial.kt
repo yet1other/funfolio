@@ -1,5 +1,6 @@
 package ge.yet.game.fruitmerge.ui
 
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -91,7 +92,7 @@ internal fun FruitMergeTutorial(
                 reducedMotion = motionMode == TutorialMotionMode.STATIC,
                 modifier = Modifier
                     .fillMaxSize()
-                    .semantics { testTag = FruitMergeTestTags.Tutorial },
+                    .testTag(FruitMergeTestTags.Tutorial),
             )
         }
         if (burst.isRunning || burst.value < 1f) {

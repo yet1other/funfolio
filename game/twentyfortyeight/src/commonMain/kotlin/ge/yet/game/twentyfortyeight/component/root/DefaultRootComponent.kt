@@ -8,11 +8,9 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.operator.map
 import com.arkivanov.mvikotlin.core.instancekeeper.getStore
 import com.arkivanov.mvikotlin.extensions.coroutines.labels
 import dev.zacsweers.metro.Inject
-import ge.yet.game.miniapp.compose.MiniAppFrameMode
 import ge.yet.game.twentyfortyeight.component.playing.PlayingComponent
 import ge.yet.game.twentyfortyeight.component.result.ResultComponent
 import ge.yet.game.twentyfortyeight.domain.model.GamePhase
@@ -48,7 +46,6 @@ internal class DefaultRootComponent(
         childFactory = ::createChild,
     )
 
-    override val frameMode: Value<MiniAppFrameMode> = stack.map { MiniAppFrameMode.Standard }
     override val effect: Value<RootComponent.EffectState> = ports.effect
 
     override fun onEffectConsumed(effectId: Long) = ports.consumeEffect(effectId)
