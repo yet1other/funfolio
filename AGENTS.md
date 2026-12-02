@@ -416,7 +416,11 @@ instead of local colours, shapes, timings or effects:
   game's result; the score is optional, an optional `detail` line sits under the
   headline, and one or two `ResultPanelAction`s share a row until 2× font scale
   or 280 dp; a panel over the final board uses `ResultPanelPlacement.OverBoard`,
-  the sheet surface: Ivory in light, `surfaceContainer` #1E1E1C in dark) and
+  the sheet surface: Ivory in light, `surfaceContainer` #1E1E1C in dark, and
+  goes inside `ResultOverBoard`, which keeps touches off the board through a
+  shield *under* the panel; never wrap interactive content in a parent
+  `pointerInput` that consumes every event, because that cancels the
+  children's clicks) and
   `TutorialOverlayScaffold` (every wordless tutorial). The
   host frame's Back and Settings keep `IconCircleButton` and are not restyled.
 - **Game kit.** Pieces are paper tiles with a mark (`drawMarkedPiece`,

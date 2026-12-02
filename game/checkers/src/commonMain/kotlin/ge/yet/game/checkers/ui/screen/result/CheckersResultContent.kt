@@ -1,7 +1,5 @@
 package ge.yet.game.checkers.ui.screen.result
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -16,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import dev.icerock.moko.resources.compose.pluralStringResource
@@ -40,6 +37,7 @@ import ge.yet.game.checkers.generated.resources.checkers_result_review
 import ge.yet.game.checkers.generated.resources.checkers_result_win
 import ge.yet.game.checkers.generated.resources.checkers_result_wins
 import ge.yet.game.checkers.ui.common.colorRes
+import ge.yet.game.uikit.components.result.ResultOverBoard
 import ge.yet.game.uikit.components.result.ResultPanel
 import ge.yet.game.uikit.components.result.ResultPanelAction
 import ge.yet.game.uikit.components.result.ResultPanelPlacement
@@ -59,12 +57,8 @@ internal object CheckersResultTags {
  */
 @Composable
 internal fun CheckersResultContent(component: CheckersResultComponent, modifier: Modifier = Modifier) {
-    BoxWithConstraints(
-        modifier
-            .fillMaxSize()
-            // Taps never reach the final board under the panel.
-            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } },
-    ) {
+    // Taps never reach the final board; the panel takes its own.
+    ResultOverBoard(modifier) {
         val landscape = maxWidth > maxHeight
         CheckersResultPanel(
             snapshot = component.snapshot,

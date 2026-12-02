@@ -1,7 +1,5 @@
 package ge.yet.game.dominoes.ui.screen.result
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -14,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import dev.icerock.moko.resources.compose.stringResource
@@ -36,6 +33,7 @@ import ge.yet.game.dominoes.generated.resources.dominoes_round_to
 import ge.yet.game.dominoes.generated.resources.dominoes_round_to_you
 import ge.yet.game.dominoes.generated.resources.dominoes_score_entry
 import ge.yet.game.dominoes.ui.common.seatName
+import ge.yet.game.uikit.components.result.ResultOverBoard
 import ge.yet.game.uikit.components.result.ResultPanel
 import ge.yet.game.uikit.components.result.ResultPanelAction
 import ge.yet.game.uikit.components.result.ResultPanelPlacement
@@ -68,11 +66,8 @@ internal fun DominoesMatchResultContent(component: DominoesMatchResultComponent,
  */
 @Composable
 private fun OverTable(modifier: Modifier, panel: @Composable (Modifier) -> Unit) {
-    BoxWithConstraints(
-        modifier
-            .fillMaxSize()
-            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } },
-    ) {
+    // Taps never reach the final board; the panel takes its own.
+    ResultOverBoard(modifier) {
         val landscape = maxWidth > maxHeight
         panel(
             Modifier
