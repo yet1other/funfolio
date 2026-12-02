@@ -1,4 +1,7 @@
 <resources>
     <string name="solitaire_miniapp_title">Solitaire</string>
     <string name="solitaire_miniapp_description">Solitaire mini-app</string>
+    <!-- The host bar's centre tab: the deal's draw mode. -->
+    <string name="solitaire_draw_1">Draw 1</string>
+    <string name="solitaire_draw_3">Draw 3</string>
 </resources>
