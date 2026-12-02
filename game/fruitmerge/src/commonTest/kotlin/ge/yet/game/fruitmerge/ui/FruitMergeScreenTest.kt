@@ -1,5 +1,6 @@
 package ge.yet.game.fruitmerge.ui
 
+import ge.yet.game.fruitmerge.ui.screen.game.FruitMergeScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme

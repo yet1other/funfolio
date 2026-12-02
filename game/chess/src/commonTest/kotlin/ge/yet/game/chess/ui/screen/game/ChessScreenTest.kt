@@ -22,6 +22,7 @@ import ge.yet.game.chess.domain.model.ChessSetup
 import ge.yet.game.chess.sq
 import ge.yet.game.chess.ui.board.CellTagPrefix
 import ge.yet.game.chess.ui.chessState
+import ge.yet.game.chess.ui.screen.game.sheet.ChessSheetTags
 import ge.yet.game.uikit.theme.FunfolioTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals

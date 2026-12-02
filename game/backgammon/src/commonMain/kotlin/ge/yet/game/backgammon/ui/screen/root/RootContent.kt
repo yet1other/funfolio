@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.app.common.decompose.firstInstanceOf
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
@@ -43,7 +44,7 @@ import ge.yet.game.uikit.theme.WarmSand
 @Composable
 internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier) {
     val stack by component.stack.subscribeAsState()
-    val game = stack.items.firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Game)?.component }
+    val game = stack.firstInstanceOf<RootComponent.Child.Game>()?.component
     val resultShown = stack.active.instance is RootComponent.Child.Result
     Box(modifier) {
         if (game != null) {
@@ -67,7 +68,7 @@ internal const val TopBarLabelTag = "backgammon_top_bar_label"
 @Composable
 internal fun RootTopBarContent(component: RootComponent) {
     val stack by component.stack.subscribeAsState()
-    val game = stack.items.firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Game)?.component } ?: return
+    val game = stack.firstInstanceOf<RootComponent.Child.Game>()?.component ?: return
     val state by game.model.subscribeAsState()
     val record = state.record ?: return
     if (state.loading) return

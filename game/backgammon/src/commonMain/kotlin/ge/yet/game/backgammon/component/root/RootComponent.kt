@@ -1,5 +1,6 @@
 package ge.yet.game.backgammon.component.root
 
+import com.app.common.decompose.firstInstanceOf
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
@@ -69,14 +70,8 @@ internal class DefaultRootComponent(
             resultFactory.create(
                 componentContext = context,
                 snapshot = config.snapshot,
-                onNewGame = {
-                    closeResult(config)
-                    game()?.accept(BackgammonStore.Intent.OpenNewGame)
-                },
-                onReview = {
-                    closeResult(config)
-                    game()?.accept(BackgammonStore.Intent.Review)
-                },
+                onNewGame = { closeResult(config) { game()?.accept(BackgammonStore.Intent.OpenNewGame) } },
+                onReview = { closeResult(config) { game()?.accept(BackgammonStore.Intent.Review) } },
             ),
         )
     }
@@ -92,12 +87,17 @@ internal class DefaultRootComponent(
         }
     }
 
-    private fun closeResult(config: Config.Result) {
-        if (stack.value.active.configuration == config) navigation.pop()
+    /**
+     * Pops [config] only while it is the active child, then runs [then]: a second
+     * tap or a late callback from a closed panel does nothing.
+     */
+    private fun closeResult(config: Config.Result, then: () -> Unit = {}) {
+        if (stack.value.active.configuration != config) return
+        navigation.pop()
+        then()
     }
 
-    private fun game(): BackgammonComponent? = stack.value.items
-        .firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Game)?.component }
+    private fun game(): BackgammonComponent? = stack.value.firstInstanceOf<RootComponent.Child.Game>()?.component
 }
 
 @Inject

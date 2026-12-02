@@ -1,31 +1,21 @@
 package ge.yet.game.dominoes.ui.screen.game
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.icerock.moko.resources.compose.pluralStringResource
@@ -53,7 +43,10 @@ import ge.yet.game.dominoes.generated.resources.dominoes_rules_play
 import ge.yet.game.dominoes.ui.common.levelName
 import ge.yet.game.dominoes.ui.table.DominoesColors
 import ge.yet.game.uikit.components.button.PrimaryTerracottaButton
+import ge.yet.game.uikit.components.choice.ChoiceRow
+import ge.yet.game.uikit.components.choice.ChoiceTileDefaults
 import ge.yet.game.uikit.components.dialog.PaperDialog
+import ge.yet.game.uikit.components.sheet.CapsSheetSection
 import ge.yet.game.uikit.components.sheet.ClaudeBottomSheet
 import ge.yet.game.uikit.theme.AnthropicSerif
 
@@ -79,6 +72,11 @@ internal fun NewMatchSheet(
     onDeal: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val choiceStyle = ChoiceTileDefaults.compact(
+        containerColor = colors.button,
+        selectedContainerColor = colors.chipSelected,
+        selectedContentColor = colors.chipSelectedInk,
+    )
     ClaudeBottomSheet(onDismiss = onDismiss) {
         Column(
             modifier = Modifier
@@ -89,21 +87,21 @@ internal fun NewMatchSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             SheetTitle(stringResource(MR.strings.dominoes_new_match))
-            Section(stringResource(MR.strings.dominoes_opponents_title), colors) {
-                Choices(
+            CapsSheetSection(stringResource(MR.strings.dominoes_opponents_title), colors.secondaryText) {
+                ChoiceRow(
                     options = listOf(1, 2, 3),
                     selected = draft.opponents,
-                    colors = colors,
+                    style = choiceStyle,
                     label = { it.toString() },
                     description = { pluralStringResource(MR.plurals.dominoes_opponents, it, it) },
                     onSelect = { onDraft(draft.copy(opponents = it)) },
                 )
             }
-            Section(stringResource(MR.strings.dominoes_level_title, stringResource(levelName(draft.level))), colors) {
-                Choices(
+            CapsSheetSection(stringResource(MR.strings.dominoes_level_title, stringResource(levelName(draft.level))), colors.secondaryText) {
+                ChoiceRow(
                     options = DominoesAiLevel.entries,
                     selected = draft.level,
-                    colors = colors,
+                    style = choiceStyle,
                     label = { it.number.toString() },
                     description = { stringResource(MR.strings.dominoes_level_chip, it.number, stringResource(levelName(it))) },
                     onSelect = { onDraft(draft.copy(level = it)) },
@@ -117,7 +115,9 @@ internal fun NewMatchSheet(
             PrimaryTerracottaButton(
                 text = stringResource(MR.strings.dominoes_deal),
                 onClick = onDeal,
-                modifier = Modifier.fillMaxWidth().testTag(DominoesSheetTags.Deal),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(DominoesSheetTags.Deal),
             )
         }
     }
@@ -160,55 +160,6 @@ private fun SheetTitle(text: String) {
         color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.semantics { heading() },
     )
-}
-
-/** The canvas section label: 11 sp semibold, uppercase, in the secondary ink. */
-@Composable
-private fun Section(title: String, colors: DominoesColors, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            text = title.uppercase(),
-            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp),
-            color = colors.secondaryText,
-            modifier = Modifier.semantics { heading() },
-        )
-        content()
-    }
-}
-
-/** Single-choice tiles sharing the width, 44 dp tall, 12 dp corners; the chosen one in mark ink. */
-@Composable
-private fun <T> Choices(
-    options: List<T>,
-    selected: T,
-    colors: DominoesColors,
-    label: @Composable (T) -> String,
-    description: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
-) {
-    Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        options.forEach { option ->
-            val isSelected = option == selected
-            val spoken = description(option)
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 44.dp)
-                    .background(if (isSelected) colors.chipSelected else colors.button, RoundedCornerShape(12.dp))
-                    .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(option) })
-                    .semantics { contentDescription = spoken }
-                    .padding(6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label(option),
-                    style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
-                    color = if (isSelected) colors.chipSelectedInk else MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        }
-    }
 }
 
 /** ⋯ → New match during a match, confirmed in the shared [PaperDialog]. */

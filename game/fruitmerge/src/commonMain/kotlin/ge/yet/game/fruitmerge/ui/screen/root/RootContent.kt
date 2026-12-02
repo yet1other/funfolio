@@ -10,7 +10,7 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import ge.yet.game.fruitmerge.component.game.PaidActionToken
 import ge.yet.game.fruitmerge.component.root.RootComponent
 import ge.yet.game.fruitmerge.ui.FruitMergeResultScreen
-import ge.yet.game.fruitmerge.ui.FruitMergeScreen
+import ge.yet.game.fruitmerge.ui.screen.game.FruitMergeScreen
 
 @Composable
 internal fun RootContent(

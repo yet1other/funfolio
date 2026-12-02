@@ -1,5 +1,6 @@
 package ge.yet.game.checkers.component.root
 
+import com.app.common.decompose.firstInstanceOf
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
@@ -71,10 +72,7 @@ internal class DefaultRootComponent(
             component = resultFactory.create(
                 componentContext = context,
                 snapshot = config.snapshot,
-                onNewGame = {
-                    closeResult(config)
-                    playing()?.accept(CheckersStore.Intent.OpenNewGame)
-                },
+                onNewGame = { closeResult(config) { playing()?.accept(CheckersStore.Intent.OpenNewGame) } },
                 onReview = { closeResult(config) },
             ),
         )
@@ -91,12 +89,17 @@ internal class DefaultRootComponent(
         }
     }
 
-    private fun closeResult(config: Config.Result) {
-        if (stack.value.active.configuration == config) navigation.pop()
+    /**
+     * Pops [config] only while it is the active child, then runs [then]: a second
+     * tap or a late callback from a closed panel does nothing.
+     */
+    private fun closeResult(config: Config.Result, then: () -> Unit = {}) {
+        if (stack.value.active.configuration != config) return
+        navigation.pop()
+        then()
     }
 
-    private fun playing(): CheckersComponent? = stack.value.items
-        .firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Playing)?.component }
+    private fun playing(): CheckersComponent? = stack.value.firstInstanceOf<RootComponent.Child.Playing>()?.component
 }
 
 @Inject

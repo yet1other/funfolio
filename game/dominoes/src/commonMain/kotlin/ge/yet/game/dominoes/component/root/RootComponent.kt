@@ -1,5 +1,6 @@
 package ge.yet.game.dominoes.component.root
 
+import com.app.common.decompose.firstInstanceOf
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
@@ -73,28 +74,16 @@ internal class DefaultRootComponent(
             roundResultFactory.create(
                 componentContext = context,
                 snapshot = config.snapshot,
-                onNextRound = {
-                    close(config)
-                    game()?.accept(DominoesStore.Intent.NextRound)
-                },
-                onReview = {
-                    close(config)
-                    game()?.accept(DominoesStore.Intent.Review)
-                },
+                onNextRound = { close(config) { game()?.accept(DominoesStore.Intent.NextRound) } },
+                onReview = { close(config) { game()?.accept(DominoesStore.Intent.Review) } },
             ),
         )
         is Config.MatchResult -> RootComponent.Child.MatchResult(
             matchResultFactory.create(
                 componentContext = context,
                 snapshot = config.snapshot,
-                onNewMatch = {
-                    close(config)
-                    game()?.accept(DominoesStore.Intent.OpenNewMatch)
-                },
-                onReview = {
-                    close(config)
-                    game()?.accept(DominoesStore.Intent.Review)
-                },
+                onNewMatch = { close(config) { game()?.accept(DominoesStore.Intent.OpenNewMatch) } },
+                onReview = { close(config) { game()?.accept(DominoesStore.Intent.Review) } },
             ),
         )
     }
@@ -119,12 +108,17 @@ internal class DefaultRootComponent(
         }
     }
 
-    private fun close(config: Config) {
-        if (stack.value.active.configuration == config) navigation.pop()
+    /**
+     * Pops [config] only while it is the active child, then runs [then]: a second
+     * tap or a late callback from a closed panel does nothing.
+     */
+    private fun close(config: Config, then: () -> Unit = {}) {
+        if (stack.value.active.configuration != config) return
+        navigation.pop()
+        then()
     }
 
-    private fun game(): DominoesComponent? = stack.value.items
-        .firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Game)?.component }
+    private fun game(): DominoesComponent? = stack.value.firstInstanceOf<RootComponent.Child.Game>()?.component
 }
 
 @Inject

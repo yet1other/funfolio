@@ -1,8 +1,7 @@
 package ge.yet.game.checkers.component.result
 
-import dev.zacsweers.metro.Inject
-
 import com.arkivanov.decompose.ComponentContext
+import dev.zacsweers.metro.Inject
 
 /** The Result child: the result panel over the final board. */
 internal interface CheckersResultComponent {
@@ -30,19 +29,8 @@ internal class DefaultCheckersResultComponent(
     private val newGame: () -> Unit,
     private val review: () -> Unit,
 ) : CheckersResultComponent, ComponentContext by componentContext {
-    private var handled = false
-
-    override fun onNewGame() {
-        if (handled) return
-        handled = true
-        newGame()
-    }
-
-    override fun onReview() {
-        if (handled) return
-        handled = true
-        review()
-    }
+    override fun onNewGame() = newGame()
+    override fun onReview() = review()
 }
 
 @Inject

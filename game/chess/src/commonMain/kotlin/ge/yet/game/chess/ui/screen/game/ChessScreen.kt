@@ -69,6 +69,8 @@ import ge.yet.game.chess.ui.board.rememberChessBoardColors
 import ge.yet.game.chess.ui.common.ChessChromeColors
 import ge.yet.game.chess.ui.common.colorRes
 import ge.yet.game.chess.ui.common.rememberChessChromeColors
+import ge.yet.game.chess.ui.screen.game.sheet.MoveListSheet
+import ge.yet.game.chess.ui.screen.game.sheet.NewGameSheet
 import ge.yet.game.chess.ui.tutorial.ChessTutorialOverlay
 import ge.yet.game.uikit.components.icon.Undo
 import ge.yet.game.uikit.motion.rememberReducedMotion

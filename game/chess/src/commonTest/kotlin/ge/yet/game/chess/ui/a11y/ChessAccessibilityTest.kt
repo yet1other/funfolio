@@ -25,11 +25,12 @@ import ge.yet.game.chess.domain.model.ChessSetup
 import ge.yet.game.chess.ui.chessState
 import ge.yet.game.chess.ui.screen.game.ChessScreen
 import ge.yet.game.chess.ui.screen.game.ChessScreenTags
-import ge.yet.game.chess.ui.screen.game.MoveListSheet
+import ge.yet.game.chess.ui.screen.game.sheet.MoveListSheet
 import kotlin.test.assertFalse
-import ge.yet.game.chess.ui.screen.game.moveColumns
+import ge.yet.game.uikit.components.scoresheet.scoreSheetColumns
 import kotlin.test.assertEquals
-import ge.yet.game.chess.ui.screen.game.moveRows
+import ge.yet.game.chess.ui.screen.game.sheet.toScoreSheetPly
+import ge.yet.game.uikit.components.scoresheet.scoreSheetRows
 import ge.yet.game.chess.domain.rules.ChessRules
 import ge.yet.game.uikit.theme.FunfolioTheme
 import kotlin.test.Test
@@ -84,12 +85,12 @@ class ChessAccessibilityTest {
     @Test
     fun only_cells_narrower_than_72_dp_fall_back_to_one_column() {
         // A 390 dp phone at 200% type keeps #, White and Black.
-        assertFalse(moveColumns(390.dp, fontScale = 2f).oneColumn)
-        assertTrue(moveColumns(390.dp, fontScale = 2f).cell >= 72.dp)
+        assertFalse(scoreSheetColumns(390.dp, fontScale = 2f).oneColumn)
+        assertTrue(scoreSheetColumns(390.dp, fontScale = 2f).cell >= 72.dp)
         // A 320 dp phone at 200%: 320 − 40 − 72 = 208, two cells of 104 dp.
-        assertFalse(moveColumns(320.dp, fontScale = 2f).oneColumn)
+        assertFalse(scoreSheetColumns(320.dp, fontScale = 2f).oneColumn)
         // Only below 72 dp per cell: 250 dp at 200% leaves 69 dp.
-        assertTrue(moveColumns(250.dp, fontScale = 2f).oneColumn)
+        assertTrue(scoreSheetColumns(250.dp, fontScale = 2f).oneColumn)
     }
 
     @Test
@@ -104,9 +105,9 @@ class ChessAccessibilityTest {
         val plies = chessState(sans).position!!.plies
         setContent { sheetHost(390.dp, fontScale = 1f) { MoveListSheet(plies = plies, onDismiss = {}) } }
         waitForIdle()
-        val last = moveRows(plies).last()
+        val last = scoreSheetRows(plies.map { it.toScoreSheetPly() }).last()
         assertEquals(22, last.number)
-        onNodeWithContentDescription("Move 22, White ${last.white!!.san}, Black ${last.black!!.san}").assertIsDisplayed()
+        onNodeWithContentDescription("Move 22, White ${last.first!!.notation}, Black ${last.second!!.notation}").assertIsDisplayed()
     }
 }
 

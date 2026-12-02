@@ -81,6 +81,8 @@ import ge.yet.game.checkers.ui.board.rememberCheckersBoardColors
 import ge.yet.game.checkers.ui.common.CheckersChromeColors
 import ge.yet.game.checkers.ui.common.colorRes
 import ge.yet.game.checkers.ui.common.rememberCheckersChromeColors
+import ge.yet.game.checkers.ui.screen.game.sheet.MoveListSheet
+import ge.yet.game.checkers.ui.screen.game.sheet.NewGameSheet
 import ge.yet.game.checkers.ui.tutorial.CheckersTutorialOverlay
 import ge.yet.game.uikit.components.icon.Undo
 import ge.yet.game.uikit.motion.rememberReducedMotion

@@ -93,7 +93,7 @@ BlockBlast/
 | `app/iosApp` | Native SwiftUI host (minimum iOS 16). `AppDelegate` builds the iOS graph and `RootComponent`; `UI/screens/root/RootView` maps `RootComponent.stack` with the Decompose `StackView` (`Decompose/`: `ObservableValue`, `StateValue`, `StackView`; stack `Child` items are the `NavigationStack` path), renders Catalog in SwiftUI (`UI/screens/catalog`), hosts each running MiniApp in its own Compose view controller (`UI/screens/miniapp`), draws the MiniApp frame's Back and Settings as native toolbar items with SF Symbols (the system places them, e.g. in the side column on iPhone Duo; hidden for `ContentOnly`; Back stays Kotlin's decision, the system interactive edge-swipe pop is re-enabled under the hidden system back button, and the top and bottom screen edges defer system gestures while a game is shown; the Compose frame removes the bar's share of the safe area, so its `TopBarContent` row sits between those items instead of below the bar), presents Root's Compose sheets (Settings and Review, `RootSheet`) in a transparent full-screen overlay while `sheetSlot` holds a child, copies moko-resources bundles in the `Copy moko-resources` build phase (`ENABLE_USER_SCRIPT_SANDBOXING = NO`), owns the status-bar style, iOS ATT lifecycle, unlocked device-orientation policy for foldables (iPhone Duo presents landscape inner-display poses) and SDK packaging. Liquid Glass applies on iOS 26+, standard iOS styling earlier. | Imports the `ComposeApp` framework |
 | `:composeApp` | Shared application UI (every feature screen, e.g. `screen/catalog`, `screen/settings`, `screen/review`), app-owned resources, the common MiniApp frame and app composition. On Android it renders the whole app in Compose; on iOS SwiftUI reads the exported Decompose components directly and calls top-level Compose entry points in `iosMain`: `MiniAppViewController` (one `MiniAppFrame` per running session with `navigationControls = false`, so only `TopBarContent` stays in Compose), `MiniAppContentOnly`, `RootSheetViewController` (Root's Compose sheets) and `IosRootBindings` (`DarkTheme`, `StartAdsConsent`). It applies moko-resources and exports `dev.icerock.moko:resources` so Swift reads `MR.strings.shared.<key>.localized` (`:composeApp`'s MR is `MR`, including `catalog_empty_title`). | core, catalog/root/settings/review, monetization, the production MiniApp bundle and `:miniapp:compose` contracts |
 | `:core:domain` | Reusable platform-neutral domain contracts and app-level models | no project dependency declared |
-| `:core:common` | Shared reusable utilities and common infrastructure | no project dependency declared |
+| `:core:common` | Shared reusable utilities and common infrastructure, including Decompose helpers (`asValue`, lifecycle coroutine scopes, `ChildStack.firstInstanceOf`) | no project dependency declared |
 | `:core:data` | App settings, reusable audio playback and repository implementations | `:core:domain`, `:core:common` |
 | `:core:telemetry` | Shared analytics and crash-reporting facade | `:core:domain` |
 | `:core:pattern` | Exact, bounded and audio-independent temporal event patterns | no project dependency declared |
@@ -421,7 +421,10 @@ instead of local colours, shapes, timings or effects:
   shield *under* the panel; never wrap interactive content in a parent
   `pointerInput` that consumes every event, because that cancels the
   children's clicks) and
-  `TutorialOverlayScaffold` (every wordless tutorial). The
+  `TutorialOverlayScaffold` (every wordless tutorial). New-game sheets build
+  on `SheetSection`/`CapsSheetSection` and the single-choice `ChoiceRow`,
+  `ChoiceFlow` and `ChoiceTile` (`ChoiceTileDefaults.paper()` or `compact()`);
+  a two-sided move list is a `ScoreSheet` of `ScoreSheetPly` values. The
   host frame's Back and Settings keep `IconCircleButton` and are not restyled.
 - **Game kit.** Pieces are paper tiles with a mark (`drawMarkedPiece`,
   `PieceMark`): six family colours and marks (`FamilyMarkCount`), plus a

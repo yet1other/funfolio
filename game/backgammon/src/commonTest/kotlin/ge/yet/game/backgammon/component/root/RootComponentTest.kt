@@ -118,4 +118,26 @@ class RootComponentTest {
         assertTrue(game.model.value.sheetOpen)
         lifecycle.destroy()
     }
+
+    @Test
+    fun aClosedResultIgnoresLateActions() = runTest(dispatcher) {
+        val lifecycle = MiniAppLifecycleHarness()
+        val root = root(lifecycle, FakeBackgammonRepository(savedRecord()))
+        lifecycle.resume()
+        advanceUntilIdle()
+        val game = assertIs<RootComponent.Child.Game>(root.stack.value.active.instance).component
+        game.accept(Intent.Resign)
+        advanceUntilIdle()
+        val result = assertIs<RootComponent.Child.Result>(root.stack.value.active.instance).component
+
+        result.onNewGame()
+        result.onReview()
+        result.onNewGame()
+        advanceUntilIdle()
+
+        assertEquals(1, root.stack.value.items.size, "only the game is left on the stack")
+        assertTrue(game.model.value.sheetOpen, "New game won")
+        assertFalse(game.model.value.reviewing, "the late Review was ignored")
+        lifecycle.destroy()
+    }
 }

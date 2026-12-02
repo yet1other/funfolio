@@ -46,26 +46,14 @@ internal interface DominoesMatchResultComponent {
     }
 }
 
-/** Each panel acts once: a double tap cannot deal two rounds. */
-private class Once {
-    private var handled = false
-
-    operator fun invoke(action: () -> Unit) {
-        if (handled) return
-        handled = true
-        action()
-    }
-}
-
 internal class DefaultDominoesRoundResultComponent(
     componentContext: ComponentContext,
     override val snapshot: DominoesRoundSnapshot,
     private val nextRound: () -> Unit,
     private val review: () -> Unit,
 ) : DominoesRoundResultComponent, ComponentContext by componentContext {
-    private val once = Once()
-    override fun onNextRound() = once(nextRound)
-    override fun onReview() = once(review)
+    override fun onNextRound() = nextRound()
+    override fun onReview() = review()
 }
 
 internal class DefaultDominoesMatchResultComponent(
@@ -74,10 +62,9 @@ internal class DefaultDominoesMatchResultComponent(
     private val newMatch: () -> Unit,
     private val review: () -> Unit,
 ) : DominoesMatchResultComponent, ComponentContext by componentContext {
-    private val once = Once()
-    override fun onNewMatch() = once(newMatch)
-    override fun onChangeLevel() = once(newMatch)
-    override fun onReview() = once(review)
+    override fun onNewMatch() = newMatch()
+    override fun onChangeLevel() = newMatch()
+    override fun onReview() = review()
 }
 
 @Inject

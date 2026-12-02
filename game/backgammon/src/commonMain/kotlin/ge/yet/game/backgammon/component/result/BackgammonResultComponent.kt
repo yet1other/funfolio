@@ -32,17 +32,9 @@ internal class DefaultBackgammonResultComponent(
     private val newGame: () -> Unit,
     private val review: () -> Unit,
 ) : BackgammonResultComponent, ComponentContext by componentContext {
-    private var handled = false
-
-    override fun onNewGame() = once(newGame)
-    override fun onChangeLevel() = once(newGame)
-    override fun onReview() = once(review)
-
-    private fun once(action: () -> Unit) {
-        if (handled) return
-        handled = true
-        action()
-    }
+    override fun onNewGame() = newGame()
+    override fun onChangeLevel() = newGame()
+    override fun onReview() = review()
 }
 
 @Inject

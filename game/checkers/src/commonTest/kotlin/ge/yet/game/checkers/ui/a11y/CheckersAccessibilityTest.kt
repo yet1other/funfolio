@@ -1,9 +1,10 @@
 package ge.yet.game.checkers.ui.a11y
 
 import kotlin.test.assertFalse
-import ge.yet.game.checkers.ui.screen.game.moveRows
-import ge.yet.game.checkers.ui.screen.game.moveColumns
-import ge.yet.game.checkers.ui.screen.game.MoveListSheet
+import ge.yet.game.checkers.ui.screen.game.sheet.toScoreSheetPly
+import ge.yet.game.uikit.components.scoresheet.scoreSheetRows
+import ge.yet.game.uikit.components.scoresheet.scoreSheetColumns
+import ge.yet.game.checkers.ui.screen.game.sheet.MoveListSheet
 import ge.yet.game.checkers.domain.rules.CheckersRules
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.runtime.Composable
@@ -74,8 +75,8 @@ class CheckersAccessibilityTest {
         val plies = checkersState(listOf("c3-d4", "f6-e5")).position!!.plies
         setContent { movesHost(fontScale = 2f) { MoveListSheet(plies = plies, onDismiss = {}) } }
         onNodeWithContentDescription("Move 1, White c3-d4, Black f6-e5").assertExists()
-        assertFalse(moveColumns(390.dp, fontScale = 2f).oneColumn)
-        assertTrue(moveColumns(250.dp, fontScale = 2f).oneColumn)
+        assertFalse(scoreSheetColumns(390.dp, fontScale = 2f).oneColumn)
+        assertTrue(scoreSheetColumns(250.dp, fontScale = 2f).oneColumn)
     }
 
     @Test
@@ -95,11 +96,12 @@ class CheckersAccessibilityTest {
         val plies = checkersState(moves).position!!.plies
         setContent { movesHost(fontScale = 1f) { MoveListSheet(plies = plies, onDismiss = {}) } }
         waitForIdle()
-        val last = moveRows(plies).last()
-        val description = if (last.black != null) {
-            "Move ${last.number}, White ${last.white!!.move.notation}, Black ${last.black.move.notation}"
+        val last = scoreSheetRows(plies.map { it.toScoreSheetPly() }).last()
+        val black = last.second
+        val description = if (black != null) {
+            "Move ${last.number}, White ${last.first!!.notation}, Black ${black.notation}"
         } else {
-            "Move ${last.number}, White ${last.white!!.move.notation}"
+            "Move ${last.number}, White ${last.first!!.notation}"
         }
         assertTrue(plies.size >= 40, "plies ${plies.size}")
         onNodeWithContentDescription(description).assertIsDisplayed()

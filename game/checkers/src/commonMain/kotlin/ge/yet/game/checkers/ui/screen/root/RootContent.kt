@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.app.common.decompose.firstInstanceOf
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
@@ -38,7 +39,7 @@ import ge.yet.game.checkers.ui.screen.result.CheckersResultContent
 @Composable
 internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier) {
     val stack by component.stack.subscribeAsState()
-    val playing = stack.items.firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Playing)?.component }
+    val playing = stack.firstInstanceOf<RootComponent.Child.Playing>()?.component
     val resultShown = stack.active.instance is RootComponent.Child.Result
     Box(modifier) {
         if (playing != null) {
@@ -63,7 +64,7 @@ internal const val TopBarLabelTag = "checkers_top_bar_label"
 @Composable
 internal fun RootTopBarContent(component: RootComponent) {
     val stack by component.stack.subscribeAsState()
-    val playing = stack.items.firstNotNullOfOrNull { (it.instance as? RootComponent.Child.Playing)?.component } ?: return
+    val playing = stack.firstInstanceOf<RootComponent.Child.Playing>()?.component ?: return
     val state by playing.model.subscribeAsState()
     val position = state.position ?: return
     if (state.loading || state.tutorial != null) return
