@@ -3674,6 +3674,25 @@
             "funding": []
         },
         {
+            "uniqueId": "io.github.vuonghy2442:lonelybot",
+            "artifactVersion": "41023bc (ported source)",
+            "name": "lonelybot",
+            "description": "Klondike solver (move generation, pruning, search, mid-game positions and move conversion) ported into the Solitaire game from lonelybot. Modified: translated from Rust to Kotlin, package, visibility; random deal shuffle and hidden-card shuffle not ported.",
+            "website": "https://github.com/vuonghy2442/lonelybot",
+            "developers": [
+                {
+                    "name": "Hy Vuong"
+                }
+            ],
+            "scm": {
+                "url": "https://github.com/vuonghy2442/lonelybot"
+            },
+            "licenses": [
+                "MIT"
+            ],
+            "funding": []
+        },
+        {
             "uniqueId": "javax.inject:javax.inject",
             "artifactVersion": "1",
             "name": "javax.inject",
