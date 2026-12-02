@@ -281,6 +281,7 @@ internal class MiniAppBundleGradleTestProject(
             [versions]
             agp = "9.2.1"
             android-compileSdk = "37"
+            android-compileSdkMinor = "1"
             android-minSdk = "24"
             kotlin = "2.4.10"
             coroutines = "1.11.0"

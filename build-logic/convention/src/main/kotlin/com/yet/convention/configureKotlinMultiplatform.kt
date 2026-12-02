@@ -21,7 +21,11 @@ internal fun Project.configureKotlinMultiplatform(
         val moduleName = path.split(":").drop(2).joinToString(".")
         namespace = if (moduleName.isNotEmpty()) "com.yet.$moduleName" else "com.yet.game"
 
-        compileSdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()
+        compileSdk {
+            version = release(libs.findVersion("android-compileSdk").get().requiredVersion.toInt()) {
+                minorApiLevel = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
+            }
+        }
         minSdk = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
 
     }

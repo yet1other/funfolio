@@ -11,7 +11,11 @@ plugins {
 
 android {
     namespace = "ge.yet.blokblast"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "ge.yet.blokblast"
