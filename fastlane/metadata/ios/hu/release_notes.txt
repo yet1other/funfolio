@@ -1,1 +1,1 @@
-Négy klasszikus játék érkezik: Sakk, Dáma, Ostábla és Dominó, mindegyik öt MI-szinttel. Új, nyugodt papírdizájn az egész alkalmazásban és minden játékban. Jobb elrendezés iPhone Duón és összehajtható Android-eszközökön. Emellett kisebb javítások.
+Megérkezett a Pasziánsz: klasszikus Klondike, amelyben minden leosztás megnyerhető, tippekkel és visszavonással. A dominókat könnyebb lerakni: húzd vagy dobd őket. A Block Blast elrendezése jobb táblagépen. Emellett kisebb javítások.

@@ -1,0 +1,1 @@
+Solitaire joins the collection: classic Klondike where every deal can be won, with hints and undo. Dominoes are easier to place: drag or throw a tile. Block Blast has a better layout on tablets. Plus smaller fixes.

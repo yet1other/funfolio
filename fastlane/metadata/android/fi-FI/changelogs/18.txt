@@ -1,0 +1,1 @@
+Pasianssi liittyy kokoelmaan: klassinen Klondike, jossa jokaisen jaon voi voittaa, sekä vihjeet ja kumoaminen. Dominolaatat on helpompi asettaa: vedä tai heitä. Block Blastin asettelu on parempi tableteilla. Lisäksi pienempiä korjauksia.

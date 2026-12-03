@@ -1,1 +1,1 @@
-Cuatro clásicos se unen a la colección: Ajedrez, Damas, Backgammon y Dominó, cada uno con cinco niveles de IA. Un nuevo diseño de papel, tranquilo, en toda la app y en cada juego. Mejores diseños en iPhone Duo y plegables Android. Y correcciones menores.
+El Solitario se une a la colección: Klondike clásico en el que todas las partidas se pueden ganar, con pistas y deshacer. Colocar fichas de Dominó es más fácil: arrástralas o lánzalas. Block Blast se ve mejor en tabletas. Y correcciones menores.

@@ -1,1 +1,1 @@
-Koleksiyona dört klasik oyun katıldı: Satranç, Dama, Tavla ve Domino; her birinde beş yapay zekâ seviyesi var. Uygulamanın ve tüm oyunların genelinde yeni, sakin bir kâğıt tasarımı. iPhone Duo ve katlanabilir Android cihazlarda daha iyi düzenler. Ayrıca küçük düzeltmeler.
+Solitaire koleksiyona katıldı: her eli kazanılabilen klasik Klondike, ipucu ve geri alma ile. Domino taşlarını yerleştirmek artık daha kolay: sürükleyin veya atın. Block Blast tabletlerde daha iyi bir düzene sahip. Ayrıca küçük düzeltmeler.

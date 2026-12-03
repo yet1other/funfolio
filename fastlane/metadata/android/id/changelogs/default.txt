@@ -1,1 +1,1 @@
-Empat game klasik bergabung ke koleksi: Catur, Dam, Backgammon, dan Domino, masing-masing dengan lima level AI. Desain kertas baru yang tenang di seluruh aplikasi dan setiap game. Tata letak lebih baik di iPhone Duo dan perangkat lipat Android. Plus perbaikan kecil.
+Solitaire bergabung ke koleksi: Klondike klasik yang setiap pembagiannya bisa dimenangkan, dengan petunjuk dan urungkan. Batu Domino lebih mudah ditaruh: seret atau lempar. Tata letak Block Blast lebih baik di tablet. Plus perbaikan kecil.

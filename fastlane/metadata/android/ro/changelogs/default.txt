@@ -1,1 +1,1 @@
-Patru jocuri clasice intră în colecție: Șah, Dame, Table și Domino, fiecare cu cinci niveluri de IA. Un nou design calm, de hârtie, în toată aplicația și în fiecare joc. Aranjări mai bune pe iPhone Duo și pe pliabilele Android. Plus corecturi mai mici.
+Solitaire intră în colecție: Klondike clasic, în care fiecare împărțire poate fi câștigată, cu indicii și anulare. Piesele de Domino se așază mai ușor: trage-le sau aruncă-le. Block Blast are o aranjare mai bună pe tablete. Plus corecturi mai mici.
