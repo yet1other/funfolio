@@ -69,12 +69,26 @@ Differences from the canvas:
 
 - Undo and Hint are 44 dp icon buttons, not text buttons, and the landscape panel does not repeat
   the mode (the host toolbar shows it).
-- The result follows the shared `ResultPanel` order: the detail is above the score, and a new best
-  shows the score again. The "Best score" stamp wraps on a 300 dp phone.
+- The result follows the shared `ResultPanel` order: the detail is above the score. A new best only
+  adds the "Best score" stamp: the score shows once, and the old best is not shown.
 - The refusal note can take two lines at 300 dp.
 - There is no deal animation, and no M popup during the automatic finish.
 - A card dropped on an illegal place returns without a note.
 - Closing the first sheet deals the game drafted in it.
+
+### Fixes after the stage 5 build was played (2026-12-03)
+
+| Bug | Change | Evidence |
+|---|---|---|
+| The corner suit read as one more pip | It is smaller (13% of the width) and sits higher, above the first pip row; pips are 15% of the width, in a field of 33–67% × 32–68% | `CardGeometryTest` checks the drawn extents at 46–130 dp; the deck rendered at 46, 53, 54 dp and at tablet widths, light and dark, on iOS and Android |
+| The "10" was cut off | Every rank stays between the outline and its neighbour; a wider one is condensed | `CardGeometryTest` measures each rank in the system font; the same renders |
+| Overlapping cards merged in the dark theme | The 1 dp OliveGray outline is drawn in both themes, on faces, backs, lifted and flying cards | `CardFaceColorsTest`: at least 3:1 on Ivory and on the last-moved tint |
+| No popup or flip after a process death | Only the store decides which events were played; the saved id in the UI is gone | `SolitaireBoardReplayTest`; a real process death on the emulator (`am kill`), then a move that turned a card |
+| A refusal note came back | The player's next action removes the refusal from the store | `SolitaireStoreTest`, `SolitaireAccessibilityTest`; repeated on the emulator |
+| The result showed a new best twice and wrapped its stamp | The stamp alone | `SolitaireResultPanelTest`: 280 dp panel with 160% text |
+
+Departures from `Cards.dc.html`, all in the full face and the dark theme: the corner suit's size and
+place, the rank 1 dp higher, the pip size and field, the condensed "10", and the dark outline.
 
 ## Deal lists
 
