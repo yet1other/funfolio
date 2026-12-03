@@ -41,12 +41,11 @@ Klondike, Draw 1 or Draw 3, standard scoring, unlimited Undo. The scaffold's pla
   search within 256 visits. `SolitaireHint.of`: `Won` → its first move (the rest is cached, so a
   player who follows it gets the next hint without a search); `NoWin` → the safe move and the
   note "No sure win from here: undo to go back"; `Unknown` → the safe move without the note.
-- **Deal lists.** `files/solitaire_deals_draw1.txt` and `files/solitaire_deals_draw3.txt`:
-  2 000 solver-won seeds each, one per line, after a `#` header with the generator version, the
-  master seed, the solver commit and the limits. The app deals the next seed of the mode's list
+- **Deal lists.** `data/SolitaireDealSeeds.kt` (generated): 2 000 solver-won seeds for each draw
+  mode, with the generator version, the master seed, the solver commit and the limits in its
+  KDoc. The app deals the next seed of the mode's list
   (`used_seed_cursor_draw1/3`, wrapping after 2 000); the lists are in the generator's
-  (pseudo-random) order. Replay deal uses the same seed. `SolitaireDealFiles` reads them through
-  a platform binding (`androidMain`/`iosMain` `di/SolitairePlatformBindings`).
+  (pseudo-random) order. Replay deal uses the same seed.
 - **Store.** `component/game/store/SolitaireStore` owns the input (stock tap, tap-to-move,
   long-press selection with targets, move to a target, drop, a direct move), Undo, Hint, the
   automatic finish (one card every 80 ms), the win (900 ms before the result), the New deal and
@@ -92,8 +91,8 @@ variable is set; the simulator passes a host variable `SIMCTL_CHILD_<NAME>` to t
 `<NAME>`. `--rerun` makes Gradle run the test again with the new environment.
 
 ```bash
-# Generate the deal lists (writes both files; prints the winnable shares)
-SIMCTL_CHILD_SOLITAIRE_GENERATE_DEALS="$PWD/game/solitaire/src/commonMain/moko-resources/files" \
+# Generate the deal lists (writes the Kotlin file; prints the winnable shares)
+SIMCTL_CHILD_SOLITAIRE_GENERATE_DEALS="$PWD/game/solitaire/src/commonMain/kotlin/ge/yet/game/solitaire/data/SolitaireDealSeeds.kt" \
   ./gradlew :game:solitaire:iosSimulatorArm64Test --tests '*SolitaireDealBankGenerator*' --rerun -i
 # All 2 × 1 000 golden rows, and upstream's ignored no-cycle test
 SIMCTL_CHILD_SOLITAIRE_FULL_GOLDEN=1 SIMCTL_CHILD_SOLITAIRE_NO_CYCLE=1 \

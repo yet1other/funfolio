@@ -90,7 +90,7 @@ Undo restores the score exactly.
 
 **Only solvable deals:** the developer generates only deals that a solver can win. In practice:
 - A build-time Gradle task (`generateSolitaireDeals`) draws seeds, runs the solver for each mode, and keeps a seed only when the solver wins. It gives up on a seed after 2 000 000 nodes or 10 s.
-- It writes `files/solitaire_deals_draw1.txt` and `files/solitaire_deals_draw3.txt`, 2 000 seeds each.
+- It writes `data/SolitaireDealSeeds.kt`, 2 000 seeds for each mode.
 - The app deals only from these lists, picking the next unused seed in a shuffled order.
 - A `commonTest` re-solves 200 random seeds from each list.
 - A "Replay deal" uses the same seed.

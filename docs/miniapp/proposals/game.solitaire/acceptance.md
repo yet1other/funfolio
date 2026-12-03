@@ -13,7 +13,7 @@ Statuses: passed, failed, blocked, not-run.
 | # | Criterion | Evidence | Status |
 |---|---|---|---|
 | 1 | All rule tests and the solver fixtures pass | `SolitaireRulesTest` (33): the deal layout and seed determinism, tableau and foundation building, runs, empty columns, Draw 1 and Draw 3 stock and waste, recycles, every score-table row and the floor at 0, Undo of every move kind, illegal moves, the automatic finish, tap-to-move order and refusal, the safe move, replay equals apply. `LonelybotUpstreamTest` (11), `LonelybotGoldenTest` (2: golden seeds up to 50 000 visits, result, visits, unique states and depth equal to upstream), `SolitaireSolverTest` (12), `SolitaireSolverRunnerTest` (4) | passed |
-| 2 | 200 random seeds from each deal list are won by the solver in CI | `SolitaireDealListTest` (4): 200 random seeds per list re-solved within the 2 000 000-visit limit alone (no deadline), every replayed line legal and won; the cursor walks the list and wraps; the parser skips the header | passed |
+| 2 | 200 random seeds from each deal list are won by the solver in CI | `SolitaireDealListTest` (3): 200 random seeds per list re-solved within the 2 000 000-visit limit alone (no deadline), every replayed line legal and won; the cursor walks the list and wraps | passed |
 | 3 | Contrast pairs in `SolitaireColorsTest` and `CardFaceColorsTest` | `SolitaireColorsTest` (2): 13 table pairs and 5 named mixes; `CardFaceColorsTest` is stage 3 | passed |
 | 4 | Longest column fits at 300 × 568 | `SolitaireLayoutTest`: 6 face down and 13 face up with 38 dp cards and strips of at least 12 dp | passed |
 | 5 | Undo restores the state and the score | `SolitaireRulesTest` Undo tests; `SolitaireFullGameTest`: Undo of each whole won game (400 games) returns the first deal exactly; `SolitaireStoreTest` Undo tests | passed |
@@ -32,7 +32,7 @@ Statuses: passed, failed, blocked, not-run.
 | CyclePruner re-check of "Unsolvable" | `SolitaireSolver` re-checks with the rigorous cycle pruner (upstream issue #15); `SolitaireSolverTest` | passed |
 | Golden file | `engine/lonelybot` golden: upstream `lonecli rate` for Klondike-Solver seeds 0–999, Draw 1 and 3. `LonelybotGoldenTest` (≤ 50 000 visits) in every run; the gated `LonelybotGatedTest` holds all 2 × 1 000 rows | passed (all 2 000 rows in the gated run) |
 | Hint: 400 ms deadline; Won → first move; NoWin → safe move + note; Unknown → safe move | `SolitaireHint`, `DefaultSolitaireSolverRunner`, `SolitaireHintBudget`; `SolitaireSolverRunnerTest` (deadline and cancellation timing), `SolitaireStoreTest` hint tests (cached line, note, cancel on move and hide) | passed |
-| Deal lists: 2 000 seeds each, gated generator, 2 000 000 visits or 10 s per seed, header line | `files/solitaire_deals_draw1.txt`, `_draw3.txt`; `gated/SolitaireDealBankGenerator`; table below | passed |
+| Deal lists: 2 000 seeds each, gated generator, 2 000 000 visits or 10 s per seed | `data/SolitaireDealSeeds.kt`; `gated/SolitaireDealBankGenerator`; table below | passed |
 | Tap-to-move and the automatic finish | `SolitaireRules.tapMove`, `canAutoFinish`, `nextFinishMove`; `SolitaireStoreTest` (finish one card every 80 ms, Undo and Hint off, win after 900 ms) | passed |
 | MVIKotlin store, Decompose Root Game/Result, `ContentOnly` on Result | `SolitaireStore`, `SolitaireStoreFactory`, `RootComponent`; `RootComponentTest` (3) | passed |
 | Visual events with ids, not replayed after recreation | `SolitaireVisualEvent`, `pendingEvents`, `Intent.EventPlayed`; `SolitaireStoreTest` | passed |

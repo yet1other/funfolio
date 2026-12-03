@@ -1,7 +1,6 @@
 package ge.yet.game.solitaire.engine
 
-import ge.yet.game.solitaire.data.SolitaireDealList
-import ge.yet.game.solitaire.data.testDealFiles
+import ge.yet.game.solitaire.data.SolitaireDealSeeds
 import ge.yet.game.solitaire.domain.model.DrawMode
 import ge.yet.game.solitaire.domain.model.Move
 import ge.yet.game.solitaire.domain.model.SolitaireState
@@ -23,8 +22,7 @@ class SolitaireFullGameTest {
     fun drawThreeDealsArePlayedToTheWin() = playDeals(DrawMode.DRAW_3)
 
     private fun playDeals(mode: DrawMode) {
-        val text = if (mode == DrawMode.DRAW_1) testDealFiles().draw1() else testDealFiles().draw3()
-        val seeds = SolitaireDealList.parse(text).take(DEALS)
+        val seeds = SolitaireDealSeeds.of(mode).take(DEALS)
         assertEquals(DEALS, seeds.size)
         for (seed in seeds) playDeal(seed, mode)
     }

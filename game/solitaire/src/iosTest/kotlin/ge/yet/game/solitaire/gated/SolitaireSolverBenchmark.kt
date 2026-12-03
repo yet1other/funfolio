@@ -1,7 +1,6 @@
 package ge.yet.game.solitaire.gated
 
-import ge.yet.game.solitaire.data.SolitaireDealList
-import ge.yet.game.solitaire.di.IosSolitaireDealFiles
+import ge.yet.game.solitaire.data.SolitaireDealSeeds
 import ge.yet.game.solitaire.domain.model.DrawMode
 import ge.yet.game.solitaire.domain.model.SolitaireState
 import ge.yet.game.solitaire.engine.SolitaireHintBudget
@@ -26,8 +25,7 @@ class SolitaireSolverBenchmark {
         gatedEnv("SOLITAIRE_BENCHMARK") ?: return
         val deals = gatedEnv("SOLITAIRE_BENCHMARK_DEALS")?.toIntOrNull() ?: 100
         for (mode in DrawMode.entries) {
-            val text = if (mode == DrawMode.DRAW_1) IosSolitaireDealFiles.draw1() else IosSolitaireDealFiles.draw3()
-            val seeds = SolitaireDealList.parse(text).take(deals)
+            val seeds = SolitaireDealSeeds.of(mode).take(deals)
             val times = ArrayList<Duration>()
             var visits = 0L
             val lines = ArrayList<Pair<SolitaireState, Int>>()

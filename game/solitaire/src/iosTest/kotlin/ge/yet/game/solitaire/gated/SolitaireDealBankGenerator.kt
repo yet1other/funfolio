@@ -12,8 +12,8 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 
 /**
- * Generates `files/solitaire_deals_draw1.txt` and `_draw3.txt`. Gated: runs only when the
- * environment variable `SOLITAIRE_GENERATE_DEALS` names the output directory. The exact command
+ * Generates `data/SolitaireDealSeeds.kt`. Gated: runs only when the environment variable
+ * `SOLITAIRE_GENERATE_DEALS` names the output file. The exact command
  * is in the module's AGENTS.md.
  *
  * Candidates come from a fixed SplitMix64 stream ([MASTER_SEED]) as 32-bit seeds. A seed is
@@ -23,8 +23,8 @@ import kotlin.time.TimeSource
 class SolitaireDealBankGenerator {
     @Test
     fun generate() {
-        val dir = gatedEnv("SOLITAIRE_GENERATE_DEALS") ?: return
-        for (mode in DrawMode.entries) {
+        val path = gatedEnv("SOLITAIRE_GENERATE_DEALS") ?: return
+        val lists = DrawMode.entries.associateWith { mode ->
             val kept = ArrayList<Long>(COUNT)
             var candidates = 0
             var noWin = 0
@@ -45,18 +45,48 @@ class SolitaireDealBankGenerator {
                 }
             }
             val share = kept.size * 100.0 / candidates
-            val header = "# solitaire deals ${mode.name}: generator $GENERATOR_VERSION, master seed $MASTER_SEED, " +
-                "lonelybot $SOLVER_COMMIT, limits $NODE_LIMIT visits / $SECONDS_PER_SEED s"
-            val name = if (mode == DrawMode.DRAW_1) "solitaire_deals_draw1.txt" else "solitaire_deals_draw3.txt"
-            writeTextFile("$dir/$name", (listOf(header) + kept.map(Long::toString)).joinToString("\n", postfix = "\n"))
             println(
                 "DEALBANK ${mode.name}: kept ${kept.size} of $candidates candidates " +
                     "(${(share * 100).toLong() / 100.0} %), no win $noWin, dropped by limit $unknown, " +
                     "${started.elapsedNow().inWholeSeconds} s",
             )
             assertTrue(kept.size == COUNT)
+            kept
         }
+        writeTextFile(path, source(draw1 = lists.getValue(DrawMode.DRAW_1), draw3 = lists.getValue(DrawMode.DRAW_3)))
     }
+
+    private fun source(draw1: List<Long>, draw3: List<Long>): String = """
+        |package ge.yet.game.solitaire.data
+        |
+        |import ge.yet.game.solitaire.domain.model.DrawMode
+        |
+        |/**
+        | * The seeds of the deals that the solver won, in the generator's (pseudo-random) order.
+        | * Written by `SolitaireDealBankGenerator`; do not edit by hand.
+        | *
+        | * Generator $GENERATOR_VERSION, master seed $MASTER_SEED, lonelybot $SOLVER_COMMIT,
+        | * limits $NODE_LIMIT visits / $SECONDS_PER_SEED s.
+        | */
+        |internal object SolitaireDealSeeds {
+        |    private val draw1 = longArrayOf(
+        |${rows(draw1)}
+        |    )
+        |
+        |    private val draw3 = longArrayOf(
+        |${rows(draw3)}
+        |    )
+        |
+        |    fun of(mode: DrawMode): LongArray = when (mode) {
+        |        DrawMode.DRAW_1 -> draw1
+        |        DrawMode.DRAW_3 -> draw3
+        |    }
+        |}
+        |
+    """.trimMargin()
+
+    private fun rows(seeds: List<Long>): String =
+        seeds.chunked(10).joinToString("\n") { row -> row.joinToString(prefix = "|        ", postfix = ",") }.removePrefix("|")
 
     companion object {
         const val GENERATOR_VERSION = 1
