@@ -66,8 +66,17 @@ Klondike, Draw 1 or Draw 3, standard scoring, unlimited Undo. The scaffold's pla
   `onFinishStep(index)` and `setTension`). `SolitaireAudio.program` is a placeholder built from
   existing presets for the composer to replace; the SFX names, the `tension` control and
   `SolitaireTension.of` (share of cards home, steps of 0.05; 1 during the finish) are the seam.
-- **UI.** Stage 4 ships only the unstyled `ui/placeholder/` screen (piles as text, legal moves as
-  buttons). The mode tab ("Draw 1" / "Draw 3") is `ui/screen/root/RootTopBarContent`.
+- **UI.** One full-screen table, no `AdaptiveGameScaffold`. `ui/table/TableGeometry` (the brief's size
+  formulas) and `TableLayout` (where every card lies, pure) feed `SolitaireTable`, one Canvas that
+  draws every card with the shared `:core:uikit` card; only a lifted run is its own layer.
+  `TableMotion` starts a flight for each card whose place differs between two layouts, so moves,
+  Undo, stock turns and the automatic finish share one path. Popups, flecks, presses and shakes come
+  from events through `rememberFreshEvents`, so a recreated table never replays the last one.
+  Colours are named tokens in `SolitaireColors.kt`. `ui/screen/game/` puts the action row under the
+  table, or a 208 dp side panel in landscape (the table shrinks, the panel does not). The mode tab
+  ("Draw 1" / "Draw 3") is `ui/screen/root/RootTopBarContent`, the only place the mode shows during play.
+- **Tutorial.** `SolitaireLesson` is a scripted table in `State.lesson`, shown over the first deal
+  until the tutorial was seen; the store plays only the step's own move and the deal stays untouched.
 
 ## Tests and gated runs
 

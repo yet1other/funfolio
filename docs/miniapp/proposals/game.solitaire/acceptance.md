@@ -4,8 +4,7 @@
 
 **Scope of this record:** stage 4, the business logic (rules, the lonelybot solver port, Hint,
 deal lists, store, components, persistence, audio seam, placeholder screen) on `solitaire`. The
-card face (stage 3, `:core:uikit`), the table design (stage 5) and the music come in later steps
-of `docs/design/solitaire/README.md`; their criteria are not-run here.
+card face is stage 3 (`:core:uikit`). The table design, stage 5, is in the Presentation section.
 
 Statuses: passed, failed, blocked, not-run.
 
@@ -15,12 +14,12 @@ Statuses: passed, failed, blocked, not-run.
 |---|---|---|---|
 | 1 | All rule tests and the solver fixtures pass | `SolitaireRulesTest` (33): the deal layout and seed determinism, tableau and foundation building, runs, empty columns, Draw 1 and Draw 3 stock and waste, recycles, every score-table row and the floor at 0, Undo of every move kind, illegal moves, the automatic finish, tap-to-move order and refusal, the safe move, replay equals apply. `LonelybotUpstreamTest` (11), `LonelybotGoldenTest` (2: golden seeds up to 50 000 visits, result, visits, unique states and depth equal to upstream), `SolitaireSolverTest` (12), `SolitaireSolverRunnerTest` (4) | passed |
 | 2 | 200 random seeds from each deal list are won by the solver in CI | `SolitaireDealListTest` (4): 200 random seeds per list re-solved within the 2 000 000-visit limit alone (no deadline), every replayed line legal and won; the cursor walks the list and wraps; the parser skips the header | passed |
-| 3 | Contrast pairs in `SolitaireColorsTest` and `CardFaceColorsTest` | Stage 3 / stage 5 | not-run |
-| 4 | Longest column fits at 300 × 568 | Stage 5 | not-run |
+| 3 | Contrast pairs in `SolitaireColorsTest` and `CardFaceColorsTest` | `SolitaireColorsTest` (2): 13 table pairs and 5 named mixes; `CardFaceColorsTest` is stage 3 | passed |
+| 4 | Longest column fits at 300 × 568 | `SolitaireLayoutTest`: 6 face down and 13 face up with 38 dp cards and strips of at least 12 dp | passed |
 | 5 | Undo restores the state and the score | `SolitaireRulesTest` Undo tests; `SolitaireFullGameTest`: Undo of each whole won game (400 games) returns the first deal exactly; `SolitaireStoreTest` Undo tests | passed |
 | 6 | Card face matches `Cards.dc.html` | Stage 3 | not-run |
 | 7 | Court figures and head glyphs, golden images | Stage 3 | not-run |
-| 8 | Longest column fits at 414 × 736 with the 28 dp strip | Stage 5 | not-run |
+| 8 | Longest column fits at 414 × 736 with the 28 dp strip | `SolitaireLayoutTest`: the full face and `fullFaceStrip` are kept | passed |
 
 ## Task requirements
 
@@ -42,14 +41,40 @@ Statuses: passed, failed, blocked, not-run.
 | Best score per mode with previous and new best | `Label.Won(previousBest, newBest)`, `SolitaireResultSnapshot`; `SolitaireStoreTest`, `SolitairePersistenceTest` | passed |
 | Persistence: `deal_snapshot`, `best_score_draw1/3`, `used_seed_cursor_draw1/3`, `four_colour`, `tutorial_seen`; save after every move | `data/SolitairePersistence`, `data/SolitaireSchemas`; `SolitairePersistenceTest` (8: round trip mid-game and won, corrupt and mismatched saves, keys); store tests check the save after each move | passed |
 | Audio seam `SolitaireAudioPlayer`, `SolitaireTension.of`, adapter over `SessionAudioProgram` with existing presets | `audio/`; `SolitaireAudioTest` (3, numeric only, not heard) | passed |
-| Unstyled placeholder screen in `ui/placeholder/` | `SolitairePlaceholderScreen`, `SolitairePlaceholderResult` | passed (not rendered in a test) |
 | Full-game test: 200 deals per list to the win, every move legal, score matches the table, Undo of the whole game | `SolitaireFullGameTest` (2): 400 games; the score table is computed in the test, independently of the rules | passed |
 | Deadline and cancellation timing tests | `SolitaireSolverRunnerTest` (4) | passed |
 | Separate benchmark, not a gate; release times on the Android emulator and the iOS simulator | `gated/SolitaireSolverBenchmark`; table below | passed |
 | Licence entry in `aboutlibraries.json` | `composeApp/.../files/aboutlibraries.json` (`io.github.vuonghy2442:lonelybot`, MIT), its own commit | passed |
 
-Test counts (iOS simulator, `:game:solitaire:allTests`): 106 tests in 15 classes, 0 failures.
+Test counts (iOS simulator, `:game:solitaire:allTests`): 137 tests in 20 classes, 0 failures.
 The four gated tests return at once without their variables.
+
+## Presentation (stage 5)
+
+The canvas design in Compose: one `Canvas` table (`ui/table`), the action row and the landscape
+panel, the sheet, the dialogs, the three-step tutorial, the result and the moments.
+
+| Check | Evidence | Status |
+|---|---|---|
+| Canvas states beside the app, light and dark | Turn, selection, tutorial, sheet, last moves, blocked, special, rewards, result and landscape rendered at the canvas size and compared by eye | passed |
+| Layout sizes | `SolitaireLayoutTest` | passed |
+| Popups and flecks do not replay after recreation | `SolitaireBoardReplayTest`; it fails when the de-duplication is not saveable | passed |
+| Screen reader, 200 % text, targets | `SolitaireAccessibilityTest` (semantics only; VoiceOver and TalkBack were not used) | passed |
+| Automatic finish and the win | The real store driven from a nearly won table, rendered frame by frame on iOS | passed |
+| iPhone Duo simulator, closed and open | Started from the catalog: sheet, tutorial, hint, selection, moves, refusal, side panel | passed |
+| Android emulator | Phone, tablet portrait and unfolded size: restored deal, hint, refusal, menu. Dark theme and landscape were not checked; the owner checks Android | not-run (partial) |
+| iPad | No iPad simulator runtime is installed; the owner checks the iPad | not-run |
+
+Differences from the canvas:
+
+- Undo and Hint are 44 dp icon buttons, not text buttons, and the landscape panel does not repeat
+  the mode (the host toolbar shows it).
+- The result follows the shared `ResultPanel` order: the detail is above the score, and a new best
+  shows the score again. The "Best score" stamp wraps on a 300 dp phone.
+- The refusal note can take two lines at 300 dp.
+- There is no deal animation, and no M popup during the automatic finish.
+- A card dropped on an illegal place returns without a note.
+- Closing the first sheet deals the game drafted in it.
 
 ## Deal lists
 
@@ -116,5 +141,3 @@ emulator. No Gradle configuration was committed.
 - **iOS solver speed.** The Kotlin/Native build is markedly slower than ART on the same port;
   Hint still meets its deadline in 99.5–99.7 % of mid-game positions. Profiling it is a
   follow-up.
-- **Placeholder text** is English literals, not resources, because stage 5 deletes it. The mode
-  tab uses the resources `solitaire_draw_1` and `solitaire_draw_3`.
