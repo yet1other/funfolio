@@ -339,8 +339,8 @@ internal fun DominoesScreen(
                 onDrop = { tile, at ->
                     val layout = anchors.layout ?: return@HandRow
                     val point = (at - anchors.mat.topLeft) / density
-                    val ends = if (round.line.isEmpty) state.legalPlays.filter { it.tile == tile }.map { it.end } else LineEnd.entries
-                    layout.endAt(point, tile, ends)?.let { onIntent(Intent.Drop(tile, it)) }
+                    val legal = state.legalPlays.filter { it.tile == tile }.map { it.end }
+                    layout.dropEnd(point, tile, legal)?.let { onIntent(Intent.Drop(tile, it)) }
                 },
                 modifier = m
                     .onGloballyPositioned { anchors.hand = it.boundsInRoot().translate(-root) }

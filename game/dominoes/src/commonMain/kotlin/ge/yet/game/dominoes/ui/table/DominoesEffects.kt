@@ -215,7 +215,7 @@ internal fun DominoesTableEffects(
             flight?.let { drawFlight(it, slide.value, settle.value, flip.value, reducedMotion, colors, cache) }
             motion.dragTile?.let { tile ->
                 val rect = anchors.handTiles[tile] ?: return@let
-                val center = motion.dragAt - Offset(0f, DRAG_LIFT_DP * density)
+                val center = motion.dragAt - Offset(0f, LineLayout.DRAG_LIFT_DP * density)
                 val w = rect.width * DRAG_SCALE
                 val h = rect.height * DRAG_SCALE
                 drawFaceTile(Rect(center - Offset(w / 2f, h / 2f), Size(w, h)), upright = true, tile.high, tile.low, colors, cache)
@@ -357,6 +357,5 @@ private fun PopupLabel(popup: TablePopup, colors: DominoesColors, reducedMotion:
 private fun lerp(a: Offset, b: Offset, t: Float): Offset = Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
 private fun lerpF(a: Float, b: Float, t: Float): Float = a + (b - a) * t
 
-private const val DRAG_LIFT_DP = 40f
 private const val DRAG_SCALE = 1.06f
 private const val LAND_SCALE = 0.08f

@@ -367,6 +367,8 @@ internal fun HandRow(
 ) {
     val density = LocalDensity.current.density
     val cache = remember(density) { TilePathCache(density) }
+    // The gesture outlives a recomposition, and a drop reads the legal plays of the moment.
+    val drop by rememberUpdatedState(onDrop)
     val nudge = remember { Animatable(0f) }
     var refusedTile by remember { mutableStateOf<Tile?>(null) }
     val outline = remember { Animatable(1f) }
@@ -406,7 +408,7 @@ internal fun HandRow(
                             role = Role.Button
                             onClick { onSelect(model.tile); true }
                         }
-                        .handGestures(model.tile, interactive, anchors, motion, onSelect, onDrop),
+                        .handGestures(model.tile, interactive, anchors, motion, onSelect) { tile, at -> drop(tile, at) },
                 ) {
                     HandTileCanvas(
                         model = model,
@@ -484,13 +486,13 @@ private fun Modifier.handGestures(
             val origin = anchors.handTiles[tile]?.let { it.topLeft - Offset(size.width - it.width, size.height - it.height) / 2f } ?: Offset.Zero
             motion.dragTile = tile
             motion.dragAt = origin + slop.position
-            drag(slop.id) { change ->
+            val released = drag(slop.id) { change ->
                 motion.dragAt = origin + change.position
                 change.consume()
             }
             val at = motion.dragAt
             motion.dragTile = null
-            onDrop(tile, at)
+            if (released) onDrop(tile, at)
         }
     },
 )

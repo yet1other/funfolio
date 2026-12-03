@@ -134,8 +134,8 @@ private fun DrawScope.drawEnds(model: MatModel, colors: DominoesColors, cache: T
 
 /**
  * Legal ends: a 1.5 dp mark-ink outline the size of the selected tile's footprint
- * there, with sm 8 corners and no animation. While a tile is dragged, the end under
- * the finger takes a 2 dp outline.
+ * there, with sm 8 corners and no animation. While a tile is dragged, the end it would
+ * drop at is filled with the last-tile tint and takes a 2 dp outline.
  */
 private fun DrawScope.drawTargets(model: MatModel, colors: DominoesColors, cache: TilePathCache, density: Float, motion: TableMotion, origin: Offset) {
     val dragged = motion.dragTile
@@ -143,13 +143,14 @@ private fun DrawScope.drawTargets(model: MatModel, colors: DominoesColors, cache
     val ends = if (dragged != null) model.endsFor(dragged) else model.legalEnds
     val over = if (dragged != null) {
         val p = (motion.dragAt - origin) / density
-        model.layout.endAt(p, tile, ends)
+        model.layout.dropEnd(p, tile, ends)
     } else {
         null
     }
     for (end in ends) {
         val rect = model.layout.slot(end, tile).px(density)
         val inset = cache.target.width / 2f
+        if (end == over) drawRoundRect(colors.lastTint, rect.topLeft, rect.size, CornerRadius(cache.targetCorner))
         drawRoundRect(
             colors.mark,
             topLeft = rect.topLeft + Offset(inset, inset),

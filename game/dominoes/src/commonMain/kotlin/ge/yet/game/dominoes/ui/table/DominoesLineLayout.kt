@@ -60,6 +60,21 @@ internal class LineLayout internal constructor(
     fun endAt(point: Offset, tile: Tile, ends: Collection<LineEnd>): LineEnd? =
         ends.filter { hitArea(it, tile).contains(point) }.minByOrNull { (hitArea(it, tile).center - point).getDistanceSquared() }
 
+    /**
+     * The end a [tile] dragged to [finger] (mat-local dp) would be dropped at, or null when the drop cancels.
+     * The whole mat is the drop area: the nearest [legal] end takes the tile, so a drop needs no aim. A tile put
+     * right on an end it does not match, or one that matches none, goes to that end, where the store refuses it.
+     */
+    fun dropEnd(finger: Offset, tile: Tile, legal: Collection<LineEnd>): LineEnd? {
+        // Half-way between the finger and the tile lifted above it: aiming with either one works.
+        val point = finger - Offset(0f, DRAG_LIFT_DP / 2f)
+        if (!Rect(0f, 0f, matWidth, matHeight).contains(point)) return null
+        val open = ends.map { it.end }
+        endAt(point, tile, open)?.let { return it }
+        return legal.ifEmpty { open }
+            .minByOrNull { (slot(it, tile).center - point).getDistanceSquared() }
+    }
+
     /** Every rectangle the layout draws: the tiles and the end dots. */
     fun drawnBounds(): List<Rect> = tiles.map { it.rect } + ends.map { Rect(it.dot, END_DOT_DP / 2f) }
 
@@ -73,6 +88,9 @@ internal class LineLayout internal constructor(
         /** The dot's centre sits this far past the tile's outer edge (2 dp clear, 6 dp across). */
         const val DOT_OFFSET_DP = 5f
         const val MIN_TARGET_DP = 44f
+
+        /** The dragged tile is drawn this far above the finger, so the finger does not cover it. */
+        const val DRAG_LIFT_DP = 40f
     }
 }
 

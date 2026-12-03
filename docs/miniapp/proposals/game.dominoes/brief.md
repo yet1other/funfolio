@@ -139,7 +139,7 @@ Thinking state: the seat plate shows "Thinking" and a 2 dp determinate bar that 
 - 8–9 tiles shrink to 28 × 56 with 4 dp gaps;
 - 10 or more tiles use two rows of 28 × 56, and the hand row grows to 124 dp (the mat shrinks).
 
-**Touch:** a hand tile's hit area is its full 36 × 72 dp (with 28 dp tiles, the hit area widens to 44 dp over the gaps). An end target's hit area is at least 44 × 44 dp, centred on the slot.
+**Touch:** a hand tile's hit area is its full 36 × 72 dp (with 28 dp tiles, the hit area widens to 44 dp over the gaps). An end target's hit area is at least 44 × 44 dp, centred on the slot. A dragged tile needs no aim: anywhere on the mat it drops at the nearest legal end, which is filled while the tile is held (owner request for a wider drop area, 2026-12-03).
 
 **Landscape (fit rule):** the mat fills the height, with width `W − 12 − 280`. A 280 dp panel beside it stacks the seat plates, the tally rail, the note, the hand and the actions. The hand is one row that fits the panel and the height the other rows leave (at most 36 × 72, as on the canvas), so the actions never scroll off; it wraps to a second row only below 18 dp tile width (owner decision, 2026-11-19).
 
