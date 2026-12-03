@@ -114,6 +114,24 @@ class SolitaireStoreTest {
     }
 
     @Test
+    fun theNextActionEndsARefusalForGood() = runTest(dispatcher) {
+        val game = position(columns = listOf(col("| 9C"), col("| 2H")), stock = cards("AS"))
+        val store = createSolitaireStore(repository = FakeSolitaireRepository(game = game))
+        advanceUntilIdle()
+        for (next in listOf(Intent.Select(CardSource.Column(1, 0)), Intent.ClearSelection, Intent.Hint)) {
+            store.accept(Intent.Tap(CardSource.Column(0, 0)))
+            val refused = assertIs<SolitaireVisualEvent.Refused>(store.state.events.single())
+            store.accept(Intent.EventPlayed(refused.id))
+            assertEquals(refused, store.state.events.single(), "the note stays until the player acts")
+            store.accept(next)
+            store.accept(Intent.ClearSelection)
+            advanceUntilIdle()
+            assertTrue(store.state.events.isEmpty(), "the note came back after $next")
+        }
+        store.dispose()
+    }
+
+    @Test
     fun aTapWithoutATargetIsRefusedWithItsCard() = runTest(dispatcher) {
         // 9♣ on column 0 has no target: nothing red 10 is up, and no foundation takes it.
         val game = position(columns = listOf(col("| 9C"), col("| 2H")), stock = cards("AS"))

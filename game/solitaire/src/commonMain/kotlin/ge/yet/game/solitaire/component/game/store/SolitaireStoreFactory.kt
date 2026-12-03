@@ -151,7 +151,10 @@ internal class SolitaireStoreFactory(
 
         override fun executeIntent(intent: Intent) {
             val state = state()
-            if (state.loading || onLesson(intent)) return
+            if (state.loading) return
+            // The player's next action ends the refusal's note.
+            if (intent !is Intent.EventPlayed && state.events.lastOrNull() is SolitaireVisualEvent.Refused) update { copy(events = emptyList()) }
+            if (onLesson(intent)) return
             when (intent) {
                 Intent.StockTap -> onStockTap()
                 is Intent.Tap -> onTap(intent.source)

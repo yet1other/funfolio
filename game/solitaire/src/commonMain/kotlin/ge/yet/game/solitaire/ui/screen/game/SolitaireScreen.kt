@@ -240,7 +240,8 @@ private fun scoreLine(state: SolitaireStore.State, game: SolitaireState): ScoreL
 private fun announcement(state: SolitaireStore.State, game: SolitaireState): String? {
     (state.events.lastOrNull() as? SolitaireVisualEvent.Refused)?.card?.let { return stringResource(MR.strings.solitaire_no_move, cardName(it)) }
     if (state.hint?.noSureWin == true) return stringResource(MR.strings.solitaire_no_sure_win)
-    val played = game.history.lastOrNull() ?: return null
+    // A refusal that ended leaves no event: the move before it is not news.
+    val played = game.history.lastOrNull()?.takeIf { state.events.isNotEmpty() } ?: return null
     val card = played.card
     return when (val move = played.move) {
         Move.Draw -> game.waste.lastOrNull()?.let { stringResource(MR.strings.solitaire_waste, cardName(it)) }

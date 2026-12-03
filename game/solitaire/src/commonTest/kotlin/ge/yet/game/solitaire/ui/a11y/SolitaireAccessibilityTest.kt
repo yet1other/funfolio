@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import ge.yet.game.solitaire.component.game.SolitaireVisualEvent
 import ge.yet.game.solitaire.component.game.store.SolitaireStore
 import ge.yet.game.solitaire.component.game.store.SolitaireStore.Intent
 import ge.yet.game.solitaire.domain.model.CardSource
@@ -43,8 +44,9 @@ class SolitaireAccessibilityTest {
     @Test
     fun cards_and_piles_read_as_the_brief_says() = runComposeUiTest {
         val moved = Played(Move.ColumnToColumn(1, 1, 5), revealed = false, scoreBefore = 0, card = card("9H"))
+        val event = SolitaireVisualEvent.Moved(1, moved.move, listOf(card("9H")), points = 0)
         val columns = listOf("0 | KS QH JC", "0 | 4C", "2 | 8C 7D", "3 | TC", "3 | 5S", "5 | TS 9H", "6 | KD QS JD TH 9S 8D")
-        setContent { Table(uiState(uiGame(columns, waste = "2C JH 4D", foundations = listOf(3, 2, 0, 1), last = moved))) }
+        setContent { Table(uiState(uiGame(columns, waste = "2C JH 4D", foundations = listOf(3, 2, 0, 1), last = moved)) { copy(events = listOf(event)) }) }
         onNodeWithContentDescription("7 of diamonds, face up").assertExists()
         onNodeWithContentDescription("9 of hearts, face up, last moved").assertExists()
         onNodeWithContentDescription("Stock, 8 cards").assertExists()
@@ -54,6 +56,13 @@ class SolitaireAccessibilityTest {
         onNodeWithContentDescription("Column 5, 3 face-down cards, top 5 of spades").assertExists()
         onNodeWithContentDescription("9 of hearts to column 6", useUnmergedTree = true)
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+    }
+
+    @Test
+    fun after_a_refusal_ended_the_move_before_it_is_not_read_again() = runComposeUiTest {
+        val moved = Played(Move.ColumnToColumn(1, 1, 5), revealed = false, scoreBefore = 0, card = card("9H"))
+        setContent { Table(uiState(uiGame(SelectColumns, waste = "2C JH 4D", last = moved))) }
+        onNodeWithContentDescription("9 of hearts to column 6", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
