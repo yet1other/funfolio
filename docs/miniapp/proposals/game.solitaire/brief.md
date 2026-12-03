@@ -269,7 +269,7 @@ On resume, the same deal comes back. No replay on recreation.
 
 ## Sound moments
 
-- **Table music:** "Rainy window". `SoftRain` ambience at density 0.3 under a slow original `GlassBell` line (one note every 2 to 3 beats at 60 BPM, C major pentatonic), with no drums. Gain 0.14.
+- **Table music:** a slow original music-box bell line (one note every 2 to 3 beats at 60 BPM, E♭ major), with no drums and no noise layer. The first version had a `SoftRain` bed; the owner heard it as a fault, so it was removed.
 - **New deal:** a soft card riffle (filtered noise bursts, 400 ms), then seven light flicks.
 - **Stock turn:** a dry card flick.
 - **Move:** card sliding on card (short noise, 90 ms).

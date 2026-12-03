@@ -10,7 +10,6 @@ import ge.yet.game.miniapp.audio.audioProgram
 import ge.yet.game.miniapp.audio.hz
 import ge.yet.game.miniapp.audio.ms
 import ge.yet.game.miniapp.audio.noteFrequency
-import ge.yet.game.miniapp.audio.presets.SoftRain
 import ge.yet.game.miniapp.audio.times
 import ge.yet.game.pattern.CycleTime
 import ge.yet.game.pattern.Pattern
@@ -25,14 +24,15 @@ import kotlin.math.cos
 import kotlin.math.pow
 
 /**
- * Solitaire's original program: "rainy window".
+ * Solitaire's original program: "quiet window".
  *
- * Music is in E♭ major at 60 BPM in 4/4 (one engine cycle is one bar, four seconds). The
- * shared `SoftRain` ambience (density 0.3, gain 0.14) runs under everything; its glass drops
- * fall on E♭-major notes, which is why the centre is E♭ major and not E♭ Lydian. Over it a
- * soft music-box bell plays a sparse original line, one note every two or three beats, and a
- * warm felt bass sounds on some bar starts. The form runs 44 bars (2 min 56 s): four phrases,
- * seeded degradations of them, and silent bars where only the rain goes on.
+ * Music is in E♭ major at 60 BPM in 4/4 (one engine cycle is one bar, four seconds). A soft
+ * music-box bell plays a sparse original line, one note every two or three beats, and a warm
+ * felt bass sounds on some bar starts. The form runs 44 bars (2 min 56 s): four phrases, seeded
+ * degradations of them, and silent bars.
+ *
+ * The music has no noise layer. A rain bed was heard as a fault: it hissed under the quiet
+ * bell, and because the engine ends a note at its slot, it cut out and came back every bar.
  *
  * The `tension` control (the share of cards on the foundations; 1 during the automatic finish)
  * brings in three quiet layers: a lower second bell line (linear), a soft pad that swells and
@@ -96,8 +96,6 @@ internal val SolitaireProgram = audioProgram {
         lowPass(6_000.hz)
     }
 
-    include(SoftRain(name = RAIN, seed = RAIN_SEED, gain = 0.14f, density = 0.3f))
-
     musicTrack("solitaire_bell") {
         instrument(BELL)
         gain(tension.map(0.30f, 0.33f))
@@ -108,7 +106,6 @@ internal val SolitaireProgram = audioProgram {
     musicTrack("solitaire_bass") {
         instrument(FELT_BASS)
         gain(0.30f)
-        reverb(send = 0.08f)
         arrangement { SolitaireScore.Form.forEach { section(it.bars, SolitaireScore.bass(it.part), muted = it.muted) } }
     }
     musicTrack("solitaire_counter") {
@@ -123,7 +120,6 @@ internal val SolitaireProgram = audioProgram {
         instrument(PAD)
         // Quadratic: heard from about half the deck home.
         gain(tension.map(0f, 1f) * tension.map(0f, 0.46f))
-        reverb(send = 0.25f)
         arrangement { SolitaireScore.Form.forEach { section(it.bars, SolitaireScore.pad(it.part), muted = it.muted) } }
     }
     musicTrack("solitaire_glint") {
@@ -326,8 +322,6 @@ private const val BELL_LOW = "solitaire_bell_low"
 private const val FELT_BASS = "solitaire_felt_bass"
 private const val PAD = "solitaire_pad"
 private const val GLINT = "solitaire_glint"
-private const val RAIN = "solitaire_rain"
-private const val RAIN_SEED = 2_026_12_02L
 private const val BELL_DING = 6.9f
 private const val FLICK_SEED = 0x5011_1100L
 private const val SLIDE_SEED = 0x5011_1200L
@@ -417,7 +411,7 @@ internal object SolitaireScore {
         val muted: Boolean get() = part == null
     }
 
-    /** 44 bars: the four phrases, seeded degradations of the bell lines, and silent bars of rain. */
+    /** 44 bars: the four phrases, seeded degradations of the bell lines, and silent bars. */
     val Form = listOf(
         Section(Part.WINDOW, 4),
         Section(null, 1),

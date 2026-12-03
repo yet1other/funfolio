@@ -48,7 +48,6 @@ class SolitaireAudioTest {
         assertEquals(
             setOf(
                 "solitaire_bell", "solitaire_bass", "solitaire_counter", "solitaire_pad", "solitaire_glint",
-                "solitaire_rain_bed", "solitaire_rain_drops",
             ),
             SolitaireProgram.musicTracks.map { it.name.value }.toSet(),
         )
@@ -61,7 +60,16 @@ class SolitaireAudioTest {
         assertEquals(13, SolitaireAudio.FinishSteps.size, "steps 0 to 12")
         assertTrue(SolitaireScore.Form.size <= 16, "arrangement sections fit the budget")
         assertEquals(44, SolitaireScore.Form.sumOf { it.bars }, "a 44-bar form")
-        assertEquals(8, SolitaireScore.Form.filter { it.muted }.sumOf { it.bars }, "eight silent bars of rain")
+        assertEquals(8, SolitaireScore.Form.filter { it.muted }.sumOf { it.bars }, "eight silent bars")
+    }
+
+    @Test
+    fun the_music_has_no_noise_and_its_silent_bars_are_silent() {
+        assertTrue(SolitaireProgram.instruments.all { it.noises.isEmpty() }, "no hiss under the music")
+        // Bar 5 (16 to 20 s) is the form's first silent bar; its last second is past the bell's tail.
+        val music = mono(renderMusic(1f, seconds = 20.0))
+        val silent = rms(music, ms(19_000), ms(19_900))
+        assertTrue(silent < 1e-3, "silence, not noise: $silent")
     }
 
     @Test
