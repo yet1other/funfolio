@@ -6,7 +6,7 @@ Use these exact names in screenshot captions so the store art matches the app.
 
 - Block Blast, 2048, Fruit Merge and Falling Blocks are brand names and stay in English in every locale.
   Funfolio also stays in English everywhere.
-- Chess, Checkers, Backgammon and Dominoes use the usual local name. Checkers is Russian draughts
+- Chess, Checkers, Backgammon, Dominoes and Solitaire use the usual local name. Checkers is Russian draughts
   (8 × 8 board, flying kings), so the local word for that game is used (Шашки, Dame, Damas, Warcaby…).
 - “AI level” is the label the new-game sheet shows above the five levels; the levels themselves are
   shared by Chess, Checkers, Backgammon and Dominoes.
@@ -53,6 +53,55 @@ Use these exact names in screenshot captions so the store art matches the app.
 | uz | — (in-app only) | Block Blast | 2048 | Fruit Merge | Falling Blocks | Shaxmat | Shashka | Nard | Domino | Daraja | Boshlovchi | Havaskor | Klub | Kuchli | Ekspert | Ikki o‘yinchi | In-app only (no store listing). SI = sun’iy intellekt (AI). |
 | vi | vi / vi | Block Blast | 2048 | Fruit Merge | Falling Blocks | Cờ vua | Cờ đam | Backgammon | Domino | Cấp độ | Tập sự | Thư giãn | Câu lạc bộ | Mạnh | Chuyên gia | Hai người | Backgammon, Gammon and Domino kept in English (no established Vietnamese name for backgammon). AI kept in English. |
 | zh | zh-TW / zh-Hant | Block Blast | 2048 | Fruit Merge | Falling Blocks | 国际象棋 | 国际跳棋 | 双陆棋 | 多米诺 | 等级 | 新手 | 休闲 | 俱乐部 | 强手 | 专家 | 双人 | In-app text is Simplified Chinese; the zh-TW / zh-Hant store listing is Traditional and uses Taiwan names: 西洋棋, 國際跳棋, 雙陸棋, 骨牌. AI kept in Latin letters. |
+
+## Solitaire
+
+Solitaire (Klondike) is a classic game, so it uses the name that players search for. The terms are copied
+from `game/solitaire/src/commonMain/moko-resources/<locale>/`. The card column shows the 7 of spades,
+hearts, diamonds and clubs; “Foundation” shows the spades foundation and “Column” shows column 5.
+
+| Locale | Solitaire | Cards | Ace · Jack · Queen · King | Stock | Waste | Foundation | Column | Notes |
+|---|---|---|---|---|---|---|---|---|
+| en (base) | Solitaire | 7 of spades · 7 of hearts · 7 of diamonds · 7 of clubs | Ace · Jack · Queen · King | Stock | Waste | Spades foundation | Column 5 | Source language. |
+| ar | سوليتير | 7 بستوني · 7 كبة · 7 ديناري · 7 سباتي | آس · ولد · بنت · شايب | رزمة السحب | الأوراق المكشوفة | قاعدة البستوني | العمود 5 | Regional card names (شايب, بنت, كبة): native check. |
+| az | Kosinka | Pika 7 · Ürək 7 · Kərpic 7 · Xaç 7 | tuzu · valeti · daması · kralı | Dəst | Açılmış kartlar | Pika bazası | Sütun 5 | The rank strings carry the possessive suffix. Suit names: native check. |
+| be | Касынка | 7 пікаў · 7 чырваў · 7 звонкаў · 7 трэфаў | Туз · Валет · Дама · Кароль | Калода | Скід | База пікаў | Слупок 5 | Dictionary suit names; diamonds are Звонкі: native check. |
+| bn | সলিটায়ার | ইস্কাপনের 7 · হরতনের 7 · রুইতনের 7 · চিড়িতনের 7 | টেক্কা · গোলাম · বিবি · সাহেব | তাসের গাদা | খোলা তাস | ইস্কাপনের ভিত্তি | কলাম 5 | Native check. |
+| da | Kabale | Spar 7 · Hjerter 7 · Ruder 7 · Klør 7 | es · knægt · dame · konge | Trækbunke | Vendte kort | Grundbunke spar | Kolonne 5 |  |
+| de | Solitär | Pik-7 · Herz-7 · Karo-7 · Kreuz-7 | Ass · Bube · Dame · König | Ziehstapel | Ablage | Zielstapel Pik | Spalte 5 |  |
+| el | Πασιέντζα | 7 μπαστούνι · 7 κούπα · 7 καρό · 7 σπαθί | Άσος · Βαλές · Ντάμα · Ρήγας | Τράπουλα | Ανοιχτά φύλλα | Βάση μπαστούνι | Στήλη 5 | Pile names: native check. |
+| es | Solitario | 7 de picas · 7 de corazones · 7 de diamantes · 7 de tréboles | As · Jota · Reina · Rey | Mazo | Descarte | Base de picas | Columna 5 |  |
+| fi | Pasianssi | Pata 7 · Hertta 7 · Ruutu 7 · Risti 7 | ässä · jätkä · rouva · kuningas | Nostopakka | Avopakka | Peruspino, pata | Sarake 5 | Pile names: native check. |
+| fr | Solitaire | 7 de pique · 7 de cœur · 7 de carreau · 7 de trèfle | As · Valet · Dame · Roi | Pioche | Défausse | Base de pique | Colonne 5 |  |
+| he | סוליטר | 7 עלה · 7 לב · 7 יהלום · 7 תלתן | אס · נסיך · מלכת · מלך | קופה | קלפים פתוחים | בסיס עלה | טור 5 | מלכת is the construct form that stands before a suit. |
+| hi | सॉलिटेयर | हुकुम 7 · पान 7 · ईंट 7 · चिड़ी 7 | का इक्का · का गुलाम · की बेगम · का बादशाह | गड्डी | खुले पत्ते | हुकुम की नींव | कॉलम 5 | The rank strings carry their particle (की बेगम); native check. |
+| hu | Pasziánsz | Pikk 7 · Kőr 7 · Káró 7 · Treff 7 | ász · bubi · dáma · király | Húzópakli | Dobópakli | Gyűjtőpakli, pikk | 5. oszlop | Pile names: native check. |
+| hy | Կոսինկա | Ղառ 7 · Սիրտ 7 · Քյափ 7 · Խաչ 7 | տուզ · վալետ · աղջիկ · թագավոր | Կապուկ | Բացված քարտեր | Ղառ՝ հիմք | Սյունակ 5 | Title and suit names: native check. |
+| id | Solitaire | 7 sekop · 7 hati · 7 wajik · 7 keriting | As · Jack · Ratu · Raja | Tumpukan kartu | Kartu terbuka | Fondasi sekop | Kolom 5 |  |
+| it | Solitario | 7 di picche · 7 di cuori · 7 di quadri · 7 di fiori | Asso · Fante · Donna · Re | Mazzo | Scarti | Base di picche | Colonna 5 |  |
+| ja | ソリティア | スペードの7 · ハートの7 · ダイヤの7 · クラブの7 | エース · ジャック · クイーン · キング | 山札 | めくり札 | スペードの組札 | 5列目 |  |
+| ka | კოსინკა | ყვავის 7 · გულის 7 · აგურის 7 · ჯვრის 7 | ტუზი · ვალეტი · ქალი · მეფე | დასტა | გახსნილი კარტი | ყვავის საფუძველი | სვეტი 5 | Title: native check. |
+| kk | Косынка | Қарға 7 · Жүрек 7 · Кірпіш 7 · Шытыр 7 | тұз · валет · дама · король | Колода | Ашылған карталар | Қарға негізі | 5-баған | Suit names: native check. |
+| ko | 솔리테어 | 스페이드 7 · 하트 7 · 다이아몬드 7 · 클로버 7 | 에이스 · 잭 · 퀸 · 킹 | 카드 더미 | 펼친 카드 | 스페이드 완성 더미 | 5열 | Pile names: native check. |
+| ky | Косынка | Карга 7 · Жүрөк 7 · Кирпич 7 · Чырым 7 | туз · валет · дама · король | Колода | Ачылган карталар | Карга негизи | 5-мамыча | Suit names: native check. |
+| nb | Kabal | Spar 7 · Hjerter 7 · Ruter 7 · Kløver 7 | ess · knekt · dame · konge | Trekkbunke | Snudde kort | Grunnbunke spar | Kolonne 5 |  |
+| nl | Patience | Schoppen 7 · Harten 7 · Ruiten 7 · Klaveren 7 | aas · boer · vrouw · heer | Trekstapel | Aflegstapel | Eindstapel schoppen | Kolom 5 |  |
+| pl | Pasjans | 7 pik · 7 kier · 7 karo · 7 trefl | As · Walet · Dama · Król | Talia | Karty odkryte | Stos bazowy pik | Kolumna 5 |  |
+| pt | Paciência | 7 de espadas · 7 de copas · 7 de ouros · 7 de paus | Ás · Valete · Dama · Rei | Monte | Descarte | Base de espadas | Coluna 5 |  |
+| ro | Solitaire | 7 de pică · 7 de cupă · 7 de caro · 7 de treflă | As · Valet · Damă · Popă | Pachet | Cărți întoarse | Bază de pică | Coloana 5 | Pile names: native check. |
+| ru | Косынка | 7 пик · 7 червей · 7 бубен · 7 треф | Туз · Валет · Дама · Король | Колода | Сброс | База пик | Столбец 5 |  |
+| sv | Harpan | Spader 7 · Hjärter 7 · Ruter 7 · Klöver 7 | ess · knekt · dam · kung | Talong | Vända kort | Målhög spader | Kolumn 5 | Harpan is the Swedish name of Klondike; Patiens is the whole family. |
+| tg | Косинка | 7 қарға · 7 дил · 7 хишт · 7 чиллик | Тузи · Валети · Дамаи · Шоҳи | Даста | Кортҳои кушода | Асоси қарға | Сутуни 5 | The rank strings carry the izafet ending. Suit names: native check. |
+| th | โซลิแทร์ | 7 โพดำ · 7 โพแดง · 7 ข้าวหลามตัด · 7 ดอกจิก | เอซ · แจ็ค · แหม่ม · คิง | กองจั่ว | กองไพ่หงาย | กองฐานโพดำ | คอลัมน์ 5 | Pile names: native check. |
+| tk | Kosynka | Garga 7 · Ýürek 7 · Kerpiç 7 · Haç 7 | tuzy · walety · damasy · koroly | Toplum | Açylan kartlar | Garga esasy | 5-nji sütün | The rank strings carry the possessive suffix. Suit names: native check. |
+| tr | Solitaire | Maça 7 · Kupa 7 · Karo 7 · Sinek 7 | ası · valesi · kızı · papazı | Deste | Açılan kartlar | Maça temeli | 5. sütun | The rank strings carry the possessive suffix (Kupa kızı). |
+| uk | Косинка | 7 пік · 7 чирв · 7 бубн · 7 треф | Туз · Валет · Дама · Король | Колода | Скид | База пік | Стовпець 5 | Genitive forms (пік, чирв, бубн, треф) follow the dictionary; “бубн” sounds rare: native check. |
+| uz | Kosinka | Qarg‘a 7 · Toppon 7 · G‘isht 7 · Chillak 7 | tuzi · valeti · damasi · qiroli | Dasta | Ochilgan kartalar | Qarg‘a asosi | 5-ustun | The rank strings carry the possessive suffix. Suit names: native check. |
+| vi | Solitaire | 7 bích · 7 cơ · 7 rô · 7 chuồn | Át · Bồi · Đầm · Già | Chồng bài rút | Bài đã lật | Ô đích bích | Cột 5 | Pile names: native check. |
+| zh | 纸牌接龙 | 黑桃7 · 红桃7 · 方块7 · 梅花7 | A · J · Q · K | 牌库 | 翻开的牌 | 黑桃基础堆 | 第5列 | Simplified Chinese; a traditional store listing says 接龍. |
+
+Checked without a native speaker, no open terms: da, de, es, fr, he, id, it, ja, nb, nl, pl, pt, ru, sv, tr, zh.
+Solitaire terms that need a native speaker: ar, az, be, bn, el, fi, hi, hu, hy, ka, kk, ko, ky, ro, tg, th, tk, uk, uz, vi.
 
 ## Locales that need a native speaker
 
