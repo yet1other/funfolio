@@ -143,6 +143,8 @@ export function Toolbar(props: Props) {
               <SelectItem value="android-7">{DEVICE_LABEL["android-7"]}</SelectItem>
               <SelectItem value="android-10">{DEVICE_LABEL["android-10"]}</SelectItem>
               <SelectItem value="android-fold">{DEVICE_LABEL["android-fold"]}</SelectItem>
+              <SelectItem value="android-fold-outer">{DEVICE_LABEL["android-fold-outer"]}</SelectItem>
+              <SelectItem value="android-fold-square">{DEVICE_LABEL["android-fold-square"]}</SelectItem>
               <SelectItem value="feature-graphic">{DEVICE_LABEL["feature-graphic"]}</SelectItem>
             </>
           )}

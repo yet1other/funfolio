@@ -19,9 +19,12 @@ export const CANVAS: Record<Device, { w: number; h: number; wL?: number; hL?: nu
   android:       { w: 1080, h: 1920 },
   "android-7":   { w: 1200, h: 1920, wL: 1920, hL: 1200 },
   "android-10":  { w: 1600, h: 2560, wL: 2560, hL: 1600 },
-  // Google Play foldable, inner display, 4:3 landscape (games need one 4:3
-  // or 3:4 inner-display screenshot; each side 960 to 3840 px).
+  // Google Play foldable screenshots, one canvas per required format (3 to 8
+  // images in all, each side 960 to 3840 px): the wide inner display (4:3), the
+  // folded outer display (10:16) and the square inner display (1:1).
   "android-fold": { w: 2400, h: 1800 },
+  "android-fold-outer": { w: 1200, h: 1920 },
+  "android-fold-square": { w: 2160, h: 2160 },
   "feature-graphic": { w: 1024, h: 500 },
 };
 
@@ -55,6 +58,8 @@ export const EXPORT_SIZES: Record<Device, ExportSize[]> = {
   "android-7":   [{ label: '7" Portrait',    w: 1200, h: 1920 }],
   "android-10":  [{ label: '10" Portrait',   w: 1600, h: 2560 }],
   "android-fold": [{ label: "Foldable inner 4:3", w: 2400, h: 1800 }],
+  "android-fold-outer": [{ label: "Foldable outer 10:16", w: 1200, h: 1920 }],
+  "android-fold-square": [{ label: "Foldable inner 1:1", w: 2160, h: 2160 }],
   "feature-graphic": [{ label: "Feature Graphic", w: 1024, h: 500 }],
 };
 
@@ -249,7 +254,9 @@ export const DEVICE_LABEL: Record<Device, string> = {
   android: "Android Phone",
   "android-7": 'Android 7" Tablet',
   "android-10": 'Android 10" Tablet',
-  "android-fold": "Android foldable (inner)",
+  "android-fold": "Android foldable inner 4:3",
+  "android-fold-outer": "Android foldable outer 10:16",
+  "android-fold-square": "Android foldable inner 1:1",
   "feature-graphic": "Feature Graphic",
 };
 

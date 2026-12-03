@@ -12,6 +12,8 @@ export type Device =
   | "android-7"
   | "android-10"
   | "android-fold"
+  | "android-fold-outer"
+  | "android-fold-square"
   | "feature-graphic";
 
 export type Orientation = "portrait" | "landscape";
@@ -27,7 +29,7 @@ export type SlideLayout =
   | "three-devices"    // three layered devices in a collection mosaic
   | "no-device"        // big headline + decorative blob, no device
   | "split-landscape"  // landscape tablets only: caption left + device right
-  | "folded-open"      // iPhone Duo only: closed + open pair at equal height
+  | "folded-open"      // foldables only: closed + open pair at equal height
   | "store-header"     // App Store creative: product page header asset
   | "search-results"   // App Store creative: search results asset
   | "feature-graphic"   // 1024×500 banner with icon + name + tagline

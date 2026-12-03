@@ -82,7 +82,7 @@ class ExportVerifierTest(unittest.TestCase):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             self.make_inventory(root)
-            self.assertEqual(len(verify_exports(root)), 59)
+            self.assertEqual(len(verify_exports(root)), 67)
 
     def test_contact_sheet_uses_primary_decks_only(self):
         with TemporaryDirectory() as temp:

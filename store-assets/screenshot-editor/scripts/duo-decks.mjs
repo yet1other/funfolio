@@ -4,7 +4,9 @@ const labels = localizedLabels();
 const headlines = localizedHeadlines();
 const outer = (shot) => `/screenshots/apple/duo-outer/en/${shot}`;
 const inner = (shot) => `/screenshots/apple/duo-inner-landscape/en/${shot}`;
-const fold = (shot) => `/screenshots/android/fold/en/${shot}`;
+const foldInner = (shot) => `/screenshots/android/fold-inner/en/${shot}`;
+const foldOuter = (shot) => `/screenshots/android/fold-outer/en/${shot}`;
+const foldSquare = (shot) => `/screenshots/android/fold-square/en/${shot}`;
 const same = (value) => Object.fromEntries(Object.keys(COPY).map((locale) => [locale, value]));
 
 // iPhone Duo decks, in the caption-top-bleed layout of the phone deck (portrait
@@ -42,24 +44,28 @@ export function buildDuoDecks() {
   };
 }
 
-// Google Play foldable, inner display, 4:3 landscape canvas: book posture
-// (vertical hinge, two panes), tabletop posture (half-open horizontal hinge,
-// board on top) and a table game in the landscape fit rule.
+// Google Play foldable screenshots: the iPhone Duo decks with Android captures,
+// in the three formats Play requires of games. Play takes at most eight images
+// per listing, so the square deck has no folded-open slide.
 export function buildFoldableDeck() {
+  const duo = buildDuoDecks();
+  const deck = (slides, prefix, shots) =>
+    slides.map((slide, index) => ({ ...slide, id: slide.id.replace(/^duo-(outer|inner)/, prefix), ...shots[index] }));
   return {
-    "android-fold": [
-      { id: "fold-01-book", layout: "caption-top-bleed", exportName: "split-landscape", label: same("2048"), headline: localizedField("foldBook"), screenshot: fold("02-2048-book.png") },
-      {
-        id: "fold-02-tabletop",
-        layout: "caption-top-bleed",
-        exportName: "split-landscape",
-        label: same("BLOCK BLAST"),
-        headline: localizedField("foldTable"),
-        screenshot: fold("04-blockblast-tabletop.png"),
-        deviceOrientation: "portrait",
-      },
-      { id: "fold-03-table", layout: "caption-top-bleed", exportName: "split-landscape", label: labels[2], headline: headlines[2], screenshot: fold("05-backgammon-two-players.png") },
-    ],
+    "android-fold": deck(duo["duo-inner-landscape"], "fold-inner", [
+      { screenshot: foldInner("01-backgammon.png") },
+      { screenshot: foldInner("02-chess-levels.png") },
+      { screenshot: foldInner("03-chess.png"), screenshotSecondary: foldOuter("01-catalog.png") },
+    ]),
+    "android-fold-outer": deck(duo["duo-outer"], "fold-outer", [
+      { screenshot: foldOuter("01-catalog.png") },
+      { screenshot: foldOuter("02-backgammon.png") },
+      { screenshot: foldOuter("01-catalog.png"), screenshotSecondary: foldInner("03-chess.png") },
+    ]),
+    "android-fold-square": deck(duo["duo-inner-landscape"].slice(0, 2), "fold-square", [
+      { screenshot: foldSquare("01-backgammon.png") },
+      { screenshot: foldSquare("02-chess-levels.png") },
+    ]),
   };
 }
 

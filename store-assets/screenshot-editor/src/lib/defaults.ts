@@ -185,6 +185,8 @@ export const DEFAULT_PROJECT: ProjectState = {
     "android-7": tabletStarter("7"),
     "android-10": tabletStarter("10"),
     "android-fold": [],
+    "android-fold-outer": [],
+    "android-fold-square": [],
     "feature-graphic": fgStarter(),
   },
 };

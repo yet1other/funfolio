@@ -40,6 +40,8 @@ import {
   DuoOuter,
   DuoOuterLandscape,
   FoldableOpen,
+  FoldableOuter,
+  FoldableSquare,
   FoldableTabletop,
   IPad,
   Phone,
@@ -81,7 +83,9 @@ function getFrameAspect(device: Device, orientation: Orientation) {
     case "duo-inner-landscape": return DUO_BEZELS["duo-inner-landscape"].aspect;
     case "android-7":
     case "android-10":  return orientation === "landscape" ? 8 / 5 : 5 / 8;
-    case "android-fold": return foldableAspect(false);
+    case "android-fold": return foldableAspect("inner");
+    case "android-fold-outer": return foldableAspect("outer");
+    case "android-fold-square": return foldableAspect("square");
     default:            return 1;
   }
 }
@@ -99,6 +103,8 @@ function getSecondaryFrameFor(device: Device, slide: Slide): {
   if (device === "duo-outer") return { Comp: DuoInnerLandscape, aspect: DUO_BEZELS["duo-inner-landscape"].aspect };
   if (device === "duo-inner") return { Comp: DuoOuter, aspect: DUO_BEZELS["duo-outer-portrait"].aspect };
   if (device === "duo-inner-landscape") return { Comp: DuoOuter, aspect: DUO_BEZELS["duo-outer-portrait"].aspect };
+  if (device === "android-fold-outer") return { Comp: FoldableOpen, aspect: foldableAspect("inner") };
+  if (device === "android-fold") return { Comp: FoldableOuter, aspect: foldableAspect("outer") };
   return null;
 }
 
@@ -124,8 +130,13 @@ export function getFrameForDevice(device: Device, orientation: Orientation): {
     return { Comp: DuoInnerLandscape, widthFn: frameFitW(aspect, 0.62, 0.86), smallWidthFn: frameFitW(aspect, 0.46, 0.7) };
   }
   if (device === "android-fold") {
-    const aspect = foldableAspect(false);
+    const aspect = foldableAspect("inner");
     return { Comp: FoldableOpen, widthFn: frameFitW(aspect, 0.56, 0.52), smallWidthFn: frameFitW(aspect, 0.46, 0.42) };
+  }
+  if (device === "android-fold-outer" || device === "android-fold-square") {
+    const outer = device === "android-fold-outer";
+    const aspect = foldableAspect(outer ? "outer" : "square");
+    return { Comp: outer ? FoldableOuter : FoldableSquare, widthFn: frameFitW(aspect, 0.72, 0.84), smallWidthFn: frameFitW(aspect, 0.52, 0.62) };
   }
   switch (device) {
     case "iphone":
@@ -846,7 +857,7 @@ function getSlideGeometry(
   const base = getFrameForDevice(device, orientation);
   const tabletop = device === "android-fold" && slide.deviceOrientation === "portrait";
   const Frame = tabletop ? FoldableTabletop : base.Comp;
-  const frameAspect = tabletop ? foldableAspect(true) : getFrameAspect(device, orientation);
+  const frameAspect = tabletop ? foldableAspect("inner", true) : getFrameAspect(device, orientation);
   const widthFn = tabletop ? frameFitW(frameAspect, 0.72, 0.5) : base.widthFn;
   const smallWidthFn = tabletop ? frameFitW(frameAspect, 0.5, 0.4) : base.smallWidthFn;
   const secondary = getSecondaryFrameFor(device, slide);

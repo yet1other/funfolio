@@ -424,22 +424,33 @@ export function BezelShell({
 // display: on the outer deck it is the open inner display, and on the inner
 // deck it is the closed outer display. slide-canvas picks the frame.
 
-// Android foldable, open inner display. An original flat frame (no maker
-// artwork, so no licence question): a NearBlack bezel of even width around the
-// 2208 x 1840 inner display of the Android Studio resizable foldable profile,
-// no shadow, as Pressed Paper allows no heavy shadows.
-export const FOLDABLE_SCREEN = { w: 2208, h: 1840, bezel: 56, radius: 64 };
+// Android foldable displays. An original flat frame (no maker artwork, so no
+// licence question): a NearBlack bezel of even width around the display, no
+// shadow, as Pressed Paper allows no heavy shadows. Sizes are the captures'.
+export const FOLDABLE_SCREENS = {
+  inner: { w: 2400, h: 1800, bezel: 56, radius: 64 },
+  outer: { w: 1200, h: 1920, bezel: 44, radius: 60 },
+  square: { w: 2152, h: 2152, bezel: 56, radius: 64 },
+};
+type FoldableDisplay = keyof typeof FOLDABLE_SCREENS;
 
-export function foldableAspect(portrait: boolean) {
-  const { w, h, bezel } = FOLDABLE_SCREEN;
+export function foldableAspect(display: FoldableDisplay, portrait = false) {
+  const { w, h, bezel } = FOLDABLE_SCREENS[display];
   const fw = (portrait ? h : w) + bezel * 2;
   const fh = (portrait ? w : h) + bezel * 2;
   return fw / fh;
 }
 
-function FoldableShell({ src, alt = "", style, hideEmpty, portrait }: FrameProps & { portrait: boolean }) {
+function FoldableShell({
+  src,
+  alt = "",
+  style,
+  hideEmpty,
+  display,
+  portrait = false,
+}: FrameProps & { display: FoldableDisplay; portrait?: boolean }) {
   const resolved = img(src);
-  const { w, h, bezel, radius } = FOLDABLE_SCREEN;
+  const { w, h, bezel, radius } = FOLDABLE_SCREENS[display];
   const fw = (portrait ? h : w) + bezel * 2;
   const fh = (portrait ? w : h) + bezel * 2;
   return (
@@ -480,9 +491,17 @@ function FoldableShell({ src, alt = "", style, hideEmpty, portrait }: FrameProps
 }
 
 export function FoldableOpen(props: FrameProps) {
-  return <FoldableShell {...props} portrait={false} />;
+  return <FoldableShell {...props} display="inner" />;
 }
 
 export function FoldableTabletop(props: FrameProps) {
-  return <FoldableShell {...props} portrait />;
+  return <FoldableShell {...props} display="inner" portrait />;
+}
+
+export function FoldableOuter(props: FrameProps) {
+  return <FoldableShell {...props} display="outer" />;
+}
+
+export function FoldableSquare(props: FrameProps) {
+  return <FoldableShell {...props} display="square" />;
 }

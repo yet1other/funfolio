@@ -97,7 +97,7 @@ jobs:
           RENDER_SECONDS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["totalSeconds"])' "store-assets/ci-exports/${{ matrix.locale }}/manifest.json")
           echo "### ${{ matrix.locale }} screenshot timing" >> "$GITHUB_STEP_SUMMARY"
           echo "- Complete job: ${JOB_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Rendering 59 PNGs: ${RENDER_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Rendering 68 PNGs: ${RENDER_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload localized screenshot artifact
         uses: actions/upload-artifact@v4
@@ -115,6 +115,8 @@ jobs:
             store-assets/ci-exports/${{ matrix.locale }}/store-search/1920x1280
             store-assets/ci-exports/${{ matrix.locale }}/store-universal/5244x2950
             store-assets/ci-exports/${{ matrix.locale }}/android-fold/2400x1800
+            store-assets/ci-exports/${{ matrix.locale }}/android-fold-outer/1200x1920
+            store-assets/ci-exports/${{ matrix.locale }}/android-fold-square/2160x2160
             store-assets/ci-exports/${{ matrix.locale }}/feature-graphic/1024x500
           if-no-files-found: error
           retention-days: 14

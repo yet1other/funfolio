@@ -9,9 +9,9 @@ import {
   validateRequest,
 } from "./export-contract.mjs";
 
-test("one complete locale produces sixty-three store images", () => {
+test("one complete locale produces sixty-eight store images", () => {
   const units = buildExportUnits("ka");
-  assert.equal(units.length, 63);
+  assert.equal(units.length, 68);
   assert.equal(units.filter((unit) => unit.device === "iphone").length, 28);
   assert.equal(units.filter((unit) => unit.device === "ipad").length, 14);
   assert.equal(units.filter((unit) => unit.device === "android").length, 7);
@@ -20,6 +20,8 @@ test("one complete locale produces sixty-three store images", () => {
   assert.equal(units.filter((unit) => unit.device === "duo-inner-landscape").length, 3);
   assert.equal(units.filter((unit) => unit.device === "store-universal").length, 1);
   assert.equal(units.filter((unit) => unit.device === "android-fold").length, 3);
+  assert.equal(units.filter((unit) => unit.device === "android-fold-outer").length, 3);
+  assert.equal(units.filter((unit) => unit.device === "android-fold-square").length, 2);
   assert.equal(units.filter((unit) => unit.device === "store-header").length, 1);
   assert.equal(units.filter((unit) => unit.device === "store-search").length, 2);
   assert.equal(units.filter((unit) => unit.device === "feature-graphic").length, 1);
@@ -62,6 +64,8 @@ test("command arguments have deterministic defaults", () => {
       "store-search",
       "store-universal",
       "android-fold",
+      "android-fold-outer",
+      "android-fold-square",
       "feature-graphic",
     ],
   });
@@ -78,6 +82,9 @@ test("manual CI workflow publishes complete all-locale store drafts", () => {
   assert.match(workflow, /ipad\/2064x2752/);
   assert.match(workflow, /android\/1080x1920/);
   assert.match(workflow, /feature-graphic\/1024x500/);
+  assert.match(workflow, /android-fold\/2400x1800/);
+  assert.match(workflow, /android-fold-outer\/1200x1920/);
+  assert.match(workflow, /android-fold-square\/2160x2160/);
   assert.doesNotMatch(workflow, /path:\s*store-assets\/ci-exports\/\$\{\{ matrix\.locale \}\}\s*$/m);
   assert.match(workflow, /publish-play-draft:/);
   assert.match(workflow, /needs: \[prepare, render\]/);

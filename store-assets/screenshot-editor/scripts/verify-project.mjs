@@ -65,7 +65,7 @@ assert(Array.isArray(feature) && feature.length === 1, "feature graphic deck mus
 assert(feature[0].layout === "feature-graphic", "feature graphic layout is required");
 assert(feature[0].headline.en === "Eight relaxing games. One app, offline.", "feature graphic copy is wrong");
 
-const captureDecks = [...imageDecks, "duo-outer", "duo-inner-landscape", "android-fold"];
+const captureDecks = [...imageDecks, "duo-outer", "duo-inner-landscape", "android-fold", "android-fold-outer", "android-fold-square"];
 const referenced = new Set();
 for (const device of captureDecks) {
   for (const slide of state.slidesByDevice[device]) {

@@ -48,7 +48,7 @@ const androidPhone = frames.slice(
   frames.indexOf("export function AndroidTabletP"),
 );
 assert(androidPhone.includes('data-device-shell="camera-free"'), "Android phone shell must be camera-free");
-const foldable = frames.slice(frames.indexOf("export const FOLDABLE_SCREEN"));
+const foldable = frames.slice(frames.indexOf("export const FOLDABLE_SCREENS"));
 assert(foldable && !/boxShadow|gradient/.test(foldable), "the foldable frame must be flat");
 
 // Creatives carry no screenshots (Apple overlays its own text).
@@ -62,9 +62,10 @@ for (const device of ["store-header", "store-universal", "store-search"]) {
 // caption-top-bleed layout on paper; slot 7 is one screen split down the
 // middle, light on the left and dark on the right. The layout, not per-slide
 // transforms, places every element.
-for (const device of ["iphone", "ipad", "android", "duo-outer", "duo-inner-landscape", "android-fold"]) {
+for (const device of ["iphone", "ipad", "android", "duo-outer", "duo-inner-landscape", "android-fold", "android-fold-outer", "android-fold-square"]) {
   const slides = state.slidesByDevice[device];
-  const story = device === "duo-outer" || device === "duo-inner-landscape" ? slides.slice(0, 2) : slides;
+  const foldable = device.startsWith("duo-") || device.startsWith("android-fold");
+  const story = foldable ? slides.slice(0, 2) : slides;
   assert(story.every((slide) => slide.layout === "caption-top-bleed"), `${device} slides must use the caption-top-bleed layout`);
   assert(story.every((slide) => slide.exportName), `${device} slides must keep their staged export names`);
   assert(slides.every((slide) => !slide.inverted), `${device} slides are all paper`);

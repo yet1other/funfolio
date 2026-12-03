@@ -20,6 +20,8 @@ const devices = new Set<Device>([
   "store-search",
   "store-universal",
   "android-fold",
+  "android-fold-outer",
+  "android-fold-square",
   "feature-graphic",
 ]);
 

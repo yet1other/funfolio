@@ -12,6 +12,8 @@ export const SUPPORTED_DEVICES = [
   "store-search",
   "store-universal",
   "android-fold",
+  "android-fold-outer",
+  "android-fold-square",
   "feature-graphic",
 ];
 
@@ -31,6 +33,8 @@ const SIZES = {
   "store-search": [[3840, 2560], [1920, 1280]],
   "store-universal": [[5244, 2950]],
   "android-fold": [[2400, 1800]],
+  "android-fold-outer": [[1200, 1920]],
+  "android-fold-square": [[2160, 2160]],
   "feature-graphic": [[1024, 500]],
 };
 

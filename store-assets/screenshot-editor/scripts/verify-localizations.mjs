@@ -83,9 +83,9 @@ for (const locale of expectedLocales) {
   );
 }
 
-for (const device of ["duo-outer", "duo-inner-landscape", "android-fold"]) {
+for (const [device, count] of [["duo-outer", 3], ["duo-inner-landscape", 3], ["android-fold", 3], ["android-fold-outer", 3], ["android-fold-square", 2]]) {
   const slides = project.slidesByDevice[device];
-  assert(Array.isArray(slides) && slides.length === 3, `${device} must contain three slides`);
+  assert(Array.isArray(slides) && slides.length === count, `${device} must contain ${count} slides`);
   for (const [index, slide] of slides.entries()) {
     for (const locale of expectedLocales) {
       assert(

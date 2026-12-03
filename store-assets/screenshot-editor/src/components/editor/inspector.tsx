@@ -73,14 +73,14 @@ export function Inspector({
   onSelectElement,
 }: Props) {
   const isFeatureGraphic = device === "feature-graphic" || slide.layout === "feature-graphic";
-  const isDuoPortrait = device === "duo-outer" || device === "duo-inner" || device === "duo-inner-landscape";
+  const isFoldable = ["duo-outer", "duo-inner", "duo-inner-landscape", "android-fold", "android-fold-outer"].includes(device);
   const isCreative = isCreativeDevice(device);
   const isNoDevice = slide.layout === "no-device";
   const layoutValue = device === "feature-graphic" ? "feature-graphic" : slide.layout;
   const layoutOptions = Object.entries(LAYOUT_LABEL).filter(([layout]) => {
     if (device === "feature-graphic") return layout === "feature-graphic";
     if (isCreative) return true; // single fixed layout, populated below
-    if (!isDuoPortrait && layout === "folded-open") return false;
+    if (!isFoldable && layout === "folded-open") return false;
     return (
       layout !== "feature-graphic" &&
       layout !== "store-header" &&

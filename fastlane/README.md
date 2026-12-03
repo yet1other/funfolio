@@ -54,6 +54,14 @@ and 34 feature graphics. Fastlane uploads the listing with
 `changes_not_sent_for_review: true`; it uploads no APK or AAB and changes no
 release track.
 
+Each locale artifact also holds eight Google Play foldable screenshots:
+`android-fold/2400x1800` (three), `android-fold-outer/1200x1920` (three) and
+`android-fold-square/2160x2160` (two). Google Play requires them of games from
+April 2027, but neither the Android Publisher API nor fastlane `supply` has an
+image type for them (December 2026), so they are uploaded by hand in Play
+Console. When `supply` gains the type, stage these folders in
+`tools/store_screenshots/play_listing.py`.
+
 App Store Connect stages 28 supported metadata packages, seven iPhone and seven
 iPad screenshots per locale, and six iPhone Duo screenshots per locale (three
 for the outer display, 1398 × 2034, then three for the open inner display,
