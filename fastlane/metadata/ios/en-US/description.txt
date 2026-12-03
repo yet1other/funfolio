@@ -11,6 +11,7 @@ PLAY YOUR WAY
 • Checkers: Russian draughts on the 8 × 8 board
 • Backgammon: roll the dice and race your checkers home
 • Dominoes: the Draw game to 100 points
+• Solitaire: Klondike, and every deal can be won
 
 Chess, Checkers, Backgammon and Dominoes each have five AI levels, from Novice to Expert. Chess, Checkers and Backgammon also have a two-player mode on one device.
 
