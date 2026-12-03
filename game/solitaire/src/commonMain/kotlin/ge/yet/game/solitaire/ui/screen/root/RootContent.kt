@@ -1,39 +1,53 @@
 package ge.yet.game.solitaire.ui.screen.root
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.app.common.decompose.firstInstanceOf
+import com.arkivanov.decompose.extensions.compose.stack.Children
+import com.arkivanov.decompose.extensions.compose.stack.animation.fade
+import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import dev.icerock.moko.resources.compose.stringResource
 import ge.yet.game.solitaire.component.root.RootComponent
-import ge.yet.game.solitaire.domain.model.DrawMode
-import ge.yet.game.solitaire.generated.resources.MR
-import ge.yet.game.solitaire.generated.resources.solitaire_draw_1
-import ge.yet.game.solitaire.generated.resources.solitaire_draw_3
-import ge.yet.game.solitaire.ui.placeholder.SolitairePlaceholderResult
-import ge.yet.game.solitaire.ui.placeholder.SolitairePlaceholderScreen
+import ge.yet.game.solitaire.ui.common.modeText
+import ge.yet.game.solitaire.ui.screen.game.SolitaireScreen
+import ge.yet.game.solitaire.ui.screen.result.SolitaireResultContent
+import ge.yet.game.solitaire.ui.table.rememberSolitaireColors
 
-/** Stage 4 shows the placeholder screen; stage 5 replaces this body with the table design. */
+/**
+ * The table is always drawn from the Game child kept at the bottom of the stack; the result
+ * panel fades in over it, with the actions faded out and the table still.
+ */
 @Composable
 internal fun RootContent(component: RootComponent, modifier: Modifier = Modifier) {
     val stack by component.stack.subscribeAsState()
     val game = stack.firstInstanceOf<RootComponent.Child.Game>()?.component
     Box(modifier) {
-        when (val active = stack.active.instance) {
-            is RootComponent.Child.Game -> if (game != null) SolitairePlaceholderScreen(game, Modifier.fillMaxSize())
-            is RootComponent.Child.Result -> SolitairePlaceholderResult(active.component, Modifier.fillMaxSize())
+        if (game != null) SolitaireScreen(game, Modifier.fillMaxSize(), chromeVisible = stack.active.instance is RootComponent.Child.Game)
+        Children(stack = component.stack, modifier = Modifier.fillMaxSize(), animation = stackAnimation(fade())) { child ->
+            when (val instance = child.instance) {
+                is RootComponent.Child.Game -> Unit
+                is RootComponent.Child.Result -> SolitaireResultContent(instance.component, Modifier.fillMaxSize())
+            }
         }
     }
 }
 
 internal const val TopBarLabelTag = "solitaire_top_bar_label"
 
-/** The host toolbar's centre tab: the deal's draw mode, "Draw 1" or "Draw 3". */
+/** The host toolbar's centre tab, the only place the draw mode shows. */
 @Composable
 internal fun RootTopBarContent(component: RootComponent) {
     val stack by component.stack.subscribeAsState()
@@ -41,9 +55,16 @@ internal fun RootTopBarContent(component: RootComponent) {
     val state by game.model.subscribeAsState()
     val mode = state.mode ?: return
     if (state.loading || state.preview) return
-    Text(text = modeTabText(mode), maxLines = 1, modifier = Modifier.testTag(TopBarLabelTag))
+    val colors = rememberSolitaireColors()
+    Text(
+        text = modeText(mode),
+        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
+        color = colors.text,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier
+            .testTag(TopBarLabelTag)
+            .background(colors.chip, RoundedCornerShape(8.dp))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+    )
 }
-
-@Composable
-internal fun modeTabText(mode: DrawMode): String =
-    stringResource(if (mode == DrawMode.DRAW_1) MR.strings.solitaire_draw_1 else MR.strings.solitaire_draw_3)
