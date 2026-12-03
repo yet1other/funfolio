@@ -58,6 +58,7 @@ import androidx.compose.runtime.withFrameMillis
 import ge.yet.game.uikit.game.themedPieceColor
 import ge.yet.game.uikit.theme.LocalFunfolioColors
 import ge.yet.game.uikit.motion.rememberReducedMotion
+import ge.yet.game.uikit.adaptive.AdaptiveGameLayoutPolicy
 import ge.yet.game.uikit.adaptive.AdaptiveGamePane
 import ge.yet.game.uikit.adaptive.AdaptiveGameScaffold
 import ge.yet.game.uikit.adaptive.LocalAdaptiveGamePane
@@ -270,10 +271,11 @@ internal fun BlockBlastGameContent(
             .onGloballyPositioned { viewportOriginInWindow = it.positionInWindow() },
     ) {
         // The shared adaptive scaffold places the board and the tray: the tray
-        // sits under the board on phones and beside it, stacked vertically, in
-        // landscape, on tablets and on a book-posture foldable.
+        // sits under the board on phones and tablets and beside it, stacked
+        // vertically, in phone landscape and on a book-posture foldable.
         AdaptiveGameScaffold(
             modifier = Modifier.fillMaxSize(),
+            layoutPolicy = AdaptiveGameLayoutPolicy.ControlsBelow,
             primary = {
                 GameGrid(
                     grid = model.grid,

@@ -70,6 +70,9 @@ private const val SUPPORTING_MIN_DP = 280
 private const val SUPPORTING_MAX_DP = 360
 private const val COMPACT_HEIGHT_PRIMARY_MIN_DP = 240
 private const val HORIZONTAL_PADDING_DP = 32
+
+/** Wider than an open foldable (iPhone Duo: 951 dp), whose fold the board must not cross. */
+private const val CONTROLS_BELOW_MIN_WIDTH_DP = 1_000f
 private const val COMPACT_HEIGHT_SPACING_DP = 16
 private const val COMPACT_HEIGHT_TWO_PANE_MIN_WIDTH_DP =
     HORIZONTAL_PADDING_DP + COMPACT_HEIGHT_SPACING_DP +
@@ -77,6 +80,9 @@ private const val COMPACT_HEIGHT_TWO_PANE_MIN_WIDTH_DP =
 
 internal enum class AdaptiveGameArrangement {
     Vertical,
+
+    /** A landscape tablet with the controls under the board, as tall as their content. */
+    WideVertical,
     TwoPane,
     CompactHeightTwoPane,
 
@@ -123,7 +129,10 @@ val LocalAdaptiveGamePane = staticCompositionLocalOf { AdaptiveGamePane.Below }
 
 /** The pane relation of [arrangement]. */
 internal fun AdaptiveGameArrangement.pane(): AdaptiveGamePane = when (this) {
-    AdaptiveGameArrangement.Vertical, AdaptiveGameArrangement.Tabletop -> AdaptiveGamePane.Below
+    AdaptiveGameArrangement.Vertical,
+    AdaptiveGameArrangement.WideVertical,
+    AdaptiveGameArrangement.Tabletop,
+    -> AdaptiveGamePane.Below
     AdaptiveGameArrangement.TwoPane,
     AdaptiveGameArrangement.CompactHeightTwoPane,
     AdaptiveGameArrangement.HingeTwoPane,
@@ -133,6 +142,9 @@ internal fun AdaptiveGameArrangement.pane(): AdaptiveGamePane = when (this) {
 enum class AdaptiveGameLayoutPolicy {
     Adaptive,
     CenteredVertical,
+
+    /** [Adaptive], but a landscape tablet keeps the controls under the board. */
+    ControlsBelow,
 }
 
 internal data class AdaptiveGameMetrics(
@@ -205,6 +217,19 @@ internal fun adaptiveGameMetrics(
     )
 }
 
+/** The arrangement [policy] picks for a viewport [availableWidthDp] wide. */
+internal fun AdaptiveGameMetrics.arrangementFor(
+    policy: AdaptiveGameLayoutPolicy,
+    availableWidthDp: Float,
+): AdaptiveGameArrangement = when (policy) {
+    AdaptiveGameLayoutPolicy.Adaptive -> arrangement
+    AdaptiveGameLayoutPolicy.CenteredVertical -> AdaptiveGameArrangement.Vertical
+    AdaptiveGameLayoutPolicy.ControlsBelow -> {
+        val tablet = arrangement == AdaptiveGameArrangement.TwoPane && availableWidthDp >= CONTROLS_BELOW_MIN_WIDTH_DP
+        if (tablet) AdaptiveGameArrangement.WideVertical else arrangement
+    }
+}
+
 /** How long the window position must stay still before the scaffold adopts it. */
 internal const val HINGE_OFFSET_SETTLE_MILLIS = 150L
 
@@ -254,10 +279,13 @@ private fun Rect.overlapsOrTouches(other: Rect): Boolean =
 
 /**
  * The shared adaptive layout for every game: the board ([primary]) and its
- * controls ([header], [supporting]) in one of five arrangements.
+ * controls ([header], [supporting]) in one of six arrangements.
  *
  * - Vertical: board above controls (phones, flat-open foldables, portrait
  *   tablets).
+ * - WideVertical: the same on a landscape tablet, for a game that asks for it
+ *   ([AdaptiveGameLayoutPolicy.ControlsBelow]); the board takes the height the
+ *   controls leave.
  * - TwoPane: even 50/50 halves at expanded width in a landscape viewport, so
  *   the pane gap sits on the fold axis even when no hinge is reported (the
  *   iPhone Duo fallback).
@@ -386,10 +414,7 @@ fun AdaptiveGameScaffold(
             availableHeightDp = maxHeight.value,
             hinge = hinge,
         )
-        val arrangement = when (layoutPolicy) {
-            AdaptiveGameLayoutPolicy.Adaptive -> metrics.arrangement
-            AdaptiveGameLayoutPolicy.CenteredVertical -> AdaptiveGameArrangement.Vertical
-        }
+        val arrangement = metrics.arrangementFor(layoutPolicy, maxWidth.value)
         val primary = primaryInPane
         CompositionLocalProvider(LocalAdaptiveGamePane provides arrangement.pane()) {
         when (arrangement) {
@@ -397,6 +422,15 @@ fun AdaptiveGameScaffold(
                 metrics = metrics,
                 primaryWeight = verticalPrimaryWeight,
                 supportingWeight = verticalSupportingWeight,
+                header = movableHeader,
+                primary = primary,
+                supporting = movableSupporting,
+            )
+
+            AdaptiveGameArrangement.WideVertical -> VerticalGameLayout(
+                metrics = metrics,
+                primaryWeight = verticalPrimaryWeight,
+                supportingWeight = null,
                 header = movableHeader,
                 primary = primary,
                 supporting = movableSupporting,
@@ -547,11 +581,12 @@ private fun TabletopGameLayout(
     }
 }
 
+/** Board above controls. A null [supportingWeight] gives the controls only the height of their content. */
 @Composable
 private fun VerticalGameLayout(
     metrics: AdaptiveGameMetrics,
     primaryWeight: Float,
-    supportingWeight: Float,
+    supportingWeight: Float?,
     header: @Composable (Modifier) -> Unit,
     primary: @Composable (Modifier) -> Unit,
     supporting: @Composable (Modifier) -> Unit,
@@ -586,7 +621,7 @@ private fun VerticalGameLayout(
         }
         supporting(
             Modifier
-                .weight(supportingWeight)
+                .then(if (supportingWeight != null) Modifier.weight(supportingWeight) else Modifier)
                 .widthIn(max = metrics.primaryMaxDp.dp)
                 .fillMaxWidth(),
         )

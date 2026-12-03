@@ -104,6 +104,47 @@ class AdaptiveGameScaffoldTest {
     }
 
     @Test
+    fun `controls below moves only a landscape tablet`() {
+        fun arrangement(width: Float, height: Float, hinge: AdaptiveHinge? = null) =
+            adaptiveGameMetrics(width, height, hinge).arrangementFor(AdaptiveGameLayoutPolicy.ControlsBelow, width)
+
+        assertEquals(AdaptiveGameArrangement.WideVertical, arrangement(1280f, 680f))
+        assertEquals(AdaptiveGameArrangement.WideVertical, arrangement(1080f, 700f))
+        assertEquals(AdaptiveGamePane.Below, AdaptiveGameArrangement.WideVertical.pane())
+        assertEquals(AdaptiveGameArrangement.Vertical, arrangement(800f, 1160f))
+        assertEquals(AdaptiveGameArrangement.CompactHeightTwoPane, arrangement(1000f, 400f))
+        // An open iPhone Duo reports no hinge: the board stays off its fold.
+        assertEquals(AdaptiveGameArrangement.TwoPane, arrangement(951f, 669f))
+        val book = AdaptiveHinge(left = 600f, top = 0f, right = 600f, bottom = 800f, isVertical = true)
+        assertEquals(AdaptiveGameArrangement.HingeTwoPane, arrangement(1200f, 800f, book))
+        val tabletop = AdaptiveHinge(left = 0f, top = 400f, right = 1200f, bottom = 400f, isVertical = false)
+        assertEquals(AdaptiveGameArrangement.Tabletop, arrangement(1200f, 800f, tabletop))
+        assertEquals(
+            AdaptiveGameArrangement.TwoPane,
+            adaptiveGameMetrics(1280f, 680f).arrangementFor(AdaptiveGameLayoutPolicy.Adaptive, 1280f),
+        )
+    }
+
+    @Test
+    fun `controls below gives a landscape tablet board the height the controls leave`() = runComposeUiTest {
+        setContent {
+            AdaptiveGameScaffold(
+                modifier = Modifier.requiredSize(width = 1280.dp, height = 680.dp),
+                supportingPaneModifier = Modifier.testTag("supporting_pane"),
+                layoutPolicy = AdaptiveGameLayoutPolicy.ControlsBelow,
+                primary = { Box(Modifier.fillMaxSize().testTag("primary_content")) },
+                supporting = { Box(Modifier.fillMaxWidth().height(180.dp)) },
+            )
+        }
+
+        val primary = onNodeWithTag("primary_content").fetchSemanticsNode().size
+        val supporting = onNodeWithTag("supporting_pane").fetchSemanticsNode().size
+        assertEquals(with(density) { 500.dp.toPx() }, primary.height.toFloat(), absoluteTolerance = 1f)
+        assertEquals(primary.width, primary.height)
+        assertEquals(with(density) { 180.dp.toPx() }, supporting.height.toFloat(), absoluteTolerance = 1f)
+    }
+
+    @Test
     fun `portrait tablet centres the board over the controls`() = runComposeUiTest {
         setContent {
             AdaptiveGameScaffold(

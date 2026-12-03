@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -105,7 +104,9 @@ internal fun PieceTray(
         // present — combined with a start-aligned arrangement this turns
         // "neighbour placed" into a fixed-distance slide instead of a reflow.
         // Beside the board the tray stacks vertically with fixed-size slots.
-        val slotSize: Dp = if (vertical) VerticalTraySlot else maxWidth / SLOT_COUNT
+        val slotWidth: Dp = if (vertical) VerticalTraySlot else maxWidth / SLOT_COUNT
+        // A wide tray under a tablet's board keeps a phone's height and leaves the rest to the board.
+        val slotHeight: Dp = minOf(slotWidth, TraySlotMaxHeight)
 
         LookaheadScope {
             val slotsContent: @Composable () -> Unit = {
@@ -128,7 +129,7 @@ internal fun PieceTray(
                             dragEnabled = dragEnabled,
                             spatialMotionEnabled = spatialMotionEnabled,
                             modifier = Modifier
-                                .size(slotSize)
+                                .size(slotWidth, slotHeight)
                                 .then(
                                     if (spatialMotionEnabled) {
                                         Modifier.animateBounds(this@LookaheadScope)
@@ -209,7 +210,6 @@ private fun TraySlot(
     Box(
         modifier = modifier
             .padding(6.dp)
-            .aspectRatio(1f)
             // A restrained, non-overshooting entrance keeps tray refreshes
             // legible without competing with the grid for attention.
             .graphicsLayer {
@@ -251,6 +251,9 @@ private fun TraySlot(
 
 /** Slot size of the vertical tray beside the board. */
 private val VerticalTraySlot = 104.dp
+
+/** The tallest tray slot; wider slots are no longer square. A phone's slot is narrower than this. */
+private val TraySlotMaxHeight = 128.dp
 
 /* ────────────────────────────── Animation helpers ─────────────────────────── */
 
