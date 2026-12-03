@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d სვლა</item>
+        <item quantity="other">%1$d სვლა</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">დასტა, %1$d კარტი</item>
+        <item quantity="other">დასტა, %1$d კარტი</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d დახურული კარტი</item>
+        <item quantity="other">%1$s, %2$d დახურული კარტი</item>
+    </plural>
+</resources>

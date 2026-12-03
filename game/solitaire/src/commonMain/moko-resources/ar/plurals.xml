@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="zero">%1$d حركة</item>
+        <item quantity="one">حركة واحدة (%1$d)</item>
+        <item quantity="two">حركتان (%1$d)</item>
+        <item quantity="few">%1$d حركات</item>
+        <item quantity="many">%1$d حركة</item>
+        <item quantity="other">%1$d حركة</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="zero">رزمة السحب، %1$d ورقة</item>
+        <item quantity="one">رزمة السحب، ورقة واحدة (%1$d)</item>
+        <item quantity="two">رزمة السحب، ورقتان (%1$d)</item>
+        <item quantity="few">رزمة السحب، %1$d أوراق</item>
+        <item quantity="many">رزمة السحب، %1$d ورقة</item>
+        <item quantity="other">رزمة السحب، %1$d ورقة</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="zero">%1$s، %2$d ورقة مقلوبة</item>
+        <item quantity="one">%1$s، ورقة واحدة مقلوبة (%2$d)</item>
+        <item quantity="two">%1$s، ورقتان مقلوبتان (%2$d)</item>
+        <item quantity="few">%1$s، %2$d أوراق مقلوبة</item>
+        <item quantity="many">%1$s، %2$d ورقة مقلوبة</item>
+        <item quantity="other">%1$s، %2$d ورقة مقلوبة</item>
+    </plural>
+</resources>

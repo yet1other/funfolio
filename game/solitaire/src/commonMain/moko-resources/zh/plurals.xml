@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="other">%1$d步</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="other">牌库，%1$d张牌</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="other">%1$s，%2$d张背面朝上的牌</item>
+    </plural>
+</resources>

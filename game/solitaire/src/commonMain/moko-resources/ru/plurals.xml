@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d ход</item>
+        <item quantity="few">%1$d хода</item>
+        <item quantity="many">%1$d ходов</item>
+        <item quantity="other">%1$d хода</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Колода, %1$d карта</item>
+        <item quantity="few">Колода, %1$d карты</item>
+        <item quantity="many">Колода, %1$d карт</item>
+        <item quantity="other">Колода, %1$d карты</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d закрытая карта</item>
+        <item quantity="few">%1$s, %2$d закрытые карты</item>
+        <item quantity="many">%1$s, %2$d закрытых карт</item>
+        <item quantity="other">%1$s, %2$d закрытой карты</item>
+    </plural>
+</resources>

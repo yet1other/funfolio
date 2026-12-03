@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d жүріс</item>
+        <item quantity="other">%1$d жүріс</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Колода, %1$d карта</item>
+        <item quantity="other">Колода, %1$d карта</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d жабық карта</item>
+        <item quantity="other">%1$s, %2$d жабық карта</item>
+    </plural>
+</resources>

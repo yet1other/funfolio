@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$dটি চাল</item>
+        <item quantity="other">%1$dটি চাল</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">তাসের গাদা, %1$dটি তাস</item>
+        <item quantity="other">তাসের গাদা, %1$dটি তাস</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$dটি উল্টানো তাস</item>
+        <item quantity="other">%1$s, %2$dটি উল্টানো তাস</item>
+    </plural>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d κίνηση</item>
+        <item quantity="other">%1$d κινήσεις</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Τράπουλα, %1$d φύλλο</item>
+        <item quantity="other">Τράπουλα, %1$d φύλλα</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d κλειστό φύλλο</item>
+        <item quantity="other">%1$s, %2$d κλειστά φύλλα</item>
+    </plural>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d coup</item>
+        <item quantity="other">%1$d coups</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Pioche, %1$d carte</item>
+        <item quantity="other">Pioche, %1$d cartes</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d carte face cachée</item>
+        <item quantity="other">%1$s, %2$d cartes face cachée</item>
+    </plural>
+</resources>

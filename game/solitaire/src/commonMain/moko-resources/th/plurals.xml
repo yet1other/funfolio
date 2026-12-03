@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="other">%1$d ตา</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="other">กองจั่ว %1$d ใบ</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="other">%1$s ไพ่คว่ำ %2$d ใบ</item>
+    </plural>
+</resources>

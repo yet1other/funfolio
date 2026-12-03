@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="other">%1$d nước đi</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="other">Chồng bài rút, %1$d lá</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="other">%1$s, %2$d lá úp</item>
+    </plural>
+</resources>

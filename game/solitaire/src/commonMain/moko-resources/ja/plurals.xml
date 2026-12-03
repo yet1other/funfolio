@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="other">%1$d手</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="other">山札、%1$d枚</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="other">%1$s、裏向き%2$d枚</item>
+    </plural>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d drag</item>
+        <item quantity="other">%1$d drag</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Talong, %1$d kort</item>
+        <item quantity="other">Talong, %1$d kort</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d nedvänt kort</item>
+        <item quantity="other">%1$s, %2$d nedvända kort</item>
+    </plural>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d चाल</item>
+        <item quantity="other">%1$d चालें</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">गड्डी, %1$d पत्ता</item>
+        <item quantity="other">गड्डी, %1$d पत्ते</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d उल्टा पत्ता</item>
+        <item quantity="other">%1$s, %2$d उल्टे पत्ते</item>
+    </plural>
+</resources>

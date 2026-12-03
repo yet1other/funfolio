@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d zet</item>
+        <item quantity="other">%1$d zetten</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Trekstapel, %1$d kaart</item>
+        <item quantity="other">Trekstapel, %1$d kaarten</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d gesloten kaart</item>
+        <item quantity="other">%1$s, %2$d gesloten kaarten</item>
+    </plural>
+</resources>

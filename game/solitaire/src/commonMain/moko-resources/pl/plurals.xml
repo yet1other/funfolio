@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d ruch</item>
+        <item quantity="few">%1$d ruchy</item>
+        <item quantity="many">%1$d ruchów</item>
+        <item quantity="other">%1$d ruchu</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Talia, %1$d karta</item>
+        <item quantity="few">Talia, %1$d karty</item>
+        <item quantity="many">Talia, %1$d kart</item>
+        <item quantity="other">Talia, %1$d karty</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d zakryta karta</item>
+        <item quantity="few">%1$s, %2$d zakryte karty</item>
+        <item quantity="many">%1$s, %2$d zakrytych kart</item>
+        <item quantity="other">%1$s, %2$d zakrytej karty</item>
+    </plural>
+</resources>

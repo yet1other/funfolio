@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d mutare</item>
+        <item quantity="few">%1$d mutări</item>
+        <item quantity="other">%1$d de mutări</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Pachet, %1$d carte</item>
+        <item quantity="few">Pachet, %1$d cărți</item>
+        <item quantity="other">Pachet, %1$d de cărți</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d carte cu fața în jos</item>
+        <item quantity="few">%1$s, %2$d cărți cu fața în jos</item>
+        <item quantity="other">%1$s, %2$d de cărți cu fața în jos</item>
+    </plural>
+</resources>

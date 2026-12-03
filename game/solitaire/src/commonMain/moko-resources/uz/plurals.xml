@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d yurish</item>
+        <item quantity="other">%1$d yurish</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Dasta, %1$d karta</item>
+        <item quantity="other">Dasta, %1$d karta</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d yopiq karta</item>
+        <item quantity="other">%1$s, %2$d yopiq karta</item>
+    </plural>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d гашт</item>
+        <item quantity="other">%1$d гашт</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Даста, %1$d корт</item>
+        <item quantity="other">Даста, %1$d корт</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d корти пӯшида</item>
+        <item quantity="other">%1$s, %2$d корти пӯшида</item>
+    </plural>
+</resources>

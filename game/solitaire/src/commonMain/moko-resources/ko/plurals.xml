@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="other">이동 %1$d회</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="other">카드 더미, %1$d장</item>
+    </plural>
+    <plural name="solitaire_column_face_down">
+        <item quantity="other">%1$s, 뒷면 카드 %2$d장</item>
+    </plural>
+</resources>
