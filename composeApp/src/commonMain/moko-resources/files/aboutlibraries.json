@@ -3688,7 +3688,7 @@
                 "url": "https://github.com/vuonghy2442/lonelybot"
             },
             "licenses": [
-                "MIT"
+                "MIT-lonelybot"
             ],
             "funding": []
         },
@@ -4958,6 +4958,14 @@
             "internalHash": "MIT",
             "spdxId": "MIT",
             "hash": "MIT"
+        },
+        "MIT-lonelybot": {
+            "name": "MIT License",
+            "url": "https://github.com/vuonghy2442/lonelybot/blob/41023bcd7cd9ea90bfbe9540d0220289b564e3fb/LICENSE",
+            "content": "Copyright 2024 Hy Vuong\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+            "internalHash": "MIT-lonelybot",
+            "spdxId": "MIT",
+            "hash": "MIT-lonelybot"
         },
         "PCSDKToS": {
             "name": "Play Core Software Development Kit Terms of Service",

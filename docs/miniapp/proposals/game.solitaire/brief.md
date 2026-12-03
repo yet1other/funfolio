@@ -2,8 +2,8 @@
 
 **Date:** 2026-11-18
 **Phase:** Design proposal (canvas "Funfolio Table Games"); owner review pending
-**Shipping status:** NOT ALLOWLISTED
-**Next decision:** Where the shared card face lives (open question 1), and where the four-colour option lives (open question 2).
+**Shipping status:** Allowlisted by the owner on 2026-12-03
+**Next decision:** None; the open questions at the end are settled.
 
 The owner rules from Chess and Checkers apply here:
 - one full-screen table, stacked from the top;
@@ -36,7 +36,7 @@ Mock pixels are dp at the smallest supported viewport, 300 dp wide.
 
 No external research ran in this session. The rules come from the public sources under Rules. The card face is original:
 - the suit shapes are new paths drawn for this project, not a font;
-- the court cards use a fold emblem instead of portraits;
+- the court cards are twelve original double-ended figures;
 - the back is a Terracotta paper with a ruled inset.
 
 Nothing copies the look of a commercial solitaire product.
@@ -55,7 +55,7 @@ In a fanned tableau column each visible strip shows its notch, so the column's e
 - the Bicycle Cards rules page for Solitaire (Klondike);
 - the Wikipedia article "Klondike (solitaire)".
 
-**Solver help:** Solvitaire (github.com/thecharlesblake/Solvitaire), an exact solver for Klondike and other patience games. Its licence is reported as MIT; confirm its LICENSE file before porting. If it is not permissive, write an original depth-first solver (below). Do not read or port any GPL solver.
+**Solver:** a Kotlin port of lonelybot (github.com/vuonghy2442/lonelybot, MIT, commit `41023bcd7cd9ea90bfbe9540d0220289b564e3fb`), in `engine/lonelybot/` with its `LICENSE` and `NOTICE`. Solvitaire is GPL-2.0, so it was rejected and not read.
 
 **Deal:**
 - 52 cards, shuffled with a Fisher–Yates shuffle over a SplitMix64 PRNG implemented in the module, so a seed always gives the same deal.
@@ -89,16 +89,11 @@ In a fanned tableau column each visible strip shows its notch, so the column's e
 Undo restores the score exactly.
 
 **Only solvable deals:** the developer generates only deals that a solver can win. In practice:
-- A build-time Gradle task (`generateSolitaireDeals`) draws seeds, runs the solver for each mode, and keeps a seed only when the solver wins. It gives up on a seed after 2 000 000 nodes or 10 s.
+- A gated test (`SolitaireDealBankGenerator`) draws seeds, runs the solver for each mode, and keeps a seed only when the solver wins. It gives up on a seed after 2 000 000 nodes or 10 s.
 - It writes `data/SolitaireDealSeeds.kt`, 2 000 seeds for each mode.
-- The app deals only from these lists, picking the next unused seed in a shuffled order.
+- The app deals only from these lists, picking the next seed in the generator's (pseudo-random) order and wrapping after 2 000.
 - A `commonTest` re-solves 200 random seeds from each list.
 - A "Replay deal" uses the same seed.
-
-**Solver (if written):**
-- a depth-first search over moves in priority order (foundation, reveal, King to empty, other tableau, stock);
-- a transposition table on a 64-bit hash of the canonical state, with columns sorted;
-- no move straight back, and no stock cycle without progress.
 
 **Engine tests to write:**
 - the deal layout;
@@ -170,13 +165,13 @@ There are no opponents. The solver drives Hint and validates deals.
 | Part | Spec |
 |---|---|
 | Body | Ivory #FAF9F5 in both themes (the card is paper); corners `round(w × 0.11)` dp (4 at 37, 6 at 54); `NotchShape` chamfer `round(w × 0.16)` at the top end |
-| Outline | Light: 1 dp OliveGray, so the card holds 3:1 on WarmSand. Dark: none. |
-| Index | Rank in sans SemiBold `round(w × 0.32)` sp (12 at 37, 17 at 54) at x 3, y 2 dp; the suit glyph `round(w × 0.27)` dp (10 / 15) right after the rank, top 3 dp |
-| Full face (w ≥ 46 dp) | Indices in two corners: the bottom-end index is rotated 180°. |
-| Number cards, full face | The traditional pip layouts for 2–10, with pips `round(w × 0.18)` dp. They sit in a pip field from 32% to 68% of the width and 30% to 70% of the height, which stays clear of both indices. Pips in the lower half are rotated 180°. |
-| Aces, full face | One suit glyph `round(w × 0.5)` dp, centred at 50% / 50% inside a 1 dp suit-ink medallion ring 8 dp wider |
-| J / Q / K, full face | A court panel inset `round(w × 0.16)` from the sides and `round(h × 0.27)` from the top and bottom, so it clears both indices. It has a 1 dp outer frame and a 0.75 dp inner frame in suit ink, and a 5–6% wash of the suit ink. Inside: the suit glyph (`round(panel h × 0.26)`) at the top and again rotated 180° at the bottom, and 1 / 2 / 3 stacked chevron folds (1.6 dp strokes) across the middle: the fold emblem. |
-| Compact face (w < 46 dp) | Number cards and aces: one suit glyph `round(w × 0.46)` dp, centred horizontally at 58% of the height (below the index). Courts: the serif letter J, Q or K at `round(w × 0.46)` sp in the same place, with 1 / 2 / 3 small folds under it. |
+| Outline | 1 dp OliveGray in both themes: it parts overlapping cards |
+| Index, compact face | Rank in sans SemiBold `round(w × 0.32)` sp at x 3, y 2 dp; the suit glyph `round(w × 0.27)` dp right after the rank, top 3 dp |
+| Index, full face (w ≥ 46 dp) | Stacked in two corners, the bottom-end one rotated 180°: the rank `round(w × 0.26)` over a suit glyph `w × 0.13` |
+| Number cards, full face | The traditional pip layouts for 2–10, with pips `w × 0.15` dp. They sit in a pip field from 33% to 67% of the width and 32% to 68% of the height, which stays clear of both indices. Pips in the lower half are rotated 180°. |
+| Aces, full face | One suit glyph `round(w × 0.5)` dp, centred at 50% / 50% inside a 1 dp suit-ink medallion ring 8 dp wider. The ace of spades is 15% larger |
+| J / Q / K, full face | A framed panel between the two index columns with one of twelve original double-ended figures, in suit ink with Ochre and Blue accents (`CourtFigures`) |
+| Compact face (w < 46 dp) | One glyph `round(w × 0.46)` dp, centred at 58% of the height: the suit for number cards and aces, the head glyph for courts |
 | Back | The Ivory card body with a `max(2, round(w × 0.07))` dp margin around a Terracotta field. The field has a crease lattice (1 dp diagonal lines, Ivory 22%, every `max(5, w × 0.17)` dp), a 1.2 dp Ivory inner rule inset 3 dp, and a centred diamond medallion (40% of the field width, a 1.5 dp Ivory outline with an Ivory core). The notch is on both the body and the field. |
 | Depth | Light: a 1 dp NearBlack 12% bottom edge; a lifted card gets the lifted shadow. Dark: none (true black). |
 | Suits (two-colour) | Hearts and Diamonds Crimson #B53333; Spades and Clubs NearBlack |
@@ -298,10 +293,10 @@ On resume, the same deal comes back. No replay on recreation.
 5. Undo restores the state and the score.
 6. The card face matches `Cards.dc.html` at 38 × 53 and 54 × 76 dp, and Poker renders the same face.
 
-## Open questions (with recommendations)
+## Settled questions
 
-1. **Where does the card face live?** Solitaire and Poker must draw the same card, but one game cannot depend on another. *Recommend:* a small `PlayingCard` drawing (the face, the back, the suit paths and `CardFaceColors`) in `:core:uikit` `game/cards/`, as a shared game-kit piece. The alternative is identical copies in both games, held equal by a golden-image test.
-2. **Four-colour deck "in Settings":** host Settings belongs to `:feature:settings`, and a MiniApp cannot add rows to it. *Recommend:* a toggle on the new-game sheet and in the ⋯ menu, saved in each card game's storage. A host-wide toggle needs a new host API.
-3. **Vegas scoring and a timer?** *Recommend:* not in v1.
-4. **Deal bank size:** 2 000 seeds per mode? *Recommend:* yes (about 20 KB each). The task can grow it later.
-5. **Confirm Solvitaire's licence before porting.** Otherwise write the original solver described above.
+1. **The card face** is shared: `:core:uikit`, `game/cards/`.
+2. **The four-colour deck** is a toggle on the new-game sheet and in the ⋯ menu, saved in the game's storage.
+3. **Vegas scoring and a timer** are not in v1.
+4. **The deal bank** has 2 000 seeds for each mode.
+5. **The solver** is the lonelybot port (see Rules).

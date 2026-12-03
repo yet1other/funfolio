@@ -1,10 +1,11 @@
 # Solitaire acceptance record
 
-**MiniApp:** `game.solitaire` (`:game:solitaire`) · **Branch:** `solitaire` · **Shipping status:** not allowlisted
+**MiniApp:** `game.solitaire` (`:game:solitaire`) · **Branch:** `solitaire` · **Shipping status:** Allowlisted by the owner on 2026-12-03
 
 **Scope of this record:** stage 4, the business logic (rules, the lonelybot solver port, Hint,
-deal lists, store, components, persistence, audio seam, placeholder screen) on `solitaire`. The
-card face is stage 3 (`:core:uikit`). The table design, stage 5, is in the Presentation section.
+deal lists, store, components, persistence, audio seam) on `solitaire`. The card face is stage 3
+(`:core:uikit`). The table design, stage 5, is in the Presentation section; shipping, stage 9, and
+the open items are at the end.
 
 Statuses: passed, failed, blocked, not-run.
 
@@ -14,20 +15,20 @@ Statuses: passed, failed, blocked, not-run.
 |---|---|---|---|
 | 1 | All rule tests and the solver fixtures pass | `SolitaireRulesTest` (33): the deal layout and seed determinism, tableau and foundation building, runs, empty columns, Draw 1 and Draw 3 stock and waste, recycles, every score-table row and the floor at 0, Undo of every move kind, illegal moves, the automatic finish, tap-to-move order and refusal, the safe move, replay equals apply. `LonelybotUpstreamTest` (11), `LonelybotGoldenTest` (2: golden seeds up to 50 000 visits, result, visits, unique states and depth equal to upstream), `SolitaireSolverTest` (12), `SolitaireSolverRunnerTest` (4) | passed |
 | 2 | 200 random seeds from each deal list are won by the solver in CI | `SolitaireDealListTest` (3): 200 random seeds per list re-solved within the 2 000 000-visit limit alone (no deadline), every replayed line legal and won; the cursor walks the list and wraps | passed |
-| 3 | Contrast pairs in `SolitaireColorsTest` and `CardFaceColorsTest` | `SolitaireColorsTest` (2): 13 table pairs and 5 named mixes; `CardFaceColorsTest` is stage 3 | passed |
+| 3 | Contrast pairs in `SolitaireColorsTest` and `CardFaceColorsTest` | `SolitaireColorsTest` (2): 13 table pairs and 5 named mixes; `CardFaceColorsTest` (5) | passed |
 | 4 | Longest column fits at 300 × 568 | `SolitaireLayoutTest`: 6 face down and 13 face up with 38 dp cards and strips of at least 12 dp | passed |
 | 5 | Undo restores the state and the score | `SolitaireRulesTest` Undo tests; `SolitaireFullGameTest`: Undo of each whole won game (400 games) returns the first deal exactly; `SolitaireStoreTest` Undo tests | passed |
-| 6 | Card face matches `Cards.dc.html` | Stage 3 | not-run |
-| 7 | Court figures and head glyphs, golden images | Stage 3 | not-run |
+| 6 | Card face matches `Cards.dc.html`, and Poker renders the same face | `CardGeometryTest` (9) holds the sizes; the departures are listed below. The canvas is not in the repository, so it was not compared again at stage 9, and Poker does not exist yet | not-run |
+| 7 | Court figures and head glyphs, golden images | `CourtFiguresTest` (6) checks the paths, boxes and symmetry. There are no golden images | not-run |
 | 8 | Longest column fits at 414 × 736 with the 28 dp strip | `SolitaireLayoutTest`: the full face and `fullFaceStrip` are kept | passed |
 
 ## Task requirements
 
 | Requirement | Evidence | Status |
 |---|---|---|
-| Scaffold `:game:solitaire`, `createGameSolitaireSessionGraph`; not allowlisted | `SolitaireSessionGraph`; `settings.gradle.kts` untouched | passed |
+| Scaffold `:game:solitaire`, `createGameSolitaireSessionGraph` | `SolitaireSessionGraph` | passed |
 | Rules engine, internal, pure, immutable | `engine/SolitaireRules`, `RuleSet` (`DrawOne`, `DrawThree`), `SolitaireRng` (SplitMix64 + Fisher–Yates) | passed |
-| lonelybot port (MIT, `41023bcd7cd9ea90bfbe9540d0220289b564e3fb`) with LICENSE and NOTICE | `engine/lonelybot/LICENSE`, `NOTICE` (list of changes), a source and licence header in every file | passed |
+| lonelybot port (MIT, `41023bcd7cd9ea90bfbe9540d0220289b564e3fb`) with LICENSE and NOTICE | `engine/lonelybot/LICENSE` (copied from that commit), `NOTICE` (list of changes), a source and licence header in every file. `LICENSE` and `NOTICE` were missing until stage 9 | passed |
 | Replay referee | `SolitaireSolver` replays every line through `SolitaireRules`; a failed replay is `Unknown`. `SolitaireSolverTest` covers it | passed |
 | CyclePruner re-check of "Unsolvable" | `SolitaireSolver` re-checks with the rigorous cycle pruner (upstream issue #15); `SolitaireSolverTest` | passed |
 | Golden file | `engine/lonelybot` golden: upstream `lonecli rate` for Klondike-Solver seeds 0–999, Draw 1 and 3. `LonelybotGoldenTest` (≤ 50 000 visits) in every run; the gated `LonelybotGatedTest` holds all 2 × 1 000 rows | passed (all 2 000 rows in the gated run) |
@@ -40,13 +41,13 @@ Statuses: passed, failed, blocked, not-run.
 | A finished game reopens on its result with `sheetOpen = false` | `RootComponentTest` (plays known deal 37547 Draw 1 to the win, reopens, checks the result, the sheet and Back) | passed |
 | Best score per mode with previous and new best | `Label.Won(previousBest, newBest)`, `SolitaireResultSnapshot`; `SolitaireStoreTest`, `SolitairePersistenceTest` | passed |
 | Persistence: `deal_snapshot`, `best_score_draw1/3`, `used_seed_cursor_draw1/3`, `four_colour`, `tutorial_seen`; save after every move | `data/SolitairePersistence`, `data/SolitaireSchemas`; `SolitairePersistenceTest` (8: round trip mid-game and won, corrupt and mismatched saves, keys); store tests check the save after each move | passed |
-| Audio seam `SolitaireAudioPlayer`, `SolitaireTension.of`, adapter over `SessionAudioProgram` with existing presets | `audio/`; `SolitaireAudioTest` (3, numeric only, not heard) | passed |
+| Audio seam `SolitaireAudioPlayer`, `SolitaireTension.of`, adapter over `SessionAudioProgram` | `audio/`; `SolitaireAudioTest` (3, numeric only, not heard) | passed |
 | Full-game test: 200 deals per list to the win, every move legal, score matches the table, Undo of the whole game | `SolitaireFullGameTest` (2): 400 games; the score table is computed in the test, independently of the rules | passed |
 | Deadline and cancellation timing tests | `SolitaireSolverRunnerTest` (4) | passed |
 | Separate benchmark, not a gate; release times on the Android emulator and the iOS simulator | `gated/SolitaireSolverBenchmark`; table below | passed |
-| Licence entry in `aboutlibraries.json` | `composeApp/.../files/aboutlibraries.json` (`io.github.vuonghy2442:lonelybot`, MIT), its own commit | passed |
+| Licence entry in `aboutlibraries.json` | `composeApp/.../files/aboutlibraries.json` (`io.github.vuonghy2442:lonelybot`), with the exact upstream licence text since stage 9 | passed |
 
-Test counts (iOS simulator, `:game:solitaire:allTests`): 137 tests in 20 classes, 0 failures.
+Test counts (iOS simulator, `:game:solitaire:allTests`): 141 tests in 21 classes, 0 failures.
 The four gated tests return at once without their variables.
 
 ## Presentation (stage 5)
@@ -146,8 +147,6 @@ emulator. No Gradle configuration was committed.
 - **Replay deal also asks for confirmation** (`Dialog.REPLAY`), like New deal.
 - **Deal order.** The app deals the lists in the generator's (pseudo-random) order, with a
   cursor per mode that wraps after 2 000; there is no per-install shuffle.
-- **Placeholder audio** has no GlassBell line and no pitch rise per finish step; `onFinishStep`
-  carries the index for the composer.
 - **The 10 s generator limit depends on the machine**, so another run may drop a different few
   seeds; the visit limit and the kept seeds' wins do not.
 - **The winnable fixture's Draw 3 solve** needs about 19 M visits, so `SolitaireSolverTest`
@@ -155,3 +154,23 @@ emulator. No Gradle configuration was committed.
 - **iOS solver speed.** The Kotlin/Native build is markedly slower than ART on the same port;
   Hint still meets its deadline in 99.5–99.7 % of mid-game positions. Profiling it is a
   follow-up.
+
+## Shipping (stage 9, 2026-12-03)
+
+| Check | Evidence | Status |
+|---|---|---|
+| Allowlist | `settings.gradle.kts`; `:miniapp:bundle:verifyMiniAppBundle` | passed |
+| `verifyMiniApp` | Passed with `--max-workers=2`. The first run, with every suite in parallel, failed on two AI think-time tests (`ChessSearchTest`, `CheckersAiTest`); both pass alone | passed |
+| Android and iOS builds | `:androidApp:assembleDebug`, `:composeApp:linkDebugFrameworkIosSimulatorArm64`, the Xcode `iosApp` scheme after `integrateLinkagePackage` | passed |
+| Catalog, Android emulator (unfolded size) | Icon and name shown; the game opens and restores a saved deal | passed |
+| Catalog, iPhone Duo simulator (closed) | Icon and name shown; the game opens on the New deal sheet | passed |
+
+## Open items
+
+- iPad; Android dark theme and landscape phone; a physical device for the solver's speed.
+- TalkBack and VoiceOver by ear; native-speaker checks of the translations (the list is in the
+  glossary).
+- Golden images of the court figures, and the same face in Poker (criteria 6 and 7).
+- Shared components: `NewBestSequence` wraps its stamp on a 300 dp phone, `ResultPanel` stacks two
+  secondary actions below 280 dp, the popup label is copied in each game, and Canvas drawing has
+  no shared lifted shadow.

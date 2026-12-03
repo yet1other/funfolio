@@ -245,7 +245,7 @@ The root settings `miniApps` allowlist is the sole authoritative shipping path:
 the bundle convention consumes its finalized declarations in order, adds exactly
 those projects to `commonMainApi` alongside `:miniapp:metro`, and generates the
 public `ProductionMiniAppExpectation` contributed to Metro. Block Blast, 2048,
-Fruit Merge, Falling Blocks, Chess, Checkers, Backgammon and Dominoes are the
+Fruit Merge, Falling Blocks, Chess, Checkers, Backgammon, Dominoes and Solitaire are the
 current allowlist entries and are included in the production bundle; Counter remains discovered but excluded from the allowlist and
 unshipped.
 `verifyMiniAppBundle` rejects missing,

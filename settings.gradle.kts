@@ -53,6 +53,10 @@ miniApps {
         projectPath = ":game:dominoes",
         expectedId = "game.dominoes",
     )
+    include(
+        projectPath = ":game:solitaire",
+        expectedId = "game.solitaire",
+    )
 }
 
 dependencyResolutionManagement {

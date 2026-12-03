@@ -134,9 +134,9 @@ Learn the facts from the repository; do not guess. Start with:
 
 The facts that you will probably use (check each one):
 
-- Eight games in one app: Block Blast (block puzzle), 2048, Fruit Merge,
-  Falling Blocks, Chess, Checkers, Backgammon and Dominoes. The table games
-  have an AI opponent and two players on one device.
+- Nine games in one app: Block Blast (block puzzle), 2048, Fruit Merge,
+  Falling Blocks, Chess, Checkers, Backgammon, Dominoes and Solitaire. The
+  table games, except Solitaire, have an AI opponent and two players on one device.
 - Fully offline. No account.
 - Original procedural music and sound for each game.
 - Android and iOS. Foldable layouts (book and tabletop) and iPhone Duo.

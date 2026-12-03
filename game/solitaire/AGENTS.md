@@ -6,7 +6,7 @@ before making changes. The human workflow is documented in
 
 Use `MiniAppId("game.solitaire").storageKey(localName)` for every new persistent key. Never copy another plugin's key prefix.
 Start every moko resource key (strings, plurals, images, files) with `solitaire_`: Android merges resource names app-wide.
-This project is discovered on the next Gradle invocation, but is not shipped until a maintainer adds it to the production allowlist.
+This project is in the production allowlist (`miniApps` in `settings.gradle.kts`).
 Verify it with `./gradlew :game:solitaire:verifyMiniApp`.
 The session-owned Decompose component lives in `component/root/RootComponent.kt` (`RootComponent` + `DefaultRootComponent`); session UI lives in `ui/screen/root/RootContent.kt`.
 
@@ -62,9 +62,10 @@ Klondike, Draw 1 or Draw 3, standard scoring, unlimited Undo. The scaffold's pla
   seed and requires every saved pile, the score and the move count to match; otherwise the save
   is corrupt and the game starts on the sheet with a note.
 - **Sound** goes only through `audio/SolitaireAudioPlayer` (one call per "Sound moments" row,
-  `onFinishStep(index)` and `setTension`). `SolitaireAudio.program` is a placeholder built from
-  existing presets for the composer to replace; the SFX names, the `tension` control and
-  `SolitaireTension.of` (share of cards home, steps of 0.05; 1 during the finish) are the seam.
+  `onFinishStep(index)` and `setTension`). `SolitaireAudioAdapter` maps the
+  calls to `SolitaireProgram`, the game's original music and SFX; the music has no noise layer.
+  `SolitaireTension.of` (share of cards home, steps of 0.05; 1 during the finish) drives its one
+  control, `tension`.
 - **UI.** One full-screen table, no `AdaptiveGameScaffold`. `ui/table/TableGeometry` (the brief's size
   formulas) and `TableLayout` (where every card lies, pure) feed `SolitaireTable`, one Canvas that
   draws every card with the shared `:core:uikit` card; only a lifted run is its own layer.
