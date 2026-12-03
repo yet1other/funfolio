@@ -337,10 +337,8 @@ internal fun DominoesScreen(
                 reducedMotion = reduced,
                 onSelect = { onIntent(Intent.SelectTile(it)) },
                 onDrop = { tile, at ->
-                    val layout = anchors.layout ?: return@HandRow
-                    val point = (at - anchors.mat.topLeft) / density
                     val legal = state.legalPlays.filter { it.tile == tile }.map { it.end }
-                    layout.dropEnd(point, tile, legal)?.let { onIntent(Intent.Drop(tile, it)) }
+                    anchors.dropEnd(at, tile, legal, density)?.let { onIntent(Intent.Drop(tile, it)) }
                 },
                 modifier = m
                     .onGloballyPositioned { anchors.hand = it.boundsInRoot().translate(-root) }
@@ -478,7 +476,7 @@ private fun MatArea(
             model = model,
             colors = colors,
             motion = motion,
-            matOriginInScreen = { anchors.mat.topLeft },
+            dropEnd = { tile, at, legal -> anchors.dropEnd(at, tile, legal, density) },
             event = fresh,
             reducedMotion = reduced,
             onPlayOn = { onIntent(Intent.PlayOn(it)) },

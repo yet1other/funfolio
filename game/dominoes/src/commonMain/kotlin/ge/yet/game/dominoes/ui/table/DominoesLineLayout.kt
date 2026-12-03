@@ -61,17 +61,16 @@ internal class LineLayout internal constructor(
         ends.filter { hitArea(it, tile).contains(point) }.minByOrNull { (hitArea(it, tile).center - point).getDistanceSquared() }
 
     /**
-     * The end a [tile] dragged to [finger] (mat-local dp) would be dropped at, or null when the drop cancels.
-     * The whole mat is the drop area: the nearest [legal] end takes the tile, so a drop needs no aim. A tile put
-     * right on an end it does not match, or one that matches none, goes to that end, where the store refuses it.
+     * The end a [tile] dropped at [finger] (mat-local dp) goes to, or null when the drop cancels. Everything nearer
+     * the mat than the [hand] is the drop area, and the nearest [legal] end takes the tile, so a drop needs no aim.
+     * A tile that matches no end goes to the nearest one, where the store refuses it.
      */
-    fun dropEnd(finger: Offset, tile: Tile, legal: Collection<LineEnd>): LineEnd? {
+    fun dropEnd(finger: Offset, tile: Tile, legal: Collection<LineEnd>, hand: Rect): LineEnd? {
+        val mat = Rect(0f, 0f, matWidth, matHeight)
+        if (hand.distanceSquared(finger) <= mat.distanceSquared(finger)) return null
         // Half-way between the finger and the tile lifted above it: aiming with either one works.
-        val point = finger - Offset(0f, DRAG_LIFT_DP / 2f)
-        if (!Rect(0f, 0f, matWidth, matHeight).contains(point)) return null
-        val open = ends.map { it.end }
-        endAt(point, tile, open)?.let { return it }
-        return legal.ifEmpty { open }
+        val point = mat.nearest(finger - Offset(0f, DRAG_LIFT_DP / 2f))
+        return legal.ifEmpty { ends.map { it.end } }
             .minByOrNull { (slot(it, tile).center - point).getDistanceSquared() }
     }
 
@@ -246,3 +245,7 @@ private fun Rect.atLeast(size: Float): Rect {
     val h = max(height, size)
     return Rect(center.x - w / 2f, center.y - h / 2f, center.x + w / 2f, center.y + h / 2f)
 }
+
+private fun Rect.nearest(point: Offset): Offset = Offset(point.x.coerceIn(left, right), point.y.coerceIn(top, bottom))
+
+private fun Rect.distanceSquared(point: Offset): Float = (nearest(point) - point).getDistanceSquared()

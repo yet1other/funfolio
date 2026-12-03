@@ -48,6 +48,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -464,6 +466,9 @@ private fun HandTileCanvas(
     }
 }
 
+/** How far ahead a thrown tile lands: its speed at release times this. */
+private const val THROW_SECONDS = 0.12f
+
 /** Tap selects; a drag past the touch slop carries a lifted preview (drawn by the table overlay) to an end. */
 private fun Modifier.handGestures(
     tile: Tile,
@@ -486,11 +491,18 @@ private fun Modifier.handGestures(
             val origin = anchors.handTiles[tile]?.let { it.topLeft - Offset(size.width - it.width, size.height - it.height) / 2f } ?: Offset.Zero
             motion.dragTile = tile
             motion.dragAt = origin + slop.position
+            val velocity = VelocityTracker()
+            velocity.addPointerInputChange(down)
+            velocity.addPointerInputChange(slop)
             val released = drag(slop.id) { change ->
+                velocity.addPointerInputChange(change)
                 motion.dragAt = origin + change.position
                 change.consume()
             }
-            val at = motion.dragAt
+            // After a pause the up event clears the speed, so only a throw carries the tile on.
+            currentEvent.changes.firstOrNull { it.id == slop.id }?.let(velocity::addPointerInputChange)
+            val speed = velocity.calculateVelocity()
+            val at = motion.dragAt + Offset(speed.x, speed.y) * THROW_SECONDS
             motion.dragTile = null
             if (released) onDrop(tile, at)
         }

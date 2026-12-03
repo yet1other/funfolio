@@ -58,7 +58,7 @@ internal fun DominoesMat(
     model: MatModel,
     colors: DominoesColors,
     motion: TableMotion,
-    matOriginInScreen: () -> Offset,
+    dropEnd: (Tile, Offset, List<LineEnd>) -> LineEnd?,
     event: DominoesVisualEvent?,
     reducedMotion: Boolean,
     onPlayOn: (LineEnd) -> Unit,
@@ -111,7 +111,7 @@ internal fun DominoesMat(
             drawFaceTile(laid.rect.px(density), laid.upright, laid.first, laid.second, colors, cache, fill = fill)
         }
         drawEnds(model, colors, cache, density, refusal.value.takeIf { refusedEnd })
-        drawTargets(model, colors, cache, density, motion, matOriginInScreen())
+        drawTargets(model, colors, cache, density, motion, dropEnd)
     }
 }
 
@@ -137,16 +137,11 @@ private fun DrawScope.drawEnds(model: MatModel, colors: DominoesColors, cache: T
  * there, with sm 8 corners and no animation. While a tile is dragged, the end it would
  * drop at is filled with the last-tile tint and takes a 2 dp outline.
  */
-private fun DrawScope.drawTargets(model: MatModel, colors: DominoesColors, cache: TilePathCache, density: Float, motion: TableMotion, origin: Offset) {
+private fun DrawScope.drawTargets(model: MatModel, colors: DominoesColors, cache: TilePathCache, density: Float, motion: TableMotion, dropEnd: (Tile, Offset, List<LineEnd>) -> LineEnd?) {
     val dragged = motion.dragTile
     val tile = dragged ?: model.selected ?: return
     val ends = if (dragged != null) model.endsFor(dragged) else model.legalEnds
-    val over = if (dragged != null) {
-        val p = (motion.dragAt - origin) / density
-        model.layout.dropEnd(p, tile, ends)
-    } else {
-        null
-    }
+    val over = dragged?.let { dropEnd(it, motion.dragAt, ends) }
     for (end in ends) {
         val rect = model.layout.slot(end, tile).px(density)
         val inset = cache.target.width / 2f

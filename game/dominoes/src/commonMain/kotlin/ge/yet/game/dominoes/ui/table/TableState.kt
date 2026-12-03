@@ -9,8 +9,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import ge.yet.game.dominoes.component.game.DominoesVisualEvent
+import ge.yet.game.dominoes.domain.model.LineEnd
 import ge.yet.game.dominoes.domain.model.Tile
 
 /**
@@ -66,6 +68,13 @@ internal class TableAnchors {
     val handTiles = mutableStateMapOf<Tile, Rect>()
     val plates = mutableStateMapOf<Int, Rect>()
 
+    /** The end a [tile] dropped at [finger] (screen pixels) goes to ([LineLayout.dropEnd]). */
+    fun dropEnd(finger: Offset, tile: Tile, legal: Collection<LineEnd>, density: Float): LineEnd? {
+        val origin = mat.topLeft
+        val handInMat = Rect((hand.topLeft - origin) / density, hand.size / density)
+        return layout?.dropEnd((finger - origin) / density, tile, legal, handInMat)
+    }
+
     /** A mat-local dp rectangle of the line layout in screen pixels. */
     fun matRect(rect: Rect, density: Float): Rect =
         Rect(mat.left + rect.left * density, mat.top + rect.top * density, mat.left + rect.right * density, mat.top + rect.bottom * density)
@@ -79,5 +88,5 @@ internal class TableMotion {
 
     /** The tile being dragged from the hand and where the finger is (screen pixels). */
     var dragTile by mutableStateOf<Tile?>(null)
-    var dragAt by mutableStateOf(androidx.compose.ui.geometry.Offset.Zero)
+    var dragAt by mutableStateOf(Offset.Zero)
 }

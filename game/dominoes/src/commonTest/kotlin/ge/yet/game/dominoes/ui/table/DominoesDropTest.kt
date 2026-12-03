@@ -30,6 +30,9 @@ class DominoesDropTest {
     private val both = LineEnd.entries
     private val layout = DominoesLineLayout.layout(LineOfPlay.EMPTY.place(t(6, 4), 0, LineEnd.RIGHT), 288f, 324f)
 
+    /** The hand starts 24 dp below the mat. */
+    private val hand = Rect(0f, 348f, 288f, 420f)
+
     /** The finger position that puts the drop point [offset] from the slot of [end]. */
     private fun fingerNear(end: LineEnd, offset: Offset) =
         layout.slot(end, t(6, 4)).center + offset + Offset(0f, LineLayout.DRAG_LIFT_DP / 2f)
@@ -38,7 +41,7 @@ class DominoesDropTest {
     fun a_drop_anywhere_on_the_mat_goes_to_the_nearer_legal_end() {
         for (end in both) {
             for (y in listOf(-135f, -60f, 60f, 135f)) {
-                assertEquals(end, layout.dropEnd(fingerNear(end, Offset(0f, y)), t(6, 4), both), "$end, $y dp")
+                assertEquals(end, layout.dropEnd(fingerNear(end, Offset(0f, y)), t(6, 4), both, hand), "$end, $y dp")
             }
         }
     }
@@ -47,26 +50,49 @@ class DominoesDropTest {
     fun aiming_with_the_finger_or_with_the_lifted_tile_both_work() {
         for (end in both) {
             val slot = layout.slot(end, t(6, 4)).center
-            assertEquals(end, layout.dropEnd(slot, t(6, 4), both))
-            assertEquals(end, layout.dropEnd(slot + Offset(0f, LineLayout.DRAG_LIFT_DP), t(6, 4), both))
+            assertEquals(end, layout.dropEnd(slot, t(6, 4), both, hand))
+            assertEquals(end, layout.dropEnd(slot + Offset(0f, LineLayout.DRAG_LIFT_DP), t(6, 4), both, hand))
         }
     }
 
     @Test
-    fun only_the_legal_end_attracts_but_a_drop_right_on_the_wrong_end_is_offered_for_refusal() {
+    fun only_the_legal_end_attracts_even_for_a_drop_right_on_the_other_one() {
         val middle = Offset(144f, 162f + 60f)
         for (end in both) {
             val other = both.first { it != end }
-            assertEquals(end, layout.dropEnd(middle, t(6, 4), listOf(end)))
-            assertEquals(other, layout.dropEnd(fingerNear(other, Offset.Zero), t(6, 4), listOf(end)))
+            assertEquals(end, layout.dropEnd(middle, t(6, 4), listOf(end), hand))
+            assertEquals(end, layout.dropEnd(fingerNear(other, Offset.Zero), t(6, 4), listOf(end), hand))
         }
-        assertEquals(LineEnd.LEFT, layout.dropEnd(fingerNear(LineEnd.LEFT, Offset(0f, 60f)), t(5, 0), emptyList()))
+        assertEquals(LineEnd.LEFT, layout.dropEnd(fingerNear(LineEnd.LEFT, Offset(0f, 60f)), t(5, 0), emptyList(), hand))
     }
 
     @Test
-    fun a_drop_off_the_mat_cancels() {
-        assertNull(layout.dropEnd(Offset(144f, 324f + 24f), t(6, 4), both), "the hand's top edge")
-        assertNull(layout.dropEnd(Offset(-30f, 162f), t(6, 4), both))
+    fun a_drop_on_or_below_the_hand_cancels_and_one_past_the_mat_plays() {
+        assertNull(layout.dropEnd(Offset(144f, 348f), t(6, 4), both, hand), "the hand's top edge")
+        assertNull(layout.dropEnd(Offset(144f, 500f), t(6, 4), both, hand), "below the hand")
+        assertEquals(LineEnd.LEFT, layout.dropEnd(Offset(-30f, 162f), t(6, 4), both, hand))
+        assertEquals(LineEnd.RIGHT, layout.dropEnd(Offset(250f, -120f), t(6, 4), both, hand))
+    }
+
+    @Test
+    fun a_quick_throw_released_over_the_hand_plays_and_a_slow_one_does_not() = runComposeUiTest {
+        val intents = mutableListOf<Intent>()
+        setContent {
+            FunfolioTheme(darkTheme = false) {
+                Box(Modifier.size(300.dp, 568.dp)) { DominoesScreen(state = uiState(), onIntent = { intents += it }) }
+            }
+        }
+        val tile = onNodeWithContentDescription("Your tile 6 and 3, playable on the right end")
+        for (stepMillis in listOf(200L, 8L)) {
+            assertEquals(emptyList(), intents.filterIsInstance<Intent.Drop>())
+            tile.performTouchInput {
+                down(center)
+                repeat(4) { moveBy(Offset(0f, -8f * density), delayMillis = stepMillis) }
+                up()
+            }
+            waitForIdle()
+        }
+        assertEquals(listOf(Intent.Drop(t(6, 3), LineEnd.RIGHT)), intents.filterIsInstance<Intent.Drop>())
     }
 
     @Test
