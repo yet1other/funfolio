@@ -376,4 +376,24 @@ class SolitaireStoreTest {
         assertFalse(store.state.corruptSave)
         store.dispose()
     }
+
+    @Test
+    fun theTutorialPlaysItsOwnTableStepByStepThenGivesTheDealBack() = runTest(dispatcher) {
+        val repository = FakeSolitaireRepository(game = started(), tutorialSeen = false)
+        val store = createSolitaireStore(repository)
+        runCurrent()
+        // Only the step's own move plays.
+        store.accept(Intent.StockTap)
+        assertEquals(0, store.state.lesson?.step)
+        store.accept(Intent.Drop(CardSource.Column(2, 0), CardTarget.Column(1)))
+        store.accept(Intent.Tap(CardSource.Column(2, 0)))
+        assertEquals(1, store.state.lesson?.table?.foundationCount)
+        store.accept(Intent.StockTap)
+        advanceTimeBy(SolitaireStoreFactory.LESSON_END_MILLIS + 1)
+        runCurrent()
+        assertNull(store.state.lesson)
+        assertTrue(repository.tutorialSeen)
+        assertEquals(started(), store.state.game)
+        store.dispose()
+    }
 }

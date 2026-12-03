@@ -26,10 +26,10 @@ internal interface SolitaireStore : Store<SolitaireStore.Intent, SolitaireStore.
         /** A drag of [source] released over [target]. */
         data class Drop(val source: CardSource, val target: CardTarget) : Intent
 
-        /** A move chosen directly (the placeholder's move buttons, accessibility actions). */
+        /** A move chosen directly (accessibility actions). */
         data class Play(val move: Move) : Intent
 
-        /** A tap elsewhere, or Back: drops the selection. */
+        /** A tap elsewhere, or Back: drops the selection and the hint. */
         data object ClearSelection : Intent
 
         data object Undo : Intent
@@ -97,6 +97,8 @@ internal interface SolitaireStore : Store<SolitaireStore.Intent, SolitaireStore.
         val bestDraw1: Int? = null,
         val bestDraw3: Int? = null,
         val tutorialSeen: Boolean = false,
+        /** The wordless tutorial's scripted table, shown instead of the first deal. */
+        val lesson: SolitaireLesson? = null,
         val corruptSave: Boolean = false,
         val active: Boolean = true,
         /** The events of the last action, oldest first. */
@@ -105,18 +107,21 @@ internal interface SolitaireStore : Store<SolitaireStore.Intent, SolitaireStore.
     ) {
         val mode: DrawMode? get() = game?.mode
 
+        /** The table to show: the tutorial's, or the deal's. */
+        val table: SolitaireState? get() = lesson?.table ?: game
+
         val isWon: Boolean get() = game?.isWon == true
 
         /** The player may act on the table right now. */
         val interactive: Boolean
             get() = !loading && active && !preview && game != null && !game.isWon && !finishing
 
-        val canUndo: Boolean get() = interactive && SolitaireRules.canUndo(game!!)
+        val canUndo: Boolean get() = interactive && lesson == null && SolitaireRules.canUndo(game!!)
 
-        val canHint: Boolean get() = interactive && !hintSearching
+        val canHint: Boolean get() = interactive && lesson == null && !hintSearching
 
-        /** Every legal move (the placeholder's buttons); empty when the table is not interactive. */
-        val legalMoves: List<Move> get() = if (interactive) SolitaireRules.legalMoves(game!!) else emptyList()
+        /** Every legal move; empty when the table is not interactive. */
+        val legalMoves: List<Move> get() = if (interactive) SolitaireRules.legalMoves(table!!) else emptyList()
 
         /** A deal with at least one move that is not won: ⋯ → New deal and Replay ask first. */
         val inProgress: Boolean get() = !preview && game != null && !game.isWon && game.history.isNotEmpty()

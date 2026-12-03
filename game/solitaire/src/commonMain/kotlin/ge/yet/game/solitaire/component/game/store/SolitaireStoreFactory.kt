@@ -66,6 +66,7 @@ internal class SolitaireStoreFactory(
     private inner class ExecutorImpl : CoroutineExecutor<Intent, Action, State, Msg, Label>() {
         private var hintJob: Job? = null
         private var finishJob: Job? = null
+        private var lessonJob: Job? = null
         private var nextEventId = 1L
         private var cursorDraw1 = 0
         private var cursorDraw3 = 0
@@ -114,7 +115,16 @@ internal class SolitaireStoreFactory(
             audio.start()
             val saved = restored.game
             if (saved != null) {
-                update { copy(game = saved, draftMode = saved.mode, loading = false, sheetOpen = false, preview = false) }
+                update {
+                    copy(
+                        game = saved,
+                        draftMode = saved.mode,
+                        loading = false,
+                        sheetOpen = false,
+                        preview = false,
+                        lesson = lessonFor(saved),
+                    )
+                }
                 audio.setTension(SolitaireTension.of(saved))
                 if (saved.isWon) {
                     winHandled = true
@@ -141,7 +151,7 @@ internal class SolitaireStoreFactory(
 
         override fun executeIntent(intent: Intent) {
             val state = state()
-            if (state.loading) return
+            if (state.loading || onLesson(intent)) return
             when (intent) {
                 Intent.StockTap -> onStockTap()
                 is Intent.Tap -> onTap(intent.source)
@@ -184,10 +194,7 @@ internal class SolitaireStoreFactory(
                     scope.launch { safely { repository.saveFourColour(intent.enabled) } }
                 }
                 is Intent.EventPlayed -> update { copy(playedEventId = maxOf(playedEventId, intent.id)) }
-                Intent.CompleteTutorial -> if (!state.tutorialSeen) {
-                    update { copy(tutorialSeen = true) }
-                    scope.launch { safely { repository.markTutorialSeen() } }
-                }
+                Intent.CompleteTutorial -> completeTutorial()
                 Intent.DismissNote -> update { copy(corruptSave = false) }
             }
         }
@@ -224,7 +231,7 @@ internal class SolitaireStoreFactory(
             if (!state.interactive) return
             val game = state.game!!
             SolitaireRules.cardAt(game, source) ?: return
-            update { copy(selected = source, targets = SolitaireRules.legalTargets(game, source)) }
+            update { copy(selected = source, targets = SolitaireRules.legalTargets(game, source), hint = null) }
         }
 
         private fun onMoveTo(target: CardTarget) {
@@ -252,12 +259,65 @@ internal class SolitaireStoreFactory(
         }
 
         private fun clearSelection() {
-            if (state().selected != null) update { copy(selected = null, targets = emptyList()) }
+            val state = state()
+            if (state.selected != null || state.hint != null) update { copy(selected = null, targets = emptyList(), hint = null) }
         }
 
         private fun refuse(card: Card?) {
-            update { copy(selected = null, targets = emptyList(), events = listOf(SolitaireVisualEvent.Refused(eventId(), card))) }
+            update { copy(selected = null, targets = emptyList(), hint = null, events = listOf(SolitaireVisualEvent.Refused(eventId(), card))) }
             audio.onRefused()
+        }
+
+        // ---- the tutorial ----
+
+        /** The scripted table for a deal nobody has played yet, until the tutorial was seen. */
+        private fun lessonFor(game: SolitaireState): SolitaireLesson? =
+            if (state().tutorialSeen || game.isWon || game.history.isNotEmpty()) null else SolitaireLesson.start(game.mode)
+
+        /** While the tutorial shows, the table's input goes to it: only the step's own move plays. True when it took [intent]. */
+        private fun onLesson(intent: Intent): Boolean {
+            val state = state()
+            val lesson = state.lesson ?: return false
+            val table = lesson.table
+            val move = when (intent) {
+                Intent.StockTap -> SolitaireRules.stockTap(table)
+                is Intent.Tap -> SolitaireRules.tapMove(table, intent.source)
+                is Intent.Drop -> SolitaireRules.moveTo(table, intent.source, intent.target)
+                is Intent.MoveTo -> state.selected?.let { SolitaireRules.moveTo(table, it, intent.target) }
+                is Intent.Play -> intent.move
+                is Intent.Select -> {
+                    if (state.interactive) update { copy(selected = intent.source, targets = SolitaireRules.legalTargets(table, intent.source)) }
+                    return true
+                }
+                Intent.Undo, Intent.Hint -> return true
+                else -> return false
+            }
+            if (!state.interactive) return true
+            if (move == null || move != lesson.expected) {
+                clearSelection()
+                return true
+            }
+            val after = SolitaireRules.apply(table, move)
+            val events = eventsOf(table, after)
+            update { copy(lesson = SolitaireLesson(lesson.step + 1, after), selected = null, targets = emptyList(), events = events) }
+            soundsOf(events)
+            if (state().lesson?.expected == null) {
+                lessonJob = scope.launch {
+                    delay(LESSON_END_MILLIS)
+                    completeTutorial()
+                }
+            }
+            return true
+        }
+
+        /** The real deal takes the table. */
+        private fun completeTutorial() {
+            lessonJob?.cancel()
+            if (state().tutorialSeen) return
+            update {
+                copy(tutorialSeen = true, lesson = null, selected = null, targets = emptyList(), events = listOf(SolitaireVisualEvent.Dealt(eventId())))
+            }
+            scope.launch { safely { repository.markTutorialSeen() } }
         }
 
         // ---- moves ----
@@ -495,6 +555,7 @@ internal class SolitaireStoreFactory(
         private fun start(game: SolitaireState) {
             cancelHint()
             finishJob?.cancel()
+            lessonJob?.cancel()
             pendingWon = null
             winHandled = false
             line = emptyList()
@@ -509,6 +570,7 @@ internal class SolitaireStoreFactory(
                     targets = emptyList(),
                     finishing = false,
                     corruptSave = false,
+                    lesson = lessonFor(game),
                     events = listOf(SolitaireVisualEvent.Dealt(eventId())),
                 )
             }
@@ -564,6 +626,7 @@ internal class SolitaireStoreFactory(
         override fun dispose() {
             hintJob?.cancel()
             finishJob?.cancel()
+            lessonJob?.cancel()
             super.dispose()
         }
     }
@@ -574,6 +637,9 @@ internal class SolitaireStoreFactory(
 
         /** The win sequence (`combo` 900) plays before the result panel. */
         const val WIN_MILLIS = 900L
+
+        /** The tutorial's last move stays on the table this long before the deal. */
+        const val LESSON_END_MILLIS = 900L
 
         private const val REVEAL_POINTS = 5
     }
