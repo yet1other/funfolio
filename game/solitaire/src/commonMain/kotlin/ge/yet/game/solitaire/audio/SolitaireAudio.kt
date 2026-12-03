@@ -2,51 +2,80 @@ package ge.yet.game.solitaire.audio
 
 import ge.yet.game.miniapp.audio.AudioControlName
 import ge.yet.game.miniapp.audio.SfxName
-import ge.yet.game.miniapp.audio.audioProgram
-import ge.yet.game.miniapp.audio.presets.Explosion
-import ge.yet.game.miniapp.audio.presets.PlacementClick
-import ge.yet.game.miniapp.audio.presets.PowerUp
-import ge.yet.game.miniapp.audio.presets.SoftRain
-import ge.yet.game.miniapp.audio.presets.SuccessSweep
-import ge.yet.game.miniapp.audio.presets.WoodenPlacementThock
 
-/**
- * The placeholder program: existing `:miniapp:audio-presets` only, renamed for Solitaire. The
- * table music is the "Rainy window" bed (`SoftRain` at density 0.3, gain 0.14) without the
- * original `GlassBell` line, which the composer writes in stage 6 together with the real card
- * sounds. The SFX names and the [Tension] control are the stable seam; the sounds behind them
- * are stand-ins.
- */
+/** Typed control and SFX names of [SolitaireProgram]; only the audio adapter uses them. */
 internal object SolitaireAudio {
-    /** The table's tension (0..1, [SolitaireTension]); declared now so the composer can map it. */
+    /** The table's tension (0..1, [SolitaireTension]): the music's one adaptive control. */
     val Tension = AudioControlName("tension")
 
+    /** A new deal: the riffle; the adapter plays [DealFlicks] as it ends. */
     val NewDeal = SfxName("solitaire_new_deal")
-    val StockTurn = SfxName("solitaire_stock_turn")
-    val Move = SfxName("solitaire_move")
+    val DealFlicks = SfxName("solitaire_deal_flicks")
     val Foundation = SfxName("solitaire_foundation")
     val Reveal = SfxName("solitaire_reveal")
     val Recycle = SfxName("solitaire_recycle")
     val Refused = SfxName("solitaire_refused")
     val SuitComplete = SfxName("solitaire_suit_complete")
-    val FinishStep = SfxName("solitaire_finish_step")
     val Win = SfxName("solitaire_win")
 
-    val allSfx: List<SfxName> = listOf(NewDeal, StockTurn, Move, Foundation, Reveal, Recycle, Refused, SuitComplete, FinishStep, Win)
+    /** A dry card flick from the stock: seeded siblings, so no two turns in a row sound the same. */
+    val StockTurnVariants: List<SfxName> = List(STOCK_TURN_VARIANTS) { SfxName("solitaire_stock_turn_${it + 1}") }
 
-    val program = audioProgram {
-        tempo(60f)
-        control(name = Tension.value, default = 0f, range = 0f..1f)
-        include(SoftRain(name = "solitaire_rain", seed = 2_026_12_02L, gain = 0.14f, density = 0.3f))
-        include(PowerUp(name = NewDeal.value, gain = 0.3f))
-        include(PlacementClick(name = StockTurn.value, gain = 0.3f))
-        include(WoodenPlacementThock(name = Move.value, gain = 0.7f))
-        include(PlacementClick(name = Foundation.value, gain = 0.45f))
-        include(WoodenPlacementThock(name = Reveal.value, gain = 0.45f))
-        include(SuccessSweep(name = Recycle.value, gain = 0.25f))
-        include(Explosion(name = Refused.value, seed = 7L, gain = 0.15f))
-        include(SuccessSweep(name = SuitComplete.value, gain = 0.4f))
-        include(PlacementClick(name = FinishStep.value, gain = 0.35f))
-        include(SuccessSweep(name = Win.value, gain = 0.5f))
+    /** A card sliding on a card: seeded siblings. */
+    val MoveVariants: List<SfxName> = List(MOVE_VARIANTS) { SfxName("solitaire_move_${it + 1}") }
+
+    /** The automatic finish: a card flick [index] semitones above E♭5, from 0 to [FINISH_STEP_CAP]. */
+    val FinishSteps: List<SfxName> = List(FINISH_STEP_CAP + 1) { SfxName("solitaire_finish_step_$it") }
+
+    /** The variant for the [turn]th stock turn of the session (0-based); never the same twice in a row. */
+    fun stockTurnVariant(turn: Int): SfxName = StockTurnVariants[STOCK_TURN_ORDER[turn.mod(STOCK_TURN_ORDER.size)]]
+
+    /** The variant for the [move]th move of the session (0-based); never the same twice in a row. */
+    fun moveVariant(move: Int): SfxName = MoveVariants[MOVE_ORDER[move.mod(MOVE_ORDER.size)]]
+
+    /** Step [index] (0-based) of the automatic finish: +1 semitone a step, capped at [FINISH_STEP_CAP]. */
+    fun finishStep(index: Int): SfxName = FinishSteps[index.coerceIn(0, FINISH_STEP_CAP)]
+
+    val tonalSfx: List<SfxName> = listOf(SuitComplete, Win)
+
+    val allSfx: List<SfxName> =
+        listOf(NewDeal, DealFlicks) + StockTurnVariants + MoveVariants + listOf(Foundation, Reveal, Recycle, Refused) + tonalSfx + FinishSteps
+
+    const val STOCK_TURN_VARIANTS = 4
+    const val MOVE_VARIANTS = 4
+    const val FINISH_STEP_CAP = 12
+    private val STOCK_TURN_ORDER: IntArray = seededOrder(seed = 0x5011_3A01L, choices = STOCK_TURN_VARIANTS, rounds = 4)
+    private val MOVE_ORDER: IntArray = seededOrder(seed = 0x5011_3A02L, choices = MOVE_VARIANTS, rounds = 4)
+}
+
+/** A stable value in -1..1 for ([seed], [index]); declaration-time only, never per frame. */
+internal fun solitaireSeededUnit(seed: Long, index: Int): Float {
+    var value = seed xor (index.toLong() * -7046029254386353131L)
+    value = (value xor (value ushr 30)) * -4658895280553007687L
+    value = (value xor (value ushr 27)) * -7723592293110705685L
+    value = value xor (value ushr 31)
+    return ((value ushr 40).toDouble() / 16_777_215.0 * 2.0 - 1.0).toFloat()
+}
+
+/**
+ * A deterministic play order over [choices] (at least 3) made of [rounds] seeded shuffles:
+ * every index appears once a round, and no index follows itself, including across the
+ * joins between rounds and the wrap from the last entry back to the first.
+ */
+private fun seededOrder(seed: Long, choices: Int, rounds: Int): IntArray {
+    val order = mutableListOf<Int>()
+    repeat(rounds) { round ->
+        val shuffle = MutableList(choices) { it }
+        for (index in choices - 1 downTo 1) {
+            val pick = ((solitaireSeededUnit(seed, round * choices + index) + 1f) * 0.5f * (index + 1)).toInt().coerceIn(0, index)
+            shuffle[index] = shuffle[pick].also { shuffle[pick] = shuffle[index] }
+        }
+        if (order.isNotEmpty() && shuffle[0] == order.last()) shuffle[0] = shuffle[1].also { shuffle[1] = shuffle[0] }
+        order += shuffle
     }
+    if (order.last() == order.first()) {
+        val last = order.lastIndex
+        order[last] = order[last - 1].also { order[last - 1] = order[last] }
+    }
+    return order.toIntArray()
 }
