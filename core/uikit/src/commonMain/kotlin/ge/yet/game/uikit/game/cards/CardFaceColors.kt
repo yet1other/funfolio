@@ -43,7 +43,7 @@ object CardFaceColors {
     /** Court accent: 25% NearBlack into FocusBlue, #2F77B6. Only inside court figures. */
     val CourtBlue: Color = Color(0xFF2F77B6)
 
-    /** The 1 dp card outline on the light mat. There is no outline in dark mode. */
+    /** The 1 dp card outline in both themes: it parts overlapping cards, which are Ivory on any mat. */
     val Outline: Color = OliveGray
 
     /** The light-theme 1 dp bottom edge: NearBlack 12%. There is no edge on true black. */

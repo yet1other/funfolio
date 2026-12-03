@@ -37,25 +37,28 @@ class CardGeometry private constructor(
     /** Rank size of the stacked index, `round(w × 0.26)` (sp, drawn at this many dp). */
     val indexRankSize: Float = round(width * 0.26f)
 
-    /** Suit size of the stacked index, `round(w × 0.18)`. */
-    val indexSuitSize: Float = round(width * 0.18f)
+    /** Suit size of the stacked index, `w × 0.13`: smaller than a pip, so it never reads as one. */
+    val indexSuitSize: Float = width * 0.13f
 
-    /** The box the stacked rank is centred in: from x 1, top 2, one column wide, rank + 1 tall. */
-    val indexRankBox: Rect = Rect(1f, 2f, 1f + indexColumn, 2f + indexRankSize + 1f)
+    /** The box the stacked rank is centred in: from x 1, top 1, one column wide, rank + 1 tall. */
+    val indexRankBox: Rect = Rect(1f, 1f, 1f + indexColumn, 2f + indexRankSize)
 
-    /** The stacked index suit, centred under the rank, 1 dp below its box. */
+    /** The stacked index suit, centred close under the rank's digits: it ends above the first row of pips. */
     val indexSuitBox: Rect = Rect(
         left = 1f + indexColumn / 2f - indexSuitSize / 2f,
-        top = 3f + indexRankSize,
+        top = 0.5f + indexRankSize,
         right = 1f + indexColumn / 2f + indexSuitSize / 2f,
-        bottom = 3f + indexRankSize + indexSuitSize,
+        bottom = 0.5f + indexRankSize + indexSuitSize,
     )
 
-    /** Pip size, `round(w × 0.18)`. */
-    val pipSize: Float = round(width * 0.18f)
+    /** Pip size, `w × 0.15`. */
+    val pipSize: Float = width * 0.15f
 
-    /** The rectangle the pip centres span: 32–68% of the width, 30–70% of the height. */
-    val pipField: Rect = Rect(width * 0.32f, height * 0.3f, width * 0.68f, height * 0.7f)
+    /** The rectangle the pip centres span: 33–67% of the width, 32–68% of the height. */
+    val pipField: Rect = Rect(width * 0.33f, height * 0.32f, width * 0.67f, height * 0.68f)
+
+    /** Where the stacked [rank] must end: before the court frame, or at 28% of the width for the "10". */
+    fun indexRankRight(rank: Rank): Float = if (rank == Rank.Ten) width * 0.28f else courtFrame.left
 
     /** Ace suit size, `round(w × 0.5)`; the spade is 15% larger. */
     fun aceSize(suit: Suit): Float = round(width * 0.5f * (if (suit == Suit.Spades) AceSpadeScale else 1f))
@@ -150,6 +153,9 @@ class CardGeometry private constructor(
 
         /** The inner court frame and the figure box are inset this far from the outer frame. */
         const val CourtInnerFrameInset: Float = 2f
+
+        /** A stacked rank never starts before this x, so it stays inside the outline. */
+        internal const val IndexRankLeft: Float = 1.5f
 
         internal const val CompactIndexLeft: Float = 3f
 

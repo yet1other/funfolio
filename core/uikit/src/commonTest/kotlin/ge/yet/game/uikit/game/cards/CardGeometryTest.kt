@@ -1,16 +1,26 @@
 package ge.yet.game.uikit.game.cards
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Density
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** The brief's card size formulas at the minimum (38), threshold (46) and normal (54) widths. */
+@OptIn(ExperimentalTestApi::class)
 class CardGeometryTest {
     private val min = CardGeometry.of(38f)
     private val threshold = CardGeometry.of(46f)
     private val normal = CardGeometry.of(54f)
+
+    /** Phones to large tablets. */
+    private val fullFaceWidths = (46..130).map { it.toFloat() }
 
     @Test
     fun body_formulas() {
@@ -33,21 +43,20 @@ class CardGeometryTest {
     fun full_face_index_formulas() {
         assertEquals(12f, normal.indexColumn)
         assertEquals(14f, normal.indexRankSize)
-        assertEquals(10f, normal.indexSuitSize)
-        assertEquals(Rect(1f, 2f, 13f, 17f), normal.indexRankBox)
-        assertEquals(Rect(2f, 17f, 12f, 27f), normal.indexSuitBox)
+        assertEquals(54f * 0.13f, normal.indexSuitSize)
+        assertEquals(Rect(1f, 1f, 13f, 16f), normal.indexRankBox)
+        assertEquals(Offset(7f, 14.5f), normal.indexSuitBox.topCenter)
         assertEquals(10f, threshold.indexColumn)
         assertEquals(12f, threshold.indexRankSize)
-        assertEquals(8f, threshold.indexSuitSize)
-        // The stacked index fits the 28 dp full-face strip: 2 + 14 + 1 + 10 + 1.
+        // The stacked index fits the full-face strip.
         assertEquals(28f, normal.fullFaceStrip)
-        assertEquals(normal.fullFaceStrip, normal.indexSuitBox.bottom + 1f)
+        for (g in fullFaceWidths.map(CardGeometry::of)) assertTrue(g.indexSuitBox.bottom + 1f <= g.fullFaceStrip, "$g")
     }
 
     @Test
     fun pips_aces_and_courts() {
-        assertEquals(10f, normal.pipSize)
-        assertEquals(Rect(54f * 0.32f, 76f * 0.3f, 54f * 0.68f, 76f * 0.7f), normal.pipField)
+        assertEquals(54f * 0.15f, normal.pipSize)
+        assertEquals(Rect(54f * 0.33f, 76f * 0.32f, 54f * 0.67f, 76f * 0.68f), normal.pipField)
         assertEquals(27f, normal.aceSize(Suit.Hearts))
         assertEquals(31f, normal.aceSize(Suit.Spades))
         assertEquals(39f, normal.aceRingDiameter(Suit.Spades))
@@ -96,35 +105,71 @@ class CardGeometryTest {
         assertEquals(24f, normal.slotGlyphSize)
     }
 
+    /** The corner suit must not read as one more pip, so it is smaller, apart from them and above their first row. */
     @Test
-    fun the_pip_field_and_the_court_figure_stay_clear_of_both_indices() {
-        for (width in listOf(46f, 50f, 54f, 60f, 64f)) {
-            val g = CardGeometry.of(width)
-            val indices = listOf(g.indexRankBox, g.indexSuitBox).flatMap { listOf(it, it.turned(g)) }
+    fun the_drawn_pips_stay_apart_from_the_corner_suits_and_from_each_other() {
+        for (g in fullFaceWidths.map(CardGeometry::of)) for (suit in Suit.entries) {
+            val corner = drawn(suit, g.indexSuitBox)
+            val corners = listOf(corner, corner.turned(g))
             for (rank in Rank.entries.filter { it in Rank.Two..Rank.Ten }) {
                 val layout = PipLayouts[rank.value - 2]
                 assertEquals(rank.value, layout.size / 2)
-                val pips = (0 until layout.size / 2).map { layout[2 * it] to layout[2 * it + 1] }.map { (x, y) ->
-                    val cx = g.pipField.left + g.pipField.width * x
-                    val cy = g.pipField.top + g.pipField.height * y
-                    Rect(cx - g.pipSize / 2f, cy - g.pipSize / 2f, cx + g.pipSize / 2f, cy + g.pipSize / 2f)
+                val pips = List(rank.value) { i ->
+                    val center = Offset(
+                        g.pipField.left + g.pipField.width * layout[2 * i],
+                        g.pipField.top + g.pipField.height * layout[2 * i + 1],
+                    )
+                    val pip = drawn(suit, Rect(center, g.pipSize / 2f))
+                    // A pip in the lower half is turned about its own centre.
+                    if (layout[2 * i + 1] > 0.5f) Rect(center * 2f - pip.bottomRight, center * 2f - pip.topLeft) else pip
                 }
-                for (pip in pips) for (index in indices) {
-                    assertFalse(pip.overlapsStrictly(index), "$width dp: a $rank pip $pip enters the index $index")
+                val name = "$rank of $suit at ${g.width} dp"
+                assertTrue(corner.width < pips.first().width * 0.9f, "$name: the corner suit is as large as a pip")
+                for (pip in pips) {
+                    assertTrue(pip.center.y > corner.bottom && pip.center.y < corners.last().top, "$name: a pip is level with a corner suit")
+                    for (c in corners) {
+                        assertTrue(maxOf(pip.left - c.right, c.left - pip.right) >= g.width * 0.05f, "$name: no gap to a corner suit")
+                    }
                 }
+                for (i in pips.indices) for (j in 0 until i) assertFalse(pips[i].overlaps(pips[j]), "$name: pips $j and $i touch")
             }
-            for (index in indices) {
-                assertFalse(g.courtFigureBox.overlapsStrictly(index), "$width dp: the figure enters the index $index")
-                assertTrue(index.right <= g.courtFigureBox.left || index.left >= g.courtFigureBox.right)
-            }
-            // The outer frame line (1 dp inside the frame rectangle) stays clear of the index suits.
-            assertTrue(g.indexSuitBox.right <= g.courtFrame.left, "$width dp: frame on the suit")
         }
+    }
+
+    @Test
+    fun the_court_figure_stays_clear_of_both_indices() {
+        for (g in fullFaceWidths.map(CardGeometry::of)) {
+            assertTrue(g.indexSuitBox.right <= g.courtFrame.left, "$g: frame on the suit")
+            assertTrue(g.indexRankRight(Rank.King) <= g.courtFrame.left, "$g: frame on the rank")
+        }
+    }
+
+    /** The system font decides how wide a rank is, so this measures the text the card draws. */
+    @Test
+    fun every_rank_fits_between_the_card_edge_and_its_neighbour() = runComposeUiTest {
+        lateinit var measurer: TextMeasurer
+        setContent { measurer = rememberTextMeasurer() }
+        runOnIdle {
+            for (width in fullFaceWidths) for (rank in Rank.entries) {
+                val density = 3f
+                val cache = CardSizeCache(CardGeometry.of(width), Density(density), measurer)
+                val text = cache.fullRank(rank)
+                val left = cache.fullRankX[rank.ordinal] / density
+                val right = left + text.size.width * cache.fullRankScaleX[rank.ordinal] / density
+                assertTrue(left >= 1.5f - 0.01f, "$rank at $width dp starts at $left")
+                assertTrue(right <= cache.geometry.indexRankRight(rank) + 0.01f, "$rank at $width dp ends at $right")
+                assertTrue(cache.fullRankScaleX[rank.ordinal] >= 0.7f, "$rank at $width dp is too condensed")
+            }
+        }
+    }
+
+    /** What [suit] covers when it is drawn in [box]. */
+    private fun drawn(suit: Suit, box: Rect): Rect {
+        val ink = CardSuitPaths.unitPaths[suit.ordinal].getBounds()
+        val unit = box.width / CardSuitPaths.SuitBox
+        return Rect(ink.topLeft * unit, ink.size * unit).translate(box.topLeft)
     }
 
     /** The bottom-end index: the top index turned 180° about the card centre. */
     private fun Rect.turned(g: CardGeometry) = Rect(g.width - right, g.height - bottom, g.width - left, g.height - top)
-
-    private fun Rect.overlapsStrictly(other: Rect) =
-        left < other.right && other.left < right && top < other.bottom && other.top < bottom
 }

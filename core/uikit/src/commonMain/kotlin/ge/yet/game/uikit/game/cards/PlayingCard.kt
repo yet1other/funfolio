@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.TextLayoutResult
@@ -75,7 +76,7 @@ data class CardFace(val rank: Rank, val suit: Suit)
  *
  * @property fourColour Diamonds in SuitBlue4 and Clubs in SuitGreen4.
  * @property lastMoved The flat `CardLast` tint of the card(s) moved last.
- * @property dark The mat is dark: no outline and no bottom edge. The card stays Ivory paper.
+ * @property dark The mat is dark: no bottom edge. The card stays Ivory paper.
  * @property compact Draw the compact face (one index row) at any width. Below
  *   [CardGeometry.FullFaceMinWidth] the compact face is always drawn.
  * @property tightIndex The compressed tableau strip: the compact rank is 1 sp smaller (11 sp at 38 dp).
@@ -125,8 +126,8 @@ fun rememberPlayingCardPainter(): PlayingCardPainter {
 
 /**
  * Draws [face] as a face-up card [width] wide (height `round(w × 1.4)`) with its
- * top-left corner at [topLeft]: the Ivory body with the folio notch, the
- * outline and 1 dp bottom edge on the light mat, the indices and the pips,
+ * top-left corner at [topLeft]: the Ivory body with the folio notch and the
+ * outline, the 1 dp bottom edge on the light mat, the indices and the pips,
  * ace medallion or court figure. Below [CardGeometry.FullFaceMinWidth], or
  * with [CardStyle.compact], it draws the compact face. A lifted shadow is the
  * caller's job.
@@ -202,7 +203,7 @@ fun DrawScope.drawCardSlot(
 private fun DrawScope.drawBody(cache: CardSizeCache, fill: Color, dark: Boolean) {
     if (!dark) translate(top = cache.onePx) { drawPath(cache.body, CardFaceColors.DepthEdge) }
     drawPath(cache.body, fill)
-    if (!dark) drawPath(cache.outline, CardFaceColors.Outline, style = cache.hairline)
+    drawPath(cache.outline, CardFaceColors.Outline, style = cache.hairline)
 }
 
 private fun DrawScope.drawFullFace(cache: CardSizeCache, face: CardFace, ink: Color) {
@@ -241,7 +242,9 @@ private fun DrawScope.drawFullFace(cache: CardSizeCache, face: CardFace, ink: Co
 
 private fun DrawScope.drawFullIndex(cache: CardSizeCache, face: CardFace, ink: Color) {
     val i = face.rank.ordinal
-    drawText(cache.fullRank(face.rank), color = ink, topLeft = Offset(cache.fullRankX[i], cache.fullRankY[i]))
+    val rank = cache.fullRank(face.rank)
+    val topLeft = Offset(cache.fullRankX[i], cache.fullRankY[i])
+    scale(cache.fullRankScaleX[i], 1f, pivot = topLeft) { drawText(rank, color = ink, topLeft = topLeft) }
     val box = cache.geometry.indexSuitBox
     translate(cache.px(box.left), cache.px(box.top)) { drawPath(cache.indexGlyphs[face.suit.ordinal], ink) }
 }
@@ -491,6 +494,9 @@ internal class CardSizeCache(
 
     val fullRankX = FloatArray(Rank.entries.size)
     val fullRankY = FloatArray(Rank.entries.size)
+
+    /** Below 1 the rank is condensed: the "10" in every system font. */
+    val fullRankScaleX = FloatArray(Rank.entries.size)
     val compactRankY = FloatArray(Rank.entries.size)
     val compactTightRankY = FloatArray(Rank.entries.size)
 
@@ -500,11 +506,18 @@ internal class CardSizeCache(
         px(geometry.compactSuitBox(Rank.entries[it], tight = true).left)
     }
 
-    /** The stacked rank, centred in [CardGeometry.indexRankBox]; measured once. */
+    /**
+     * The stacked rank, centred in [CardGeometry.indexRankBox] and condensed to end before
+     * [CardGeometry.indexRankRight]; measured once.
+     */
     fun fullRank(rank: Rank): TextLayoutResult = fullRanks[rank.ordinal] ?: run {
         val layout = measure(rank, geometry.indexRankSize, TenSpacingFull)
         val box = geometry.indexRankBox
-        fullRankX[rank.ordinal] = px(box.center.x) - layout.size.width / 2f
+        val left = px(CardGeometry.IndexRankLeft)
+        val right = px(geometry.indexRankRight(rank))
+        val width = minOf(layout.size.width.toFloat(), right - left)
+        fullRankScaleX[rank.ordinal] = width / layout.size.width
+        fullRankX[rank.ordinal] = (px(box.center.x) - width / 2f).coerceIn(left, right - width)
         fullRankY[rank.ordinal] = px(box.center.y) - layout.size.height / 2f
         layout.also { fullRanks[rank.ordinal] = it }
     }

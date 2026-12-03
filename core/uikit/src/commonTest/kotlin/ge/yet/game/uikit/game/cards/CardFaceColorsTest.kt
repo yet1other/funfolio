@@ -51,6 +51,14 @@ class CardFaceColorsTest {
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
+    /** Overlapping cards are Ivory on Ivory in both themes: only the outline parts them. */
+    @Test
+    fun the_outline_parts_overlapping_cards() {
+        for (face in listOf(CardFaceColors.Face, CardFaceColors.CardLast)) {
+            assertTrue(contrastRatio(CardFaceColors.Outline, face) >= 3f, "outline on $face")
+        }
+    }
+
     @Test
     fun suit_ink_in_two_and_four_colours() {
         val c = CardFaceColors
