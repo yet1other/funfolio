@@ -98,7 +98,7 @@ internal fun SolitaireScreen(
         return
     }
     val colors = rememberSolitaireColors()
-    val fresh = rememberFreshEvents(state.events, state.playedEventId)
+    val fresh = rememberFreshEvents(state)
     LaunchedEffect(fresh) { fresh.lastOrNull()?.let { onIntent(Intent.EventPlayed(it.id)) } }
 
     val chromeAlpha by animateFloatAsState(if (chromeVisible) 1f else 0f, label = "solitaireChrome")

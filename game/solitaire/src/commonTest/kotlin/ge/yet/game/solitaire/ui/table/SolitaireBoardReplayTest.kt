@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import ge.yet.game.solitaire.component.game.SolitaireVisualEvent
+import ge.yet.game.solitaire.component.game.store.SolitaireStore.Intent
 import ge.yet.game.solitaire.ui.screen.game.SolitaireScreen
 import ge.yet.game.solitaire.ui.uiGame
 import ge.yet.game.solitaire.ui.uiState
@@ -28,7 +29,8 @@ import kotlin.test.assertEquals
 /**
  * Android recreates the Activity on a theme change, and the store keeps its last events: a
  * recreated table must show the settled table and must not play the last event ("Solved" and its
- * flecks) again.
+ * flecks) again. After a process death the store is new and counts its events from 1 again: none
+ * of them may be taken for one already played.
  */
 @OptIn(ExperimentalTestApi::class)
 class SolitaireBoardReplayTest {
@@ -41,7 +43,7 @@ class SolitaireBoardReplayTest {
         setContent {
             recreation.Host {
                 FunfolioTheme(darkTheme = true) {
-                    Box(Modifier.size(300.dp, 568.dp)) { SolitaireScreen(state = state, onIntent = {}) }
+                    Box(Modifier.size(300.dp, 568.dp)) { SolitaireScreen(state = state, onIntent = { if (it is Intent.EventPlayed) state = state.copy(playedEventId = it.id) }) }
                 }
             }
         }
@@ -58,6 +60,32 @@ class SolitaireBoardReplayTest {
         var differing = 0
         for (x in 0 until settled.width) for (y in 0 until settled.height) if (settled[x, y] != restored[x, y]) differing++
         assertEquals(0, differing, "pixels that changed after the table was recreated")
+    }
+
+    @Test
+    fun after_a_process_death_every_new_event_is_played() = runComposeUiTest {
+        val base = uiState()
+        var state by mutableStateOf(base.copy(events = listOf(SolitaireVisualEvent.Refused(2, null))))
+        val played = mutableListOf<Long>()
+        val recreation = Recreation()
+        setContent {
+            recreation.Host {
+                FunfolioTheme(darkTheme = true) {
+                    Box(Modifier.size(300.dp, 568.dp)) { SolitaireScreen(state = state, onIntent = { if (it is Intent.EventPlayed) played += it.id }) }
+                }
+            }
+        }
+        waitForIdle()
+        assertEquals(listOf(2L), played)
+
+        // The saved UI state comes back, the store starts again.
+        state = base
+        with(recreation) { recreate() }
+        for (id in 1L..3L) {
+            state = base.copy(events = listOf(SolitaireVisualEvent.Refused(id, null)), playedEventId = id - 1)
+            waitForIdle()
+        }
+        assertEquals(listOf(2L, 1L, 2L, 3L), played)
     }
 }
 

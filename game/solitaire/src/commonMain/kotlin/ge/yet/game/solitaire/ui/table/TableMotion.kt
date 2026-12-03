@@ -10,12 +10,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.geometry.Offset
 import ge.yet.game.solitaire.component.game.SolitaireVisualEvent
+import ge.yet.game.solitaire.component.game.store.SolitaireStore
 import ge.yet.game.solitaire.domain.model.Card
 import ge.yet.game.solitaire.domain.model.CardSource
 import ge.yet.game.solitaire.domain.model.Suit
@@ -27,29 +26,13 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /**
- * The id of the last one-shot event the screen played, kept in saveable state: the store keeps
- * its last events until the next action, so a recreated screen would otherwise play them again.
+ * The events to animate now: each one is returned for one action only, never for a replay. The
+ * store, which hands out the ids, also knows which were played: a recreated screen finds them
+ * marked, and after a process death both start again together.
  */
-@Stable
-internal class PlayedEvents(private var played: Long) {
-    /** The [events] not seen before (nor marked played by the store), which marks them played. */
-    fun claim(events: List<SolitaireVisualEvent>, storePlayed: Long): List<SolitaireVisualEvent> {
-        val fresh = events.filter { it.id > played && it.id > storePlayed }
-        events.lastOrNull()?.let { played = maxOf(played, it.id) }
-        return fresh
-    }
-
-    companion object {
-        val Saver: Saver<PlayedEvents, Long> = Saver(save = { it.played }, restore = { PlayedEvents(it) })
-    }
-}
-
-/** The events to animate now: each one is returned for one action only, never for a replay. */
 @Composable
-internal fun rememberFreshEvents(events: List<SolitaireVisualEvent>, storePlayed: Long): List<SolitaireVisualEvent> {
-    val played = rememberSaveable(saver = PlayedEvents.Saver) { PlayedEvents(0) }
-    return remember(events.lastOrNull()?.id) { played.claim(events, storePlayed) }
-}
+internal fun rememberFreshEvents(state: SolitaireStore.State): List<SolitaireVisualEvent> =
+    remember(state.events.lastOrNull()?.id) { state.pendingEvents }
 
 /** One card on its way from where it was to where it lies now. Positions are dp. */
 internal class Flight(
