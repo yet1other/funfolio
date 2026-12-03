@@ -82,16 +82,7 @@ internal fun SolitaireResultPanel(
         placement = ResultPanelPlacement.OverBoard,
         headlineModifier = Modifier.focusRequester(focus),
         modifier = modifier,
-        supporting = snapshot.newBest?.let { newBest ->
-            {
-                val previous = snapshot.previousBest
-                if (previous == null) {
-                    // The mode's first win has no best to strike through.
-                    NewBestSequence(stampLabel = best)
-                } else {
-                    NewBestSequence(previousBest = previous.toLong(), newBest = newBest.toLong(), stampLabel = best, format = ::scoreText)
-                }
-            }
-        },
+        // The score is already above: the stamp alone marks it as the best.
+        supporting = snapshot.newBest?.let { { NewBestSequence(stampLabel = best) } },
     )
 }

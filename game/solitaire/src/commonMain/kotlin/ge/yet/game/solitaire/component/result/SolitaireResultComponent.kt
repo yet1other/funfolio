@@ -9,8 +9,8 @@ import kotlinx.serialization.Serializable
 /**
  * Everything the win panel shows; kept in the Decompose configuration. The score line is
  * [score]; the detail line is "Draw [drawCount] · [moves] moves". [newBest] is set only when
- * this win beat [previousBest] (null when the mode had none): the panel then runs the count
- * form of `NewBestSequence(previousBest ?: 0, newBest, "Best score")`.
+ * this win beat [previousBest] (null when the mode had none): the panel then stamps the score
+ * "Best score".
  */
 @Serializable
 internal data class SolitaireResultSnapshot(
