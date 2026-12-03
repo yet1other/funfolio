@@ -1,0 +1,15 @@
+<resources>
+    <plural name="solitaire_moves">
+        <item quantity="one">%1$d move</item>
+        <item quantity="other">%1$d moves</item>
+    </plural>
+    <plural name="solitaire_stock">
+        <item quantity="one">Stock, %1$d card</item>
+        <item quantity="other">Stock, %1$d cards</item>
+    </plural>
+    <!-- %1$s is the column ("Column 5"). -->
+    <plural name="solitaire_column_face_down">
+        <item quantity="one">%1$s, %2$d face-down card</item>
+        <item quantity="other">%1$s, %2$d face-down cards</item>
+    </plural>
+</resources>

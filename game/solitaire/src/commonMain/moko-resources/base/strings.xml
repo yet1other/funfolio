@@ -1,7 +1,68 @@
 <resources>
     <string name="solitaire_miniapp_title">Solitaire</string>
     <string name="solitaire_miniapp_description">Solitaire mini-app</string>
-    <!-- The host bar's centre tab: the deal's draw mode. -->
+    <!-- The host bar's centre tab and the sheet's choice: the deal's draw mode. -->
     <string name="solitaire_draw_1">Draw 1</string>
     <string name="solitaire_draw_3">Draw 3</string>
+    <!-- The action row. %1$s is the score ("1 240"), %2$s the moves ("34 moves"). -->
+    <string name="solitaire_score_line">%1$s · %2$s</string>
+    <string name="solitaire_undo">Undo</string>
+    <string name="solitaire_hint">Hint</string>
+    <string name="solitaire_more">More</string>
+    <string name="solitaire_no_move">No move for %1$s</string>
+    <string name="solitaire_no_sure_win">No sure win from here: undo to go back</string>
+    <string name="solitaire_new_deal">New deal</string>
+    <string name="solitaire_replay_deal">Replay deal</string>
+    <string name="solitaire_four_colour">Four-colour deck</string>
+    <!-- The new-deal sheet and the dialogs. -->
+    <string name="solitaire_draw_title">Draw</string>
+    <string name="solitaire_deal">Deal</string>
+    <string name="solitaire_saved_deal_unreadable">The saved deal could not be read</string>
+    <string name="solitaire_new_deal_title">Start a new deal?</string>
+    <string name="solitaire_new_deal_text">This deal will count as unfinished.</string>
+    <string name="solitaire_replay_title">Replay this deal?</string>
+    <string name="solitaire_replay_text">The same cards are dealt again from the start.</string>
+    <string name="solitaire_keep_playing">Keep playing</string>
+    <!-- The result panel and the popups. -->
+    <string name="solitaire_solved">Solved</string>
+    <string name="solitaire_best_score">Best score</string>
+    <string name="solitaire_finishing">Finishing</string>
+    <string name="solitaire_points">+%1$d</string>
+    <string name="solitaire_spades_complete">Spades complete</string>
+    <string name="solitaire_hearts_complete">Hearts complete</string>
+    <string name="solitaire_diamonds_complete">Diamonds complete</string>
+    <string name="solitaire_clubs_complete">Clubs complete</string>
+    <string name="solitaire_tutorial_skip">Skip</string>
+    <!-- Card names for screen readers: %1$s is the rank ("7", "Queen"), as in "Queen of spades". -->
+    <string name="solitaire_card_spades">%1$s of spades</string>
+    <string name="solitaire_card_hearts">%1$s of hearts</string>
+    <string name="solitaire_card_diamonds">%1$s of diamonds</string>
+    <string name="solitaire_card_clubs">%1$s of clubs</string>
+    <string name="solitaire_rank_ace">Ace</string>
+    <string name="solitaire_rank_jack">Jack</string>
+    <string name="solitaire_rank_queen">Queen</string>
+    <string name="solitaire_rank_king">King</string>
+    <string name="solitaire_face_up">%1$s, face up</string>
+    <string name="solitaire_face_down">Face-down card</string>
+    <string name="solitaire_state_last_moved">last moved</string>
+    <string name="solitaire_state_legal">legal target</string>
+    <string name="solitaire_state_selected">selected</string>
+    <!-- Piles for screen readers. -->
+    <string name="solitaire_stock_empty">Stock, empty</string>
+    <string name="solitaire_waste">Waste, %1$s on top</string>
+    <string name="solitaire_waste_empty">Waste, empty</string>
+    <string name="solitaire_foundation_spades">Spades foundation</string>
+    <string name="solitaire_foundation_hearts">Hearts foundation</string>
+    <string name="solitaire_foundation_diamonds">Diamonds foundation</string>
+    <string name="solitaire_foundation_clubs">Clubs foundation</string>
+    <string name="solitaire_pile_top">%1$s, %2$s</string>
+    <string name="solitaire_pile_empty">%1$s, empty</string>
+    <string name="solitaire_column">Column %1$d</string>
+    <string name="solitaire_column_top">%1$s, top %2$s</string>
+    <!-- Actions and announcements for screen readers. -->
+    <string name="solitaire_action_select">Select</string>
+    <string name="solitaire_action_foundation">Move to foundation</string>
+    <string name="solitaire_action_column">Move to column %1$d</string>
+    <string name="solitaire_moved_column">%1$s to column %2$d</string>
+    <string name="solitaire_moved_foundation">%1$s to foundation</string>
 </resources>
