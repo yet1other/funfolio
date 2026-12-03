@@ -98,6 +98,22 @@ class AndroidAudioSinkTest {
     }
 
     @Test
+    fun `renders in quarter buffer blocks and fills the buffer before playing`() {
+        // 8 192 bytes of float stereo: 1 024 frames, so 256-frame blocks of 512 samples.
+        val platform = RecordingAndroidAudioPlatform(
+            nativeSampleRate = 8_000,
+            minimumBuffers = mapOf(AndroidPcmEncoding.Float to 8_192),
+        )
+        val session = AndroidAudioSink(platform).openSession(MiniAppId("game.audio-test"), 7L)
+        session.playMusic(compiledAndroidTone())
+
+        assertTrue(platform.output.firstPlay.await(2, TimeUnit.SECONDS))
+        session.release()
+
+        assertEquals(listOf(512, 512, 512, 512), platform.output.writesBeforePlay.toList())
+    }
+
+    @Test
     fun `focus loss pauses and flushes while gain resumes the same session`() {
         val platform = RecordingAndroidAudioPlatform(
             nativeSampleRate = 8_000,
@@ -246,6 +262,7 @@ private class RecordingAndroidAudioTrack : AndroidAudioTrack {
     val secondPlay = CountDownLatch(1)
     val released = CountDownLatch(1)
     private val actions = CopyOnWriteArrayList<String>()
+    val writesBeforePlay = CopyOnWriteArrayList<Int>()
     var releaseCount = 0
         private set
     @Volatile var lastPcm16: ShortArray = ShortArray(0)
@@ -277,6 +294,7 @@ private class RecordingAndroidAudioTrack : AndroidAudioTrack {
 
     override fun write(samples: FloatArray, sampleCount: Int): Int {
         if (failWrites) error("write failed")
+        if (firstPlay.count > 0) writesBeforePlay += sampleCount
         firstWrite.countDown()
         return sampleCount
     }

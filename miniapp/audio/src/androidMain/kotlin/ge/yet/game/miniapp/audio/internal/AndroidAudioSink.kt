@@ -94,9 +94,13 @@ private class AndroidAudioSinkSession(
     private val track: AndroidAudioTrack,
 ) : PlatformAudioSinkSession {
     override val sampleRate: Int = configuration.sampleRate
-    private val frameCapacity = (
+    private val bufferFrames =
         configuration.bufferSizeBytes / (STEREO_CHANNEL_COUNT * configuration.encoding.bytesPerSample)
-        ).coerceAtLeast(MIN_BLOCK_FRAMES)
+
+    // A block is a fraction of the track's buffer, so most of the buffer is still queued while the
+    // next block renders. A block as long as the buffer leaves no room for a slow render and
+    // underruns, which is heard as crackle.
+    private val frameCapacity = (bufferFrames / BLOCKS_PER_BUFFER).coerceAtLeast(MIN_BLOCK_FRAMES)
     private val renderer = RealtimeAudioRenderer(sampleRate, frameCapacity)
     private val runtime = CompiledAudioRuntime(
         target = renderer,
@@ -259,26 +263,17 @@ private class AndroidAudioSinkSession(
                         outputStarted.set(false)
                         continue
                     }
-                    // Prime one block before starting the track so the first
+                    // Fill the buffer before starting the track so the first
                     // consumption deadline already has PCM queued. Without this
                     // the cold start after pause (e.g. ad return) underruns and
-                    // the framework has to restart the track mid-phrase.
-                    renderer.render(left, right, frameCapacity)
-                    val primed = when (configuration.encoding) {
-                        AndroidPcmEncoding.Float -> writeFloatBlock()
-                        AndroidPcmEncoding.Pcm16 -> writePcm16Block()
-                    }
-                    if (primed < frameCapacity * STEREO_CHANNEL_COUNT) incrementSaturated(underruns)
+                    // the framework has to restart the track mid-phrase. The count
+                    // never exceeds the buffer: a write to a full, stopped track blocks.
+                    repeat((bufferFrames / frameCapacity).coerceAtLeast(1)) { renderAndWriteBlock() }
                     debugLog { "resuming output" }
                     track.play()
                     playing = true
                 }
-                renderer.render(left, right, frameCapacity)
-                val written = when (configuration.encoding) {
-                    AndroidPcmEncoding.Float -> writeFloatBlock()
-                    AndroidPcmEncoding.Pcm16 -> writePcm16Block()
-                }
-                if (written < frameCapacity * STEREO_CHANNEL_COUNT) incrementSaturated(underruns)
+                renderAndWriteBlock()
             }
         } catch (_: InterruptedException) {
             // Normal synchronous release path.
@@ -292,6 +287,15 @@ private class AndroidAudioSinkSession(
             tryPlatform(track::release)
             if (focusHeld) tryPlatform(platform::abandonAudioFocus)
         }
+    }
+
+    private fun renderAndWriteBlock() {
+        renderer.render(left, right, frameCapacity)
+        val written = when (configuration.encoding) {
+            AndroidPcmEncoding.Float -> writeFloatBlock()
+            AndroidPcmEncoding.Pcm16 -> writePcm16Block()
+        }
+        if (written < frameCapacity * STEREO_CHANNEL_COUNT) incrementSaturated(underruns)
     }
 
     private fun writeFloatBlock(): Int {
@@ -495,6 +499,7 @@ private const val MIN_SAMPLE_RATE = 8_000
 private const val MAX_SAMPLE_RATE = 192_000
 private const val STEREO_CHANNEL_COUNT = 2
 private const val MIN_BLOCK_FRAMES = 64
+private const val BLOCKS_PER_BUFFER = 4
 private const val COMMAND_QUEUE_CAPACITY = 64
 private const val MAX_COMMANDS_PER_BLOCK = 8
 private const val DUCK_VOLUME = 0.2f
