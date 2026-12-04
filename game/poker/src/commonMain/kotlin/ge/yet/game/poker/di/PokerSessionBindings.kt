@@ -21,13 +21,13 @@ import ge.yet.game.poker.component.result.DefaultPokerResultComponentFactory
 import ge.yet.game.poker.component.result.PokerResultComponent
 import ge.yet.game.poker.component.root.DefaultRootComponentFactory
 import ge.yet.game.poker.component.root.RootComponent
-import ge.yet.game.poker.data.PokerMemoryRepository
+import ge.yet.game.poker.data.PokerPersistence
 import ge.yet.game.poker.domain.repository.PokerRepository
 
 /** The Poker session bindings, included explicitly on [ge.yet.game.poker.PokerSessionGraph]. */
 @BindingContainer
 abstract class PokerSessionBindings {
-    @Binds internal abstract fun bindRepository(impl: PokerMemoryRepository): PokerRepository
+    @Binds internal abstract fun bindRepository(impl: PokerPersistence): PokerRepository
     @Binds internal abstract fun bindAudio(impl: SilentPokerAudio): PokerAudioPlayer
     @Binds internal abstract fun bindSeeds(impl: DefaultPokerSeeds): PokerSeeds
     @Binds internal abstract fun bindClock(impl: DefaultPokerClock): PokerClock
