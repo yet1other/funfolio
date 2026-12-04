@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="one">%d seat</item>
+        <item quantity="other">%d seats</item>
+    </plural>
+</resources>
