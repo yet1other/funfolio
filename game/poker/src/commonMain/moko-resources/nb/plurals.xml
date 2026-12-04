@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="one">%d plass</item>
+        <item quantity="other">%d plasser</item>
+    </plural>
+    <plural name="poker_chips_count">
+        <item quantity="one">%d sjetong</item>
+        <item quantity="other">%d sjetonger</item>
+    </plural>
+    <plural name="poker_hands">
+        <item quantity="one">%d hånd</item>
+        <item quantity="other">%d hender</item>
+    </plural>
+</resources>
