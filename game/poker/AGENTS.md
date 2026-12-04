@@ -98,18 +98,13 @@ by seat index), fixed blinds 10 / 20, starting stack 2 000, play chips only. The
   `best_stack`, `levels_beaten`, `tutorial_seen` and `four_colour`. The snapshot keeps the
   current hand as its deck and engine steps; load deals it again and replays every step, so any
   mismatch (an illegal step, a wrong card, a lost chip) reports a corrupt save.
-- **Sound** goes only through `audio/PokerAudioPlayer`. `PokerProgram` is a placeholder built
-  from the shared presets for the composer to replace; the `tension`, `presence` and `backdrop`
-  controls and the SFX names in `PokerAudio` are the seam.
-- **UI.** `ui/placeholder/` is a plain, unstyled screen for stage 3 (English literals, no
-  design); the UI port replaces it. The mode tab ("6 seats · Steady") is
+- **Sound** goes only through `audio/PokerAudioPlayer`; see "Audio" below.
+- **UI.** See the UI section. The mode tab ("6 seats · Steady") is
   `ui/screen/root/RootTopBarContent`.
 - Status and evidence: `docs/miniapp/proposals/game.poker/acceptance.md`.
 
 
 ## Audio
-
-This section replaces the "placeholder" wording of the **Sound** and **Audio program** notes above.
 
 - **Program.** `audio/PokerProgram` is original and game-owned: "Late lounge" in A natural minor
   (no G sharp), 70 BPM, one engine cycle a 4/4 bar on a 12-step triplet grid. Six tracks:

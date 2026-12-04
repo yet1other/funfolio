@@ -160,8 +160,8 @@ The Android emulator, the iOS simulator and physical devices were not measured.
 - **Result buttons.** Primary: "Free new table" after a bust, "New table" otherwise, both with the
   same setup; secondary: "Change table", which opens the sheet.
 - **Leaving mid-hand** gives up the chips you had put in; the result shows the chips behind.
-- **Audio program.** A preset-only stand-in for "Late lounge" (70 BPM, A minor, `AnalogBass`,
-  `SoftPad`, `GlassBell`); the 3 dB drop while you act is the `backdrop` control.
+- **Audio program.** Stage 3 shipped a preset-only stand-in; stage 5 replaced it (see "Audio").
+  The 3 dB drop while you act is the `backdrop` control.
 - **Banner.** `wantsBanner = true`, as in every other game.
 - **Evaluator.** An original 21-subset evaluator, not a ported one, so there is no NOTICE or
   licence entry.
@@ -169,7 +169,7 @@ The Android emulator, the iOS simulator and physical devices were not measured.
   in-memory repository and a silent player; the persistence and audio commits replace them.
 - **Scaffold.** The game profile's `PokerGameState`/`PokerGameEngine` and their tests were removed
   in the store commit; the rules are behind `PokerRules`.
-- **Placeholder text** is English literals, not resources, because the UI port deletes it.
+- **Placeholder text** was English literals; the UI port deleted it with `ui/placeholder/`.
 
 ## Audio
 
@@ -209,3 +209,19 @@ at its slot end.
 `:miniapp:audio-presets:allTests` (the shared audio modules are not changed here, and the local
 build cannot configure); `:androidApp:assembleDebug`, the emulator and the simulator app (not
 available here); the level on a device speaker.
+
+## Translation
+
+| Criterion | Evidence | Status |
+|---|---|---|
+| Every app locale has every base key and placeholder | `python3 tools/l10n/check_moko_locales.py`: "OK: 1 module(s), 36 app locales, every key and placeholder matches base" (186 keys: 183 strings, 3 plurals) | passed |
+| Plural categories per language | one/few/many/other in ru, uk, be, pl; six in ar; other only in ja, ko, zh, th, vi, id | passed (script) |
+| No currency, purchase or shop wording in any locale | strings lint regex over every locale; az, hy, ka drop "free" from "Free new table" because their words for free carry money roots | passed |
+| Game terms in the glossary | "Poker" section in `docs/design/release-2.5.0/glossary.md` | passed |
+| Locales checked without a native speaker | da, de, fr, id, ja, nl, pl, ru, sv, zh | passed |
+| Locales that need a native speaker | ar, az, be, bn, el, es, fi, he, hi, hu, hy, it, ka, kk, ko, ky, nb, pt, ro, tg, th, tk, tr, uk, uz, vi | open |
+| Cut-off text on a 300 dp table (fi Kippaa/Panosta, pl pills with four-digit amounts, long ar/hi/bn hand names) | no emulator here | not run |
+
+- "Your hand: %s" no longer lowercases the hand name, which broke German nouns and CJK names.
+- ar and he add a left-to-right mark to `poker_popup_win` and also to `poker_popup_win_hand`, so "+480" does not read as "480+".
+- In he, the seat name Lev (לב) is the same word as the hearts suit; a screen reader may confuse them.

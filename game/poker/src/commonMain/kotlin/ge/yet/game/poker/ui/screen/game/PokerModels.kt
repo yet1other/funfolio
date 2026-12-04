@@ -335,7 +335,7 @@ private fun lastOtherAction(hand: PokerHand): HandEvent.Action? =
 /**
  * The note line, and whether it is the refusal: "Minimum raise is 80", "Preflop · your turn",
  * "Flop · Kip bets 40", "Turn · checked to you", "Kip raises to 120 · Mo is thinking",
- * "Kip wins 480 · Full house, kings over sevens", "Your hand: pair of sevens".
+ * "Kip wins 480 · Full house, kings over sevens", "Your hand: Pair of sevens".
  */
 @Composable
 internal fun noteText(state: State, record: PokerRecord): Pair<String, Boolean> {
