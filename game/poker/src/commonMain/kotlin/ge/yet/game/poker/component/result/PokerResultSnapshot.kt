@@ -31,18 +31,12 @@ internal data class PokerResultSnapshot(
     val newBest: Boolean get() = bestStack > previousBest && previousBest > 0
 
     companion object {
-        /** Your chips off the table: leaving mid-hand forfeits what you had put in. */
-        private fun finalStack(record: PokerRecord): Int {
-            val hand = record.table.hand
-            return if (hand != null && !hand.isComplete) hand.players[PokerRecord.HUMAN].stack else record.table.seats[PokerRecord.HUMAN].stack
-        }
-
         fun from(record: PokerRecord): PokerResultSnapshot? {
             val end = record.end ?: return null
             return PokerResultSnapshot(
                 tableId = record.tableId,
                 end = end.name,
-                finalStack = finalStack(record),
+                finalStack = record.humanStack,
                 seats = record.setup.seats,
                 level = record.setup.level.number,
                 hands = record.table.handsPlayed,

@@ -31,14 +31,14 @@ internal object PokerSizing {
     /** Every value the slider can stop at: the minimum, each big blind above it, the presets and all-in. */
     fun steps(options: ActionOptions): List<Int> {
         if (!options.canRaise) return emptyList()
-        val values = sortedSetOf(options.minRaiseTo, options.maxRaiseTo)
+        val values = hashSetOf(options.minRaiseTo, options.maxRaiseTo)
         var value = options.minRaiseTo + STEP
         while (value < options.maxRaiseTo) {
             values += value
             value += STEP
         }
         RaisePreset.entries.forEach { values += preset(options, it) }
-        return values.toList()
+        return values.sorted()
     }
 
     /** The slider stop nearest to [value] (on a tie, the lower one). */
