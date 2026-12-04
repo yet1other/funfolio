@@ -10,7 +10,7 @@ import ge.yet.game.poker.PokerSession
 import ge.yet.game.poker.ai.DefaultPokerAiRunner
 import ge.yet.game.poker.ai.PokerAiRunner
 import ge.yet.game.poker.audio.PokerAudioPlayer
-import ge.yet.game.poker.audio.SilentPokerAudio
+import ge.yet.game.poker.audio.PokerAudioAdapter
 import ge.yet.game.poker.component.game.DefaultPokerComponentFactory
 import ge.yet.game.poker.component.game.PokerComponent
 import ge.yet.game.poker.component.game.store.DefaultPokerClock
@@ -28,7 +28,7 @@ import ge.yet.game.poker.domain.repository.PokerRepository
 @BindingContainer
 abstract class PokerSessionBindings {
     @Binds internal abstract fun bindRepository(impl: PokerPersistence): PokerRepository
-    @Binds internal abstract fun bindAudio(impl: SilentPokerAudio): PokerAudioPlayer
+    @Binds internal abstract fun bindAudio(impl: PokerAudioAdapter): PokerAudioPlayer
     @Binds internal abstract fun bindSeeds(impl: DefaultPokerSeeds): PokerSeeds
     @Binds internal abstract fun bindClock(impl: DefaultPokerClock): PokerClock
     @Binds internal abstract fun bindGameFactory(impl: DefaultPokerComponentFactory): PokerComponent.Factory
