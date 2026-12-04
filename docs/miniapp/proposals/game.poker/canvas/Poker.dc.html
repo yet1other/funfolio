@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poker design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0} p,h1{margin:0}</style>
+</helmet>
+<div style="width:3400px;height:2500px;box-sizing:border-box;padding:72px 80px;background:#F5F4ED;color:#141413;font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;gap:64px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:10px;width:1400px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">game.poker · poker_ · brief: docs/miniapp/proposals/game.poker/brief.md · card face: Cards board</p>
+<h1 style="font-family:ui-serif,Georgia,serif;font-weight:400;font-size:60px;line-height:64px">Poker</h1>
+<p style="font-size:17px;line-height:27px;color:#3D3D3A">No-Limit Texas Hold’em, one table, 2–6 seats against original AI, blinds 10 / 20, stack 2 000 play chips. Simulated gambling: no shop, no purchases, no currency symbols (amounts carry a ring chip glyph); bust offers a free new table; the store rating must declare simulated gambling. Same card face as Solitaire: community 50 × 70 and hole 60 × 84 dp with the full face (pips, court panels, two indices), centred in their rows; showdown 37 × 52 dp.</p>
+</div>
+<div style="width:900px;background:#FAF9F5;border:1px solid #F0EEE6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#81442F">Signature · the pot ledger</p>
+<p style="font-size:14px;line-height:22px">The pot is a 92 × 68 dp ruled card in the middle row: one line per finished street, a double rule, and the total. Side pots split the total line (“Main 280 · Side 80”). Bets slide into it at the end of a street and a new line is written (snap 160). No chip piles, kin to the Chess and Checkers score sheets.</p>
+</div>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Light · 300 × 620 phones · host bar 52 px</p>
+<div style="display:flex;gap:24px;align-items:flex-start">
+<sc-for list="{{light}}" as="p" hint-placeholder-count="9">
+<div style="width:300px;display:flex;flex-direction:column;gap:10px">
+<div style="width:300px;height:620px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box;background:{{p.page}}">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+</div>
+<dc-import name="PokerTable" state="{{p.state}}" dark="{{p.dark}}" hint-size="300px,568px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:#3D3D3A"><b>{{p.n}}</b> {{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">Dark · the same states on true black</p>
+<div style="display:flex;gap:24px;align-items:flex-start;background:#000000;border-radius:28px;padding:20px;margin:0 -20px">
+<sc-for list="{{darkList}}" as="p" hint-placeholder-count="9">
+<div style="width:300px;display:flex;flex-direction:column;gap:10px">
+<div style="width:300px;height:620px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box;background:{{p.page}}">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{p.ink}}" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></button>
+</div>
+<dc-import name="PokerTable" state="{{p.state}}" dark="{{p.dark}}" hint-size="300px,568px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:#B0AEA5"><b style="color:#FAF9F5">{{p.n}}</b> {{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+
+<p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5D59">10 · Landscape · fit rule (light and dark)</p>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<sc-for list="{{lands}}" as="p" hint-placeholder-count="2">
+<div style="width:620px;display:flex;flex-direction:column;gap:10px;padding:{{p.pad}};background:{{p.wrap}};border-radius:28px">
+<div style="width:620px;height:300px;border-radius:28px;overflow:hidden;border:1px solid {{p.frame}};background:{{p.page}};box-sizing:border-box">
+<div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;box-sizing:border-box">
+<button aria-label="Back" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}}"></button>
+<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:{{p.btn}};color:{{p.ink}}">{{p.tab}}</span>
+<button aria-label="Settings" style="width:32px;height:32px;border-radius:16px;border:none;background:{{p.btn}}"></button>
+</div>
+<dc-import name="PokerTable" state="landscape" dark="{{p.dark}}" hint-size="620px,248px"></dc-import>
+</div>
+<p style="font-size:12px;line-height:17px;color:{{p.capInk}}">{{p.cap}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3400,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = '6 seats · Steady';
+    const S = [
+      ['tutorial', 'First open + tutorial', T, 'Preflop. Spotlight on your hole cards (60 × 84), the finger rests; next steps spotlight the community row, Check, and Raise with a slide to ½ pot. 1.2 s hint loop, stops when hidden; 44 dp Skip. Sound: one card flick per dealt card.', 'Scrim black 72%; hole cards Ivory 15.85:1 on black.'],
+      ['sheet', 'New-table sheet', T, 'ClaudeBottomSheet: Seats 2–6, Level Loose / Steady / Sharp (44 dp), the fixed line "Blinds 10 / 20 · stack 2 000 · play chips", Sit down 52 dp. No buy-in, no purchase.', 'Selected chip #D07A5D with NearBlack 5.81:1.'],
+      ['turn', 'A normal turn', T, 'Flop dealt; the ledger holds Preflop 120; Kip bet 40; folded seats show a Fold pill and a slashed card slot (no dimming). Your plate has the 2 dp to-act outline; Fold · Call 40 · Raise · ⋯, all 44 dp. Dealer button on Ada.', 'Plates DarkSurface with edgeLight; text Ivory 12.55:1.'],
+      ['select', 'Your hand + its cards', T, 'Your hole cards lift 6 dp with 2 dp #81442F underlines, and the board 7♣ that pairs them is underlined too: the cards of your live hand. The plate names it, "Pair of sevens". No animation beyond the lift (snap 160).', 'Underlines #D07A5D 5.27:1 on Dark150.'],
+      ['last', 'Last action + thinking', T, 'Kip raised to 120: his status pill is tinted flat (22% Terracotta into WarmSand). Ada is all-in for 40, so the ledger splits "Main 280 · Side 80". Mo is thinking: a 2 dp determinate bar fills over the think time (no loop). Your actions wait at 38%.', 'Tinted pill #65473B with Ivory text 7.92:1.'],
+      ['special', 'Raise with the slider', T, 'Raise panel: "Raise to 240" (serif 24), 4 dp track, 24 dp Terracotta thumb with a 48 dp touch, presets Min · ½ pot · Pot · All-in (½ pot selected), Cancel and Raise to 240. Steps of 20. Sound: a firmer stack of clay tokens.', 'Thumb #D07A5D on the Dark400 track; presets 36 dp tall in a 44 dp touch row.'],
+      ['blocked', 'Invalid raise', T, 'A typed 50 is below the minimum 80: the value shakes 3 dp twice (tap 80 × 2), its field outlines in #852A29 once, the note says "Minimum raise is 80", and confirm offers Raise to 80. Instant + no flash in reduced motion. Sound: muted low two-step.', 'Refused #CA6E6D on Dark150 4.74:1.'],
+      ['rewards', 'Showdown + reward popups', T, 'Showdown: Kip and Ada turn their cards up at 37 × 52; Kip’s five (K♥ 7♦ + K♦ 7♣ K♠) rise 6 dp with underlines; the note names "Full house, kings over sevens". Tiers: S "+120", M "+480 · Full house" (merge 220), L "+1 260" for an all-in (combo 600), XL "Table won" with 24 flecks and punch (combo 900).', 'Popups on Dark150 plates; L/XL Terracotta 4.28:1.'],
+      ['result', 'End of the session', T, 'Out of chips: ResultPanel OverBoard, score = null, detail "Best stack 3 140 · 38 hands", primary "Free new table" (2 000 chips at once, nothing timed), secondary "Change table". A table win uses the score line and the NewBestSequence count for Best stack.', 'Panel Dark150 with edgeLight; no purchase anywhere.'],
+    ];
+    const mk = (dark) => S.map((s, i) => ({ state: s[0], n: (i + 1) + ' · ' + s[1] + (dark ? ' (dark).' : '.'), tab: s[2], cap: dark ? s[4] : s[3], dark, page: dark ? '#000000' : '#F5F4ED', frame: dark ? '#30302E' : '#D1CFC5', btn: dark ? '#252523' : '#E8E6DC', ink: dark ? '#FAF9F5' : '#141413' }));
+    const lands = [
+      { dark: false, tab: T, page: '#F5F4ED', frame: '#D1CFC5', btn: '#E8E6DC', ink: '#141413', wrap: 'transparent', pad: '0', capInk: '#3D3D3A', cap: 'Landscape, light: the mat fills the height (368 × 236 dp) with four seats in the top row; your cards, plate, note and actions in a 240 dp panel beside it.' },
+      { dark: true, tab: T, page: '#000000', frame: '#30302E', btn: '#252523', ink: '#FAF9F5', wrap: '#000000', pad: '20px', capInk: '#B0AEA5', cap: 'Landscape, dark: the same fit rule; the raise panel opens in the side panel above the actions.' },
+    ];
+    return { light: mk(false), darkList: mk(true), lands };
+  }
+}
+</script>
+</body>
+</html>
