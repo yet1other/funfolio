@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="one">מושב אחד (%d)</item>
+        <item quantity="two">%d מושבים</item>
+        <item quantity="other">%d מושבים</item>
+    </plural>
+    <plural name="poker_chips_count">
+        <item quantity="one">צ׳יפ אחד (%d)</item>
+        <item quantity="two">%d צ׳יפים</item>
+        <item quantity="other">%d צ׳יפים</item>
+    </plural>
+    <plural name="poker_hands">
+        <item quantity="one">יד אחת (%d)</item>
+        <item quantity="two">%d ידיים</item>
+        <item quantity="other">%d ידיים</item>
+    </plural>
+</resources>
