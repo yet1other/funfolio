@@ -10,7 +10,6 @@ different agent, in this order:
 | 3 | [03-business-logic.md](03-business-logic.md) | Rules, hand evaluator, AI, store, persistence, audio seam and a placeholder screen | — |
 | 4 | [04-ui-port.md](04-ui-port.md) | The canvas design in Compose | Step 3 |
 | 5 | [05-audio.md](05-audio.md) | Original music and SFX | Step 3; parallel with step 4 |
-| 6 | [06-catalog-icon.md](06-catalog-icon.md) | The catalog icon | Step 3 |
 | 7 | [07-translation.md](07-translation.md) | Every app language | Steps 4 and 5 |
 
 ## Stages that do not run
@@ -46,9 +45,10 @@ The brief's open questions use the brief's recommendations:
 - **Stage 5, music:** "Late lounge" in A minor at 70 BPM (brief, "Sound
   moments"). This key and tempo differ from Chess, Checkers, Backgammon,
   Dominoes and Solitaire. No casino jingles, coins or slot-machine sounds.
-- **Stage 6, icon:** the owner drew the icon: two hole cards (a club and a
-  spade) and one Terracotta play chip, in the table-games frame. Use the
-  owner's SVG as it is.
+- **Stage 6, icon: does not run.** The owner drew the icon (two hole cards,
+  a club and a spade, and one Terracotta play chip, in the table-games frame).
+  Stage 3 committed the owner's SVG as it is, as
+  `game/poker/src/commonMain/moko-resources/images/poker_miniapp_icon.svg`.
 - **Stage 7, name:** Poker is a classic game; use its usual local name in
   each language.
 
