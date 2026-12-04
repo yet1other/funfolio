@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="one">%d ҷой</item>
+        <item quantity="other">%d ҷой</item>
+    </plural>
+    <plural name="poker_chips_count">
+        <item quantity="one">%d фишка</item>
+        <item quantity="other">%d фишка</item>
+    </plural>
+    <plural name="poker_hands">
+        <item quantity="one">%d давр</item>
+        <item quantity="other">%d давр</item>
+    </plural>
+</resources>
