@@ -101,3 +101,42 @@ The Android emulator, the iOS simulator and physical devices were not measured.
 - **Scaffold.** The game profile's `PokerGameState`/`PokerGameEngine` and their tests were removed
   in the store commit; the rules are behind `PokerRules`.
 - **Placeholder text** is English literals, not resources, because the UI port deletes it.
+
+## Audio
+
+**Branch:** `feat/game-poker-audio` (from `feat/game-poker` at `a34312a`), built from
+`docs/design/poker/05-audio.md`. This section replaces the "preset-only stand-in" line under
+Deviations and the audio-seam row's "presets only" wording above. Nobody has listened to the
+music or the sounds; every check below is numeric.
+
+| Requirement | Evidence | Status |
+|---|---|---|
+| Original "Late lounge" music: A minor, 70 BPM, no drum kit, clearly not Backgammon (A Phrygian dominant, 76, oud), Chess, Checkers or Dominoes | `PokerProgram`, `PokerScore` (A natural minor, triplet swing, vibraphone lead, upright bass, muted horn shells, 54-bar form); `program_declares_…`, `every_score_note_and_tonal_sfx_note_is_in_a_natural_minor` | passed (JVM harness; CI iOS simulator; numeric only, not heard) |
+| Tension on quiet layers; louder with tension | snaps, comp, harmon horn at 0.60·t², 0.55·t³, 0.60·t⁴; `music_is_deterministic_quiet_click_free_and_grows_with_tension` (RMS rises 0 → 0.5 → 1, at least ×1.25) | passed |
+| Presence thins the music while an AI thinks; backdrop −3 dB while you act | `the_music_thins_while_an_ai_thinks_and_drops_3_db_while_you_act` (presence 0 under 0.85× RMS, no click; backdrop 0 at 0.66–0.76× RMS) | passed |
+| No clicks, including presence 0 | the largest sample step under 0.05 at tension 0, 0.5, 1 and presence 0; every voice decays inside its slot (`music_voices_stay_cheap_to_render`) | passed |
+| One SFX per seam method; dry felt, card and clay-token sounds; no coins or jingles | 36 SFX (`PokerAudio.allSfx`); `each_sfx_meets_its_acoustic_brief` (peak, first-60 ms RMS, brightness, length for each) | passed |
+| The most frequent sound has seeded variants, never twice in a row | deal: 5 variants; fold, flip: 3; calls, bets and raises: 3 per size; `a_deal_is_a_short_light_flick_…` | passed |
+| More chips, more clicks (3–5, capped at 8); a raise is firmer | 3 / 5 / 8 clicks by size; `tokens_click_more_for_more_chips_and_a_raise_is_firmer` | passed |
+| Tonal SFX in key, cadence direction | pot A4 → C5 → E5 → bell A5; table won A3 → … → E5 → bell A5; bust C4 → A3; `tonal_sfx_move_in_the_right_direction` | passed |
+| A move at least 8 dB over the loudest music; SFX peaks well under the 0.9 limiter | every move's loudest 60 ms over 2.52× the music RMS at tension 1; every SFX peak under 0.6 (highest about 0.56) | passed |
+| Control values through the adapter | `the_adapter_maps_…`, `controls_are_sent_only_when_they_change_…`, `thinking_fades_presence_…`, `rejected_commands_are_dropped_without_retry` | passed |
+| Env-gated WAV preview writer | `iosTest/.../PokerAudioPreviewTest` (writes only when `FUNFOLIO_AUDIO_PREVIEW_DIR` is set) | passed (compiled; not run with the variable) |
+
+**Render cost** (local JVM copy of the engine, OpenJDK 21, CPU time per 60 s of music at 44.1 kHz,
+median of 7): Poker 2.33 s at tension 0 and 2.60 s at tension 1; Dominoes 1.88 s and 2.02 s;
+Backgammon 2.23 s and 2.25 s. Poker costs about 1.25× Dominoes and 1.05–1.15× Backgammon, about
+4 % of one core in real time.
+
+**Deviations.** The SFX names are now variants (`poker_deal_1…5`, `poker_fold_1…3`,
+`poker_flip_1…3`, `poker_chips_{size}_{variant}`, `poker_raise_{size}_{variant}`); the
+`PokerAudioPlayer` interface is unchanged. The `backdrop` drop is one step, not a fade, because
+`onYouToAct` is not suspending. The test renderer holds controls fixed for a whole render, so
+the step itself (a 3 dB gain change on sounding notes) is not measured. The brief's `AnalogBass`, `SoftPad` and
+`GlassBell` are replaced by game-owned voices: those presets sustain, and the engine cuts a note
+at its slot end.
+
+**Not run:** listening (nobody has heard it); `:miniapp:audio:allTests` and
+`:miniapp:audio-presets:allTests` (the shared audio modules are not changed here, and the local
+build cannot configure); `:androidApp:assembleDebug`, the emulator and the simulator app (not
+available here); the level on a device speaker.
