@@ -354,7 +354,7 @@ internal fun noteText(state: State, record: PokerRecord): Pair<String, Boolean> 
     if (state.corruptSave && note == null) return stringResource(MR.strings.poker_note_corrupt) to false
     val live = state.liveHand
     if (state.liveHandShown && live != null && note !is Note.Won) {
-        return stringResource(MR.strings.poker_note_your_hand, handName(live).replaceFirstChar { it.lowercase() }) to false
+        return stringResource(MR.strings.poker_note_your_hand, handName(live)) to false
     }
     val text = when (note) {
         null -> ""
