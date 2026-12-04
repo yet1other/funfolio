@@ -40,6 +40,8 @@ internal data class PokerRecord(
     val table: PokerTable,
     /** Your largest stack at this table (it starts at the starting stack). */
     val bestStack: Int,
+    /** Your all-time best stack when this table started (for the new-best sequence at its end). */
+    val bestBefore: Int = 0,
     val end: TableEnd? = null,
 ) {
     val hand: PokerHand? get() = table.hand
