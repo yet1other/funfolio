@@ -3,9 +3,10 @@
 **MiniApp:** `game.poker` (`:game:poker`) · **Branch:** `feat/game-poker` · **Shipping status:** NOT ALLOWLISTED
 
 **Scope of this record:** the business logic (rules, AI, store, components, persistence, audio
-seam, placeholder screen) on `feat/game-poker`, built from `docs/design/poker/03-business-logic.md`.
-The presentation (the canvas design replacing the placeholder screen) and the music come in later
-steps of `docs/design/poker/README.md`.
+seam) on `feat/game-poker`, built from `docs/design/poker/03-business-logic.md`, and the
+presentation (the canvas design, which replaced the stage-3 placeholder screen), built on
+`feat/game-poker-ui` from `docs/design/poker/04-ui-port.md`. The music and the sounds (stage 5)
+have their own **Audio** section.
 
 Owner decisions for v1 (relayed for this stage): not allowlisted; AI levels Loose, Steady and
 Sharp; fixed blinds 10 / 20 and a starting stack of 2 000; no mucking (every live hand is shown at
@@ -19,10 +20,10 @@ Statuses: passed, failed, blocked, not-run.
 |---|---|---|---|
 | 1 | All rule and evaluator tests pass | `PokerBettingTest` (19): blinds and the button (heads-up too), short blinds, the big blind's option, clockwise action, skipped seats, minimum raises and bets, all-in raises that do and do not reopen the action, short all-ins that add up, no raise when nobody can answer, the uncalled bet, fold stats, raise sizes. `PokerShowdownTest` (15): main and side pots, odd chips, split pots, show order, table end, seeded determinism, the first button. `PokerEvaluatorTest` (7): every category with its kickers, the wheel, partial hands, 20 000 random hands against a brute-force reference | passed (JVM harness; CI iOS simulator) |
 | 2 | Side pots correct in 1 000 seeded random all-in hands against a brute-force reference | `PokerRandomAllInTest.randomAllInHandsPayOutLikeTheBruteForceReference` | passed (JVM harness; CI iOS simulator) |
-| 3 | Every contrast pair passes in `PokerColorsTest` | Presentation stage | not-run (no colours in this stage) |
-| 4 | No purchase, shop or currency symbol in any screen, string or asset (lint test over `poker_` strings) | The lint test comes with the UI strings. The strings in this stage (`poker_miniapp_title`, `poker_miniapp_description`, `poker_mode_tab`, `poker_seats`, `poker_level_*`) and the placeholder's literals show none of ¤ $ € £ ¥ ₽ ₾, "buy", "shop" or "coins" (checked by grep; the only `$` are the `%1$s` format arguments and Kotlin string templates) | not-run (no test yet) |
+| 3 | Every contrast pair passes in `PokerColorsTest` | `ui/board/PokerColorsTest`: every contrast pair of the brief with `contrastRatio`, every token identity and every mix recipe | passed (CI iOS simulator) |
+| 4 | No purchase, shop or currency symbol in any screen, string or asset (lint test over `poker_` strings) | `PokerAccessibilityTest.no_string_names_a_purchase_a_shop_or_a_currency` resolves every string and plural of the module and finds none of ¤ $ € £ ¥ ₽ ₾, "buy", "shop", "coin(s)", "cash" or "purchase" (format arguments such as `%1$s` are dropped first). The assets are the shared card and mark drawings; the module adds none | passed (CI iOS simulator) |
 | 5 | Bust offers a free new table at once | `RootComponentTest.aBustOpensTheResultContentOnlyAndChangeTableOpensTheSheet`, `aFinishedSavedTableReopensOnItsResultWithoutTheSheet` (Free new table deals the same setup at once); `PokerStoreTest.goingBustEndsTheTable`, `leavingAsksFirstThenEndsTheTable` | passed (CI iOS simulator) |
-| 6 | The card face matches Solitaire | Presentation stage (the shared `:core:uikit` card) | not-run |
+| 6 | The card face matches Solitaire | Every face, back and slot is the shared `ge.yet.game.uikit.game.cards` card (`PokerBoard`, `PokerPlates`); `:core:uikit` is untouched; the side-by-side sheets show it | passed (code and CI render; not on a device) |
 
 ## Task requirements
 
@@ -42,7 +43,7 @@ Statuses: passed, failed, blocked, not-run.
 | "Thinking" per seat with its start time | `PokerStore.PokerThinking(seat, startedAt, thinkMillis, maxMillis)`; `yourCallLetsTheAiActAfterItsThinkTimeThenTheFlopComes` | passed |
 | Persistence: `table_snapshot` v1, `best_stack`, `levels_beaten`, `tutorial_seen`, `four_colour`; saved after every action; resume at the same action | `data/PokerPersistence.kt`, `data/PokerSchemas.kt`; `PokerPersistenceTest` (10; also run in a scratch JVM harness) | passed |
 | Audio seam with `setTension` and `onAiThinking`; `PokerTension`; adapter over `SessionAudioProgram` with presets only | `audio/`; `PokerAudioTest` (7, numeric only, not heard) | passed (CI iOS simulator) |
-| Placeholder screen in `ui/placeholder/` | `PokerPlaceholderScreen`, `PokerPlaceholderResult` | passed (compiled; not run on a device) |
+| Placeholder screen in `ui/placeholder/` | Stage 3 only; replaced and deleted by the presentation (below) | passed (superseded) |
 | Full-game test: 200 seeded tables | `PokerFullGameTest`: 200 tables of 2 to 6 seats, all three levels at each table with 24 rollouts each (instead of 120 / 250 / 400) and at most 250 hands. JVM run: 148 tables reached an end, 25 758 hands, 95 826 decisions, 701 all-in raises. Every action legal, every chip kept after every action, every pot paid, the finished tables won by one seat holding every chip | passed (JVM harness; CI iOS simulator) |
 
 ## Not run here
@@ -54,6 +55,74 @@ Statuses: passed, failed, blocked, not-run.
 | `:androidApp:assembleDebug` | Needs the Android build here | not-run |
 | Android emulator, iOS simulator app run | Not available here | not-run |
 | AI times on the emulator and the simulator | Not measured; JVM times only (below) | not-run |
+
+## Presentation (stage 4, `feat/game-poker-ui`)
+
+Built from `docs/design/poker/04-ui-port.md` and the canvas boards Poker, PokerTable and Cards.
+CI (`poker-check.yml`) compiles Android and iOS and runs `allTests` on the iOS simulator.
+
+| Requirement | Evidence | Status |
+|---|---|---|
+| The placeholder replaced by the canvas design | `ui/placeholder/` deleted; `ui/screen/game/PokerScreen`, `ui/board/`, `ui/screen/result/PokerResultContent`, `ui/tutorial/PokerTutorialOverlay` | passed (CI compile; side-by-side sheets) |
+| One full-screen table, rows stacked from the top; no `AdaptiveGameScaffold` | `PokerScreen`; `PokerLayoutTest.portrait_rows_stack_from_the_top_as_on_the_canvas` (300 × 620: mat 288 × 234 at 6, 4; hole cards 60 × 84 at 10, 248; actions 288 wide) | passed (CI iOS simulator) |
+| Landscape: the 240 dp panel keeps its width, the board shrinks | `PokerLayoutTest` at 620 × 248 and 568 × 248 (mat `W − 252`, panel content 230 dp at `W − 236`) | passed (CI iOS simulator) |
+| Mode and level only in the `TopBarContent` tab | `RootTopBarContent` (`poker_mode_tab`); the table screen shows neither. The new-table sheet (where they are chosen) and the "Table won" detail ("6 seats · Sharp · 112 hands", as the brief asks) are the only other uses | passed (code) |
+| Every colour a named token in `ui/board/PokerColors.kt`; mixes as hex with tested recipes | `PokerColorsTest` (token identities and mix recipes) | passed (CI iOS simulator) |
+| Every card face and back is the shared `ge.yet.game.uikit.game.cards` card; `:core:uikit` untouched | `PokerBoard` (`CommunityCards`, `HoleCards`), `PokerPlates` (backs), `PokerResultContent`; `git diff a34312a -- core/` is empty | passed (code; sheets) |
+| Shared components only | `ResultOverBoard`, `NewBestSequence`, `ClaudeBottomSheet`, `PaperDialog`, `TutorialOverlayScaffold`, `PopupPlacer` / `PopupTier`, `ParticleField`, `PaperIconButton`, the primary and secondary buttons. The raise slider is the module's own (no shared slider) | passed, with the gaps below |
+| A sheet shows only when `sheetOpen && chromeVisible` | `PokerScreen` | passed (code) |
+| A recreated board does not play the last event again | `PokerBoardReplayTest` (0 differing pixels after recreation). With the de-duplication broken on purpose (`rememberFreshEvent` returning every event) the test failed on CI run 47378226861 (654 pixels changed; the only failure of 116), and the break never reached this branch | passed (CI iOS simulator) |
+| Accessibility: plate, pot, card and slider descriptions; a polite announcement of the newest action; 200% type | `PokerAccessibilityTest` (5, plus the strings lint) | passed (CI iOS simulator) |
+| Side-by-side sheets at 300 × 620, light and dark | Temporary iOS harness on the throwaway branch `feat/game-poker-ui-shots` (deleted); remaining differences below | passed (CI iOS simulator render; not on a device) |
+
+### Remaining differences from the canvas
+
+Compared at 300 × 620 (and 620 × 248 landscape), light and dark, against the canvas boards
+rendered from their own drawing code. The harness table reproduces the canvas "turn" stacks and
+cards exactly; the other states are rendered from nearby store states.
+
+- **Note line.** It reads the last action ("Flop · Lev calls 40"); the canvas shows the bet you
+  face ("Flop · Kip bets 40").
+- **⋯ (more).** It ends the note row in portrait (a 44 dp round button) instead of being a fourth
+  button in the action row. In landscape the actions stack in two rows (Fold and Call, then Raise
+  and ⋯); the canvas has one row of three.
+- **Action widths.** Fold, Call and Raise are weighted 80 : 106 : 90, not 76 : 94 : 56, because the
+  shared `PaperButton` padding ellipsizes "Raise" and "Call 40" at the canvas widths.
+- **The last actor's pill is tinted** ("Call 40" on Lev), as the brief asks; the canvas "turn"
+  board shows no tint.
+- **Raise panel.** About 130 dp tall instead of 120, with a 36 dp slider band instead of 48, so the
+  panel and the confirm row fit a 568 dp phone with 44 dp presets. The ½ pot preset is not
+  highlighted when the value equals half the pot.
+- **Seat marks** are the shared piece marks: Mo's ring draws as a small dot and Lev's square is
+  hollow.
+- **Card indices.** The shared card turns the bottom-corner index upside down; the canvas keeps it
+  upright.
+- **Fonts.** The renders use the test host's fonts, so weights and widths differ slightly.
+- **Win moment.** The canvas "rewards" board is caught mid-animation (+120, +1 260, the
+  "Kip · Full house" banner, "Table won"); the harness captures the settled table, so the popups
+  were not compared. Its note wraps to two lines at 300 dp because ⋯ ends the row.
+- **States.** The "special" and "blocked" renders are on the flop (pot 120) rather than the turn
+  (pot 280), and the "rewards" render's pot is 420 rather than 480: fixture differences, not
+  layout.
+
+### Shared-component gaps
+
+- **No shared slider.** The raise panel draws its own (track, thumb, 44 dp touch band, the
+  slider semantics with ±big-blind custom actions).
+- **The shared card draw takes no alpha.** Fades (the reduced-motion deal, the flips) wrap it in a
+  `saveLayer`.
+- **`PaperButton`'s 22 dp side padding** cannot fit the canvas action widths (76 / 94 / 56 in
+  portrait, 70 / 72 / 74 in landscape).
+- **The shared piece marks differ from the canvas seat marks** (Mo's ring, Lev's square).
+- **The shared card's bottom index is rotated**, unlike the canvas cards.
+
+### Not checked
+
+| Check | Why | Status |
+|---|---|---|
+| iPhone Duo simulator (closed and open), Android emulator, iPad windows | No simulator, emulator or device here | not-run |
+| `:androidApp:assembleDebug` | Google Maven is blocked here; CI compiles `:game:poker` for Android only | not-run |
+| Real fonts in the renders | The harness renders with the test host's fonts | not-run |
 
 ## AI think-time benchmark (`ai/PokerBenchmark`)
 
