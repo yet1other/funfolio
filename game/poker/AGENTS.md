@@ -14,6 +14,55 @@
 Keep the rules pure and the state immutable, and keep UI side-effect free.
 
 
+## UI
+
+This section replaces the stage-3 **UI** note under "Poker specifics" below.
+
+The canvas design (`docs/miniapp/proposals/game.poker/canvas/`: the Poker, PokerTable and Cards
+boards), ported to Compose. One full-screen table, rows stacked from the top; no
+`AdaptiveGameScaffold`.
+
+- **Layout.** `ui/screen/game/PokerScreen` stacks the mat, your zone (hole cards and your plate),
+  the note line, the raise panel when open and the action row. Portrait scrolls when large type
+  makes the rows taller. Landscape: the mat fills `W − 12 − 240` and the 240 dp panel beside it
+  keeps its width (10 dp start padding, 230 dp content), so the board shrinks first. The geometry
+  constants and formulas are in `ui/board/PokerBoardGeometry.kt`.
+- **Board.** `ui/board/PokerBoard` (`PokerMat`, a custom `Layout` of the seat plates, the ledger
+  and the community row; `CommunityCards`; `HoleCards`), `PokerPlates` (seat plates, your plate,
+  the pot ledger). Every card face, back and slot is the shared `ge.yet.game.uikit.game.cards`
+  drawing; never draw or copy card art here. Seat marks are the shared `drawPieceMark`.
+- **Colours.** Every colour is a named token in `ui/board/PokerColors.kt`. A mix of two tokens is
+  a hex constant with its recipe in the KDoc; `PokerColorsTest` checks every recipe and every
+  contrast pair of the brief. Add a pair there when you add a colour.
+- **Rows.** `ui/screen/game/PokerRows` (note line, the Fold / Call / Raise row weighted
+  80 : 106 : 90 because the shared `PaperButton` padding cannot fit the canvas's 76 : 94 : 56,
+  Next hand, the raise panel with its own slider, Cancel / Confirm). ⋯ ends the note row; in the
+  landscape panel the actions stack in two rows and ⋯ sits beside Raise. A tap on your cards
+  lifts them and underlines the cards that make the hand (`madeCards`), as the canvas "select"
+  board does. `PokerModels` turns the store state into the row and plate models, including every
+  screen-reader description.
+- **Motion and feedback.** `ui/board/PokerEffects` plays each fresh `PokerVisualEvent` once:
+  the deal, bet lines, the sweep into the ledger, street flips, the refused-raise shake, the
+  pot's flight, popups through the shared `PopupPlacer` and flecks through `ParticleField`.
+  `rememberFreshEvent` + `PlayedEvent` (saveable) keep a recreated screen from playing the last
+  event again; `PokerBoardReplayTest` guards it. Reduced motion turns the deal and the flips
+  into short fades.
+- **Moments.** The new-table sheet, the pots sheet and the leave dialog are in `PokerSheets`
+  (shared `ClaudeBottomSheet`, `ChoiceRow`, `PaperToggleRow`, `PaperDialog`); a sheet shows only
+  when `sheetOpen && chromeVisible`. The result is `ui/screen/result/PokerResultContent`
+  (`ResultOverBoard`, `NewBestSequence`). The wordless tutorial is `ui/tutorial/` on the shared
+  `TutorialOverlayScaffold`. The mode tab ("6 seats · Steady") is `RootTopBarContent` in
+  `ui/screen/root/RootContent`; the table screen never shows mode or level (only the new-table
+  sheet and the "Table won" detail name them, as the brief asks).
+- **Accessibility.** Plates, the ledger, every card place and the slider carry full
+  descriptions; the newest table event is read by a 1 px polite live region (`Announcer`), not
+  by the note line. At 200% type the plates grow and the mat grows with them.
+- **Strings.** Only `poker_` keys in `moko-resources/base/strings.xml` and `plurals.xml`;
+  plurals use `%d` only; chip counts are grouped with a no-break space by `chipsText`.
+- **Tests.** `ui/board/PokerColorsTest`, `PokerBoardReplayTest`, `PokerLayoutTest`,
+  `ui/a11y/PokerAccessibilityTest` (which also holds the strings lint), over
+  `ui/PokerUiFixtures.kt`. Add no other UI suites.
+
 ## Poker specifics
 
 No-Limit Texas Hold'em, 2 to 6 seats (you are seat 0; the AI seats are Kip, Mo, Ada, Rui and Lev
