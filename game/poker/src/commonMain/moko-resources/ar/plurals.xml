@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="zero">%d مقعد</item>
+        <item quantity="one">مقعد واحد (%d)</item>
+        <item quantity="two">مقعدان (%d)</item>
+        <item quantity="few">%d مقاعد</item>
+        <item quantity="many">%d مقعدًا</item>
+        <item quantity="other">%d مقعد</item>
+    </plural>
+    <plural name="poker_chips_count">
+        <item quantity="zero">%d رقاقة</item>
+        <item quantity="one">رقاقة واحدة (%d)</item>
+        <item quantity="two">رقاقتان (%d)</item>
+        <item quantity="few">%d رقائق</item>
+        <item quantity="many">%d رقاقةً</item>
+        <item quantity="other">%d رقاقة</item>
+    </plural>
+    <plural name="poker_hands">
+        <item quantity="zero">%d يد</item>
+        <item quantity="one">يد واحدة (%d)</item>
+        <item quantity="two">يدان (%d)</item>
+        <item quantity="few">%d أيدٍ</item>
+        <item quantity="many">%d يدًا</item>
+        <item quantity="other">%d يد</item>
+    </plural>
+</resources>

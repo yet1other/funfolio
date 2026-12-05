@@ -103,6 +103,56 @@ hearts, diamonds and clubs; “Foundation” shows the spades foundation and “
 Checked without a native speaker, no open terms: da, de, es, fr, he, id, it, ja, nb, nl, pl, pt, ru, sv, tr, zh.
 Solitaire terms that need a native speaker: ar, az, be, bn, el, fi, hi, hu, hy, ka, kk, ko, ky, ro, tg, th, tk, uk, uz, vi.
 
+## Poker
+
+Poker (No-Limit Hold'em) is a classic game, so it uses the name players search for. The terms are copied
+from `game/poker/src/commonMain/moko-resources/<locale>/`. The game is simulated gambling: no locale uses a currency
+word or symbol, and chips are the game's own tokens. Pot keeps the usual poker word; ru, uk, be, kk, ky, tg, uz and tk use Банк/Bank,
+which is the standard pot word there. SB/BB and the dealer “D” stay in Latin letters except in zh (小盲 / 大盲).
+
+| Locale | Poker | Fold · Check · Call · Raise · All-in | Pot · Side pot · Blinds | Flop · Turn · River | Loose · Steady · Sharp | Status |
+|---|---|---|---|---|---|---|
+| en (base) | Poker | Fold · Check · Call · Raise · All-in | Pot · Side pot · Blinds | Flop · Turn · River | Loose · Steady · Sharp | Source language. |
+| ar | بوكر | انسحاب · تمرير · مجاراة · رفع · الكل | الوعاء · وعاء جانبي · البلايند | الفلوب · التيرن · الريفر | متساهل · ثابت · حاذق | needs a native speaker |
+| az | Poker | Çəkil · Keç · Dəstəklə · Artır · All-in | Pot · Yan pot · Blayndlar | Flop · Turn · River | Sərbəst · Təmkinli · İti | needs a native speaker |
+| be | Покер | Фолд · Чэк · Кол · Рэйз · Ол-ін | Банк · Пабочны банк · Блайнды | Флоп · Тэрн · Рывер | Рызыкоўны · Роўны · Хітры | needs a native speaker |
+| bn | পোকার | ফোল্ড · চেক · কল · রেইজ · অল-ইন | পট · সাইড পট · ব্লাইন্ড | ফ্লপ · টার্ন · রিভার | ঢিলেঢালা · স্থির · চৌকস | needs a native speaker |
+| da | Poker | Fold · Check · Call · Raise · All-in | Pot · Sidepot · Blinds | Flop · Turn · River | Løs · Stabil · Skarp | checked |
+| de | Poker | Fold · Check · Call · Raise · All-in | Pot · Nebenpot · Blinds | Flop · Turn · River | Locker · Solide · Gewieft | checked |
+| el | Πόκερ | Πάσο · Τσεκ · Κολ · Ρέιζ · All-in | Ποτ · Πλαϊνό ποτ · Μπλάιντς | Φλοπ · Τερν · Ρίβερ | Χαλαρός · Σταθερός · Ξύπνιος | needs a native speaker |
+| es | Póker | No ir · Pasar · Igualar · Subir · All-in | Bote · Bote secundario · Ciegas | Flop · Turn · River | Suelto · Sólido · Afilado | needs a native speaker |
+| fi | Pokeri | Kippaa · Sökkää · Maksa · Korota · All-in | Potti · Sivupotti · Blindit | Flop · Turn · River | Löysä · Tasainen · Terävä | needs a native speaker |
+| fr | Poker | Passer · Parole · Suivre · Relancer · Tapis | Pot · Pot secondaire · Blindes | Flop · Turn · River | Large · Solide · Affûté | checked |
+| he | פוקר | פולד · צ׳ק · קול · רייז · אול־אין | פוט · פוט צדדי · בליינדים | פלופ · טרן · ריבר | משוחרר · יציב · חד | needs a native speaker |
+| hi | पोकर | फ़ोल्ड · चेक · कॉल · रेज़ · ऑल-इन | पॉट · साइड पॉट · ब्लाइंड्स | फ़्लॉप · टर्न · रिवर | लूज़ · स्थिर · माहिर | needs a native speaker |
+| hu | Póker | Dob · Passz · Megad · Emel · All-in | Pot · Mellékpot · Vakok | Flop · Turn · River | Laza · Stabil · Éles | needs a native speaker |
+| hy | Պոկեր | Պաս · Չեկ · Կոլ · Ռեյզ · Ալ-ին | Պոտ · Կողմնային պոտ · Բլայնդներ | Ֆլոպ · Թերն · Ռիվեր | Ազատ · Կայուն · Սուր | needs a native speaker |
+| id | Poker | Fold · Check · Call · Raise · All-in | Pot · Pot samping · Blind | Flop · Turn · River | Longgar · Stabil · Tajam | checked |
+| it | Poker | Passa · Check · Chiama · Rilancia · All-in | Piatto · Piatto secondario · Bui | Flop · Turn · River | Largo · Solido · Affilato | needs a native speaker |
+| ja | ポーカー | フォールド · チェック · コール · レイズ · オールイン | ポット · サイドポット · ブラインド | フロップ · ターン · リバー | ルーズ · 堅実 · シャープ | checked |
+| ka | პოკერი | პასი · ჩეკი · ქოლი · რეიზი · ოლ-ინი | პოტი · გვერდითი პოტი · ბლაინდები | ფლოპი · თერნი · რივერი | თავისუფალი · მყარი · მახვილი | needs a native speaker |
+| kk | Покер | Фолд · Чек · Колл · Рейз · Олл-ин | Банк · Қосымша банк · Блайндтар | Флоп · Терн · Ривер | Тәуекелшіл · Ұстамды · Айлакер | needs a native speaker |
+| ko | 포커 | 폴드 · 체크 · 콜 · 레이즈 · 올인 | 팟 · 사이드 팟 · 블라인드 | 플랍 · 턴 · 리버 | 루즈 · 안정 · 노련 | needs a native speaker |
+| ky | Покер | Фолд · Чек · Колл · Рейз · Олл-ин | Банк · Кошумча банк · Блайнддар | Флоп · Терн · Ривер | Тобокелчил · Токтоолуу · Амалкөй | needs a native speaker |
+| nb | Poker | Fold · Sjekk · Call · Raise · All-in | Pott · Sidepott · Blinds | Flop · Turn · River | Løs · Stødig · Skarp | needs a native speaker |
+| nl | Poker | Fold · Check · Call · Raise · All-in | Pot · Zijpot · Blinds | Flop · Turn · River | Los · Stabiel · Scherp | checked |
+| pl | Poker | Pas · Czekaj · Sprawdź · Podbij · All-in | Pula · Pula boczna · Blindy | Flop · Turn · River | Luźny · Solidny · Sprytny | checked |
+| pt | Pôquer | Desistir · Passar · Pagar · Aumentar · All-in | Pote · Pote paralelo · Blinds | Flop · Turn · River | Solto · Firme · Afiado | needs a native speaker |
+| ro | Poker | Fold · Check · Call · Raise · All-in | Pot · Pot secundar · Blinduri | Flop · Turn · River | Lejer · Constant · Ager | needs a native speaker |
+| ru | Покер | Фолд · Чек · Колл · Рейз · Олл-ин | Банк · Побочный банк · Блайнды | Флоп · Тёрн · Ривер | Рисковый · Ровный · Хитрый | checked |
+| sv | Poker | Lägg · Checka · Syna · Höj · All-in | Pott · Sidopott · Mörkar | Flop · Turn · River | Lös · Stadig · Skarp | checked |
+| tg | Покер | Фолд · Чек · Колл · Рейз · Олл-ин | Банк · Банки иловагӣ · Блайндҳо | Флоп · Терн · Ривер | Ҷасур · Устувор · Зирак | needs a native speaker |
+| th | โป๊กเกอร์ | หมอบ · เช็ค · คอล · เรส · ออลอิน | กองกลาง · กองข้าง · บลายด์ | ฟล็อป · เทิร์น · ริเวอร์ | เล่นหลวม · มั่นคง · เฉียบคม | needs a native speaker |
+| tk | Poker | Fold · Çek · Koll · Reýz · All-in | Bank · Goşmaça bank · Blaýndlar | Flop · Tern · Riwer | Töwekgeç · Durnukly · Hilegär | needs a native speaker |
+| tr | Poker | Çekil · Pas · Gör · Artır · All-in | Pot · Yan pot · Körler | Flop · Turn · River | Gevşek · Dengeli · Keskin | needs a native speaker |
+| uk | Покер | Фолд · Чек · Колл · Рейз · Олл-ін | Банк · Побічний банк · Блайнди | Флоп · Терн · Рівер | Ризиковий · Рівний · Хитрий | needs a native speaker |
+| uz | Poker | Fold · Chek · Koll · Reyz · All-in | Bank · Qo‘shimcha bank · Blayndlar | Flop · Tern · River | Tavakkalchi · Bosiq · Ayyor | needs a native speaker |
+| vi | Poker | Bỏ · Xem · Theo · Tố · Tất tay | Pot · Pot phụ · Mù | Flop · Turn · River | Lỏng · Vững vàng · Sắc bén | needs a native speaker |
+| zh | 德州扑克 | 弃牌 · 过牌 · 跟注 · 加注 · 全下 | 底池 · 边池 · 盲注 | 翻牌 · 转牌 · 河牌 | 松散 · 稳健 · 犀利 | checked |
+
+Poker checked without a native speaker: da, de, fr, id, ja, nl, pl, ru, sv, zh.
+Poker terms that need a native speaker: ar, az, be, bn, el, es, fi, he, hi, hu, hy, it, ka, kk, ko, ky, nb, pt, ro, tg, th, tk, tr, uk, uz, vi.
+
 ## Locales that need a native speaker
 
 A second reviewer pass covered 23 locales (ar, az, bn, el, fi, he, hi, hu, hy, id, ja, ka, kk, ko, ky, ro, th, tg, tk, tr, uz, vi, zh).

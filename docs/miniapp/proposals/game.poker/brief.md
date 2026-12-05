@@ -307,18 +307,20 @@ On resume the hand continues at the same action. No replay on recreation.
 
 ## Sound moments
 
-- **Table music:** "Late lounge". Original slow `AnalogBass` steps on the beat plus `SoftPad` chords at 70 BPM in A minor, 8-bar loop, no drums and no swing kit. Gain 0.14; it drops 3 dB while you have to act.
-- **Deal:** a light card flick on felt per card.
+- **Table music:** "Late lounge". Original, in A natural minor (Aeolian, no raised G sharp), 70 BPM in 4/4 with a slow triplet swing (twelve steps a bar). A soft-mallet vibraphone plays the tune with a slow fan beat; an upright bass walks in two; muted horn chords breathe once a bar (Am9, Fmaj9, Dm9, Em7, G9, Cmaj7, Bm7b5). The 54-bar form (about 3 min 5 s) has two-bar vamps where the vibraphone rests, silent bars and seeded degradations. No drum kit and no kick. Every voice fades inside its slot. It drops 3 dB while you have to act.
+- **Tension:** finger snaps on two and four come in first, then a muted archtop comp on the Charleston rhythm, then a harmon-muted horn line (later streets, a pot large against your chips, a seat all-in).
+- **AI thinking:** `presence` fades to 0 in eight steps. The snaps, comp and harmon horn drop out, the vibraphone softens to 60 % and the bass and horn chords carry on.
+- **Deal:** a light card flick on felt per card, with 5 seeded variants in a no-repeat order (about 65 ms, gone before the next card).
 - **Check:** two soft knuckle taps on felt.
-- **Call / bet:** a short stack of clay play tokens clicking onto felt (3–5 clicks; more clicks for more chips, capped at 8).
-- **Raise:** the same, a little firmer.
-- **All-in:** a long felt slide plus a token clatter.
-- **Fold:** cards slid face down across felt.
-- **Flop / turn / river:** a crisp card flip.
-- **Win a pot:** tokens gathered across felt plus a soft `GlassBell`.
-- **Invalid raise:** a muted low two-step.
-- **Bust:** a low felt thud and a falling `SoftPad` pair.
-- **Table won:** a rolled wooden cadence plus a bell.
+- **Call / bet:** clay play tokens clicking onto felt, the clicks coming faster as the stack settles: 3 clicks up to 3 big blinds, 5 up to 15, 8 above. 3 seeded variants of each.
+- **Raise:** the same tokens, louder and a little brighter, set down with a felt thock.
+- **All-in:** a long felt slide that swells for about 0.4 s, then a clatter of tokens.
+- **Fold:** cards slid face down across felt (about 0.25 s), 3 seeded variants.
+- **Flop / turn / river:** a crisp card flip per card, 3 seeded variants.
+- **Win a pot:** tokens gathered across felt, then the vibraphone rolled up A4, C5, E5 and a soft bell on A5. A pot to an opponent: the tokens gathered alone, quieter.
+- **Invalid raise:** a muted low two-step, the second lower, quieter than a check.
+- **Bust:** a low felt thud, then two muted horn notes falling C4 to A3.
+- **Table won:** the vibraphone rolled up from A3 through E4, A4, C5 to E5, then a bell on A5 over A4.
 
 No slot-machine, coin or casino jingles.
 

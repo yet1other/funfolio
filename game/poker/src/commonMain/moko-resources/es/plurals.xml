@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="one">%d asiento</item>
+        <item quantity="other">%d asientos</item>
+    </plural>
+    <plural name="poker_chips_count">
+        <item quantity="one">%d ficha</item>
+        <item quantity="other">%d fichas</item>
+    </plural>
+    <plural name="poker_hands">
+        <item quantity="one">%d mano</item>
+        <item quantity="other">%d manos</item>
+    </plural>
+</resources>

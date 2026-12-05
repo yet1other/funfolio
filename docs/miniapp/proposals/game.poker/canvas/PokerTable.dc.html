@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poker table</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="position:relative;width:{{W}}px;height:{{H}}px;overflow:hidden;background:{{page}};font-family:system-ui,-apple-system,Roboto,sans-serif">
+<sc-for list="{{prims}}" as="p" hint-placeholder-count="40">
+<div style="position:absolute;left:{{p.x}}px;top:{{p.y}}px;width:{{p.w}}px;height:{{p.h}}px;background:{{p.bg}};border:{{p.bd}};border-radius:{{p.r}};color:{{p.c}};font-size:{{p.fs}}px;font-weight:{{p.fw}};font-family:{{p.ff}};display:flex;align-items:{{p.ai}};justify-content:{{p.jc}};transform:{{p.tf}};opacity:{{p.op}};box-shadow:{{p.sh}};clip-path:{{p.clip}};padding:{{p.pd}};box-sizing:border-box;line-height:{{p.lh}};letter-spacing:{{p.ls}};font-variant-numeric:tabular-nums;white-space:nowrap">{{p.t}}<svg style="position:absolute;left:0;top:0;overflow:visible" width="{{p.w}}" height="{{p.h}}" viewBox="{{p.vb}}" preserveAspectRatio="none" aria-hidden="true"><path d="{{p.d}}" fill="{{p.fill}}" stroke="{{p.st}}" stroke-width="{{p.sw}}" stroke-dasharray="{{p.dash}}" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["tutorial","sheet","turn","select","last","special","blocked","rewards","result","landscape"],"default":"turn"},"dark":{"editor":"boolean","default":false},"$preview":{"width":300,"height":568}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const state = this.props.state ?? 'turn';
+    const dark = !!(this.props.dark ?? false);
+    const land = state === 'landscape';
+    const W = land ? 620 : 300, H = land ? 248 : 568;
+    const SANS = 'system-ui,-apple-system,Roboto,sans-serif', SERIF = 'ui-serif,Georgia,serif';
+    const th = dark
+      ? { dark: true, page: '#000000', ink: '#FAF9F5', sub: '#B0AEA5', btn: '#252523', pill: '#3A3A38', popBg: '#1E1E1C', sheet: '#1E1E1C', handle: '#3A3A38', selBg: '#D07A5D', selInk: '#141413', primaryText: '#C96442', refused: '#CA6E6D', mark: '#D07A5D', mat: '#1E1E1C', plate: '#30302E', plateBd: 'none', pillTint: '#65473B', rule: '#3A3A38', track: '#3A3A38', thumb: '#D07A5D' }
+      : { dark: false, page: '#F5F4ED', ink: '#141413', sub: '#5E5D59', btn: '#E8E6DC', pill: '#E8E6DC', popBg: '#FAF9F5', sheet: '#FAF9F5', handle: '#D1CFC5', selBg: '#81442F', selInk: '#FAF9F5', primaryText: '#C96442', refused: '#852A29', mark: '#81442F', mat: '#E8E6DC', plate: '#FAF9F5', plateBd: '1px solid #5E5D59', pillTint: '#E1C9BA', rule: '#D1CFC5', track: '#D1CFC5', thumb: '#C96442' };
+    const P = [];
+    const add = (o) => { const p = Object.assign({ x: 0, y: 0, w: 0, h: 0, bg: 'transparent', bd: 'none', r: '0px', c: th.ink, fs: 12, fw: 400, ff: SANS, ai: 'center', jc: 'center', tf: 'none', op: 1, sh: 'none', clip: 'none', pd: '0px', lh: '1.2', ls: '0px', t: '', d: '', fill: 'none', st: 'none', sw: 0, dash: 'none' }, o); p.vb = o.vb || ('0 0 ' + Math.max(1, p.w) + ' ' + Math.max(1, p.h)); P.push(p); return p; };
+    const txt = (x, y, w, h, t, o) => add(Object.assign({ x, y, w, h, t, jc: 'flex-start' }, o || {}));
+    const disc = (cx, cy, d, o) => add(Object.assign({ x: cx - d / 2, y: cy - d / 2, w: d, h: d, r: '50%' }, o));
+    const btn = (x, y, w, h, t, primary, o) => add(Object.assign({ x, y, w, h, t, r: '14px', fs: 13, fw: 600, bg: primary ? '#C96442' : th.btn, c: primary ? '#FFFFFF' : th.ink }, o || {}));
+    const popup = (cx, cy, tier, t) => {
+      const S = { S: { fs: 14, ff: SANS, fw: 600 }, M: { fs: 22, ff: SERIF, fw: 400 }, L: { fs: 32, ff: SERIF, fw: 400 }, XL: { fs: 44, ff: SERIF, fw: 400 } }[tier];
+      const w = Math.round(t.length * S.fs * 0.56) + (tier === 'S' ? 22 : 16), h = Math.round(S.fs * 1.3) + (tier === 'S' ? 8 : 4);
+      add({ x: cx - w / 2, y: cy - h / 2, w, h, t, fs: S.fs, ff: S.ff, fw: S.fw, r: tier === 'S' ? (h / 2) + 'px' : '10px', bg: tier === 'S' ? th.pill : th.popBg, c: tier === 'L' || tier === 'XL' ? th.primaryText : th.ink });
+      if (tier === 'XL') add({ x: cx - 26, y: cy + h / 2 + 2, w: 52, h: 12, d: 'M4 1V11M14 1V11M24 1V11M34 1V11M0 10L42 2', st: th.primaryText, sw: 2 });
+    };
+    const tutorial = (s, f1, f2) => {
+      add({ x: s.x, y: s.y, w: s.w, h: s.h, r: (s.r || 14) + 'px', bd: '2px solid #FAF9F5', sh: '0 0 0 1400px ' + (dark ? 'rgba(0,0,0,.72)' : 'rgba(20,20,19,.58)') });
+      if (f2) { const x0 = Math.min(f1[0], f2[0]) - 2, y0 = Math.min(f1[1], f2[1]) - 2; add({ x: x0, y: y0, w: Math.abs(f2[0] - f1[0]) + 4, h: Math.abs(f2[1] - f1[1]) + 4, d: `M${f1[0] - x0} ${f1[1] - y0}L${f2[0] - x0} ${f2[1] - y0}`, st: '#FAF9F5', sw: 2, dash: '5 5' }); }
+      disc(f1[0], f1[1], 40, { bd: '2px solid #FAF9F5', bg: 'rgba(250,249,245,.22)' }); disc(f1[0], f1[1], 16, { bg: '#FAF9F5' });
+      add({ x: W - 78, y: H - 58, w: 66, h: 44, t: 'Skip', r: '14px', bd: '1px solid rgba(250,249,245,.7)', c: '#FAF9F5', fs: 13, fw: 600 });
+    };
+    const sheet = (title, rows, primary, note) => {
+      add({ x: 0, y: 0, w: W, h: H, bg: dark ? 'rgba(0,0,0,.62)' : 'rgba(20,20,19,.32)' });
+      const ph = 92 + rows.length * 74 + 66 + (note ? 26 : 0), y0 = H - ph;
+      add({ x: 0, y: y0, w: W, h: ph + 30, bg: th.sheet, r: '28px 28px 0 0' });
+      if (dark) add({ x: 28, y: y0, w: W - 56, h: 1, bg: 'rgba(250,249,245,.06)' });
+      add({ x: W / 2 - 16, y: y0 + 10, w: 32, h: 4, r: '2px', bg: th.handle });
+      txt(20, y0 + 28, W - 40, 30, title, { ff: SERIF, fs: 22 });
+      let y = y0 + 70;
+      rows.forEach((rw) => {
+        txt(20, y, W - 40, 16, rw.label, { fs: 11, fw: 600, c: th.sub, ls: '0.6px' });
+        const n = rw.opts.length, gap = 6, ow = (W - 40 - gap * (n - 1)) / n;
+        rw.opts.forEach((o, i) => { const sel = i === rw.sel; add({ x: 20 + i * (ow + gap), y: y + 22, w: ow, h: 44, t: o, r: '12px', fs: 12, fw: 600, bg: sel ? th.selBg : th.btn, c: sel ? th.selInk : th.ink }); });
+        y += 74;
+      });
+      if (note) { txt(20, y, W - 40, 18, note, { fs: 13, c: th.sub }); y += 26; }
+      btn(20, y + 6, W - 40, 52, primary, true, { fs: 15 });
+    };
+    const result = (o) => {
+      const ph = 60 + (o.score ? 48 : 0) + (o.detail ? 22 : 0) + (o.stamp ? 36 : 0) + 62 + (o.sec ? 52 : 0) + 6;
+      const y0 = o.y !== undefined ? o.y : H - ph - 8;
+      add({ x: 10, y: y0, w: W - 20, h: ph, bg: th.sheet, r: '22px', bd: dark ? 'none' : '1px solid #F0EEE6' });
+      if (dark) add({ x: 32, y: y0, w: W - 64, h: 1, bg: 'rgba(250,249,245,.06)' });
+      let y = y0 + 18;
+      add({ x: 10, y, w: W - 20, h: 30, t: o.headline, ff: SERIF, fs: 24 }); y += 34;
+      if (o.score) { add({ x: 10, y, w: W - 20, h: 44, t: o.score, ff: SERIF, fs: 40 }); y += 48; }
+      if (o.detail) { add({ x: 10, y, w: W - 20, h: 18, t: o.detail, fs: 13, c: th.sub }); y += 22; }
+      if (o.stamp) { const sw = o.stamp.length * 8 + 26; add({ x: W / 2 - sw / 2, y: y + 5, w: sw, h: 24, t: o.stamp.toUpperCase(), fs: 11, fw: 700, ls: '1.3px', c: th.primaryText, bd: '2px solid ' + th.primaryText, r: '4px', tf: 'rotate(-3deg)' }); y += 36; }
+      btn(24, y + 4, W - 48, 52, o.primary, true, { fs: 15 }); y += 62;
+      if (o.sec) { const n = o.sec.length, gw = (W - 48 - 8 * (n - 1)) / n; o.sec.forEach((s, i) => btn(24 + i * (gw + 8), y, gw, 44, s, false)); }
+    };
+
+    /* ---- shared card face v3: classic court figures (identical in Cards, SolitaireTable and PokerTable) ---- */
+    /* Court figures: original drawings, 2026-12-02. Box 52 x 132 = the frame's inner area. Each layer is [fill, stroke, width, path];
+       roles k = suit ink, o = CourtOchre #936F3B, b = CourtBlue #2F77B6, p = Ivory paper, n = none. Only the upper half is drawn:
+       it is clipped above the line (0,72)-(52,60) and drawn again turned 180 degrees, so the card reads the same from both ends. */
+    const COURT = {"Ks":[["k","k",2,"M-1 92V52C-1 44 9 40 20 38.6H34C45 40 55 44 55 52V92Z"],["b","k",2,"M23 46H31V92H23Z"],["o","n",0,"M25.6 50h2.8v40h-2.8Z"],["p","k",2,"M14 39.4C21 47 33 47 40 39.4L40 44.6C33 52.6 21 52.6 14 44.6Z"],["k","n",0,"M18 45h2l-1 2.8ZM26 48.6h2l-1 2.8ZM34 45h2l-1 2.8Z"],["n","k",9,"M39 44Q44.5 59 44 56"],["n","k",5,"M39 44Q44.5 59 44 56"],["p","k",1.5,"M42 51V9L44 3L46 9V51Z"],["n","k",1.5,"M44 12V47"],["o","k",2,"M36.6 50.4H51.4V54H36.6Z"],["o","k",2,"M42.2 54H45.8V62H42.2Z"],["p","k",2,"M40.6 57a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M18.4 19C16.4 25 17 31 19.4 34L20.4 21Z M35.6 19C37.6 25 37 31 34.6 34L33.6 21Z"],["p","k",1.5,"M23.6 31V40H30.4V31Z"],["p","k",2,"M19 25a8 9.6 0 1 0 16 0a8 9.6 0 1 0 -16 0Z"],["k","n",0,"M22.3 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM29.1 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["k","k",1.5,"M19 26C19.4 34 22 39 25 41L27 37.6L29 41C32 39 34.6 34 35 26C32 30 29.6 30.6 27 30.6C24.4 30.6 22 30 19 26Z"],["o","k",2,"M17 18V7L22 12L27 3L32 12L37 7V18Z"],["k","n",0,"M20.8 15.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM25.8 15.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM30.8 15.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z"]],
+      "Kh":[["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["o","k",2,"M15 46L35 92H26L11 50Z"],["p","k",2,"M13 39.4C20 47 32 47 39 39.4L39 44.6C32 52.6 20 52.6 13 44.6Z"],["k","n",0,"M17 45h2l-1 2.8ZM25 48.6h2l-1 2.8ZM33 45h2l-1 2.8Z"],["n","k",9,"M38 45Q41.5 57 39 54"],["n","k",5,"M38 45Q41.5 57 39 54"],["n","k",4.4,"M35 66L47.4 12"],["n","o",2,"M35 66L47.4 12"],["o","k",2,"M43.6 9a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z"],["n","k",2,"M43.6 9H52.4"],["p","k",2,"M36.2 54a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M17.4 19C15.4 25 16 31 18.4 34L19.4 21Z M34.6 19C36.6 25 36 31 33.6 34L32.6 21Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M26 15.4C32.4 15.4 34.2 20.6 34.2 24.4L35.8 28L33.8 29C33.2 32.8 30 34.6 26 34.6C21 34.6 18.4 30 18.4 25C18.4 20 21 15.4 26 15.4Z"],["k","n",0,"M23.4 23.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM29.1 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["k","k",1.5,"M18.6 26.6C19 35 23 38.4 27.4 38.4C32 38.4 34.4 34 34 29.4C31 31.6 28 31.8 25.6 31.4C23 31 20.6 29.4 18.6 26.6Z"],["o","k",2,"M16 18V11C17 4 24 4 26 9C28 4 35 4 36 11V18Z"],["n","k",2,"M26 9V18M26 6V1M23.4 3.2H28.6"],["k","n",0,"M19.8 14.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM29.8 14.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z"]],
+      "Kd":[["b","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["k","k",2,"M26 39L40 42C46 47 50 58 51 92H30Z"],["p","k",2,"M13 39.4C20 47 32 47 39 39.4L39 44.6C32 52.6 20 52.6 13 44.6Z"],["k","n",0,"M17 45h2l-1 2.8ZM25 48.6h2l-1 2.8ZM33 45h2l-1 2.8Z"],["n","k",9,"M37 45Q40.5 55 38 52"],["n","k",5,"M37 45Q40.5 55 38 52"],["n","k",4.4,"M33 66L46 8"],["n","o",2,"M33 66L46 8"],["p","k",2,"M45.4 11.4C48.6 10.4 51.4 10.6 53.4 12C54.6 16 53.8 20.6 51.2 23.8C48.4 22.2 45.8 20 43.2 17.4Z"],["p","k",2,"M35 52a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M33 16.4C24.4 13 19 18.4 18.8 23L16 27.6L18.6 28.8L18.4 31C19 34 22.4 35.2 26 34.8C31.6 34.2 34.2 28 33.8 22.4Z"],["k","n",0,"M21.1 23.2a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["k","k",1.5,"M33.6 24C33.8 32 29.6 36.6 24.4 36.8L22 39.4L21.4 35.6C19.4 34.4 18.4 32.4 18.4 29.6C21 31.2 24 31.4 26.6 30.6C29.4 29.8 31.6 27.4 33.6 24Z"],["o","k",2,"M16 18L17 8L21.4 12L26 7L30.6 12L35 8L36 18Z"],["n","k",2.2,"M26 7V0.6M23.2 3.2H28.8"],["k","n",0,"M16.4 14.4H35.6V16H16.4Z"]],
+      "Kc":[["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["b","k",2,"M35 41C43 44 48 54 50 92H38Z"],["o","k",2,"M24.6 46H27.4V92H24.6Z"],["p","k",2,"M13 39.4C20 47 32 47 39 39.4L39 44.6C32 52.6 20 52.6 13 44.6Z"],["k","n",0,"M17 45h2l-1 2.8ZM25 48.6h2l-1 2.8ZM33 45h2l-1 2.8Z"],["n","k",9,"M38 45Q42.5 58 41 55"],["n","b",5,"M38 45Q42.5 58 41 55"],["o","k",2,"M36 45a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z"],["n","k",1.8,"M36 45H48M42 39V33M39.4 35.6H44.6"],["p","k",2,"M38.2 55a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M17.4 19C15.4 25 16 31 18.4 34L19.4 21Z M34.6 19C36.6 25 36 31 33.6 34L32.6 21Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M26 15.4C19.6 15.4 17.8 20.6 17.8 24.4L16.2 28L18.2 29C18.8 32.8 22 34.6 26 34.6C31 34.6 33.6 30 33.6 25C33.6 20 31 15.4 26 15.4Z"],["k","n",0,"M26.2 23.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM20.3 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["k","k",1.5,"M33.6 24C33.8 32 29.6 36.6 24.4 36.8L22 39.4L21.4 35.6C19.4 34.4 18.4 32.4 18.4 29.6C21 31.2 24 31.4 26.6 30.6C29.4 29.8 31.6 27.4 33.6 24Z"],["o","k",2,"M16 18V9C18 12 20 12 21 9.4C22 4.4 24.4 2.4 26 2.4C27.6 2.4 30 4.4 31 9.4C32 12 34 12 36 9V18Z"],["k","n",0,"M24.4 14.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z"]],
+      "Qs":[["k","k",1.5,"M17.4 44C14.4 30 16 14 27 13.6C38 14 39.6 30 36.6 44C33 40 21 40 17.4 44Z"],["b","k",2,"M-1 92V52C-1 44 9 40 20 38.6H34C45 40 55 44 55 52V92Z"],["k","k",2,"M14 46C8 54 4 70 3 92H22Z M40 46C46 54 50 70 51 92H32Z"],["p","k",1.5,"M19 38.6L27 49L35 38.6Z"],["n","k",9,"M39 45Q44.5 57 44 54"],["n","b",5,"M39 45Q44.5 57 44 54"],["n","k",4.4,"M44 12V66"],["n","o",2,"M44 12V66"],["o","k",2,"M44 2L48 7.6L44 13.2L40 7.6Z"],["p","k",2,"M40.6 54a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["p","k",1.5,"M23.6 31V40H30.4V31Z"],["p","k",2,"M27 15.4C33.4 15.4 35.2 20.6 35.2 24.4L36.8 28L34.8 29C34.2 32.8 31 34.6 27 34.6C22 34.6 19.4 30 19.4 25C19.4 20 22 15.4 27 15.4Z"],["k","n",0,"M24.4 23.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM30.1 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["o","k",2,"M18 17L17.4 10L22.4 13.4L27 8L31.6 13.4L36.6 10L36 17Z"],["p","k",1.5,"M15.6 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM25.2 6.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM34.8 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"]],
+      "Qh":[["k","k",1.5,"M16.4 44C13.4 30 15 14 26 13.6C37 14 38.6 30 35.6 44C32 40 20 40 16.4 44Z"],["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["o","k",2,"M17 44C21 50 31 50 35 44L39 92H13Z"],["p","k",1.5,"M18 38.6L26 49L34 38.6Z"],["n","k",9,"M38 45Q42 57 40 54"],["n","k",5,"M38 45Q42 57 40 54"],["n","k",2,"M40 54C41 44 43 34 45.6 26"],["b","k",1.5,"M42.2 40C38 39.4 36.4 35.4 37.6 32.4C40.8 33 42.8 36 42.2 40Z"],["k","k",2,"M39.6 19.6C39.6 15 42.6 13 46 13C49.4 13 52.4 15 52.4 19.6C52.4 24.2 49.4 26.6 46 26.6C42.6 26.6 39.6 24.2 39.6 19.6Z"],["n","p",1.5,"M42.4 18C44.4 15.6 47.6 15.6 49.6 18M42.2 21.8C44.8 24 47.2 24 49.8 21.8M46 16.4V19.4"],["p","k",2,"M36.6 54a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M18 25a8 9.6 0 1 0 16 0a8 9.6 0 1 0 -16 0Z"],["k","n",0,"M21.3 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM28.1 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["o","k",2,"M17 17L16.4 10L21.4 13.4L26 8L30.6 13.4L35.6 10L35 17Z"],["p","k",1.5,"M14.6 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM24.2 6.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM33.8 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"]],
+      "Qd":[["k","k",1.5,"M33 44C37 30 35 15 27 13C19 11.6 15.6 16 16 20L30 32Z"],["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["b","k",2,"M36 40C44 44 48 56 50 92H38Z"],["o","k",1.5,"M18 38.6L26 49L34 38.6Z"],["n","k",9,"M37 45Q41 56 39 53"],["n","k",5,"M37 45Q41 56 39 53"],["p","k",1.6,"M39 52L33.4 28A22 22 0 0 1 54 34Z"],["n","k",1.5,"M39 52L38 28.4M39 52L43.2 28.6M39 52L48 30.6M39 52L52 33.4"],["o","k",1.5,"M36.8 52a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z"],["p","k",2,"M36.2 54.6a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M33 16.4C24.4 13 19 18.4 18.8 23L16 27.6L18.6 28.8L18.4 31C19 34 22.4 35.2 26 34.8C31.6 34.2 34.2 28 33.8 22.4Z"],["k","n",0,"M21.1 23.2a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["o","k",2,"M18 17L17.4 10L22.4 13.4L27 8L31.6 13.4L36.6 10L36 17Z"],["p","k",1.5,"M15.6 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM25.2 6.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM34.8 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"]],
+      "Qc":[["k","k",1.5,"M16.4 44C13.4 30 15 14 26 13.6C37 14 38.6 30 35.6 44C32 40 20 40 16.4 44Z"],["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["o","k",2,"M14 46C8 54 4 70 3 92H18Z M38 46C44 54 48 70 49 92H34Z"],["b","k",1.5,"M18 38.6L26 49L34 38.6Z"],["n","k",9,"M38 45Q42.5 59 41 56"],["n","k",5,"M38 45Q42.5 59 41 56"],["n","k",2,"M41.4 56C42 46 43 38 45 30"],["b","k",1.5,"M43 46C47 46.8 50 44.4 50 41C46.6 40.4 43.6 42.6 43 46Z"],["o","k",2,"M40.4 30.6C39 24.6 40.6 19.6 43.4 18.6L45.2 22L47 18.6C50 19.8 51.4 24.6 49.6 30.6C46.8 33.2 43.2 33.2 40.4 30.6Z"],["p","k",2,"M38 56a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M26 15.4C19.6 15.4 17.8 20.6 17.8 24.4L16.2 28L18.2 29C18.8 32.8 22 34.6 26 34.6C31 34.6 33.6 30 33.6 25C33.6 20 31 15.4 26 15.4Z"],["k","n",0,"M26.2 23.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM20.3 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["o","k",2,"M17 17L16.4 10L21.4 13.4L26 8L30.6 13.4L35.6 10L35 17Z"],["p","k",1.5,"M14.6 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM24.2 6.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM33.8 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"]],
+      "Js":[["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["b","k",2,"M26 40L34 92H18Z"],["p","k",1.5,"M16 38L19 43L22.6 40.4L26 44.6L29.4 40.4L33 43L36 38L31 35.2H21Z"],["n","k",9,"M38 45Q44 58 44 55"],["n","k",5,"M38 45Q44 58 44 55"],["n","k",4.2,"M44 8V68"],["n","o",1.8,"M44 8V68"],["p","k",1.6,"M44 13L51.6 11.4C52.8 14.8 52.8 18.6 51.4 22L44 19.4Z"],["k","k",1.5,"M44 14.6L38.4 16.2L44 17.8Z"],["k","k",1.5,"M44 1L46 7.4L44 9L42 7.4Z"],["p","k",2,"M40.6 55a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M32.6 19C38 23 38 32 34.6 37C32.4 36 31.4 31 31.6 27Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M33 16.4C24.4 13 19 18.4 18.8 23L16 27.6L18.6 28.8L18.4 31C19 34 22.4 35.2 26 34.8C31.6 34.2 34.2 28 33.8 22.4Z"],["k","n",0,"M21.1 23.2a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["b","k",2,"M15 17C16 9 28 6 37.4 11.6C35.4 16 28 17.4 15 17Z"],["n","k",1.8,"M32 9.4C35 4 40 2.4 42 3.4"]],
+      "Jh":[["o","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["k","k",2,"M17 41C10 46 5 60 4 92H24Z"],["p","k",1.5,"M16 38L19 43L22.6 40.4L26 44.6L29.4 40.4L33 43L36 38L31 35.2H21Z"],["n","k",9,"M38 45Q42 57 40 54"],["n","o",5,"M38 45Q42 57 40 54"],["n","b",2,"M40 54C41 44 42.6 36 44.4 30"],["p","k",1.6,"M44.4 30C41.6 24 42.6 14 48.6 7.6C53.6 12.6 53.6 21.6 49.4 27.6C47.8 29.6 46 30.4 44.4 30Z"],["n","k",1.5,"M44.4 30L48.6 10M45.8 23.4L43 22M47 17.6L50.6 17M45.6 25.6L49.6 25"],["p","k",2,"M36.6 54a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M19.4 19C14 23 14 32 17.4 37C19.6 36 20.6 31 20.4 27Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M26 15.4C32.4 15.4 34.2 20.6 34.2 24.4L35.8 28L33.8 29C33.2 32.8 30 34.6 26 34.6C21 34.6 18.4 30 18.4 25C18.4 20 21 15.4 26 15.4Z"],["k","n",0,"M23.4 23.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM29.1 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["k","k",2,"M17 16C17.6 8.6 22.6 5 27.6 5C33 5 36.4 9 36.4 15.6Z"],["k","k",1.5,"M13.6 15.4H39.4V18H13.6Z"],["n","o",1.6,"M19.6 12.6C24 10.8 30.6 10.8 34.4 12.6"]],
+      "Jd":[["k","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["o","k",2,"M23 44H29V92H23Z"],["k","n",0,"M24.8 50a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM24.8 56a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z"],["b","k",1.5,"M16 38L19 43L22.6 40.4L26 44.6L29.4 40.4L33 43L36 38L31 35.2H21Z"],["n","k",9,"M38 45Q34.5 57 37 54"],["n","k",5,"M38 45Q34.5 57 37 54"],["o","k",1.6,"M33.6 51.6C40 55 46.6 52.4 48.4 44.6L45.6 42.4L53.6 37L54.6 46.6L51.8 45.6C49.6 56.4 41 61 33 56.4Z"],["n","k",1.5,"M42.6 54.4L43.4 58"],["p","k",2,"M33.6 54a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M17.4 19C15.4 25 16 31 18.4 34L19.4 21Z M34.6 19C36.6 25 36 31 33.6 34L32.6 21Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M18 25a8 9.6 0 1 0 16 0a8 9.6 0 1 0 -16 0Z"],["k","n",0,"M21.3 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM28.1 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["o","k",2,"M16.6 17C16.6 10.4 21 8 26 8C31 8 35.4 10.4 35.4 17Z"],["k","k",1.5,"M15.4 16.4H36.6V19H15.4Z"],["p","k",1.5,"M31.4 9.6C34.6 4.4 40 2.6 44 4C41 7.6 36.6 9.6 31.6 10.4Z"]],
+      "Jc":[["b","k",2,"M-2 92V52C-2 44 8 40 19 38.6H33C44 40 54 44 54 52V92Z"],["k","k",2,"M34 40C42 43 48 54 50 92H36Z M18 40C10 44 4 56 2 92H16Z"],["p","k",1.5,"M16 38L19 43L22.6 40.4L26 44.6L29.4 40.4L33 43L36 38L31 35.2H21Z"],["n","k",9,"M38 45Q35 55 38 52"],["n","b",5,"M38 45Q35 55 38 52"],["n","k",2,"M30 66L48.6 6"],["k","k",1.5,"M49.6 2.4L50 10L45.2 8Z"],["o","k",1.5,"M31.6 60.6L27.8 60.2L30.4 56.6Z M33 56L29.2 55.6L31.8 52Z"],["p","k",2,"M34.6 52a3.4 3.2 0 1 0 6.8 0a3.4 3.2 0 1 0 -6.8 0Z"],["k","k",1.5,"M32.6 19C38 23 38 32 34.6 37C32.4 36 31.4 31 31.6 27Z"],["p","k",1.5,"M22.6 31V40H29.4V31Z"],["p","k",2,"M26 15.4C19.6 15.4 17.8 20.6 17.8 24.4L16.2 28L18.2 29C18.8 32.8 22 34.6 26 34.6C31 34.6 33.6 30 33.6 25C33.6 20 31 15.4 26 15.4Z"],["k","n",0,"M26.2 23.6a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM20.3 23.6a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"],["k","k",2,"M16.6 18.4C15.4 9.4 20.4 4.6 26.8 4.6C33 4.6 37.4 9 36 18.4C30.6 15.4 22 15.4 16.6 18.4Z"],["o","k",1.5,"M16.8 18.6C22 15.6 30.6 15.6 35.8 18.6L35.6 20.8C30.6 18 22 18 17 20.8Z"],["n","k",1.8,"M18.4 8.6C14.4 7.6 11 10 10.6 13.6"],["o","k",1.5,"M8.6 15a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"]]};
+    const HEADG = {"K":"M2.6 16.4V6.2L6.6 10.4L10 3.4L13.4 10.4L17.4 6.2V16.4ZM1 4.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM8.4 2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM15.8 4.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z","Q":"M5 9.6C4.4 5 6 2 8 1.4L10 4.4L12 1.4C14 2 15.6 5 15 9.6C13.6 11.6 6.4 11.6 5 9.6Z M9.2 10.8h1.6V18.6H9.2Z M10 16.4C7 16.6 4.6 15 4 12.4C7 12.2 9.4 13.8 10 16.4Z M10 16.4C13 16.6 15.4 15 16 12.4C13 12.2 10.6 13.8 10 16.4Z","J":"M1.8 11.6C1 7.6 4.8 4.8 10.2 4.8C15.6 4.8 19.2 7.4 18.4 10.8C15.6 12.2 5 12.6 1.8 11.6Z M4.2 13.2H15.8V16.6H4.2Z M13.2 5.4C14.4 2.2 17 0.6 19.4 0.8C18.6 3.2 16.6 5.2 14.2 6.4Z"};
+    /* suits: single-outline paths in a 20 x 20 box, redrawn 2026-12-02 (one contour each, so a fill has no holes and an outline has no overlaps) */
+    const SUIT = {
+      h: 'M10 18.2C4.6 14 1.4 10.8 1.4 6.9C1.4 4.1 3.4 2 6 2C7.8 2 9.2 3 10 4.6C10.8 3 12.2 2 14 2C16.6 2 18.6 4.1 18.6 6.9C18.6 10.8 15.4 14 10 18.2Z',
+      d: 'M10 1C11.6 4.4 14.2 7.4 17.6 10C14.2 12.6 11.6 15.6 10 19C8.4 15.6 5.8 12.6 2.4 10C5.8 7.4 8.4 4.4 10 1Z',
+      s: 'M10 1.4C13 5 18.2 8 18.2 12C18.2 14.4 16.4 16 14.2 16C12.8 16 11.6 15.4 10.9 14.4C11.1 16 11.8 17.4 13.4 18.6H6.6C8.2 17.4 8.9 16 9.1 14.4C8.4 15.4 7.2 16 5.8 16C3.6 16 1.8 14.4 1.8 12C1.8 8 7 5 10 1.4Z',
+      c: 'M6.6 18.6C8.6 17.4 9.3 15.6 8.49 13.54A3.9 3.9 0 1 1 6.87 7.73A3.9 3.9 0 1 1 13.13 7.73A3.9 3.9 0 1 1 11.51 13.54C10.7 15.6 11.4 17.4 13.4 18.6Z',
+    };
+    const inkOf = (s, four) => s === 'h' ? '#B53333' : s === 'd' ? (four ? '#285D8A' : '#B53333') : s === 'c' ? (four ? '#535D48' : '#141413') : '#141413';
+    const COURT_ROLE = { o: '#936F3B', b: '#2F77B6', p: '#FAF9F5', n: 'none' };
+    const PIPS = {
+      2: [[.5, 0], [.5, 1]], 3: [[.5, 0], [.5, .5], [.5, 1]], 4: [[0, 0], [1, 0], [0, 1], [1, 1]],
+      5: [[0, 0], [1, 0], [.5, .5], [0, 1], [1, 1]], 6: [[0, 0], [1, 0], [0, .5], [1, .5], [0, 1], [1, 1]],
+      7: [[0, 0], [1, 0], [.5, .25], [0, .5], [1, .5], [0, 1], [1, 1]], 8: [[0, 0], [1, 0], [.5, .25], [0, .5], [1, .5], [.5, .75], [0, 1], [1, 1]],
+      9: [[0, 0], [1, 0], [0, 1 / 3], [1, 1 / 3], [.5, .5], [0, 2 / 3], [1, 2 / 3], [0, 1], [1, 1]],
+      10: [[0, 0], [1, 0], [.5, 1 / 6], [0, 1 / 3], [1, 1 / 3], [0, 2 / 3], [1, 2 / 3], [.5, 5 / 6], [0, 1], [1, 1]],
+    };
+    const glyph = (x, y, s, suit, ink, flip) => add({ x, y, w: s, h: s, d: SUIT[suit], fill: ink, vb: '0 0 20 20', tf: flip ? 'rotate(180deg)' : 'none' });
+    const notchClip = (w, h, n) => `polygon(0 0, ${w - n}px 0, ${w}px ${n}px, ${w}px ${h}px, 0 ${h}px)`;
+    const HALF = 'polygon(0 0, 100% 0, 100% 45.4545%, 0 54.5455%)';
+    const figure = (x, y, w, h, key, suit, ink) => {
+      const role = (r) => r === 'k' ? ink : COURT_ROLE[r];
+      [false, true].forEach((turned) => {
+        const tf = turned ? 'rotate(180deg)' : 'none';
+        COURT[key].forEach((l) => add({ x, y, w, h, vb: '0 0 52 132', d: l[3], fill: role(l[0]), st: role(l[1]), sw: l[1] === 'n' ? 0 : l[2], clip: HALF, tf }));
+      });
+      add({ x, y, w, h, vb: '0 0 52 132', d: 'M0 72L52 60', st: ink, sw: 1.5 });
+    };
+    const card = (x, y, w, f, o) => {
+      o = o || {};
+      const h = Math.round(w * 1.4), rad = Math.round(w * 0.11), n = Math.round(w * 0.16);
+      y = y - (o.lift ? 6 : 0);
+      const edge = o.dark ? 'none' : '1px solid #5E5D59';
+      const sh = o.dark ? 'none' : (o.lift ? '0 6px 14px rgba(20,20,19,.18)' : '0 1px 0 rgba(20,20,19,.12)');
+      add({ x, y, w, h, bg: !o.down && o.last ? '#F0DBD1' : '#FAF9F5', r: rad + 'px', clip: notchClip(w, h, n), bd: edge, sh });
+      if (!o.dark) add({ x, y, w, h, d: `M${w - n} 0.5L${w - 0.5} ${n}`, st: '#5E5D59', sw: 1 });
+      if (o.down) {
+        const m = Math.max(2, Math.round(w * 0.07)), fw = w - 2 * m, fh = h - 2 * m, fn = Math.max(1, n - m), fr = Math.max(2, rad - m);
+        add({ x: x + m, y: y + m, w: fw, h: fh, bg: '#C96442', r: fr + 'px', clip: notchClip(fw, fh, fn) });
+        const step = Math.max(5, w * 0.17); let d = '';
+        for (let k = -fh; k < fw + fh; k += step) d += `M${k} 0L${k + fh} ${fh}M${k + fh} 0L${k} ${fh}`;
+        add({ x: x + m, y: y + m, w: fw, h: fh, d, st: 'rgba(250,249,245,.22)', sw: 1, clip: notchClip(fw, fh, fn) });
+        if (w >= 30) {
+          const i = 3, iw = fw - 2 * i, ih = fh - 2 * i, ni = Math.max(1, fn - 1);
+          add({ x: x + m + i, y: y + m + i, w: iw, h: ih, d: `M0.75 0.75H${iw - ni}L${iw - 0.75} ${ni}V${ih - 0.75}H0.75Z`, st: '#FAF9F5', sw: 1.2 });
+          const s = Math.round(fw * 0.4), cx = fw / 2, cy = fh / 2;
+          add({ x: x + m, y: y + m, w: fw, h: fh, d: `M${cx} ${cy - s / 2}L${cx + s / 2} ${cy}L${cx} ${cy + s / 2}L${cx - s / 2} ${cy}Z`, fill: '#C96442', st: '#FAF9F5', sw: 1.5 });
+          add({ x: x + m, y: y + m, w: fw, h: fh, d: `M${cx} ${cy - s / 4}L${cx + s / 4} ${cy}L${cx} ${cy + s / 4}L${cx - s / 4} ${cy}Z`, fill: '#FAF9F5' });
+        }
+        return h;
+      }
+      const ink = inkOf(f.s, o.four), big = w >= 46;
+      const court = { J: 1, Q: 2, K: 3 }[f.r];
+      if (big) {
+        /* full face: stacked indices (rank over suit) in a corner column of round(w x 0.22) */
+        const cw = Math.round(w * 0.22), fs = Math.round(w * 0.26), ss = Math.round(w * 0.18);
+        add({ x: x + 1, y: y + 2, w: cw, h: fs + 1, t: f.r, fs, fw: 600, c: ink, lh: '1', ls: f.r === '10' ? '-0.6px' : '0px' });
+        glyph(x + 1 + cw / 2 - ss / 2, y + 3 + fs, ss, f.s, ink, false);
+        add({ x: x + w - 1 - cw, y: y + h - 3 - fs, w: cw, h: fs + 1, t: f.r, fs, fw: 600, c: ink, lh: '1', ls: f.r === '10' ? '-0.6px' : '0px', tf: 'rotate(180deg)' });
+        glyph(x + w - 1 - cw / 2 - ss / 2, y + h - 3 - fs - ss, ss, f.s, ink, true);
+        if (court) {
+          /* the court frame fills the face between the index columns */
+          const fy = Math.round(w * 0.06), fx = x + cw, ft = y + fy, fw = w - 2 * cw, fh = h - 2 * fy;
+          add({ x: fx, y: ft, w: fw, h: fh, r: '3px', bd: '1px solid ' + ink });
+          figure(fx + 2, ft + 2, fw - 4, fh - 4, f.r + f.s, f.s, ink);
+          add({ x: fx + 2, y: ft + 2, w: fw - 4, h: fh - 4, r: '2px', bd: '0.75px solid ' + ink });
+        } else if (f.r === 'A') {
+          const gs = Math.round(w * 0.5 * (f.s === 's' ? 1.15 : 1));
+          glyph(x + w / 2 - gs / 2, y + h / 2 - gs / 2, gs, f.s, ink, false);
+          disc(x + w / 2, y + h / 2, gs + 8, { bd: '1px solid ' + ink });
+        } else {
+          const ax = x + w * 0.32, aw = w * 0.36, ay = y + h * 0.3, ah = h * 0.4, ps = Math.round(w * 0.18);
+          PIPS[Number(f.r)].forEach((p) => glyph(ax + aw * p[0] - ps / 2, ay + ah * p[1] - ps / 2, ps, f.s, ink, p[1] > 0.5));
+        }
+        return h;
+      }
+      /* compact face: one index row; a centred suit, or a bold head glyph for a court */
+      const fs = Math.round(w * 0.32) - (o.tight ? 1 : 0), ss = Math.round(w * 0.27);
+      const rw = Math.round(f.r.length * fs * (f.r === '10' ? 0.56 : 0.62));
+      add({ x: x + 3, y: y + 2, w: rw + 2, h: fs + 1, t: f.r, fs, fw: 600, c: ink, jc: 'flex-start', lh: '1', ls: f.r === '10' ? '-0.5px' : '0px' });
+      glyph(x + 3 + rw + 1, y + 3, ss, f.s, ink, false);
+      const gs = Math.round(w * 0.46);
+      if (court) add({ x: x + w / 2 - gs / 2, y: y + h * 0.58 - gs / 2, w: gs, h: gs, d: HEADG[f.r], fill: ink, vb: '0 0 20 20' });
+      else glyph(x + w / 2 - gs / 2, y + h * 0.58 - gs / 2, gs, f.s, ink, false);
+      return h;
+    };
+    /* ---- end shared card face ---- */
+
+    /* ---------- poker ---------- */
+    const F = (c) => ({ r: c.slice(0, -1), s: c.slice(-1) });
+    const MARK = { dot: 'M4.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z', bar: 'M3 6H11V8H3Z', ring: 'M3 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', cross: 'M3 7H11M7 3V11', chevron: 'M3 9L7 5L11 9', square: 'M3.5 3.5H10.5V10.5H3.5Z' };
+    const FILLED = { dot: true, bar: true, square: true };
+    const mark = (x, y, m, col) => add({ x, y, w: 14, h: 14, d: MARK[m], fill: FILLED[m] ? col : 'none', st: FILLED[m] ? 'none' : col, sw: FILLED[m] ? 0 : 1.8, vb: '0 0 14 14' });
+    const chip = (x, y, col) => add({ x, y, w: 10, h: 10, d: 'M0.75 5a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0M4 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', st: col, sw: 1.5, vb: '0 0 10 10' });
+    const dealer = (x, y) => { disc(x, y, 18, { bg: '#FAF9F5', bd: '1.5px solid #141413', t: 'D', fs: 10, fw: 700, c: '#141413' }); };
+    const pillTag = (x, y, t, tinted, refused) => { const w = Math.round(t.length * 5.9) + 14; add({ x, y, w, h: 18, t, r: '9px', fs: 10.5, fw: 600, bg: tinted ? th.pillTint : th.pill, c: refused ? th.refused : th.ink }); return w; };
+    const plate = (x, y, s, o) => {
+      const w = o.w || 84, h = o.h || 68;
+      add({ x, y, w, h, bg: th.plate, r: '14px', bd: o.act ? '2px solid ' + th.mark : th.plateBd });
+      if (dark) add({ x: x + 10, y, w: w - 20, h: 1, bg: 'rgba(250,249,245,.06)' });
+      if (o.show) {
+        card(x + 4, y + 4, 37, F(o.show[0]), { dark, lift: o.win && o.win[0] }); card(x + 43, y + 4, 37, F(o.show[1]), { dark, lift: o.win && o.win[1] });
+        if (o.win) o.win.forEach((wv, i) => { if (wv) add({ x: x + 4 + i * 39 + 6, y: y + 52, w: 25, h: 2, bg: th.mark }); });
+        txt(x + 6, y + 54, w - 10, 13, s.n + (o.hand ? ' · ' + o.hand : ''), { fs: 10, fw: 600 });
+        return;
+      }
+      mark(x + 6, y + 6, s.m, th.ink); txt(x + 22, y + 4, w - 44, 18, s.n, { fs: 12, fw: 600 });
+      chip(x + 8, y + 27, th.sub); txt(x + 22, y + 23, w - 26, 18, String(s.st), { fs: 12, c: th.sub });
+      if (o.status) pillTag(x + 6, y + 44, o.status, o.tinted, false);
+      else if (!o.folded) { card(x + w - 34, y + 44, 14, null, { down: true, dark }); card(x + w - 18, y + 44, 14, null, { down: true, dark }); }
+      if (o.folded) { pillTag(x + 6, y + 44, 'Fold', false, false); add({ x: x + w - 34, y: y + 44, w: 28, h: 18, r: '3px', bd: '1px solid ' + th.sub }); add({ x: x + w - 34, y: y + 44, w: 28, h: 18, d: 'M3 15L25 3', st: th.sub, sw: 2 }); }
+      if (o.think !== undefined) { add({ x: x + 6, y: y + h - 6, w: w - 12, h: 2, r: '1px', bg: th.track }); add({ x: x + 6, y: y + h - 6, w: (w - 12) * o.think, h: 2, r: '1px', bg: th.mark }); txt(x + w - 52, y + 44, 48, 18, 'Thinking', { fs: 10, c: th.sub, jc: 'flex-end' }); }
+      if (o.dealer) dealer(x + w - 6, y + 6);
+    };
+    const seats = { kip: { n: 'Kip', m: 'bar', st: '980' }, mo: { n: 'Mo', m: 'ring', st: '1 860' }, ada: { n: 'Ada', m: 'cross', st: '2 400' }, rui: { n: 'Rui', m: 'chevron', st: '1 520' }, lev: { n: 'Lev', m: 'square', st: '2 210' } };
+    const cfg = {
+      tutorial: { board: [], ledger: [['Blinds', '30']], total: '30', note: 'Preflop · your turn', you: true, kip: { status: 'Call 20' }, mo: {}, ada: { dealer: true }, rui: { status: 'SB 10' }, lev: { status: 'BB 20' }, call: 'Call 20' },
+      sheet: { board: [], ledger: [['Blinds', '30']], total: '30', note: '', kip: {}, mo: {}, ada: { dealer: true }, rui: { status: 'SB 10' }, lev: { status: 'BB 20' }, call: 'Call 20' },
+      turn: { board: ['Kd', '7c', '2s'], ledger: [['Preflop', '120']], total: '120', note: 'Flop · Kip bets 40', you: true, kip: { status: 'Bet 40' }, mo: { folded: true }, ada: { dealer: true, status: 'Call 40' }, rui: { folded: true }, lev: { status: 'Call 40' }, call: 'Call 40', hand: 'Pair of sevens' },
+      select: { board: ['Kd', '7c', '2s'], ledger: [['Preflop', '120']], total: '120', note: 'Your hand: pair of sevens, ace kicker', you: true, raiseHole: true, under: [1], kip: { status: 'Bet 40' }, mo: { folded: true }, ada: { dealer: true, status: 'Call 40' }, rui: { folded: true }, lev: { status: 'Call 40' }, call: 'Call 40', hand: 'Pair of sevens' },
+      last: { board: ['Kd', '7c', '2s', 'Ks'], ledger: [['Preflop', '120'], ['Flop', '160']], total: 'Main 280 · Side 80', note: 'Kip raises to 120 · Mo is thinking', kip: { status: 'Raise 120', tinted: true }, mo: { think: 0.55 }, ada: { dealer: true, status: 'All-in 40' }, rui: { folded: true }, lev: { folded: true }, call: 'Call 120', off: true, hand: 'Two pair' },
+      special: { board: ['Kd', '7c', '2s', 'Ks'], ledger: [['Preflop', '120'], ['Flop', '160']], total: '280', note: 'Turn · checked to you', you: true, raise: { v: '240', f: 0.18 }, kip: { status: 'Check' }, mo: { folded: true }, ada: { dealer: true, status: 'Check' }, rui: { folded: true }, lev: { folded: true }, call: 'Check', hand: 'Two pair' },
+      blocked: { board: ['Kd', '7c', '2s', 'Ks'], ledger: [['Preflop', '120'], ['Flop', '160']], total: '280', note: 'Minimum raise is 80', refused: true, you: true, raise: { v: '50', f: 0.02, bad: true }, kip: { status: 'Bet 40' }, mo: { folded: true }, ada: { dealer: true }, rui: { folded: true }, lev: { folded: true }, call: 'Call 40', hand: 'Two pair' },
+      rewards: { board: ['Kd', '7c', '2s', 'Ks', '9h'], win: [true, true, false, true, false], ledger: [['Preflop', '120'], ['Flop', '160'], ['Turn', '200']], total: '480', note: 'Kip wins 480 · Full house, kings over sevens', kip: { show: ['Kh', '7d'], win: [true, true], hand: 'Full house' }, mo: { folded: true }, ada: { dealer: true, show: ['Qc', 'Qd'], hand: 'Two pair' }, rui: { folded: true }, lev: { folded: true }, showYou: true, next: true },
+      result: { board: ['Kd', '7c', '2s', 'Ks', '9h'], ledger: [['Preflop', '120']], total: '0', note: '', kip: {}, mo: {}, ada: { dealer: true }, rui: {}, lev: {}, out: true },
+      landscape: { board: ['Kd', '7c', '2s'], ledger: [['Preflop', '120']], total: '120', note: 'Flop · Kip bets 40', you: true, kip: { status: 'Bet 40' }, mo: { folded: true }, ada: { dealer: true, status: 'Call 40' }, rui: { folded: true }, lev: { status: 'Call 40' }, call: 'Call 40', hand: 'Pair of sevens' },
+    }[state];
+    const ledger = (x, y, w, h) => {
+      add({ x, y, w, h, bg: th.plate, r: '8px', bd: dark ? 'none' : '1px solid ' + th.rule });
+      txt(x + 8, y + 4, w - 16, 12, 'POT', { fs: 9, fw: 700, ls: '0.8px', c: th.sub });
+      let ly = y + 17; const step = cfg.ledger.length > 2 ? 11 : 14;
+      cfg.ledger.forEach((l) => { txt(x + 8, ly, w - 16, step - 1, l[0], { fs: step > 11 ? 10 : 9, c: th.sub }); txt(x + 8, ly, w - 16, step - 1, l[1], { fs: step > 11 ? 10 : 9, jc: 'flex-end' }); add({ x: x + 8, y: ly + step - 1, w: w - 16, h: 1, bg: th.rule }); ly += step; });
+      add({ x: x + 8, y: ly + 1, w: w - 16, h: 1, bg: th.sub }); add({ x: x + 8, y: ly + 4, w: w - 16, h: 1, bg: th.sub });
+      txt(x + 6, ly + 6, w - 12, 14, cfg.total, { fs: cfg.total.length > 6 ? 10 : 12, fw: 700, jc: 'flex-end' });
+    };
+    const holeYou = cfg.out ? null : ['7h', 'Ah'];
+    if (!land) {
+      add({ x: 6, y: 4, w: 288, h: 234, bg: th.mat, r: '28px' });
+      if (dark) add({ x: 30, y: 4, w: 240, h: 1, bg: 'rgba(250,249,245,.06)' });
+      plate(14, 12, seats.mo, cfg.mo); plate(108, 12, seats.ada, cfg.ada); plate(202, 12, seats.rui, cfg.rui);
+      plate(14, 86, seats.kip, cfg.kip); ledger(104, 86, 92, 68); plate(202, 86, seats.lev, cfg.lev);
+      for (let i = 0; i < 5; i++) { const x = 17 + i * 54, c = cfg.board[i]; if (c) { const up = cfg.win && cfg.win[i]; card(x, 162, 50, F(c), { dark, lift: up }); if (up || (cfg.under && cfg.under.indexOf(i) >= 0)) add({ x: x + 8, y: 162 + 72 - (up ? 6 : 0), w: 34, h: 2, bg: th.mark }); } else add({ x, y: 162, w: 50, h: 70, r: '6px', bd: '1px solid ' + th.sub }); }
+      // your zone
+      const zy = 248;
+      if (holeYou) { holeYou.forEach((c, i) => { const lift = cfg.raiseHole; card(10 + i * 66, zy, 60, F(c), { dark, lift }); if (lift) add({ x: 10 + i * 66 + 12, y: zy + 80, w: 36, h: 2, bg: th.mark }); }); }
+      add({ x: 144, y: zy, w: 146, h: 84, bg: th.plate, r: '14px', bd: cfg.you ? '2px solid ' + th.mark : th.plateBd });
+      if (dark) add({ x: 156, y: zy, w: 122, h: 1, bg: 'rgba(250,249,245,.06)' });
+      mark(152, zy + 10, 'dot', th.ink); txt(168, zy + 8, 110, 18, cfg.you ? 'You · to act' : 'You', { fs: 12, fw: 600 });
+      chip(154, zy + 34, th.sub); txt(168, zy + 30, 100, 18, cfg.out ? '0' : '2 140', { fs: 13, fw: 600 });
+      if (cfg.hand) txt(152, zy + 56, 134, 18, cfg.hand, { fs: 12, fw: 600, c: th.ink, ff: SERIF });
+      txt(6, 340, 288, 22, cfg.note, { fs: 12, c: cfg.refused ? th.refused : th.sub, fw: cfg.refused ? 600 : 400 });
+      let ay = 368;
+      if (cfg.raise) {
+        const ry = 366;
+        add({ x: 6, y: ry, w: 288, h: 120, bg: th.sheet, r: '22px', bd: dark ? 'none' : '1px solid #F0EEE6' });
+        txt(18, ry + 8, 120, 14, 'Raise to', { fs: 11, fw: 600, c: th.sub });
+        add({ x: 18, y: ry + 22, w: 120, h: 28, t: cfg.raise.v, ff: SERIF, fs: 24, jc: 'flex-start', c: cfg.raise.bad ? th.refused : th.ink, tf: cfg.raise.bad ? 'translateX(-3px)' : 'none' });
+        if (cfg.raise.bad) add({ x: 16, y: ry + 22, w: 60, h: 28, r: '6px', bd: '2px solid ' + th.refused });
+        txt(150, ry + 26, 136, 20, 'of 2 140', { fs: 11, c: th.sub, jc: 'flex-end' });
+        add({ x: 18, y: ry + 60, w: 264, h: 4, r: '2px', bg: th.track });
+        add({ x: 18, y: ry + 60, w: 264 * cfg.raise.f, h: 4, r: '2px', bg: th.thumb });
+        disc(18 + 264 * cfg.raise.f, ry + 62, 24, { bg: th.thumb, bd: '2px solid #FAF9F5' });
+        ['Min', '½ pot', 'Pot', 'All-in'].forEach((t, i) => add({ x: 18 + i * 67, y: ry + 76, w: 63, h: 36, t, r: '18px', fs: 12, fw: 600, bg: i === 1 && !cfg.raise.bad ? th.selBg : th.btn, c: i === 1 && !cfg.raise.bad ? th.selInk : th.ink }));
+        ay = 492;
+        btn(6, ay, 90, 44, 'Cancel', false); btn(102, ay, 192, 44, cfg.raise.bad ? 'Raise to 80' : 'Raise to 240', true, { op: cfg.raise.bad ? 0.38 : 1 });
+      } else if (cfg.next) {
+        btn(6, ay, 288, 44, 'Next hand', true);
+      } else if (!cfg.out) {
+        const off = cfg.off ? 0.38 : 1;
+        btn(6, ay, 76, 44, 'Fold', false, { op: off }); btn(88, ay, 94, 44, cfg.call || 'Check', false, { op: off }); btn(188, ay, 56, 44, 'Raise', true, { op: off }); btn(250, ay, 44, 44, '⋯', false, { fs: 18 });
+      }
+      if (state === 'tutorial') tutorial({ x: 4, y: zy - 4, w: 138, h: 92 }, [76, zy + 44]);
+      if (state === 'sheet') sheet('New table', [{ label: 'SEATS', opts: ['2', '3', '4', '5', '6'], sel: 4 }, { label: 'LEVEL', opts: ['Loose', 'Steady', 'Sharp'], sel: 1 }], 'Sit down', 'Blinds 10 / 20 · stack 2 000 · play chips');
+      if (state === 'rewards') { popup(56, 160, 'M', '+480 · Full house'); popup(240, 62, 'S', '+120'); popup(150, 300, 'L', '+1 260'); popup(150, 450, 'XL', 'Table won'); }
+      if (state === 'result') result({ headline: 'Out of chips', detail: 'Best stack 3 140 · 38 hands', primary: 'Free new table', sec: ['Change table'] });
+    } else {
+      add({ x: 6, y: 6, w: 368, h: 236, bg: th.mat, r: '28px' });
+      plate(14, 14, seats.mo, cfg.mo); plate(104, 14, seats.ada, cfg.ada); plate(194, 14, seats.rui, cfg.rui); plate(284, 14, seats.lev, cfg.lev);
+      plate(14, 90, seats.kip, cfg.kip); ledger(104, 90, 92, 68);
+      for (let i = 0; i < 5; i++) { const x = 55 + i * 54, c = cfg.board[i]; if (c) card(x, 166, 50, F(c), { dark }); else add({ x, y: 166, w: 50, h: 70, r: '6px', bd: '1px solid ' + th.sub }); }
+      holeYou.forEach((c, i) => card(384 + i * 64, 8, 60, F(c), { dark }));
+      add({ x: 516, y: 8, w: 98, h: 84, bg: th.plate, r: '14px', bd: '2px solid ' + th.mark });
+      mark(522, 16, 'dot', th.ink); txt(538, 14, 70, 18, 'You', { fs: 12, fw: 600 }); chip(524, 40, th.sub); txt(538, 36, 70, 18, '2 140', { fs: 13, fw: 600 }); txt(522, 62, 90, 18, cfg.hand, { fs: 11, fw: 600, ff: SERIF });
+      txt(386, 100, 228, 20, cfg.note, { fs: 12, c: th.sub });
+      btn(386, 190, 70, 44, 'Fold', false); btn(462, 190, 72, 44, cfg.call, false); btn(540, 190, 74, 44, 'Raise', true);
+    }
+    return { prims: P, W, H, page: th.page };
+  }
+}
+</script>
+</body>
+</html>

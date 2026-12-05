@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plural name="poker_seats">
+        <item quantity="one">%d paikka</item>
+        <item quantity="other">%d paikkaa</item>
+    </plural>
+    <plural name="poker_chips_count">
+        <item quantity="one">%d pelimerkki</item>
+        <item quantity="other">%d pelimerkkiä</item>
+    </plural>
+    <plural name="poker_hands">
+        <item quantity="one">%d käsi</item>
+        <item quantity="other">%d kättä</item>
+    </plural>
+</resources>
