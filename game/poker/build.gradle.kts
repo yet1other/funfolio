@@ -1,4 +1,4 @@
-plugins { id("funfolio.miniapp") }
+plugins { alias(libs.plugins.miniapp) }
 
 kotlin {
     sourceSets {
