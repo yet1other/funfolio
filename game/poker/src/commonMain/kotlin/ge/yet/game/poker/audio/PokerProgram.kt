@@ -87,8 +87,7 @@ internal val PokerProgram = audioProgram {
         lowPass(1_400.hz)
     }
     instrument(SNAP) {
-        // A finger snap: a short band of white noise, no pitch, no drum body.
-        noise(NoiseColor.WHITE, seed = 0x9C3A_0B01L, gain = 0.55f)
+        noise(NoiseColor.PINK, seed = 0x9C3A_0B01L, gain = 0.18f)
         envelope(attack = 1.ms, decay = 110.ms, sustain = 0f, release = 10.ms)
         bandPass(2_300.hz, resonance = 0.30f)
         highPass(900.hz)
@@ -276,7 +275,7 @@ private fun AudioProgramBuilder.cardFlick(name: String, index: Int) {
     val level = 1f + 0.08f * unit(2)
     val landMs = 32 + (5 * unit(3)).toInt()
     sfx(name) {
-        noise(NoiseColor.WHITE, seed = DEAL_SEED + 100 + index, gain = 0.21f * level)
+        noise(NoiseColor.WHITE, seed = DEAL_SEED + 100 + index, gain = 0.10f * level)
         partial(1f, gain = 0.12f * level) { envelope(attack = landMs.ms, decay = 32.ms, sustain = 0f, release = 5.ms) }
         partial(2.3f, gain = 0.04f * level) { envelope(attack = landMs.ms, decay = 14.ms, sustain = 0f, release = 3.ms) }
         pitch(landHz.toDouble().hz, (landHz * 0.92f).toDouble().hz, (landMs + 30).ms)
@@ -307,7 +306,7 @@ private fun AudioProgramBuilder.cardFlip(name: String, index: Int) {
     fun unit(salt: Long) = pokerSeededUnit(FLIP_SEED + salt, index)
     val baseHz = 30f * (1f + 0.06f * unit(1))
     sfx(name) {
-        noise(NoiseColor.WHITE, seed = FLIP_SEED + 100 + index, gain = 0.12f)
+        noise(NoiseColor.WHITE, seed = FLIP_SEED + 100 + index, gain = 0.6f)
         clickComb(centerHz = 3_600f * (1f + 0.07f * unit(2)), baseHz = baseHz, gain = 0.20f, attackMs = 1, decayMs = 60, partials = 12)
         pitch(baseHz.toDouble().hz, (baseHz * 1.1f).toDouble().hz, 50.ms)
         envelope(attack = 1.ms, decay = 55.ms, sustain = 0f, release = 8.ms)
@@ -341,7 +340,6 @@ private fun AudioProgramBuilder.tokens(name: String, size: Int, index: Int, firm
         if (firm) {
             partial(150f / startHz, gain = 0.07f) { envelope(attack = 1.ms, decay = 70.ms, sustain = 0f, release = 5.ms) }
         }
-        noise(NoiseColor.PINK, seed = CHIP_SEED + 100 + 10 * size + index, gain = 0.012f)
         pitch(startHz.toDouble().hz, endHz.toDouble().hz, lengthMs.ms)
         envelope(attack = 1.ms, sustain = 1f, release = 25.ms)
         highPass(90.hz)
